@@ -2,7 +2,7 @@
 title: Disputed, former and historic flags
 section: how-to
 order: 23
-description: Flags a place has had or has at once: disputed and alternative flags, the former countries a medal table names, and the flag of a date.
+description: "Flags a place has had or has at once: disputed and alternative flags, the former countries a medal table names, and the flag of a date."
 ---
 
 ## Disputed and alternative flags
