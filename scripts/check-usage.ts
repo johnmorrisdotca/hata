@@ -445,10 +445,10 @@ await browser.close();
 const everything = only.length === 0;
 const guide = (name: string) => [`docs/guides/${name}.md`, `docs/guides/ja/${name}.md`];
 const FILES: Record<string, string[]> = {
-  "cdn-jsdelivr.html": guide("html-and-cdn"),
+  "cdn-jsdelivr.html": [...guide("html-and-cdn"), ...guide("getting-started")],
   "cdn-unpkg.html": guide("html-and-cdn"),
   "iframe.html": guide("embed-in-an-iframe"),
-  "vite/main.ts": guide("bundlers"),
+  "vite/main.ts": [...guide("bundlers"), ...guide("getting-started")],
   "vite/index.html": guide("bundlers"),
   "webpack/src/index.js": guide("bundlers"),
   "webpack/webpack.config.mjs": guide("bundlers"),
@@ -458,7 +458,7 @@ const FILES: Record<string, string[]> = {
   "vue/main.ts": guide("frameworks"),
   "svelte/Flag.svelte": guide("frameworks"),
   "svelte/main.ts": guide("frameworks"),
-  "angular/flag.component.ts": guide("frameworks"),
+  "angular/flag.component.ts": [...guide("frameworks"), ...guide("getting-started")],
   "react/hata-flag.d.ts": guide("frameworks"),
   "angular/main.ts": guide("frameworks"),
   "typescript/index.ts": guide("typescript-and-node"),
@@ -475,9 +475,9 @@ const FILES: Record<string, string[]> = {
   "historic/restricted.mjs": guide("historic-flags"),
   "bindings/react-server.tsx": guide("frameworks"),
   "bindings/vue-server.mjs": guide("frameworks"),
-  "bindings/react/main.tsx": guide("frameworks"),
-  "bindings/vue/main.ts": guide("frameworks"),
-  "bindings/svelte/App.svelte": guide("frameworks"),
+  "bindings/react/main.tsx": [...guide("frameworks"), ...guide("getting-started")],
+  "bindings/vue/main.ts": [...guide("frameworks"), ...guide("getting-started")],
+  "bindings/svelte/App.svelte": [...guide("frameworks"), ...guide("getting-started")],
   "bindings/svelte/main.ts": guide("frameworks"),
 };
 const normal = (text: string) => text.replace(/\r\n/g, "\n").trim();

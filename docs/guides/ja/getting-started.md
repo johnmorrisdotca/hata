@@ -5,6 +5,71 @@ order: 1
 description: 旗を1つ読み込み、本来の縦横比を保ちます。
 ---
 
+## フレームワークで最初の旗を出す
+
+`npm install @johnmorrisdotca/hata` でパッケージをインストールします（`pnpm add` や `yarn add` でも同じです）。HTMLだけのページはインストールが要らず、scriptタグだけで使えます。どのタブのコードも、パッケージのテストでビルドし、ブラウザーで開いているファイルです。
+
+```html tab="HTML"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hata from jsDelivr</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/element-define.js"></script>
+  </head>
+  <body>
+    <p>Tokyo: <hata-flag code="JP-13" label="Tokyo"></hata-flag></p>
+  </body>
+</html>
+```
+
+```ts no-run tab="Vite"
+import "@johnmorrisdotca/hata/element/define";
+
+const flag = document.querySelector("hata-flag")!;
+flag.addEventListener("hata-load", (event) => console.log((event as CustomEvent<{ code: string }>).detail.code));
+```
+
+```tsx tab="React"
+import { createRoot } from "react-dom/client";
+import { Flag } from "@johnmorrisdotca/hata/react";
+
+createRoot(document.getElementById("root")!).render(<Flag code="JP-13" shape="round" size="large" label="Tokyo" border />);
+```
+
+```ts no-run tab="Vue"
+import { createApp, h } from "vue";
+import { Flag } from "@johnmorrisdotca/hata/vue";
+
+createApp({ render: () => h(Flag, { code: "JP-13", shape: "round", size: "large", label: "Tokyo", border: true }) }).mount("#app");
+```
+
+```svelte tab="Svelte"
+<script>
+  import Flag from "@johnmorrisdotca/hata/svelte";
+</script>
+
+<Flag code="JP-13" shape="round" size="large" label="Tokyo" border />
+```
+
+```ts no-check tab="Angular"
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from "@angular/core";
+import "@johnmorrisdotca/hata/element/define";
+
+@Component({
+  selector: "app-flag",
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<hata-flag [attr.code]="code" label="Tokyo"></hata-flag>`,
+})
+export class FlagComponent {
+  @Input() code = "JP-13";
+}
+```
+
+Viteのファイルは `<hata-flag>` タグを登録し、ページにはそのタグ `<hata-flag code="JP-13" label="Tokyo"></hata-flag>` を書きます。サーバーサイドレンダリング、TypeScript、ほかの使い方は、[React・Vue・Svelte・Angular で使う](frameworks.md)、[Vite と webpack](bundlers.md)、[通常の HTML と CDN](html-and-cdn.md) にあります。
+
 ## 標準のAPIを使う
 
 ```ts

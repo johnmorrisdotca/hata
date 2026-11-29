@@ -16,7 +16,7 @@ import * as tsModule from "typescript";
 
 const ts = tsModule.default?.createSourceFile ? tsModule.default : tsModule.createSourceFile ? tsModule : (await import("typescript-api")).default;
 
-import { DOCS_SITE_VERSION, docsProblems, importLineOf, measureBundles, modelOf, navigationEntries, packageOf, sizeBadge } from "../scripts/docs-site.mjs";
+import { DOCS_SITE_VERSION, docsProblems, importLineOf, measureBundles, modelOf, navigationEntries, packageOf, renderMarkdown, sizeBadge } from "../scripts/docs-site.mjs";
 
 import { readInputs } from "../scripts/readme-lint.mjs";
 
@@ -66,6 +66,16 @@ describe("the docs", () => {
 // Mac (measured 2026-11-11), and past 15 s on a machine running several browsers at a load near 20. The measurement has
 // a minute, and its test a little more, so the measurement's own limit is the one that stops it, with its own message.
 const MEASURE_LIMIT = 60_000;
+
+describe("Getting started", () => {
+  it("shows the first flag in each framework as one set of tabs, in English and Japanese", () => {
+    for (const file of ["docs/guides/getting-started.md", "docs/guides/ja/getting-started.md"]) {
+      const html = renderMarkdown(read(file));
+      expect(html.match(/<div class="docs-tabs">/g), file).toHaveLength(1);
+      expect([...html.matchAll(/<p class="docs-tab-name">([^<]*)<\/p>/g)].map((match) => match[1]), file).toEqual(["HTML", "Vite", "React", "Vue", "Svelte", "Angular"]);
+    }
+  });
+});
 
 describe("the README's badges", () => {
   const readme = read("README.md");
