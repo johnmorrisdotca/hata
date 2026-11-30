@@ -22,10 +22,10 @@ const say = (key, values) => {
 const ja = () => language.lang === "ja";
 const nameOf = (code) => (ja() ? NAMES[code].ja : NAMES[code].en);
 const otherName = (code) => (ja() ? NAMES[code].en : NAMES[code].ja);
-// A country is two letters, a region has a hyphen, and a former country (SUHH, FRG) is three or four letters without one.
-const groupOf = (code) => (code.length === 2 ? "country" : code.includes("-") ? code.slice(0, 2).toLowerCase() : "historical");
+// A country is two letters, a place with a code ISO 3166-1 reserves (IC, CP) is two letters and is no country, a region has a hyphen, and a former country (SUHH, FRG) is three or four letters without one.
+const groupOf = (code) => (NAMES[code]?.reserved ? "reserved" : code.length === 2 ? "country" : code.includes("-") ? code.slice(0, 2).toLowerCase() : "historical");
 // The sets the gallery can show, in the order of the codes: the countries, then each country's first level, then the former countries.
-const GROUPS = ["country", ...new Set(FLAG_CODES.filter((code) => code.length > 2).map(groupOf))];
+const GROUPS = ["country", ...new Set(FLAG_CODES.filter((code) => code.length > 2 || NAMES[code]?.reserved).map(groupOf))];
 // The quiz's modes: a set with at least four flags of its own to ask about, and Europe's regions together, since the
 // United Kingdom, France and Austria each have fewer than four flags no other place flies.
 const EUROPE = ["gb", "de", "fr", "ch", "at"];

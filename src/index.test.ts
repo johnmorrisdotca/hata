@@ -2,15 +2,17 @@
 import { COUNTRY_CODES } from "@johnmorrisdotca/kuni";
 import { describe, expect, it } from "vitest";
 
+import { RESERVED } from "../scripts/data-config";
 import * as main from "./index";
 import { FLAG_CODES, flagCode, flagUrl, isFlagCode, VERSION } from "./index";
 
 describe("FLAG_CODES", () => {
-  it("is every code once, countries first, then subdivisions, then former countries, each as Kuni (or ISO 3166-3) writes it", () => {
+  it("is every code once, countries first (then the places with a reserved code), then subdivisions, then former countries, each as Kuni (or ISO 3166-3) writes it", () => {
     expect(new Set(FLAG_CODES).size).toBe(FLAG_CODES.length);
     const countries = FLAG_CODES.filter((code) => code.length === 2);
     expect(FLAG_CODES.slice(0, countries.length)).toEqual(countries);
-    for (const code of countries) expect(COUNTRY_CODES as readonly string[]).toContain(code);
+    for (const code of countries.filter((one) => RESERVED[one] === undefined)) expect(COUNTRY_CODES as readonly string[]).toContain(code);
+    for (const code of Object.keys(RESERVED)) expect(FLAG_CODES).toContain(code);
     const regions = FLAG_CODES.filter((code) => code.includes("-"));
     expect(FLAG_CODES.slice(countries.length, countries.length + regions.length)).toEqual(regions);
     for (const code of regions) expect(code).toMatch(/^(JP|CA|US|AU|GB|DE|FR|CH|AT|BR)-[A-Z0-9]{1,3}$/);

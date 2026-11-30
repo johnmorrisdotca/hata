@@ -70,6 +70,8 @@ test("narrows by a code, an English name, a Japanese name and a kind, and says w
   await page.locator(at("codes-show")).selectOption("former");
   await expect.poll(() => listed(page)).toContain("SUHH");
   expect((await listed(page)).every((code) => !FLAG_CODES.includes(code) || code.length > 2)).toBe(true);
+  await page.locator(at("codes-show")).selectOption("reserved");
+  await expect.poll(() => listed(page)).toEqual(["CP", "IC"]);
   await page.locator(at("codes-show")).selectOption("all");
   await search.fill("zzzz-no-such-place");
   await expect(page.locator(at("codes-empty"))).toBeVisible();

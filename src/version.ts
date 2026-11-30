@@ -4,7 +4,7 @@
  * @example
  * ```ts
  * import { VERSION } from "@johnmorrisdotca/hata";
- * console.log(VERSION); // "1.16.0"
+ * console.log(VERSION); // the installed version, such as "x.y.z"
  * ```
  */
 const VERSION = "1.31.0";

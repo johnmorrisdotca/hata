@@ -248,6 +248,8 @@ const NAMES: Readonly<Record<string, readonly [en: string, ja: string, aspect: n
   "ZA": ["South Africa", "南アフリカ", 1.5],
   "ZM": ["Zambia", "ザンビア", 1.5],
   "ZW": ["Zimbabwe", "ジンバブエ", 2],
+  "CP": ["Clipperton Island", "クリッパートン島", 1.5],
+  "IC": ["Canary Islands", "カナリア諸島", 1.5],
   "AT-1": ["Burgenland", "ブルゲンラント州", 1.5],
   "AT-2": ["Carinthia", "ケルンテン州", 1.5],
   "AT-3": ["Lower Austria", "ニーダーエスターライヒ州", 1.5],

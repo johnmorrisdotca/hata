@@ -20,6 +20,7 @@ const words = {
     showCountry: "Countries",
     showRegion: "Regions",
     showFormer: "Former countries",
+    showReserved: "Reserved codes",
     showNone: "Codes with no flag",
     colFlag: "Flag",
     colCode: "Code",
@@ -47,6 +48,7 @@ const words = {
     showCountry: "国",
     showRegion: "地域",
     showFormer: "かつての国",
+    showReserved: "ISO予約コード",
     showNone: "旗のないコード",
     colFlag: "旗",
     colCode: "コード",
@@ -69,7 +71,7 @@ const ja = () => page.lang === "ja";
 const norm = (text) => String(text).normalize("NFKC").toLowerCase();
 /** The searchable text of each row, made once. */
 const HAYSTACK = ROWS.map(([code, en, jp, , reading]) => [code, en, jp, reading ?? ""].map(norm));
-const SHOWS = [["all", "showAll"], ["country", "showCountry"], ["region", "showRegion"], ["former", "showFormer"], ["none", "showNone"]];
+const SHOWS = [["all", "showAll"], ["country", "showCountry"], ["region", "showRegion"], ["reserved", "showReserved"], ["former", "showFormer"], ["none", "showNone"]];
 
 const make = (tag, props = {}, ...children) => {
   const element = Object.assign(document.createElement(tag), props);

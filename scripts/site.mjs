@@ -17,7 +17,7 @@ const id = "hata";
 const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href);
 const { LEFT_OUT, MANIFEST, RESTRICTED } = await import(new URL("../dist/manifest.js", import.meta.url).href);
 // The former countries and teams of sport are Hata's own list, not Kuni's (which knows the countries of today).
-const { HISTORICAL } = await import(new URL("./data-config.ts", import.meta.url).href);
+const { HISTORICAL, RESERVED } = await import(new URL("./data-config.ts", import.meta.url).href);
 
 
 // A flag on a pole, in the family's green.
@@ -29,6 +29,8 @@ const names = {};
 for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) {
   if (HISTORICAL[code] !== undefined) {
     names[code] = { en: HISTORICAL[code].en, ja: HISTORICAL[code].ja, reading: null };
+  } else if (RESERVED[code] !== undefined) {
+    names[code] = { en: RESERVED[code].en, ja: RESERVED[code].ja, reading: null, reserved: true };
   } else if (code.length === 2) {
     const one = country(code);
     names[code] = { en: one.name.en, ja: one.name.ja, short: one.shortName?.en ?? null, shortJa: one.shortName?.ja ?? null, reading: one.reading ?? null, continent: one.continent };
@@ -302,7 +304,7 @@ writeFileSync("site/historic.html", framed(readFileSync("demo/historic.html", "u
 
 // The Codes page: every code the package knows (the flags' and the codes with no flag), with its names and a link to its flag,
 // made from the manifest and the names here so that it lists exactly what the package holds (e2e/codes.demo.mjs holds the page to them).
-const kindOf = (code) => (HISTORICAL[code] !== undefined ? "former" : code.length === 2 ? "country" : "region");
+const kindOf = (code) => (HISTORICAL[code] !== undefined ? "former" : RESERVED[code] !== undefined ? "reserved" : code.length === 2 ? "country" : "region");
 const codeRows = [
   ...FLAG_CODES.map((code) => [code, names[code].en, names[code].ja, kindOf(code), names[code].reading, ""]),
   ...LEFT_OUT.map((one) => [one.code, names[one.code].en, names[one.code].ja, "none", names[one.code].reading, one.reason]),

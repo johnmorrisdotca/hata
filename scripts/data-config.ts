@@ -28,6 +28,8 @@ const SAME_PLACE: Readonly<Record<string, string>> = {
   "FR-PM": "PM",
   "FR-TF": "TF",
   "FR-WF": "WF",
+  // ISO 3166-1's exceptionally reserved code for Clipperton Island (RESERVED): it flies France's flag, as FR-CP does.
+  CP: "FR-CP",
 };
 
 // Subdivisions whose flag is a Commons file named here by hand, because the file Wikidata names is not the flag as
@@ -121,6 +123,7 @@ const ACCEPTED: Readonly<Record<string, string>> = {
 const REVIEWED: Readonly<Record<string, string>> = {
   AF: "design: Wikidata's preferred flag is the Taliban's (since 2021-08-15); every set draws the Islamic Republic's tricolour, which ships as the default (NAMED) and the Taliban's is the de-facto variant.",
   BL: "design: France's flag ships (NAMED, each French territory's official flag else France's); Commons' and the sets' local flag is the `local` variant.",
+  CP: "design: Clipperton Island flies France's flag, as FR-CP does; flag-icons and circle-flags draw an unofficial local design.",
   "FR-CP": "design: Wikidata gives France's flag, the only one flown on Clipperton Island; circle-flags draws an unofficial local design.",
   GF: "design: Wikidata gives France's flag; country-flag-icons and circle-flags draw the regional flag of French Guiana.",
   GP: "design: Commons gives France's flag (data-config CHOSEN); circle-flags draws a local flag.",
@@ -799,6 +802,32 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
 // one of the flag images (P41) of Wikidata's `item` (scripts/select.ts checks), or null where the place has no flag
 // here: the flag of an Olympic team that marched under the Olympic flag is the IOC's mark, not a country's, and a
 // site draws a badge for it. A place's other flags in real use are in VARIANTS, as for any place. Added in 1.7.0.
+// The places ISO 3166-1 reserves a code for without making them countries (Kuni 1.1.0 has none of them), each with the
+// flag it has: a place of Hata's own list, like a former country but with no years. `file` is its Commons file, named by hand
+// and checked as every other is; null where the place flies another's flag and SAME_PLACE says whose. The ones with no free
+// flag, or none of their own, are not here: docs/decisions.md, "Reserved codes".
+interface ReservedSpec {
+  en: string;
+  ja: string;
+  file: string | null;
+  why: string;
+}
+
+const RESERVED: Readonly<Record<string, ReservedSpec>> = {
+  IC: {
+    en: "Canary Islands",
+    ja: "カナリア諸島",
+    file: "Flag of the Canary Islands (simple).svg",
+    why: "The flag of the Autonomous Community of the Canary Islands, white, blue and yellow vertical stripes as the Statute of Autonomy (Organic Law 10/1982) describes it, without the coat of arms that the government's own version has. The law gives no ratio; Commons' drawing is 3:2, the usual one.",
+  },
+  CP: {
+    en: "Clipperton Island",
+    ja: "クリッパートン島",
+    file: null,
+    why: "Clipperton Island has no flag of its own; France administers it and its flag is France's tricolour, as FR-CP's is.",
+  },
+};
+
 interface HistoricalSpec {
   en: string;
   ja: string; // the usual Japanese name; marked for review with the rest of the Japanese (docs/strings-ja.md)
@@ -1055,5 +1084,5 @@ const BUDGET_BYTES = 40 * 1024;
 // Flags may go over the budget only up to this, after which the build fails: a picture this large is not an icon.
 const CEILING_BYTES = 400 * 1024;
 
-export { ACCEPTED, ALIASES, BUDGET_BYTES, CEILING_BYTES, CHOSEN, FOCUS, HISTORICAL, ITEM, NAMED, NO_FLAG, REVIEWED, SAME_PLACE, SUBDIVISION_COUNTRIES, VARIANT_ALIASES, VARIANTS };
-export type { Anchor, Focus, FlagRole, HistoricalSpec, RestrictedSpec, RoleNote, RoleSpec, SourceKind, VariantSet, VariantSpec, VariantStatus };
+export { ACCEPTED, ALIASES, BUDGET_BYTES, CEILING_BYTES, CHOSEN, FOCUS, HISTORICAL, ITEM, NAMED, NO_FLAG, RESERVED, REVIEWED, SAME_PLACE, SUBDIVISION_COUNTRIES, VARIANT_ALIASES, VARIANTS };
+export type { Anchor, Focus, FlagRole, HistoricalSpec, ReservedSpec, RestrictedSpec, RoleNote, RoleSpec, SourceKind, VariantSet, VariantSpec, VariantStatus };

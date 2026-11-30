@@ -6,15 +6,15 @@ import { COUNTRY_CODES } from "@johnmorrisdotca/kuni";
 import { subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
 import { describe, expect, it } from "vitest";
 
-import { HISTORICAL, SUBDIVISION_COUNTRIES, VARIANT_ALIASES } from "../scripts/data-config";
+import { HISTORICAL, RESERVED, SUBDIVISION_COUNTRIES, VARIANT_ALIASES } from "../scripts/data-config";
 import { FLAG_CODES } from "./index";
 import { flag } from "./load";
 import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED } from "./manifest";
 
 // Every code the package answers for: each country, and the first level of each country whose subdivisions it has.
 const kuniCodes = [...COUNTRY_CODES, ...SUBDIVISION_COUNTRIES.flatMap((country) => (subdivisions(country) ?? []).filter((one) => one.level === 1).map((one) => one.code))];
-// And the former countries and teams of sport Hata lists itself (HISTORICAL): Kuni knows the countries of today.
-const historicalCodes = Object.keys(HISTORICAL);
+// And the former countries and teams of sport (HISTORICAL) and the places with a reserved code (RESERVED) that Hata lists itself: Kuni knows the countries of today.
+const historicalCodes = [...Object.keys(HISTORICAL), ...Object.keys(RESERVED)];
 const subdivisionsOf = (country: string): string[] => kuniCodes.filter((code) => code.startsWith(`${country}-`));
 
 describe("coverage against Kuni", () => {
@@ -57,7 +57,7 @@ describe("the manifest", () => {
         expect(one.author, one.code).toMatch(/^Copyright/);
       }
       if (one.wikidata !== "") expect(one.wikidata, one.code).toMatch(/^Q\d+$/);
-      else expect(one.historical, one.code).toBeDefined();
+      else expect(one.historical !== undefined || RESERVED[one.code] !== undefined, one.code).toBe(true);
       expect(one.why.length, one.code).toBeGreaterThan(20);
       expect(one.fetched, one.code).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }

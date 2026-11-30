@@ -6,7 +6,7 @@ Commons file's is the one Commons states on its page, linked here, and a flag se
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 519 flags: commons 519. How the choice is
+Which drawing won, of 521 flags: commons 521. How the choice is
 made is in `scripts/choose.mjs`; the reason for each flag is in its row.
 
 ## Countries: 246 of 250
@@ -530,6 +530,13 @@ made is in `scripts/choose.mjs`; the reason for each flag is in its row.
 | `BR-SE` | Sergipe (セルジッペ州) | [Bandeira de Sergipe.svg](https://commons.wikimedia.org/wiki/File:Bandeira_de_Sergipe.svg) | public domain | E2m | 842 B | Commons, the only drawing of it (1.43:1, 824 bytes). |
 | `BR-SP` | São Paulo (サンパウロ州) | [Bandeira do estado de São Paulo.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_estado_de_S%C3%A3o_Paulo.svg) | public domain | Felipe Micaroni Lalli, Giro720 | 10.3 KB | Commons, the only drawing of it (3:2, 10525 bytes). |
 | `BR-TO` | Tocantins (トカンティンス州) | [Bandeira do Tocantins.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_Tocantins.svg) | public domain | Own work | 495 B | Commons, the only drawing of it (1.43:1, 477 bytes). |
+
+## Places with a code ISO 3166-1 reserves: 2 of 2
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CP` | Clipperton Island (クリッパートン島) | [Flag of France.svg](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg), as FR | public domain | Original: Unknown Vector: SKopp | 203 B | Commons, the only drawing at its true proportions and in its full design (3:2, 188 bytes): flag-icons 4:3 is not the true 3:2; flag-icons 1:1 is not the true 3:2; circle-flags draws it round, a framing. |
+| `IC` | Canary Islands (カナリア諸島) | [Flag of the Canary Islands (simple).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Canary_Islands_(simple).svg) | public domain | No machine-readable author provided. Zirland assumed (based on copyright claims). | 203 B | Named by hand: The flag of the Autonomous Community of the Canary Islands, white, blue and yellow vertical stripes as the Statute of Autonomy (Organic Law 10/1982) describes it, without the coat of arms that the government's own version has. The law gives no ratio; Commons' drawing is 3:2, the usual one. Commons, kept over country-flag-icons 3:2, the same flag but not 10% smaller (3:2, 188 bytes): flag-icons 4:3 is not the true 3:2; flag-icons 1:1 is not the true 3:2; country-flag-icons 3:2 draws the same flag in 188 bytes; country-flag-icons 1:1 is not the true 3:2; circle-flags draws it round, a framing. |
 
 ## Former countries: 52 of 71
 

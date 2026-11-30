@@ -38,7 +38,7 @@ At their true proportions, with the source, author and licence of every flag. On
 </tr>
 </table>
 
-Hata is the flag set a site that already knows its countries and regions by ISO code (from [Kuni](https://github.com/johnmorrisdotca/kuni), say) can show beside them: 519 flags, each drawn at its own proportions (a law's ratio where a page that was read states one, otherwise as its source draws it), as an SVG that scales to any size, with its source, author and licence. It works in [the demo](https://johnmorrisdotca.github.io/hata/) with nothing to install. [Why Hata, and what is in it](./docs/guides/what-is-in-hata.md).
+Hata is the flag set a site that already knows its countries and regions by ISO code (from [Kuni](https://github.com/johnmorrisdotca/kuni), say) can show beside them: 521 flags, each drawn at its own proportions (a law's ratio where a page that was read states one, otherwise as its source draws it), as an SVG that scales to any size, with its source, author and licence. It works in [the demo](https://johnmorrisdotca.github.io/hata/) with nothing to install. [Why Hata, and what is in it](./docs/guides/what-is-in-hata.md).
 
 ## In 30 seconds
 
@@ -144,7 +144,7 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 
 ### What's in it
 
-- **519 flags**: 246 of the 250 countries Kuni knows, 45 of Japan's 47 prefectures,
+- **521 flags**: 246 of the 250 countries Kuni knows, two places ISO 3166-1 reserves a code for (the Canary Islands and Clipperton Island), 45 of Japan's 47 prefectures,
   13 of Canada's 13 provinces and territories, 57 of the United States' 57 states, district and outlying areas,
   8 of Australia's 8 states and territories, 3 of the United Kingdom's 4 countries, 16 of Germany's 16 states,
   17 of France's 26 regions and overseas collectivities, 26 of Switzerland's 26 cantons, 9 of Austria's 9 states

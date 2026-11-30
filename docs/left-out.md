@@ -1,6 +1,6 @@
 # The codes with no flag in this version, and why
 
-Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (483: the
+Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (485: the
 250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
 The decisions behind the reasons are in [decisions.md](decisions.md).
 

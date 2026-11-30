@@ -4,9 +4,9 @@
 import { country, COUNTRY_CODES } from "@johnmorrisdotca/kuni";
 import { subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
 
-import { HISTORICAL, SUBDIVISION_COUNTRIES } from "./data-config.ts";
+import { HISTORICAL, RESERVED, SUBDIVISION_COUNTRIES } from "./data-config.ts";
 
-// "country", or the subdivisions' country code in lower case: "jp", "ca", "us", "au", "gb", "de", "fr", "ch", "at", "br", or "historical" for a former country.
+// "country", or the subdivisions' country code in lower case: "jp", "ca", "us", "au", "gb", "de", "fr", "ch", "at", "br", "reserved" for a place with an ISO 3166-1 reserved code, or "historical" for a former country.
 type Group = string;
 
 interface Place {
@@ -24,7 +24,8 @@ const places = (): Place[] => [
   ...SUBDIVISION_COUNTRIES.flatMap((code) =>
     (subdivisions(code) ?? []).filter((one) => one.level === 1).map((one): Place => ({ code: one.code, group: code.toLowerCase(), en: one.name.en, ja: one.name.ja })),
   ),
-  // The former countries are Hata's own list: Kuni knows the countries of today.
+  // The reserved codes and the former countries are Hata's own lists: Kuni knows the countries of today.
+  ...Object.entries(RESERVED).map(([code, spec]): Place => ({ code, group: "reserved", en: spec.en, ja: spec.ja })),
   ...Object.entries(HISTORICAL).map(([code, spec]): Place => ({ code, group: "historical", en: spec.en, ja: spec.ja })),
 ];
 

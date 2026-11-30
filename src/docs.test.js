@@ -6,7 +6,7 @@ import process from "node:process";
 import { describe, expect, it } from "vitest";
 
 import { WORDS } from "../demo/words.js";
-import { REVIEWED } from "../scripts/data-config.ts";
+import { RESERVED, REVIEWED } from "../scripts/data-config.ts";
 import * as main from "./index.ts";
 import * as element from "./element.ts";
 import * as load from "./load.ts";
@@ -55,7 +55,7 @@ describe("the README", () => {
   });
 
   it("gives the counts the data gives", () => {
-    const count = (prefix) => main.FLAG_CODES.filter((code) => (prefix === "" ? code.length === 2 : code.startsWith(prefix))).length;
+    const count = (prefix) => main.FLAG_CODES.filter((code) => (prefix === "" ? code.length === 2 && RESERVED[code] === undefined : code.startsWith(prefix))).length;
     expect(readme).toContain(`${main.FLAG_CODES.length} flags`);
     expect(readme).toContain(`${count("")} of the 250 countries`);
     expect(readme).toContain(`${count("JP-")} of Japan's 47 prefectures`);

@@ -224,6 +224,7 @@
   "HT": {"across":null,"down":null,"edgesAcross":[["#00209f",0.5],["#d21034",0.5]],"edgesDown":null,"text":false},
   "HU": {"across":[["#ce2939",0.3333],["#ffffff",0.3333],["#477050",0.3333]],"down":null,"edgesAcross":[["#ce2939",0.3333],["#ffffff",0.3333],["#477050",0.3333]],"edgesDown":null,"text":false},
   "HVBF": {"across":[["#000000",0.3338],["#ffffff",0.3325],["#c62929",0.3338]],"down":null,"edgesAcross":[["#000000",0.3338],["#ffffff",0.3325],["#c62929",0.3338]],"edgesDown":null,"text":false},
+  "IC": {"across":null,"down":[["#ffffff",0.3333],["#0768a9",0.3333],["#ffcc00",0.3333]],"edgesAcross":null,"edgesDown":[["#ffffff",0.3333],["#0768a9",0.3333],["#ffcc00",0.3333]],"text":false},
   "ID": {"across":[["#ff0000",0.5],["#ffffff",0.5]],"down":null,"edgesAcross":[["#ff0000",0.5],["#ffffff",0.5]],"edgesDown":null,"text":false},
   "IE": {"across":null,"down":[["#169b62",0.3333],["#ffffff",0.3333],["#ff883e",0.3333]],"edgesAcross":null,"edgesDown":[["#169b62",0.3333],["#ffffff",0.3333],["#ff883e",0.3333]],"text":false},
   "IL": {"across":null,"down":null,"edgesAcross":[["#ffffff",0.0939],["#0038b8",0.1558],["#ffffff",0.5006],["#0038b8",0.1558],["#ffffff",0.0939]],"edgesDown":[["#ffffff",1]],"text":false},

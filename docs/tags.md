@@ -17,9 +17,9 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
-| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 70 | 0 | 70 | 0 | 0 |
+| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 71 | 0 | 71 | 0 | 0 |
 | `stripes-horizontal` | Bands across the flag, one above another. | 175 | 0 | 58 | 30 | 87 |
-| `stripes-vertical` | Bands down the flag, side by side. | 60 | 0 | 12 | 7 | 41 |
+| `stripes-vertical` | Bands down the flag, side by side. | 61 | 0 | 13 | 7 | 41 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
 | `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 65 | 0 | 0 | 43 | 22 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-64 of the 535 pictures have no tag yet.
+64 of the 536 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -281,6 +281,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `ZA` | South Africa | `stripes-horizontal` (wikidata: Q160250 depicts fess (Q1088484)); `triangle` (wikidata: Q160250 depicts triangle (Q19821)) |
 | `ZM` | Zambia | `animal` (wikidata: Q170814 depicts African Fish Eagle (Q217497), a kind of animal (Q729)) |
 | `ZW` | Zimbabwe | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `stars` (wikidata: Q159986 depicts five-pointed star (Q379860)); `triangle` (wikidata: Q159986 depicts isosceles triangle (Q875937)); `animal` (wikidata: Q159986 depicts Zimbabwe Bird (Q722475)) |
+| `IC` | Canary Islands | `plain` (computed: the whole flag is three bands down, with nothing on them); `stripes-vertical` (computed: the whole flag is three bands down) |
 | `AT-1` | Burgenland | `plain` (computed: the whole flag is two bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is two bands across) |
 | `AT-2` | Carinthia | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
 | `AT-3` | Lower Austria | `plain` (computed: the whole flag is two bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is two bands across) |

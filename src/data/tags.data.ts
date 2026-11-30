@@ -257,6 +257,8 @@ const TAGS: Readonly<Record<string, string | readonly (readonly [tag: number, so
   "ZA": [[1,2],[12,2]],
   "ZM": [[15,2]],
   "ZW": [[2,3],[8,2],[12,2],[15,2]],
+  "CP": "FR",
+  "IC": [[0,1],[2,1]],
   "AT-1": [[0,1],[1,1]],
   "AT-2": [[0,1],[1,1]],
   "AT-3": [[0,1],[1,1]],

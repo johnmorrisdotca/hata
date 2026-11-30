@@ -15,7 +15,7 @@
 // end, so its Commons file is named by hand, and checked to be one of the flag images (P41) of the Wikidata item named
 // beside it, ended or not. A historical place with no file has the reason written there.
 
-import { CHOSEN, HISTORICAL, ITEM, NAMED, SAME_PLACE } from "./data-config.ts";
+import { CHOSEN, HISTORICAL, ITEM, NAMED, RESERVED, SAME_PLACE } from "./data-config.ts";
 
 interface FlagStatement {
   file: string;
@@ -95,8 +95,10 @@ const selectHistorical = (code: string, items: readonly WikidataItem[] | undefin
  */
 const selectPlace = (code: string, snapshot: Pick<WikidataSnapshot, "countries" | "subdivisions" | "historical">): Selection => {
   if (HISTORICAL[code] !== undefined) return selectHistorical(code, snapshot.historical[code]);
+  const reserved = RESERVED[code];
+  if (reserved?.file != null) return { code, file: reserved.file, item: null, rule: "named", why: reserved.why, others: [] };
   const same = SAME_PLACE[code];
-  if (same !== undefined) return { ...select(same, snapshot.countries[same]), code };
+  if (same !== undefined) return { ...select(same, (same.includes("-") ? snapshot.subdivisions : snapshot.countries)[same]), code };
 
   return select(code, (code.includes("-") ? snapshot.subdivisions : snapshot.countries)[code]);
 };

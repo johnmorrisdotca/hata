@@ -51,6 +51,7 @@ difference is the design itself, [decisions.md](decisions.md) says which ships a
 | `WF` | Wallis & Futuna | commons | country-flag-icons 63%, circle-flags 53% | design: France's flag ships (NAMED); Commons' local flag is the `local` variant, and flag-icons draws France's. |
 | `YT` | Mayotte | commons | country-flag-icons 74%, circle-flags 45% | design: France's flag ships (NAMED); Commons' local flag, with its lettering, is the `local` variant, and flag-icons draws France's. |
 | `ZW` | Zimbabwe | commons | country-flag-icons 26% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
+| `CP` | Clipperton Island | commons | circle-flags 51% | design: Clipperton Island flies France's flag, as FR-CP does; flag-icons and circle-flags draw an unofficial local design. |
 | `AU-ACT` | Australian Capital Territory | commons | circle-flags 55% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `CA-BC` | British Columbia | commons | circle-flags 40% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `FR-CP` | Clipperton Island | commons | circle-flags 51% | design: Wikidata gives France's flag, the only one flown on Clipperton Island; circle-flags draws an unofficial local design. |
