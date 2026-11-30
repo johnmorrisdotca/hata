@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-11-29
+
+### Added
+
+- **Getting started shows the first flag in each framework as tabs** (MODULES-1519). HTML, Vite, React, Vue, Svelte and Angular get one tab each, in English and Japanese. Each tab holds an example file that `pnpm test:usage` builds and opens in a browser, word for word. Without JavaScript every snippet is shown under its name. With JavaScript the arrow keys, Home and End move between tabs, and the page remembers the last tab picked when the browser allows it.
+
+### Changed
+
+- **The documentation site uses the family's 2026-11-29-tabs generator.** The sidebar shows short names for the entry points, `docs:check` reads a guide's front matter as strictly as YAML does, and a guide can show one snippet per framework as tabs. One guide's description is now in quotes, as the strict reader asks.
+
 ## [1.31.0] - 2026-11-27
 
 ### Added

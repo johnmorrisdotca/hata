@@ -7,6 +7,6 @@
  * console.log(VERSION); // "1.16.0"
  * ```
  */
-const VERSION = "1.31.0";
+const VERSION = "1.32.0";
 
 export { VERSION };
