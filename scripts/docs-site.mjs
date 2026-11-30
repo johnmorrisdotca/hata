@@ -63,6 +63,9 @@
 //   site/api.html                            the old one-page reference, kept as an index with its old anchors
 //   site/llms.txt, site/llms-full.txt        the site for language models (llmstxt.org)
 //
+// A page of a family member loads the demo's site/kazoku-parts.js (the family's header parts) when the demo built one:
+// the file is looked for in site/ when the pages are written, so a package without kazoku-ui asks for no missing file.
+//
 //   node scripts/docs-site.mjs build         run the examples, write the pages, index them for search (after `pnpm build`)
 //   node scripts/docs-site.mjs check         the same checks and the examples, writing nothing
 //   node scripts/docs-site.mjs size [--write]  measure every entry point, minified and gzipped (docs/bundle-size.json)
@@ -88,7 +91,7 @@ const ts = tsModule.default?.createProgram ? tsModule.default : tsModule.createP
 import { FAMILY, FAMILY_PITCH, FAMILY_SCRIPT, FAMILY_WORDS, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
 
 /** The day this file was last changed, in every repository at once. A test records the file's hash beside it. */
-export const DOCS_SITE_VERSION = "2026-11-29-tabs";
+export const DOCS_SITE_VERSION = "2026-11-29-tabs-parts";
 
 const OWNER = "johnmorrisdotca";
 /** The kinds of guide, in the order the contents list them (Diátaxis, with troubleshooting and upgrading of their own). */
@@ -1155,7 +1158,7 @@ function frame(model, page, words, content) {
       </div>
       ${footer}
     </div>
-    <script>${site.inFamily ? FAMILY_SCRIPT : ""}${docsScript(site.id)}</script>${site.inFamily ? `\n    <script type="module" src="${englishRoot}../kazoku-parts.js"></script>` : ""}${page.script ? `\n    <script>${page.script}</script>` : ""}
+    <script>${site.inFamily ? FAMILY_SCRIPT : ""}${docsScript(site.id)}</script>${site.inFamily && model.kazokuParts ? `\n    <script type="module" src="${englishRoot}../kazoku-parts.js"></script>` : ""}${page.script ? `\n    <script>${page.script}</script>` : ""}
   </body>
 </html>
 `;
@@ -1510,6 +1513,7 @@ export async function buildDocsSite({ root = process.cwd(), out = join(root, "si
   if (familyCss === undefined) throw new Error("No family.css: it is demo/family.css in every package of the family");
   cpSync(familyCss, join(docs, "family.css"));
   writeFileSync(join(docs, "docs.css"), DOCS_CSS);
+  model.kazokuParts = existsSync(join(out, "kazoku-parts.js"));
   if (existsSync(join(root, "docs", "images"))) cpSync(join(root, "docs", "images"), join(docs, "images"), { recursive: true });
   const pages = [];
   for (const lang of LANGS) {
