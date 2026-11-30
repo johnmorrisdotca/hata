@@ -16,7 +16,7 @@ import * as tsModule from "typescript";
 
 const ts = tsModule.default?.createSourceFile ? tsModule.default : tsModule.createSourceFile ? tsModule : (await import("typescript-api")).default;
 
-import { DOCS_SITE_VERSION, docsProblems, importLineOf, measureBundles, modelOf, navigationEntries, packageOf, sizeBadge } from "../scripts/docs-site.mjs";
+import { DOCS_SITE_VERSION, docsProblems, importLineOf, measureBundles, modelOf, navigationEntries, packageOf, renderMarkdown, sizeBadge } from "../scripts/docs-site.mjs";
 
 import { readInputs } from "../scripts/readme-lint.mjs";
 
@@ -27,8 +27,8 @@ const pkg = JSON.parse(read("package.json"));
 // The recorded hashes: the generator and its browser test are one text in every package. A change to either is made in
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
-  version: "2026-11-03-guide-images",
-  "scripts/docs-site.mjs": "8c827fce376b6a4622d610f325e0f92936208a68566d9abed8d96ccdace8096a",
+  version: "2026-11-29-tabs-parts",
+  "scripts/docs-site.mjs": "fd66c9fcf7d1d9313ac695e3e26a8b28dc239f704431ab0d26d15e64407b34de",
   "e2e/docs-site.demo.mjs": "915d74e4017cf117f8322b712ab2f1fa55058d654ff0fca0e476af85bce5fbf6",
 };
 
@@ -66,6 +66,16 @@ describe("the docs", () => {
 // Mac (measured 2026-11-11), and past 15 s on a machine running several browsers at a load near 20. The measurement has
 // a minute, and its test a little more, so the measurement's own limit is the one that stops it, with its own message.
 const MEASURE_LIMIT = 60_000;
+
+describe("Getting started", () => {
+  it("shows the first flag in each framework as one set of tabs, in English and Japanese", () => {
+    for (const file of ["docs/guides/getting-started.md", "docs/guides/ja/getting-started.md"]) {
+      const html = renderMarkdown(read(file));
+      expect(html.match(/<div class="docs-tabs">/g), file).toHaveLength(1);
+      expect([...html.matchAll(/<p class="docs-tab-name">([^<]*)<\/p>/g)].map((match) => match[1]), file).toEqual(["HTML", "Vite", "React", "Vue", "Svelte", "Angular"]);
+    }
+  });
+});
 
 describe("the README's badges", () => {
   const readme = read("README.md");

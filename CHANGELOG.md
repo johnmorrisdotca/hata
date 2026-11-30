@@ -6,10 +6,22 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-11-29
+
 ### Added
 
 - **Two places ISO 3166-1 reserves a code for: `IC` the Canary Islands and `CP` Clipperton Island** (MODULES-1416). `IC` is the flag of the Autonomous Community (white, blue and yellow vertical stripes, from Commons' public-domain drawing; the law gives no ratio, the drawing is 3:2); `CP` has France's flag, as `FR-CP` does, and shares its picture. They are in `FLAG_CODES` after the countries and are no countries: Kuni does not list them, the gallery has them under their own set, "Reserved codes", and the Codes page filters them as "Reserved codes". Left out, with the reasons in docs/decisions.md: `EA`, `AC`, `TA` and `DG`; the disputed and user-assigned places wait for the maintainer.
 - **Japanese for the history notes** (MODULES-1605). Every flag of a place with more than one flag has `whyJa`, the Japanese of `why`, and a flag with a `roleNote` has `roleNoteJa`, its reason in Japanese (`null` where `roleNote` is). `variantOn(...).other` has `noteJa` beside `note`. The Historic flags page shows each flag's reason and each role note in the page's language: the role notes were English only, and a flag's reason was not shown. The Japanese was reviewed. The English of `BYAA/1951` is corrected (red over green, not light blue), and `SUHH/1955` no longer says every Games from 1956 to 1988 (the Soviet Union stayed away from the 1984 Summer Games). The build refuses a flag with no `whyJa`.
+
+## [1.32.0] - 2026-11-29
+
+### Added
+
+- **Getting started shows the first flag in each framework as tabs** (MODULES-1519). HTML, Vite, React, Vue, Svelte and Angular get one tab each, in English and Japanese. Each tab holds an example file that `pnpm test:usage` builds and opens in a browser, word for word. Without JavaScript every snippet is shown under its name. With JavaScript the arrow keys, Home and End move between tabs, and the page remembers the last tab picked when the browser allows it.
+
+### Changed
+
+- **The documentation site uses the family's 2026-11-29-tabs generator.** The sidebar shows short names for the entry points, `docs:check` reads a guide's front matter as strictly as YAML does, and a guide can show one snippet per framework as tabs. One guide's description is now in quotes, as the strict reader asks.
 
 ## [1.31.0] - 2026-11-27
 

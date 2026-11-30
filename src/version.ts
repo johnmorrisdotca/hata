@@ -7,6 +7,6 @@
  * console.log(VERSION); // the installed version, such as "x.y.z"
  * ```
  */
-const VERSION = "1.31.0";
+const VERSION = "1.32.0";
 
 export { VERSION };
