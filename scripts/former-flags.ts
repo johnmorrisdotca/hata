@@ -20,10 +20,10 @@ const FLAG_OF_THE_UNITED_STATES = "Flag of the United States.svg";
 const FLAG_OF_FRANCE = "Flag of France.svg";
 
 // A place whose flag is its governing country's, drawn once: the territory's own entry in the codes, with the dates it flew that flag.
-const parentFlag = (parent: string, name: string, nameJa: string, from: string | null, until: string | null, why: string, source: string, sourceKind: "official" | "reference" | "encyclopedia"): VariantSet => ({
+const parentFlag = (parent: string, name: string, nameJa: string, from: string | null, until: string | null, why: string, whyJa: string, source: string, sourceKind: "official" | "reference" | "encyclopedia"): VariantSet => ({
   disputed: false,
   default: "own",
-  variants: [{ id: "own", name, nameJa, status: "official", roles: BOTH, from, until, why: `${why} It is ${parent}'s flag, drawn once for both codes.`, source, sourceKind, file: null }],
+  variants: [{ id: "own", name, nameJa, status: "official", roles: BOTH, from, until, why: `${why} It is ${parent}'s flag.`, whyJa: `${whyJa}${nameJa}です。`, source, sourceKind, file: null }],
 });
 
 const FORMER_HISTORICAL: Readonly<Record<string, HistoricalSpec>> = {
@@ -46,7 +46,7 @@ const FORMER_HISTORICAL: Readonly<Record<string, HistoricalSpec>> = {
     until: "1991",
     aliases: [],
     file: "Flag of the Byelorussian Soviet Socialist Republic (1951–1991).svg",
-    why: "The flag of 1951 to 1991 (red over light blue, with the hammer, sickle and star at the hoist, and a white ornament at the hoist edge), flown by the republic until 1991-09-19 and by a founding member of the United Nations. Its three earlier flags are variants with their dates. Belarus is `BY`.",
+    why: "The flag of 1951 to 1991 (red over green, with the hammer, sickle and star at the hoist, and a white ornament at the hoist edge), flown by the republic until 1991-09-19 and by a founding member of the United Nations. Its three earlier flags are variants with their dates. Belarus is `BY`.",
   },
   DYBJ: {
     en: "Dahomey",
@@ -530,106 +530,106 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "stainless-banner",
     variants: [
-      { id: "stars-and-bars", name: "The first national flag (\"Stars and Bars\")", nameJa: "第1国旗（「スターズ・アンド・バーズ」）", status: "historical", roles: BOTH, from: "1861-03-04", until: "1863-05-01", why: "Three horizontal bars of red, white and red, with a blue canton holding a ring of white stars (seven at first, thirteen by 1862), adopted by the Confederate Congress on 1861-03-04 and replaced on 1863-05-01.", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: "Flag of the Confederate States (1861–1863).svg" },
-      { id: "stainless-banner", name: "The second national flag (\"Stainless Banner\")", nameJa: "第2国旗（「ステンレス・バナー」）", status: "historical", roles: BOTH, from: "1863-05-01", until: "1865-03-04", why: "A white field with the battle flag in the canton, adopted by the Confederate Congress and in use from 1863-05-01 until 1865-03-04.", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: null },
-      { id: "blood-stained-banner", name: "The third national flag (\"Blood-Stained Banner\")", nameJa: "第3国旗（「ブラッド・ステインド・バナー」）", status: "historical", roles: BOTH, from: "1865-03-04", until: "1865", why: "The second national flag with a red vertical bar at the fly, adopted on 1865-03-04 and in use until the Confederacy was disbanded in 1865.", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: "Flag of the Confederate States (1865).svg" },
+      { id: "stars-and-bars", name: "The first national flag (\"Stars and Bars\")", nameJa: "第1国旗（「スターズ・アンド・バーズ」）", status: "historical", roles: BOTH, from: "1861-03-04", until: "1863-05-01", why: "Three horizontal bars of red, white and red, with a blue canton holding a ring of white stars (seven at first, thirteen by 1862), adopted by the Confederate Congress on 1861-03-04 and replaced on 1863-05-01.", whyJa: "赤・白・赤の3本の横の帯で、左上の青い四角に白い星の輪があります（最初は7つで、1862年には13個）。1861年3月4日に南部連合議会が採択し、1863年5月1日に代わりました。", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: "Flag of the Confederate States (1861–1863).svg" },
+      { id: "stainless-banner", name: "The second national flag (\"Stainless Banner\")", nameJa: "第2国旗（「ステンレス・バナー」）", status: "historical", roles: BOTH, from: "1863-05-01", until: "1865-03-04", why: "A white field with the battle flag in the canton, adopted by the Confederate Congress and in use from 1863-05-01 until 1865-03-04.", whyJa: "白地の左上に、戦闘旗があります。南部連合議会が採択し、1863年5月1日から1865年3月4日まで使われました。", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: null },
+      { id: "blood-stained-banner", name: "The third national flag (\"Blood-Stained Banner\")", nameJa: "第3国旗（「ブラッド・ステインド・バナー」）", status: "historical", roles: BOTH, from: "1865-03-04", until: "1865", why: "The second national flag with a red vertical bar at the fly, adopted on 1865-03-04 and in use until the Confederacy was disbanded in 1865.", whyJa: "南部連合の2番目の国旗の、旗ざおと反対の端に、赤い縦の帯を加えた旗です。1865年3月4日に採択され、1865年に南部連合が解散するまで使われました。", source: "https://en.wikipedia.org/wiki/Flags_of_the_Confederate_States_of_America", sourceKind: "encyclopedia", file: "Flag of the Confederate States (1865).svg" },
     ],
   },
   XPS: {
     disputed: false,
     default: "yellow-white",
     variants: [
-      { id: "yellow-white", name: "The yellow and white flag", nameJa: "黄色と白の旗", status: "official", roles: BOTH, from: "1808", until: "1870-09-20", why: "Yellow and white, the Papal States' flag from 1808 until Rome was taken by the Kingdom of Italy on 1870-09-20.", source: "https://en.wikipedia.org/wiki/Papal_States", sourceKind: "encyclopedia", file: null },
+      { id: "yellow-white", name: "The yellow and white flag", nameJa: "黄色と白の旗", status: "official", roles: BOTH, from: "1808", until: "1870-09-20", why: "Yellow and white, the Papal States' flag from 1808 until Rome was taken by the Kingdom of Italy on 1870-09-20.", whyJa: "黄色と白の旗で、1808年から、1870年9月20日にローマがイタリア王国に占領されるまでの教皇領の旗です。", source: "https://en.wikipedia.org/wiki/Papal_States", sourceKind: "encyclopedia", file: null },
     ],
   },
   XSD: {
     disputed: false,
     default: "savoy-1816",
     variants: [
-      { id: "savoy-1816", name: "The state flag and war ensign of 1816 to 1848", nameJa: "1816年から1848年の国旗・軍艦旗", status: "official", roles: BOTH, from: "1816", until: "1848", why: "The state flag and war ensign of the Savoyard states, with the cross of Savoy, from 1816 to 1848.", source: "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia", sourceKind: "encyclopedia", file: null },
-      { id: "tricolour", name: "The tricolour with the Savoy arms", nameJa: "サヴォイア家の紋章入りの三色旗", status: "official", roles: BOTH, from: "1851", until: "1861-03-17", why: "The green, white and red tricolour with the Savoy arms on the white band, the Kingdom of Sardinia's flag from 1851 until the Kingdom of Italy was proclaimed on 1861-03-17; the same drawing as `XIT`'s.", source: "https://en.wikipedia.org/wiki/Flag_of_Italy", sourceKind: "encyclopedia", file: "Flag of Italy (1861–1946).svg" },
+      { id: "savoy-1816", name: "The state flag and war ensign of 1816 to 1848", nameJa: "1816年から1848年の国旗・軍艦旗", status: "official", roles: BOTH, from: "1816", until: "1848", why: "The state flag and war ensign of the Savoyard states, with the cross of Savoy, from 1816 to 1848.", whyJa: "サヴォイア家の十字がある、サヴォイア家の国々の国旗と軍艦旗で、1816年から1848年まで使われました。", source: "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia", sourceKind: "encyclopedia", file: null },
+      { id: "tricolour", name: "The tricolour with the Savoy arms", nameJa: "サヴォイア家の紋章入りの三色旗", status: "official", roles: BOTH, from: "1851", until: "1861-03-17", why: "The green, white and red tricolour with the Savoy arms on the white band, the Kingdom of Sardinia's flag from 1851 until the Kingdom of Italy was proclaimed on 1861-03-17; the same design as the Kingdom of Italy's first flag.", whyJa: "緑・白・赤の三色旗で、白い帯にサヴォイア家の紋章があります。1851年から、1861年3月17日にイタリア王国が宣言されるまでの、サルデーニャ王国の旗です。イタリア王国の最初の旗と同じデザインです。", source: "https://en.wikipedia.org/wiki/Flag_of_Italy", sourceKind: "encyclopedia", file: "Flag of Italy (1861–1946).svg" },
     ],
   },
   XSM: {
     disputed: false,
     default: "white-elephant",
     variants: [
-      { id: "white-elephant", name: "The white elephant flag", nameJa: "白象旗", status: "official", roles: BOTH, from: "1855", until: "1917", why: "A white elephant on a red field, Siam's national flag from 1855 until the red, white and blue tricolour replaced it (the file's description says 1916, other sources 1917-09-28).", source: "https://en.wikipedia.org/wiki/Flag_of_Thailand", sourceKind: "encyclopedia", file: null },
+      { id: "white-elephant", name: "The white elephant flag", nameJa: "白象旗", status: "official", roles: BOTH, from: "1855", until: "1917", why: "A white elephant on a red field, Siam's national flag from 1855 until the red, white and blue tricolour replaced it (sources give 1916 or 1917-09-28).", whyJa: "赤地に白い象がある旗で、1855年から、赤・白・青の三色旗に代わるまでの、シャム（タイ）の国旗です（資料によって、1916年とも1917年9月28日ともされています）。", source: "https://en.wikipedia.org/wiki/Flag_of_Thailand", sourceKind: "encyclopedia", file: null },
     ],
   },
   XTB: {
     disputed: false,
     default: "snow-lion",
     variants: [
-      { id: "snow-lion", name: "The snow lion flag", nameJa: "雪山獅子旗", status: "official", roles: [{ role: "in-use" }], from: "1916", until: "1950", roleNote: { why: "Tibet's government flew the flag in the years of its de facto independence; its status in international law in those years and today is disputed, and no law of a recognised state made it a national flag.", source: "https://en.wikipedia.org/wiki/Flag_of_Tibet", sourceKind: "encyclopedia" }, why: "The snow lion flag, introduced by the 13th Dalai Lama in 1916 and flown by Tibet's government until 1950.", source: "https://en.wikipedia.org/wiki/Flag_of_Tibet", sourceKind: "encyclopedia", file: null },
+      { id: "snow-lion", name: "The snow lion flag", nameJa: "雪山獅子旗", status: "official", roles: [{ role: "in-use" }], from: "1916", until: "1950", roleNoteJa: "チベット政府は、事実上の独立の時期にこの旗を掲げました。その時期も今も、国際法上の地位は争われていて、承認された国の法律が国旗と定めたことはありません。", roleNote: { why: "Tibet's government flew the flag in the years of its de facto independence; its status in international law in those years and today is disputed, and no law of a recognised state made it a national flag.", source: "https://en.wikipedia.org/wiki/Flag_of_Tibet", sourceKind: "encyclopedia" }, why: "The snow lion flag, introduced by the 13th Dalai Lama in 1916 and flown by Tibet's government until 1950.", whyJa: "雪山獅子旗で、1916年に13世ダライ・ラマが導入し、1950年までチベット政府が掲げました。", source: "https://en.wikipedia.org/wiki/Flag_of_Tibet", sourceKind: "encyclopedia", file: null },
     ],
   },
   XMK: {
     disputed: false,
     default: "five-colours",
     variants: [
-      { id: "five-colours", name: "The Manchukuo flag", nameJa: "満洲国旗", status: "official", roles: BOTH, from: "1932", until: "1945", why: "A yellow field with a canton of red, blue, white and black bands, flown by Manchukuo, a state set up by Japan in 1932 and recognised by few countries, until it ended in 1945.", source: "https://en.wikipedia.org/wiki/Manchukuo", sourceKind: "encyclopedia", file: null },
+      { id: "five-colours", name: "The Manchukuo flag", nameJa: "満洲国旗", status: "official", roles: BOTH, from: "1932", until: "1945", why: "A yellow field with a canton of red, blue, white and black bands, flown by Manchukuo, a state set up by Japan in 1932 and recognised by few countries, until it ended in 1945.", whyJa: "黄色の地の左上に、赤・青・白・黒の帯があります。1932年に日本が作った国家、満洲国の旗で、承認した国は少なく、1945年に国がなくなるまで掲げられました。", source: "https://en.wikipedia.org/wiki/Manchukuo", sourceKind: "encyclopedia", file: null },
     ],
   },
-  AIDJ: parentFlag("France", "France's flag", "フランスの国旗", "1967-07-05", "1977-06-27", "The French tricolour flew over the territory from the day it was renamed French Territory of the Afars and the Issas until independence.", "https://en.wikipedia.org/wiki/French_Somaliland", "encyclopedia"),
+  AIDJ: parentFlag("France", "France's flag", "フランスの国旗", "1967-07-05", "1977-06-27", "The French tricolour flew over the territory from the day it was renamed French Territory of the Afars and the Issas until independence.", "この地域がフランス領アファール・イッサに名前を変えた日から、独立するまで、フランスの三色旗が掲げられました。", "https://en.wikipedia.org/wiki/French_Somaliland", "encyclopedia"),
   BYAA: {
     disputed: false,
     default: "1951",
     variants: [
-      { id: "1951", name: "The flag of 1951 to 1991", nameJa: "1951年から1991年の国旗", status: "official", roles: BOTH, from: "1951-12-25", until: "1991-09-19", why: "Red over light blue with the hammer and sickle and the star at the hoist, and the white national ornament at the hoist edge; replaced on 1991-09-19 by the white, red and white flag.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: null },
-      { id: "1937", name: "The flag of 1937 to 1951", nameJa: "1937年から1951年の国旗", status: "historical", roles: BOTH, from: "1937-02-19", until: "1951-12-25", why: "Red with the hammer and sickle in the canton and the Cyrillic initials of the republic above it.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1937–1951).svg" },
-      { id: "1927", name: "The flag of 1927 to 1937", nameJa: "1927年から1937年の国旗", status: "historical", roles: BOTH, from: "1927-04-11", until: "1937-02-19", why: "Red with the republic's initials in four languages in the canton.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1927–1937).svg" },
-      { id: "1919", name: "The flag of 1919 to 1927", nameJa: "1919年から1927年の国旗", status: "historical", roles: BOTH, from: "1919-02-03", until: "1927-04-11", why: "Red with the Cyrillic initials of the republic in gold in the upper left.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1919–1927).svg" },
+      { id: "1951", name: "The flag of 1951 to 1991", nameJa: "1951年から1991年の国旗", status: "official", roles: BOTH, from: "1951-12-25", until: "1991-09-19", why: "Red over green with the hammer and sickle and the star at the hoist, and the white national ornament at the hoist edge; replaced on 1991-09-19 by the white, red and white flag.", whyJa: "上が赤、下が緑で、旗ざお側に鎌とハンマーと星があり、旗ざおのふちに白い民族の飾り模様があります。1991年9月19日に、白・赤・白の旗に代わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: null },
+      { id: "1937", name: "The flag of 1937 to 1951", nameJa: "1937年から1951年の国旗", status: "historical", roles: BOTH, from: "1937-02-19", until: "1951-12-25", why: "Red with the hammer and sickle in the canton and the Cyrillic initials of the republic above it.", whyJa: "赤地の左上に鎌とハンマーがあり、その上に共和国の頭文字がキリル文字で書かれています。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1937–1951).svg" },
+      { id: "1927", name: "The flag of 1927 to 1937", nameJa: "1927年から1937年の国旗", status: "historical", roles: BOTH, from: "1927-04-11", until: "1937-02-19", why: "Red with the republic's initials in four languages in the canton.", whyJa: "赤地の左上に、共和国の頭文字が4つの言語で書かれています。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1927–1937).svg" },
+      { id: "1919", name: "The flag of 1919 to 1927", nameJa: "1919年から1927年の国旗", status: "historical", roles: BOTH, from: "1919-02-03", until: "1927-04-11", why: "Red with the Cyrillic initials of the republic in gold in the upper left.", whyJa: "赤地の左上に、共和国の頭文字がキリル文字の金色で書かれています。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Byelorussian_Soviet_Socialist_Republic", sourceKind: "encyclopedia", file: "Flag of the Byelorussian Soviet Socialist Republic (1919–1927).svg" },
     ],
   },
   DYBJ: {
     disputed: false,
     default: "dahomey",
     variants: [
-      { id: "dahomey", name: "Dahomey's flag", nameJa: "ダホメの国旗", status: "official", roles: BOTH, from: "1959-11-16", until: "1975-11-30", why: "Green at the hoist, yellow over red in the fly, chosen on 1959-11-16 while Dahomey was still autonomous and kept at independence on 1960-08-01. The same drawing is the flag of Benin (`BJ`), which took it back on 1990-08-01.", source: "https://en.wikipedia.org/wiki/Flag_of_Benin", sourceKind: "encyclopedia", file: null },
+      { id: "dahomey", name: "Dahomey's flag", nameJa: "ダホメの国旗", status: "official", roles: BOTH, from: "1959-11-16", until: "1975-11-30", why: "Green at the hoist, yellow over red in the fly, chosen on 1959-11-16 while Dahomey was still autonomous and kept at independence on 1960-08-01. The same design is Benin's flag, which took it back on 1990-08-01.", whyJa: "旗ざお側が緑、反対側は上が黄色、下が赤です。ダホメがまだ自治領だった1959年11月16日に決まり、1960年8月1日の独立でも変わりませんでした。同じデザインがベナンの旗で、1990年8月1日に元に戻りました。", source: "https://en.wikipedia.org/wiki/Flag_of_Benin", sourceKind: "encyclopedia", file: null },
     ],
   },
-  FQHH: parentFlag("France", "France's flag", "フランスの国旗", "1955-08-06", null, "The French tricolour has flown over the territory since it was created, and still does.", "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands", "encyclopedia"),
+  FQHH: parentFlag("France", "France's flag", "フランスの国旗", "1955-08-06", null, "The French tricolour has flown over the territory since it was created, and still does.", "フランスの三色旗は、この地域ができてから、いまも掲げられています。", "https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands", "encyclopedia"),
   GEHH: {
     disputed: false,
     default: "colony",
     variants: [
-      { id: "colony", name: "The colony's Blue Ensign", nameJa: "植民地のブルー・エンサイン", status: "official", roles: BOTH, from: "1937", until: "1976", why: "The British Blue Ensign with the colony's badge in the fly, the colony's state ensign from the grant of its arms in 1937 until the colony was divided in 1975 and 1976.", source: "https://en.wikipedia.org/wiki/Flag_of_Kiribati", sourceKind: "encyclopedia", file: null },
+      { id: "colony", name: "The colony's Blue Ensign", nameJa: "植民地のブルー・エンサイン", status: "official", roles: BOTH, from: "1937", until: "1976", why: "The British Blue Ensign with the colony's badge in the fly, the colony's state ensign from the grant of its arms in 1937 until the colony was divided in 1975 and 1976.", whyJa: "イギリスのブルー・エンサインの反対側に、植民地のバッジがあります。1937年に紋章が認められてから、1975年と1976年に植民地が分かれるまでの、植民地の公式の旗（ステート・エンサイン）です。", source: "https://en.wikipedia.org/wiki/Flag_of_Kiribati", sourceKind: "encyclopedia", file: null },
     ],
   },
   HVBF: {
     disputed: false,
     default: "tricolour",
     variants: [
-      { id: "tricolour", name: "The tricolour", nameJa: "三色旗", status: "official", roles: BOTH, from: "1960-08-05", until: "1984-08-04", why: "Black, white and red horizontal bands, adopted when the country became independent and replaced on 1984-08-04 by Burkina Faso's flag.", source: "https://en.wikipedia.org/wiki/Flag_of_Burkina_Faso", sourceKind: "encyclopedia", file: null },
+      { id: "tricolour", name: "The tricolour", nameJa: "三色旗", status: "official", roles: BOTH, from: "1960-08-05", until: "1984-08-04", why: "Black, white and red horizontal bands, adopted when the country became independent and replaced on 1984-08-04 by Burkina Faso's flag.", whyJa: "黒・白・赤の横の帯で、国が独立したときに採択され、1984年8月4日にブルキナファソの旗に代わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_Burkina_Faso", sourceKind: "encyclopedia", file: null },
     ],
   },
-  JTUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
-  MIUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
-  NQAQ: parentFlag("Norway", "Norway's flag", "ノルウェーの国旗", "1939-01-14", null, "Norway's flag has flown over the sector since Norway claimed it.", "https://en.wikipedia.org/wiki/Queen_Maud_Land", "encyclopedia"),
+  JTUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "50星の旗が、1960年7月4日から環礁の上で掲げられています。", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
+  MIUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "50星の旗が、1960年7月4日から環礁の上で掲げられています。", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
+  NQAQ: parentFlag("Norway", "Norway's flag", "ノルウェーの国旗", "1939-01-14", null, "Norway's flag has flown over the sector since Norway claimed it.", "ノルウェーの旗は、ノルウェーがこの地域の領有を主張してから、掲げられています。", "https://en.wikipedia.org/wiki/Queen_Maud_Land", "encyclopedia"),
   PCHH: {
     disputed: false,
     default: "six-stars",
     variants: [
-      { id: "six-stars", name: "The flag of the six districts", nameJa: "六つの地区の旗", status: "official", roles: BOTH, from: "1965-08-19", until: "1986-11-03", why: "Light blue with six white stars in a ring, one for each district. A contest in the Yap district chose it, the Council of Micronesia approved it in 1962 and the High Commissioner and the Congress of Micronesia made it official on 1965-08-19. The trust ended on 1986-11-03; each district had its own flag by the early 1980s, so its use faded earlier.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Trust_Territory_of_the_Pacific_Islands", sourceKind: "encyclopedia", file: null },
+      { id: "six-stars", name: "The flag of the six districts", nameJa: "六つの地区の旗", status: "official", roles: BOTH, from: "1965-08-19", until: "1986-11-03", why: "Light blue with six white stars in a ring, one for each district. A contest in the Yap district chose it, the Council of Micronesia approved it in 1962 and the High Commissioner and the Congress of Micronesia made it official on 1965-08-19. The trust ended on 1986-11-03; each district had its own flag by the early 1980s, so its use faded earlier.", whyJa: "水色の地に、6つの白い星が輪になっています（地区1つにつき星1つ）。ヤップ地区のコンテストで選ばれ、1962年にミクロネシア評議会が承認し、高等弁務官とミクロネシア議会が1965年8月19日に公式にしました。信託統治は1986年11月3日に終わりましたが、1980年代の初めには各地区が自分の旗を持っていたので、使われなくなったのはそれより前です。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Trust_Territory_of_the_Pacific_Islands", sourceKind: "encyclopedia", file: null },
     ],
   },
-  PUUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the islands since 1960-07-04.", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
-  PZPA: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", "1979-10-01", "The 50-star flag flew over the zone from 1960-07-04 until the zone was abolished on 1979-10-01.", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
+  PUUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the islands since 1960-07-04.", "50星の旗が、1960年7月4日から島々の上で掲げられています。", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
+  PZPA: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", "1979-10-01", "The 50-star flag flew over the zone from 1960-07-04 until the zone was abolished on 1979-10-01.", "50星の旗が、1960年7月4日から、地帯が廃止された1979年10月1日まで、掲げられていました。", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
   VDVN: {
     disputed: false,
     default: "gold-star-1955",
     variants: [
-      { id: "gold-star-1955", name: "The flag of 1955 to 1976", nameJa: "1955年から1976年の国旗", status: "official", roles: BOTH, from: "1955-11-30", until: "1976-07-02", why: "A gold star on red, the star smaller and its points straighter than before; Vietnam kept it for the reunited country on 1976-07-02.", source: "https://web.archive.org/web/2013/http://vbqppl.moj.gov.vn/vbpq/Lists/Vn%20bn%20php%20lut/View_Detail.aspx?ItemID=1080", sourceKind: "official", file: null },
-      { id: "gold-star-1945", name: "The flag of 1945 to 1955", nameJa: "1945年から1955年の国旗", status: "historical", roles: BOTH, from: "1945-09-05", until: "1955-11-30", why: "The first flag of the republic, a gold star on red with wider, more obtuse points.", source: "https://web.archive.org/web/2013/http://vbqppl.moj.gov.vn/vbpq/Lists/Vn%20bn%20php%20lut/View_Detail.aspx?ItemID=820", sourceKind: "official", file: "Flag of North Vietnam (1945–1955).svg" },
+      { id: "gold-star-1955", name: "The flag of 1955 to 1976", nameJa: "1955年から1976年の国旗", status: "official", roles: BOTH, from: "1955-11-30", until: "1976-07-02", why: "A gold star on red, the star smaller and its points straighter than before; Vietnam kept it for the reunited country on 1976-07-02.", whyJa: "赤地に金色の星があります。星は以前より小さく、角がまっすぐです。1976年7月2日に、統一されたベトナムがこの旗を引き続き使いました。", source: "https://web.archive.org/web/2013/http://vbqppl.moj.gov.vn/vbpq/Lists/Vn%20bn%20php%20lut/View_Detail.aspx?ItemID=1080", sourceKind: "official", file: null },
+      { id: "gold-star-1945", name: "The flag of 1945 to 1955", nameJa: "1945年から1955年の国旗", status: "historical", roles: BOTH, from: "1945-09-05", until: "1955-11-30", why: "The first flag of the republic, a gold star on red with wider, more obtuse points.", whyJa: "共和国の最初の旗で、赤地に金色の星があり、角が広く、鈍くなっています。", source: "https://web.archive.org/web/2013/http://vbqppl.moj.gov.vn/vbpq/Lists/Vn%20bn%20php%20lut/View_Detail.aspx?ItemID=820", sourceKind: "official", file: "Flag of North Vietnam (1945–1955).svg" },
     ],
   },
-  WKUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
+  WKUM: parentFlag("the United States", "The United States' flag", "アメリカ合衆国の国旗", "1960-07-04", null, "The 50-star flag has flown over the atoll since 1960-07-04.", "50星の旗が、1960年7月4日から環礁の上で掲げられています。", "https://www.law.cornell.edu/uscode/text/4/1", "official"),
   YDYE: {
     disputed: false,
     default: "pdry",
     variants: [
-      { id: "pdry", name: "The flag of the republic", nameJa: "共和国の国旗", status: "official", roles: BOTH, from: "1967-11-30", until: "1990-05-22", why: "Red, white and black bands with a light blue triangle at the hoist and a red star in it, adopted at independence on 1967-11-30 and replaced by Yemen's flag on 1990-05-22.", source: "https://en.wikipedia.org/wiki/Flag_of_South_Yemen", sourceKind: "encyclopedia", file: null },
+      { id: "pdry", name: "The flag of the republic", nameJa: "共和国の国旗", status: "official", roles: BOTH, from: "1967-11-30", until: "1990-05-22", why: "Red, white and black bands with a light blue triangle at the hoist and a red star in it, adopted at independence on 1967-11-30 and replaced by Yemen's flag on 1990-05-22.", whyJa: "赤・白・黒の帯で、旗ざお側に水色の三角形があり、その中に赤い星があります。1967年11月30日の独立のときに採択され、1990年5月22日にイエメンの旗に代わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_South_Yemen", sourceKind: "encyclopedia", file: null },
     ],
   },
   XAH: {
@@ -638,8 +638,8 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "civil-ensign", name: "The civil ensign with both coats of arms", nameJa: "二つの紋章の入った商船旗", status: "official", roles: [{ role: "in-use" }], from: "1869-08-01", until: "1918-11",
-        roleNote: { why: "The law made no flag the Dual Monarchy's: the 1867 compromise and the Croatian-Hungarian settlement of 1868 left each half its own symbols, so no flag is the legal national flag. This one, decreed on 1869-02-18, was flown at sea and by the consulates, and is often shown for the whole monarchy.", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia" },
-        why: "Red, white and red with the arms of Austria and of Hungary side by side in the white band, in use from 1869-08-01 until the monarchy ended in November 1918.", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia", file: null,
+        roleNoteJa: "法律は、二重君主国の旗を1つも定めませんでした。1867年の妥協と1868年のクロアチア・ハンガリー和協で、それぞれの国に独自の象徴が残されたので、法律上の国旗はありません。1869年2月18日に定められたこの旗は、海上と領事館で掲げられ、君主国全体の旗として、よく示されます。", roleNote: { why: "The law made no flag the Dual Monarchy's: the 1867 compromise and the Croatian-Hungarian settlement of 1868 left each half its own symbols, so no flag is the legal national flag. This one, decreed on 1869-02-18, was flown at sea and by the consulates, and is often shown for the whole monarchy.", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia" },
+        why: "Red, white and red with the arms of Austria and of Hungary side by side in the white band, in use from 1869-08-01 until the monarchy ended in November 1918.", whyJa: "赤・白・赤の旗で、白い帯にオーストリアとハンガリーの紋章が並んでいます。1869年8月1日から、君主国が終わる1918年11月まで使われました。", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia", file: null,
       },
     ],
   },
@@ -647,43 +647,43 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "1844",
     variants: [
-      { id: "1844", name: "The flag of 1844 to 1922", nameJa: "1844年から1922年の国旗", status: "official", roles: BOTH, from: "1844", until: "1922-11-01", why: "The red flag with a white crescent and five-pointed star, adopted as the national flag in 1844 in the Tanzimat reforms (a source dates the five-pointed star to Mahmud II's notices of 1826); the sultanate was abolished on 1922-11-01.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Ottoman_Empire", sourceKind: "encyclopedia", file: null },
+      { id: "1844", name: "The flag of 1844 to 1922", nameJa: "1844年から1922年の国旗", status: "official", roles: BOTH, from: "1844", until: "1922-11-01", why: "The red flag with a white crescent and five-pointed star, adopted as the national flag in 1844 in the Tanzimat reforms (a source dates the five-pointed star to Mahmud II's notices of 1826); the sultanate was abolished on 1922-11-01.", whyJa: "赤地に、白い三日月と五角の星がある旗です。1844年のタンジマート（改革）で国旗として採択されました（ある資料は、五角の星の始まりをマフムト2世の1826年の通達としています）。スルタン制は1922年11月1日に廃止されました。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Ottoman_Empire", sourceKind: "encyclopedia", file: null },
     ],
   },
   XPR: {
     disputed: false,
     default: "black-white",
     variants: [
-      { id: "black-white", name: "Black over white", nameJa: "黒と白の旗", status: "official", roles: BOTH, from: "1823-03-12", until: "1935", why: "The black and white flag of the kingdom, the Free State and the province, the state's national and merchant flag after 1823-03-12 (black, white and black from 1818); the Free State kept it by the ministry's decree of 1921-12-16, and the Reich's flag law of 1935 ended the states' flags.", source: "https://en.wikipedia.org/wiki/Flag_of_Prussia", sourceKind: "encyclopedia", file: null },
+      { id: "black-white", name: "Black over white", nameJa: "黒と白の旗", status: "official", roles: BOTH, from: "1823-03-12", until: "1935", why: "The black and white flag of the kingdom, the Free State and the province, the state's national and merchant flag after 1823-03-12 (black, white and black from 1818); the Free State kept it by the ministry's decree of 1921-12-16, and the Reich's flag law of 1935 ended the states' flags.", whyJa: "王国と自由国と州の、黒と白の旗で、1823年3月12日以降、国の旗であり商船旗でした（1818年からは黒・白・黒）。自由国は1921年12月16日の省の命令で引き続き使い、1935年のドイツ国の国旗法で、各州の旗は終わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_Prussia", sourceKind: "encyclopedia", file: null },
     ],
   },
   XHW: {
     disputed: false,
     default: "1845",
     variants: [
-      { id: "1845", name: "The flag of 1845", nameJa: "1845年の国旗", status: "official", roles: BOTH, from: "1845-05-25", until: "1893-01-17", why: "Eight stripes of white, red and blue and the Union Jack in the canton, unfurled in its present form on 1845-05-25 and kept after the monarchy fell on 1893-01-17.", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia", file: null },
-      { id: "1816", name: "The flag of 1816", nameJa: "1816年の旗", status: "historical", roles: [{ role: "in-use" }], from: "1816", until: "1845-05-25", roleNote: { why: "No law or decree for the flag of these years is known; it is the flag visitors described, drawn from the account of the artist Louis Choris, and visitors recorded other numbers of stripes.", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia" }, why: "An early form of the flag with the Union Jack in the canton, as visitors described it from 1816 (the number of stripes they recorded varies).", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia", file: "Flag of Hawaii (1816).svg" },
+      { id: "1845", name: "The flag of 1845", nameJa: "1845年の国旗", status: "official", roles: BOTH, from: "1845-05-25", until: "1893-01-17", why: "Eight stripes of white, red and blue and the Union Jack in the canton, unfurled in its present form on 1845-05-25 and kept after the monarchy fell on 1893-01-17.", whyJa: "白・赤・青の8本の縞と、左上のユニオン・ジャックがあります。1845年5月25日に現在の形で掲げられ、1893年1月17日に王政が倒れたあとも使われました。", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia", file: null },
+      { id: "1816", name: "The flag of 1816", nameJa: "1816年の旗", status: "historical", roles: [{ role: "in-use" }], from: "1816", until: "1845-05-25", roleNoteJa: "この年代の旗を定めた法律や布告は知られていません。訪れた人たちが書き残した旗で、画家ルイ・シュリスの記録をもとに描いています。訪れた人たちが記録した縞の数は、人によって違います。", roleNote: { why: "No law or decree for the flag of these years is known; it is the flag visitors described, drawn from the account of the artist Louis Choris, and visitors recorded other numbers of stripes.", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia" }, why: "An early form of the flag with the Union Jack in the canton, as visitors described it from 1816 (the number of stripes they recorded varies).", whyJa: "左上にユニオン・ジャックがある旗の、初期の形です。1816年から、訪れた人たちが書き残したもので、縞の数は人によって違います。", source: "https://en.wikipedia.org/wiki/Flag_of_Hawaii", sourceKind: "encyclopedia", file: "Flag of Hawaii (1816).svg" },
     ],
   },
   XGE: {
     disputed: false,
     default: "bwr",
     variants: [
-      { id: "bwr", name: "Black, white and red", nameJa: "黒・白・赤の旗", status: "official", roles: BOTH, from: "1871-04-16", until: "1918-11-09", why: "The horizontal tricolour of the North German Confederation (1867), kept as the Empire's by the constitution of 1871. The Emperor abdicated on 1918-11-09; the colours stayed the flag until the constitution of 1919-08-14, as the `imperial-bwr` flag of Germany shows.", source: "https://en.wikipedia.org/wiki/Flag_of_Germany", sourceKind: "encyclopedia", file: null },
+      { id: "bwr", name: "Black, white and red", nameJa: "黒・白・赤の旗", status: "official", roles: BOTH, from: "1871-04-16", until: "1918-11-09", why: "The horizontal tricolour of the North German Confederation (1867), kept as the Empire's by the constitution of 1871. The Emperor abdicated on 1918-11-09; the colours stayed the flag until the constitution of 1919-08-14.", whyJa: "北ドイツ連邦（1867年）の黒・白・赤の横三色旗で、1871年の憲法で帝国の旗としても引き継がれました。皇帝は1918年11月9日に退位しました。色は、1919年8月14日の憲法まで国旗のままでした。", source: "https://en.wikipedia.org/wiki/Flag_of_Germany", sourceKind: "encyclopedia", file: null },
     ],
   },
   XSV: {
     disputed: false,
     default: "yellow-three-stripes",
     variants: [
-      { id: "yellow-three-stripes", name: "The yellow flag with three red stripes", nameJa: "黄地に三本の赤い線の旗", status: "official", roles: BOTH, from: "1955-10-26", until: "1975-04-30", why: "Yellow with three red stripes, the flag of the State of Vietnam (1948 to 1955) that the Republic of Vietnam kept until the fall of Saigon on 1975-04-30.", source: "https://en.wikipedia.org/wiki/Flag_of_South_Vietnam", sourceKind: "encyclopedia", file: null },
+      { id: "yellow-three-stripes", name: "The yellow flag with three red stripes", nameJa: "黄地に三本の赤い線の旗", status: "official", roles: BOTH, from: "1955-10-26", until: "1975-04-30", why: "Yellow with three red stripes, the flag of the State of Vietnam (1948 to 1955) that the Republic of Vietnam kept until the fall of Saigon on 1975-04-30.", whyJa: "黄色の地に3本の赤い線がある旗で、ベトナム国（1948年から1955年）の旗です。1975年4月30日のサイゴン陥落まで、ベトナム共和国が引き続き使いました。", source: "https://en.wikipedia.org/wiki/Flag_of_South_Vietnam", sourceKind: "encyclopedia", file: null },
     ],
   },
   XKR: {
     disputed: false,
     default: "taegukgi-1882",
     variants: [
-      { id: "taegukgi-1882", name: "The Taegukgi of 1882", nameJa: "1882年の太極旗", status: "official", roles: BOTH, from: "1882", until: "1910-08-29", why: "A white flag with the red and blue taegeuk and four trigrams, as published in 1882 and flown by Joseon and by the Korean Empire (1897-10-12) until the annexation of 1910-08-29. The arrangement of the trigrams differs from today's.", source: "https://en.wikipedia.org/wiki/Flag_of_Korea", sourceKind: "encyclopedia", file: null },
+      { id: "taegukgi-1882", name: "The Taegukgi of 1882", nameJa: "1882年の太極旗", status: "official", roles: BOTH, from: "1882", until: "1910-08-29", why: "A white flag with the red and blue taegeuk and four trigrams, as published in 1882 and flown by Joseon and by the Korean Empire (1897-10-12) until the annexation of 1910-08-29. The arrangement of the trigrams differs from today's.", whyJa: "白地に、赤と青の太極と4つの卦があり、1882年に発表された形です。朝鮮王朝と、大韓帝国（1897年10月12日から）が、1910年8月29日の併合まで掲げました。卦の並びが、今の旗とは違います。", source: "https://en.wikipedia.org/wiki/Flag_of_Korea", sourceKind: "encyclopedia", file: null },
     ],
   },
   XQI: {
@@ -692,13 +692,13 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "dragon-1889", name: "The rectangular Yellow Dragon Flag", nameJa: "長方形の黄龍旗", status: "official", roles: [{ role: "in-use" }], from: "1889", until: "1912-01-10",
-        roleNote: { why: "The flag was made for official occasions and the dynasty's ships, not as a national flag, and no law made it one; from the late 1880s it came into use as the national flag.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia" },
-        why: "A blue dragon with a red pearl on yellow, in the rectangular form of 1889, used until the Five-Colour Flag was adopted on 1912-01-10.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia", file: null,
+        roleNoteJa: "この旗は、公式の行事と王朝の船のために作られたもので、国旗として作られたのではなく、法律で国旗にもなりませんでした。1880年代の終わりから、国旗として使われるようになりました。", roleNote: { why: "The flag was made for official occasions and the dynasty's ships, not as a national flag, and no law made it one; from the late 1880s it came into use as the national flag.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia" },
+        why: "A blue dragon with a red pearl on yellow, in the rectangular form of 1889, used until the Five-Colour Flag was adopted on 1912-01-10.", whyJa: "黄色の地に、青い龍と赤い珠が描かれた旗で、1889年に長方形になりました。1912年1月10日に五色旗が採択されるまで使われました。", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia", file: null,
       },
       {
         id: "triangular-1862", name: "The triangular Yellow Dragon Flag", nameJa: "三角形の黄龍旗", status: "historical", roles: [{ role: "in-use" }], from: "1862", until: "1889",
-        roleNote: { why: "The flag was made for official occasions and the dynasty's ships, not as a national flag, and no law made it one.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia" },
-        why: "The triangular form of the Yellow Dragon Flag, adopted in 1862 and replaced by the rectangular form in 1889.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia", file: "Flag of China (1862–1889).svg",
+        roleNoteJa: "この旗は、公式の行事と王朝の船のために作られたもので、国旗として作られたのではなく、法律で国旗にもなりませんでした。", roleNote: { why: "The flag was made for official occasions and the dynasty's ships, not as a national flag, and no law made it one.", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia" },
+        why: "The triangular form of the Yellow Dragon Flag, adopted in 1862 and replaced by the rectangular form in 1889.", whyJa: "黄龍旗の三角形の形で、1862年に採択され、1889年に長方形の形に代わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_China", sourceKind: "encyclopedia", file: "Flag of China (1862–1889).svg",
       },
     ],
   },
@@ -706,29 +706,29 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "two-stars",
     variants: [
-      { id: "two-stars", name: "The flag with two green stars", nameJa: "緑の星二つの旗", status: "official", roles: BOTH, from: "1958-04-08", until: "1971-09-02", why: "Red, white and black bands with two green five-pointed stars in the white band, adopted on 1958-04-08 (the date and the source are those of Egypt's `uar` flag) and replaced when the state became the Arab Republic of Egypt on 1971-09-02 (the flag of the federation of 1972 is Egypt's `hawk-of-quraish`).", source: "https://manshurat.org/node/71072", sourceKind: "official", file: null },
+      { id: "two-stars", name: "The flag with two green stars", nameJa: "緑の星二つの旗", status: "official", roles: BOTH, from: "1958-04-08", until: "1971-09-02", why: "Red, white and black bands with two green five-pointed stars in the white band, adopted on 1958-04-08 and replaced when the state became the Arab Republic of Egypt on 1971-09-02 (the flag of the federation of 1972 has a golden hawk in the white band instead of the stars).", whyJa: "赤・白・黒の帯で、白い帯に緑の五角の星が2つあります。1958年4月8日に採択され、国が1971年9月2日にエジプト・アラブ共和国になったときに代わりました（1972年の連邦の旗は、星の代わりに白い帯に金色の鷹があります）。", source: "https://manshurat.org/node/71072", sourceKind: "official", file: null },
     ],
   },
   XTX: {
     disputed: false,
     default: "lone-star",
     variants: [
-      { id: "lone-star", name: "The Lone Star Flag", nameJa: "ローンスター旗", status: "official", roles: BOTH, from: "1839-01-25", until: "1846", why: "A blue vertical band with a white star, a white and a red horizontal band, adopted on 1839-01-25 and flown until the Republic became a state of the United States.", source: "https://en.wikipedia.org/wiki/Flag_of_Texas", sourceKind: "encyclopedia", file: null },
-      { id: "burnet", name: "The Burnet Flag", nameJa: "バーネット旗", status: "historical", roles: BOTH, from: "1836-12-10", until: "1839-01-25", why: "A gold star on azure, the Republic's first national flag from 1836-12-10 to 1839-01-25.", source: "https://en.wikipedia.org/wiki/Flag_of_Texas", sourceKind: "encyclopedia", file: "Flag of the Republic of Texas (1836–1839).svg" },
+      { id: "lone-star", name: "The Lone Star Flag", nameJa: "ローンスター旗", status: "official", roles: BOTH, from: "1839-01-25", until: "1846", why: "A blue vertical band with a white star, a white and a red horizontal band, adopted on 1839-01-25 and flown until the Republic became a state of the United States.", whyJa: "左に青い縦の帯と白い星があり、右に白と赤の横の帯があります。1839年1月25日に採択され、共和国がアメリカ合衆国の州になるまで掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_Texas", sourceKind: "encyclopedia", file: null },
+      { id: "burnet", name: "The Burnet Flag", nameJa: "バーネット旗", status: "historical", roles: BOTH, from: "1836-12-10", until: "1839-01-25", why: "A gold star on azure, the Republic's first national flag from 1836-12-10 to 1839-01-25.", whyJa: "青地に金色の星の旗で、共和国の最初の国旗として、1836年12月10日から1839年1月25日まで使われました。", source: "https://en.wikipedia.org/wiki/Flag_of_Texas", sourceKind: "encyclopedia", file: "Flag of the Republic of Texas (1836–1839).svg" },
     ],
   },
   XIT: {
     disputed: false,
     default: "savoy-arms",
     variants: [
-      { id: "savoy-arms", name: "The tricolour with the Savoy arms", nameJa: "サヴォイア家の紋章入りの三色旗", status: "official", roles: BOTH, from: "1861-03-17", until: "1946-06-19", why: "Green, white and red verticals with the shield of the House of Savoy on the white band; the drawing shown is the civil flag's, and the state and war flags added the crown.", source: "https://en.wikipedia.org/wiki/Flag_of_Italy", sourceKind: "encyclopedia", file: null },
+      { id: "savoy-arms", name: "The tricolour with the Savoy arms", nameJa: "サヴォイア家の紋章入りの三色旗", status: "official", roles: BOTH, from: "1861-03-17", until: "1946-06-19", why: "Green, white and red verticals with the shield of the House of Savoy on the white band; the drawing shown is the civil flag's, and the state and war flags added the crown.", whyJa: "緑・白・赤の縦の帯で、白い帯にサヴォイア家の紋章の盾があります。ここに載せた絵は民間の旗のもので、国と軍の旗には冠が加わりました。", source: "https://en.wikipedia.org/wiki/Flag_of_Italy", sourceKind: "encyclopedia", file: null },
     ],
   },
   XZB: {
     disputed: false,
     default: "sultanate",
     variants: [
-      { id: "sultanate", name: "The Sultanate's flag", nameJa: "スルタン国の国旗", status: "official", roles: BOTH, from: "1963-12-10", until: "1964-01-12", why: "A red flag, flown from independence on 1963-12-10 until the revolution of 1964-01-12.", source: "https://en.wikipedia.org/wiki/Zanzibar", sourceKind: "encyclopedia", file: null },
+      { id: "sultanate", name: "The Sultanate's flag", nameJa: "スルタン国の国旗", status: "official", roles: BOTH, from: "1963-12-10", until: "1964-01-12", why: "A red flag, flown from independence on 1963-12-10 until the revolution of 1964-01-12.", whyJa: "赤い旗で、1963年12月10日の独立から、1964年1月12日の革命まで掲げられました。", source: "https://en.wikipedia.org/wiki/Zanzibar", sourceKind: "encyclopedia", file: null },
     ],
   },
 
@@ -736,51 +736,51 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "stripes",
     variants: [
-      { id: "stripes", name: "The white and blue striped flag", nameJa: "白と青の横縞の旗", status: "official", roles: [{ role: "in-use" }], from: "1806", until: "1918-11-12", roleNote: { why: "The Kingdom's state colours were white and blue; Wikipedia's table of the flag of Bavaria shows the striped flag for 1806 to 1918, and no law of the Kingdom found fixes a flag, so it is shown as the flag in use.", source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria", sourceKind: "encyclopedia" }, why: "Horizontal white and blue stripes, the colours of the House of Wittelsbach, flown until the Kingdom ended in November 1918 (King Ludwig III's declaration at Anif is dated 1918-11-12).", source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria", sourceKind: "encyclopedia", file: null },
+      { id: "stripes", name: "The white and blue striped flag", nameJa: "白と青の横縞の旗", status: "official", roles: [{ role: "in-use" }], from: "1806", until: "1918-11-12", roleNoteJa: "王国の公式の色は白と青でした。ウィキペディアのバイエルンの旗の表は、1806年から1918年にこの縞の旗を示していますが、王国の法律で旗を定めたものは見つかっていないので、実際に使われた旗として示しています。", roleNote: { why: "The Kingdom's state colours were white and blue; Wikipedia's table of the flag of Bavaria shows the striped flag for 1806 to 1918, and no law of the Kingdom found fixes a flag, so it is shown as the flag in use.", source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria", sourceKind: "encyclopedia" }, why: "Horizontal white and blue stripes, the colours of the House of Wittelsbach, flown until the Kingdom ended in November 1918 (King Ludwig III's declaration at Anif is dated 1918-11-12).", whyJa: "白と青の横縞で、ヴィッテルスバッハ家の色です。1918年11月に王国が終わるまで掲げられました（ルートヴィヒ3世のアニフ宣言は1918年11月12日付です）。", source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria", sourceKind: "encyclopedia", file: null },
     ],
   },
   XHJ: {
     disputed: false,
     default: "hejaz-1920",
     variants: [
-      { id: "hejaz-1920", name: "The flag of 1920", nameJa: "1920年の旗", status: "official", roles: BOTH, from: "1920", until: "1925-12-19", why: "Black, white and green stripes with a red triangle at the hoist, the flag of the Kingdom from 1920 until Nejd conquered it on 1925-12-19; it was also the Sharifian Caliphate's flag in 1924 to 1925.", source: "https://en.wikipedia.org/wiki/Kingdom_of_Hejaz", sourceKind: "encyclopedia", file: null },
-      { id: "arab-revolt", name: "The Arab Revolt flag", nameJa: "アラブ反乱の旗", status: "historical", roles: BOTH, from: "1917", until: "1920", why: "Black, green and white stripes with a red triangle at the hoist, the flag of the Arab Revolt that Commons dates 1917 to 1920, the Kingdom's first flag.", source: "https://en.wikipedia.org/wiki/Kingdom_of_Hejaz", sourceKind: "encyclopedia", file: "Flag of Hejaz (1917).svg" },
+      { id: "hejaz-1920", name: "The flag of 1920", nameJa: "1920年の旗", status: "official", roles: BOTH, from: "1920", until: "1925-12-19", why: "Black, white and green stripes with a red triangle at the hoist, the flag of the Kingdom from 1920 until Nejd conquered it on 1925-12-19; it was also the Sharifian Caliphate's flag in 1924 to 1925.", whyJa: "黒・白・緑の縞で、旗ざお側に赤い三角形があります。1920年から、ネジドに征服された1925年12月19日までの王国の旗で、1924年から1925年にはシャリーフのカリフ国の旗でもありました。", source: "https://en.wikipedia.org/wiki/Kingdom_of_Hejaz", sourceKind: "encyclopedia", file: null },
+      { id: "arab-revolt", name: "The Arab Revolt flag", nameJa: "アラブ反乱の旗", status: "historical", roles: BOTH, from: "1917", until: "1920", why: "Black, green and white stripes with a red triangle at the hoist, the flag of the Arab Revolt (1917 to 1920), the Kingdom's first flag.", whyJa: "黒・緑・白の縞で、旗ざお側に赤い三角形があります。アラブ反乱（1917年から1920年）の旗で、王国の最初の旗です。", source: "https://en.wikipedia.org/wiki/Kingdom_of_Hejaz", sourceKind: "encyclopedia", file: "Flag of Hejaz (1917).svg" },
     ],
   },
   XNF: {
     disputed: false,
     default: "red-ensign",
     variants: [
-      { id: "red-ensign", name: "The Red Ensign with the Newfoundland badge", nameJa: "ニューファンドランドの紋章入りのレッド・エンサイン", status: "official", roles: [{ role: "in-use" }], from: "1907", until: "1949", roleNote: { why: "The Dominion never adopted a flag of its own in law: the Union Flag was its national flag (the Newfoundland National Flag Act of 1931), and the ensign, designated by the British Parliament in 1904 for merchant ships, was the flag seen at sea and on stamps and badges.", source: "https://en.wikipedia.org/wiki/Flag_of_Newfoundland_and_Labrador", sourceKind: "encyclopedia" }, why: "A Red Ensign with the Union Flag in the canton and the Great Seal's badge, designated in 1904, flown by the Dominion's merchant ships until the union with Canada in 1949.", source: "https://en.wikipedia.org/wiki/Flag_of_Newfoundland_and_Labrador", sourceKind: "encyclopedia", file: null },
+      { id: "red-ensign", name: "The Red Ensign with the Newfoundland badge", nameJa: "ニューファンドランドの紋章入りのレッド・エンサイン", status: "official", roles: [{ role: "in-use" }], from: "1907", until: "1949", roleNoteJa: "自治領は、法律上、独自の旗を採択したことがありません。ユニオン・フラッグが国旗で（1931年のニューファンドランド国旗法）、イギリス議会が1904年に商船用に定めたエンサインは、海の上や、切手とバッジで見られる旗でした。", roleNote: { why: "The Dominion never adopted a flag of its own in law: the Union Flag was its national flag (the Newfoundland National Flag Act of 1931), and the ensign, designated by the British Parliament in 1904 for merchant ships, was the flag seen at sea and on stamps and badges.", source: "https://en.wikipedia.org/wiki/Flag_of_Newfoundland_and_Labrador", sourceKind: "encyclopedia" }, why: "A Red Ensign with the Union Flag in the canton and the Great Seal's badge, designated in 1904, flown by the Dominion's merchant ships until the union with Canada in 1949.", whyJa: "左上にユニオン・フラッグ、反対側に大印章のバッジがあるレッド・エンサインです。1904年に定められ、1949年にカナダと一緒になるまで、自治領の商船が掲げました。", source: "https://en.wikipedia.org/wiki/Flag_of_Newfoundland_and_Labrador", sourceKind: "encyclopedia", file: null },
     ],
   },
   XOF: {
     disputed: false,
     default: "vierkleur-canton",
     variants: [
-      { id: "vierkleur-canton", name: "The Orange Free State flag", nameJa: "オレンジ自由国の旗", status: "official", roles: BOTH, from: "1857-02-23", until: "1902-05-31", why: "Four white and three orange horizontal bands with the Dutch tricolour in the canton, approved by the Volksraad on 1856-02-28, taken into use on 1857-02-23 and flown until the republic ended on 1902-05-31.", source: "https://en.wikipedia.org/wiki/Flag_of_the_Orange_Free_State", sourceKind: "encyclopedia", file: null },
+      { id: "vierkleur-canton", name: "The Orange Free State flag", nameJa: "オレンジ自由国の旗", status: "official", roles: BOTH, from: "1857-02-23", until: "1902-05-31", why: "Four white and three orange horizontal bands with the Dutch tricolour in the canton, approved by the Volksraad on 1856-02-28, taken into use on 1857-02-23 and flown until the republic ended on 1902-05-31.", whyJa: "白い帯4本とオレンジ色の帯3本の横縞で、左上にオランダの三色旗があります。1856年2月28日にフォルクスラード（国民議会）が承認し、1857年2月23日から使われ、1902年5月31日に共和国が終わるまで掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_the_Orange_Free_State", sourceKind: "encyclopedia", file: null },
     ],
   },
   XRE: {
     disputed: false,
     default: "tricolour",
     variants: [
-      { id: "tricolour", name: "The white, blue and red tricolour", nameJa: "白・青・赤の三色旗", status: "official", roles: BOTH, from: "1896-04-29", until: "1917", why: "White, blue and red horizontal stripes, the merchant flag since 1705 and made the sole national flag by an imperial order of 1896-04-29; the Provisional Government kept it after the revolution of February 1917. It is Russia's one picture, drawn once for both codes.", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: null },
-      { id: "black-yellow-white", name: "The black, yellow and white state flag", nameJa: "黒・黄・白の国旗", status: "historical", roles: BOTH, from: "1858-06-23", until: "1896-04-29", why: "Black, yellow and white horizontal stripes, the Romanov dynastic colours, decreed by Alexander II on 1858-06-23 (11 June in the Russian calendar of the day) as the heraldic state flag, flown on government buildings beside the tricolour until the order of 1896.", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: "Flag of Russia (1858–1896).svg" },
+      { id: "tricolour", name: "The white, blue and red tricolour", nameJa: "白・青・赤の三色旗", status: "official", roles: BOTH, from: "1896-04-29", until: "1917", why: "White, blue and red horizontal stripes, the merchant flag since 1705 and made the sole national flag by an imperial order of 1896-04-29; the Provisional Government kept it after the revolution of February 1917.", whyJa: "白・青・赤の横縞で、1705年から商船旗で、1896年4月29日の勅令で唯一の国旗になりました。1917年2月の革命のあとも、臨時政府が引き継ぎました。", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: null },
+      { id: "black-yellow-white", name: "The black, yellow and white state flag", nameJa: "黒・黄・白の国旗", status: "historical", roles: BOTH, from: "1858-06-23", until: "1896-04-29", why: "Black, yellow and white horizontal stripes, the Romanov dynastic colours, decreed by Alexander II on 1858-06-23 (11 June in the Russian calendar of the day) as the heraldic state flag, flown on government buildings beside the tricolour until the order of 1896.", whyJa: "黒・黄・白の横縞で、ロマノフ家の色です。アレクサンドル2世が1858年6月23日（当時のロシア暦で6月11日）に、紋章の旗として定め、1896年の勅令まで、官庁の建物に三色旗と並べて掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: "Flag of Russia (1858–1896).svg" },
     ],
   },
   XSX: {
     disputed: false,
     default: "white-green",
     variants: [
-      { id: "white-green", name: "The white and green flag", nameJa: "白と緑の旗", status: "official", roles: BOTH, from: "1815", until: "1918-11-13", why: "Horizontal white and green stripes, decided as the Kingdom's state colours in 1815 and flown until the abdication of 1918-11-13.", source: "https://en.wikipedia.org/wiki/Flag_of_Saxony", sourceKind: "encyclopedia", file: null },
+      { id: "white-green", name: "The white and green flag", nameJa: "白と緑の旗", status: "official", roles: BOTH, from: "1815", until: "1918-11-13", why: "Horizontal white and green stripes, decided as the Kingdom's state colours in 1815 and flown until the abdication of 1918-11-13.", whyJa: "白と緑の横縞で、1815年に王国の色として決められ、1918年11月13日の退位まで掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_Saxony", sourceKind: "encyclopedia", file: null },
     ],
   },
   XWU: {
     disputed: false,
     default: "black-red",
     variants: [
-      { id: "black-red", name: "The black and red flag", nameJa: "黒と赤の旗", status: "official", roles: BOTH, from: "1816", until: "1918-11-30", why: "Horizontal black over red stripes, the Kingdom's flag from 1816 until the revolution ended it on 1918-11-30.", source: "https://en.wikipedia.org/wiki/Kingdom_of_W%C3%BCrttemberg", sourceKind: "encyclopedia", file: null },
+      { id: "black-red", name: "The black and red flag", nameJa: "黒と赤の旗", status: "official", roles: BOTH, from: "1816", until: "1918-11-30", why: "Horizontal black over red stripes, the Kingdom's flag from 1816 until the revolution ended it on 1918-11-30.", whyJa: "上が黒、下が赤の横縞で、1816年から、1918年11月30日の革命で王国が終わるまでの旗です。", source: "https://en.wikipedia.org/wiki/Kingdom_of_W%C3%BCrttemberg", sourceKind: "encyclopedia", file: null },
     ],
   },
 };

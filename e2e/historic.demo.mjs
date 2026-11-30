@@ -159,6 +159,19 @@ test("shows the legal flag and the flag in use side by side wherever they differ
   await noSidewaysScroll(page);
 });
 
+test("gives each flag's reason and each role note in the page's language", async ({ page }) => {
+  await open(page, "?lang=en&q=United States");
+  const us = MANIFEST.find((record) => record.code === "US").variants.find((variant) => variant.id === "stars-45");
+  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us.why);
+  await page.goto("https://hata.test/historic.html?lang=ja&q=United States");
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us.whyJa);
+  await page.goto("https://hata.test/historic.html?lang=ja&q=Canada");
+  await page.waitForSelector('main[data-ready="true"]');
+  const canada = MANIFEST.find((record) => record.code === "CA").variants.find((variant) => variant.id === "union-flag");
+  await expect(page.locator(`${at("historic-split")}[data-code="CA"] ${at("historic-reason")}`)).toContainText(canada.roleNoteJa);
+});
+
 test("shows Germany's restricted flag in Germany's row, with the context note in English and in Japanese, and nowhere else on the page", async ({ page }) => {
   const errors = await open(page, "?lang=en&q=Germany");
   const germany = page.locator(`${at("historic-country")}[data-code="DE"]`);

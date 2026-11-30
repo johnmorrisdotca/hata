@@ -343,8 +343,10 @@ interface VariantRecord {
   roles: FlagRole[];
   roleDates: Partial<Record<FlagRole, { from: string | null; until: string | null }>>;
   roleNote: RoleNote | null;
+  roleNoteJa: string | null;
   restricted: RestrictedSpec | null;
   why: string;
+  whyJa: string;
   source: string;
   sourceKind: "official" | "reference" | "encyclopedia";
   default: boolean;
@@ -388,14 +390,14 @@ const commonsDrawing = (file: CommonsFile, licence: Licence): Drawing => {
 // reason and source where it is not both, and what restricts it. An official or historical variant must say which roles it has; a
 // de-facto or local flag has no turn (variantOn never gives one), so it has none.
 const BOTH_ROLES: readonly FlagRole[] = ["legal", "in-use"];
-const rolesOf = (code: string, spec: VariantSpec): Pick<VariantRecord, "roles" | "roleDates" | "roleNote" | "restricted"> => {
+const rolesOf = (code: string, spec: VariantSpec): Pick<VariantRecord, "roles" | "roleDates" | "roleNote" | "roleNoteJa" | "restricted"> => {
   const where = `VARIANTS ${code} ${spec.id}`;
   const turn = spec.status === "official" || spec.status === "historical";
   if (!turn) {
     if (spec.roles !== undefined || spec.roleNote !== undefined) throw new Error(`${where}: a ${spec.status} flag has no turn, so no roles`);
     if (spec.restricted !== undefined) throw new Error(`${where}: only an official or historical flag can be restricted`);
 
-    return { roles: [], roleDates: {}, roleNote: null, restricted: null };
+    return { roles: [], roleDates: {}, roleNote: null, roleNoteJa: null, restricted: null };
   }
   // The earlier flags of present-day countries (historic-flags.ts) were each decided; the few other dated flags are the flag of the law and of use alike.
   if ((spec.roles === undefined || spec.roles.length === 0) && Object.hasOwn(HISTORIC, code)) throw new Error(`${where}: roles is required: ["legal"], ["in-use"] or both`);
@@ -418,7 +420,8 @@ const rolesOf = (code: string, spec: VariantSpec): Pick<VariantRecord, "roles" |
   }
   if (spec.restricted !== undefined && (spec.restricted.law.length === 0 || spec.restricted.reason === "" || spec.restricted.reasonJa === "" || spec.restricted.allowedFor === "")) throw new Error(`${where}: a restricted flag needs its reason (in both languages), its law and who may use it`);
 
-  return { roles, roleDates, roleNote: spec.roleNote === undefined ? null : { why: spec.roleNote.why, source: spec.roleNote.source, sourceKind: spec.roleNote.sourceKind }, restricted: spec.restricted === undefined ? null : { reason: spec.restricted.reason, reasonJa: spec.restricted.reasonJa, law: [...spec.restricted.law], allowedFor: spec.restricted.allowedFor, allowedForJa: spec.restricted.allowedForJa } };
+  if ((spec.roleNote === undefined) !== (spec.roleNoteJa === undefined)) throw new Error(`${where}: roleNote and roleNoteJa go together`);
+  return { roles, roleDates, roleNoteJa: spec.roleNoteJa ?? null, roleNote: spec.roleNote === undefined ? null : { why: spec.roleNote.why, source: spec.roleNote.source, sourceKind: spec.roleNote.sourceKind }, restricted: spec.restricted === undefined ? null : { reason: spec.restricted.reason, reasonJa: spec.restricted.reasonJa, law: [...spec.restricted.law], allowedFor: spec.restricted.allowedFor, allowedForJa: spec.restricted.allowedForJa } };
 };
 for (const [code, set] of Object.entries(VARIANTS)) {
   // One flag per role on any day: two variants of a place may not both be the legal flag (or both the flag in use) on one day.
@@ -451,7 +454,8 @@ for (const [code, set] of Object.entries(VARIANTS)) {
   } else if (place === undefined || own.length !== 1 || own[0]!.id !== set.default) throw new Error(`VARIANTS ${code}: its default must be its one variant with no file, and the place must have a flag here`);
   const records: VariantRecord[] = [];
   for (const spec of set.variants) {
-    const base = { id: spec.id, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
+    if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(spec.whyJa ?? "")) throw new Error(`VARIANTS ${code} ${spec.id}: whyJa is the Japanese of why`);
+    const base = { id: spec.id, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, whyJa: spec.whyJa, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
     if (spec.file === null) {
       const one = place!;
       const measured = FRAMINGS_FILE[one.owner]!;

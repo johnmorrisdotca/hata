@@ -86,6 +86,9 @@ describe("variantsOf", () => {
         expect(one.source, `${code} ${one.id}`).toMatch(/^https:\/\//);
         expect(["official", "reference", "encyclopedia"], `${code} ${one.id}`).toContain(one.sourceKind);
         expect(one.nameJa, `${code} ${one.id}`).not.toBe("");
+        expect(one.whyJa, `${code} ${one.id}`).toMatch(/[぀-ヿ一-鿿]/);
+        expect(one.roleNoteJa === null, `${code} ${one.id}`).toBe(one.roleNote === null);
+        if (one.roleNoteJa !== null) expect(one.roleNoteJa, `${code} ${one.id}`).toMatch(/[぀-ヿ一-鿿]/);
         expect(one.drawing.licence.kind, `${code} ${one.id}`).toMatch(/^(public-domain|cc0|cc-by|accepted|mit)$/);
         expect(one.drawing.page, `${code} ${one.id}`).toMatch(/^https:\/\//);
       }

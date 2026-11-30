@@ -375,10 +375,14 @@ interface Variant {
   roleDates: Partial<Record<FlagRole, { from: string | null; until: string | null }>>;
   /** Why this flag is only one of the two, or is legal and in use on different days, and who says so; null where it is both on the same days. */
   roleNote: RoleNote | null;
+  /** The reason in `roleNote` in everyday Japanese; null where `roleNote` is. */
+  roleNoteJa: string | null;
   /** Set where the law restricts displaying the flag outside history and education: it is then not in `variantsOf` or any record's `variants`, and `flag()` and `<hata-flag>` draw it only when asked with `allowRestricted`. Null for every other flag. See `Restricted`. */
   restricted: Restricted | null;
   /** Why it is offered, and (for the default) why it is the default, in a sentence or two. */
   why: string;
+  /** The same in everyday Japanese. */
+  whyJa: string;
   /** Where the claim above is documented: a web page. */
   source: string;
   /** What kind of page `source` is: `official` (a government, parliament, archive or law text), `reference` (a vexillological reference or a scholarly article) or `encyclopedia` (Wikipedia: a better source is wanted). */

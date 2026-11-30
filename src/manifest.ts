@@ -243,6 +243,8 @@ interface OtherFlag {
   nameJa: string;
   /** The reason one was the law's and the other the practice, as its `roleNote` says; null where the package gives none. */
   note: RoleNote | null;
+  /** The same reason in Japanese; null where `note` is. */
+  noteJa: string | null;
 }
 
 /**
@@ -291,7 +293,7 @@ const variantOn = (code: string, date: string | Date, options?: VariantOptions):
   const otherRole: FlagRole = role === "legal" ? "in-use" : "legal";
   const second = turnOf(list, day, otherRole);
   const other: OtherFlag | null =
-    second === null || second.id === found.id ? null : { role: otherRole, id: second.id, name: second.name, nameJa: second.nameJa, note: found.roleNote ?? second.roleNote };
+    second === null || second.id === found.id ? null : { role: otherRole, id: second.id, name: second.name, nameJa: second.nameJa, note: found.roleNote ?? second.roleNote, noteJa: found.roleNote === null ? second.roleNoteJa : found.roleNoteJa };
 
   return Object.freeze({ ...found, role, other, withheld: found.restricted !== null && options?.allowRestricted !== true });
 };

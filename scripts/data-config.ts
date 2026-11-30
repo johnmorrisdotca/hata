@@ -283,8 +283,10 @@ interface VariantSpec {
   // Left out, an official or historical variant must say (historic-flags.ts always does); a de-facto or local one has no turn and has none.
   roles?: readonly RoleSpec[];
   roleNote?: RoleNote;
+  roleNoteJa?: string;
   restricted?: RestrictedSpec;
   why: string;
+  whyJa: string;
   source: string;
   sourceKind?: SourceKind;
   file: string | null;
@@ -296,7 +298,7 @@ interface VariantSet {
 }
 
 const FRANCE_FILE = "Flag of France.svg";
-const france = (place: string, article: string): VariantSpec => ({
+const france = (place: string, placeJa: string, article: string): VariantSpec => ({
   id: "france",
   name: "France's flag",
   nameJa: "フランスの国旗",
@@ -304,6 +306,7 @@ const france = (place: string, article: string): VariantSpec => ({
   from: null,
   until: null,
   why: `The French tricolour is ${place}'s official flag: it is part of France, and its law gives it no flag of its own.`,
+  whyJa: `フランスの三色旗が${placeJa}の公式の旗です。${placeJa}はフランスの一部で、法律で独自の旗は定められていません。`,
   source: article,
   file: FRANCE_FILE,
 });
@@ -323,6 +326,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "2013",
         until: null,
         why: "The flag of the Islamic Republic of Afghanistan (2013 to 2021) in black, red and green: still the flag at the United Nations and the one every flag set draws, so it is the default. Its government fell on 2021-08-15; it is still flown by its representatives abroad and by the people who oppose the new rulers.",
+        whyJa: "2013年から2021年までのアフガニスタン・イスラム共和国の旗で、黒・赤・緑です。国連ではいまもこの旗が使われ、どの旗の一覧にもこの旗が載っているので、初期設定の旗にしています。政府は2021年8月15日に倒れましたが、海外にいる政府の代表や、新しい政権に反対する人たちが、いまも掲げています。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Afghanistan",
         file: null,
       },
@@ -334,6 +338,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "2021-08-15",
         until: null,
         why: "The white flag with the shahada, flown by the Islamic Emirate of Afghanistan since it took the government on 2021-08-15. Wikidata's preferred flag for the country. The United Nations has not recognised the Taliban government, and its seat is not theirs.",
+        whyJa: "シャハーダ（信仰告白）が書かれた白い旗です。2021年8月15日に政権をとったアフガニスタン・イスラム首長国が、それ以来掲げています。Wikidataが優先している旗です。国連はタリバン政権を承認しておらず、国連の議席もタリバン政権のものではありません。",
         source: "https://en.wikipedia.org/wiki/Flag_of_the_Taliban",
         file: "Flag of the Taliban.svg",
       },
@@ -351,6 +356,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "Saint Helena's own flag, the blue ensign with the island's badge: what the island flies.",
+        whyJa: "セントヘレナ独自の旗で、島のバッジがついたブルー・エンサインです。島が掲げている旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Saint_Helena",
         file: null,
       },
@@ -362,6 +368,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "Wikidata gives the Union Flag as the flag of Saint Helena, Ascension and Tristan da Cunha as a whole, the British Overseas Territory that these three islands form.",
+        whyJa: "Wikidataはユニオン・フラッグを、セントヘレナ、アセンション、トリスタンダクーニャ全体（この3つの島でできているイギリス海外領土）の旗としています。",
         source: "https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha",
         file: "Flag of the United Kingdom (1-2).svg",
       },
@@ -379,6 +386,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "One of Bavaria's two flags of equal standing, the one the state government and most people fly: the default.",
+        whyJa: "バイエルンにある同じ地位の2つの旗の一方で、州政府と多くの人が掲げる旗です。初期設定の旗にしています。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria",
         file: null,
       },
@@ -390,6 +398,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "Bavaria's other flag of equal standing, in two horizontal stripes. Wikidata ranks neither first.",
+        whyJa: "バイエルンの同じ地位のもう一方の旗で、2本の横縞です。Wikidataは、どちらも優先していません。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Bavaria",
         file: "Flag of Bavaria (striped).svg",
       },
@@ -407,6 +416,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1973",
         until: null,
         why: "The only flag Northern Ireland's government flies, and the only official one there since the Parliament of Northern Ireland was abolished in 1973. Flown by many unionists, and not by many nationalists, who prefer the Irish tricolour.",
+        whyJa: "北アイルランド政府が掲げる唯一の旗で、1973年に北アイルランド議会が廃止されてから、ここでの唯一の公式の旗です。多くのユニオニスト（連合維持派）が掲げますが、アイルランドの三色旗のほうを好む多くのナショナリスト（アイルランド統一派）は掲げません。",
         source: "https://en.wikipedia.org/wiki/Flags_in_Northern_Ireland",
         file: "Flag of the United Kingdom (3-5).svg",
       },
@@ -418,6 +428,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1953",
         until: "1972",
         why: "The flag of the former Government of Northern Ireland (1953 to 1972), with the Red Hand of Ulster under a crown. No longer official, and still flown by many unionists, and by some sports teams. Nationalists do not fly it.",
+        whyJa: "1953年から1972年までの北アイルランド政府の旗で、王冠の下にアルスターの赤い手があります。いまは公式ではありませんが、多くのユニオニストと一部のスポーツチームがいまも使っています。ナショナリストは掲げません。",
         source: "https://en.wikipedia.org/wiki/Ulster_Banner",
         file: "Ulster Banner.svg",
       },
@@ -435,6 +446,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "2024-12-08",
         until: null,
         why: "Green, white and black with three red stars: the flag of the Syrian opposition from 2011, and the flag of the government that took Damascus on 2024-12-08. Wikidata's preferred flag.",
+        whyJa: "緑・白・黒で、赤い星が3つあります。2011年からのシリアの反体制派の旗で、2024年12月8日にダマスカスを押さえた政権の旗です。Wikidataが優先している旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Syria",
         file: null,
       },
@@ -446,6 +458,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1980",
         until: "2024-12-08",
         why: "Red, white and black with two green stars: Syria's flag under the Assad governments (1980 to 2024), and still flown by their supporters and in some communities.",
+        whyJa: "赤・白・黒で、緑の星が2つあります。アサド政権時代（1980年から2024年）のシリアの旗で、いまも支持者や、一部の地域で掲げられています。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Syria",
         file: "Flag of Syria (1980–2024).svg",
       },
@@ -455,7 +468,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Guadeloupe", "https://en.wikipedia.org/wiki/Flag_of_Guadeloupe"), file: null },
+      { ...france("Guadeloupe", "グアドループ", "https://en.wikipedia.org/wiki/Flag_of_Guadeloupe"), file: null },
       {
         id: "local",
         name: "Guadeloupe's local flag",
@@ -464,6 +477,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A red flag with a golden sun and a palm branch under three fleurs-de-lis, flown by the regional authorities and many people in Guadeloupe, without official status.",
+        whyJa: "赤地に金色の太陽とヤシの枝があり、その上にユリの花（フルール・ド・リス）が3つあります。地域の行政機関と、グアドループの多くの人が掲げていますが、公式なものではありません。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Guadeloupe",
         file: "Flag of Guadeloupe (local) variant.svg",
       },
@@ -481,6 +495,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "2023-02-02",
         until: null,
         why: "A red triangle at the hoist with green over black: Martinique's own flag, adopted by the Assembly of Martinique on 2023-02-02 by 44 votes to none, and Wikidata's choice. It was flown for decades before that by the independence movement and by many people there.",
+        whyJa: "旗ざお側に赤い三角形があり、その右側に上が緑、下が黒の帯がある、マルティニーク独自の旗です。2023年2月2日にマルティニーク議会が、賛成44、反対なしで採択しました。Wikidataが選んでいる旗でもあります。それ以前から何十年も、独立運動の人たちや、多くの人が掲げていました。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Martinique",
         file: null,
       },
@@ -492,6 +507,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "The French tricolour, the national flag: Martinique is part of France, and the flag of the Republic flies there beside Martinique's own. It was the only official flag there until 2023-02-02.",
+        whyJa: "国旗であるフランスの三色旗です。マルティニークはフランスの一部で、共和国の旗が、マルティニーク独自の旗と並んで掲げられます。2023年2月2日まで、ここで公式な旗はこの旗だけでした。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Martinique",
         file: FRANCE_FILE,
       },
@@ -501,7 +517,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("French Guiana", "https://en.wikipedia.org/wiki/Flag_of_French_Guiana"), file: null },
+      { ...france("French Guiana", "仏領ギアナ", "https://en.wikipedia.org/wiki/Flag_of_French_Guiana"), file: null },
       {
         id: "local",
         name: "French Guiana's local flag",
@@ -510,6 +526,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A green and yellow flag divided on the diagonal, with a red star, flown by many people in French Guiana, without official status.",
+        whyJa: "緑と黄色が斜めに分かれていて、赤い星がある旗です。仏領ギアナで多くの人が掲げていますが、公式なものではありません。",
         source: "https://en.wikipedia.org/wiki/Flag_of_French_Guiana",
         file: "Flag of French Guiana.svg",
       },
@@ -519,7 +536,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Réunion", "https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union"), file: null },
+      { ...france("Réunion", "レユニオン", "https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union"), file: null },
       {
         id: "local",
         name: "The Lofo",
@@ -527,7 +544,8 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         status: "local",
         from: null,
         until: null,
-        why: "The Lofo, a flag proposed for Réunion, with the volcano and the rays of the island's name, flown by many people there, without official status.",
+        why: "The Lofo, a flag proposed for Réunion, with a volcano and rays, flown by many people there, without official status.",
+        whyJa: "ロフォは、レユニオンの旗として出された案で、火山と光線が描かれています。多くの人が掲げていますが、公式なものではありません。",
         source: "https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union",
         file: "Proposed flag of Réunion (VAR).svg",
       },
@@ -537,7 +555,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Mayotte", "https://en.wikipedia.org/wiki/Flag_of_Mayotte"), file: null },
+      { ...france("Mayotte", "マヨット", "https://en.wikipedia.org/wiki/Flag_of_Mayotte"), file: null },
       {
         id: "local",
         name: "Mayotte's local flag",
@@ -546,6 +564,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A flag with the hibiscus and the lettering, used by the departmental council, without official status. Wikidata's choice for the place.",
+        whyJa: "ハイビスカスと文字がついた旗で、県議会が使っていますが、公式なものではありません。Wikidataがこの地域の旗として選んでいます。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Mayotte",
         file: "Flag of Mayotte (Local).svg",
       },
@@ -555,7 +574,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Saint-Barthélemy", "https://en.wikipedia.org/wiki/Flag_of_Saint_Barth%C3%A9lemy"), file: null },
+      { ...france("Saint-Barthélemy", "サン・バルテルミー", "https://en.wikipedia.org/wiki/Flag_of_Saint_Barth%C3%A9lemy"), file: null },
       {
         id: "local",
         name: "Saint-Barthélemy's local flag",
@@ -564,6 +583,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A flag with the island's arms, used by the territorial collectivity, without official status. Wikidata's choice for the place.",
+        whyJa: "島の紋章がついた旗で、地域共同体が使っていますが、公式なものではありません。Wikidataがこの地域の旗として選んでいます。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Saint_Barth%C3%A9lemy",
         file: "Flag of Saint Barthélemy (local).svg",
       },
@@ -573,7 +593,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Saint-Pierre and Miquelon", "https://en.wikipedia.org/wiki/Flag_of_Saint_Pierre_and_Miquelon"), file: null },
+      { ...france("Saint-Pierre and Miquelon", "サンピエール島・ミクロン島", "https://en.wikipedia.org/wiki/Flag_of_Saint_Pierre_and_Miquelon"), file: null },
       {
         id: "local",
         name: "The local flag of Saint-Pierre and Miquelon",
@@ -582,6 +602,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A flag with three ships, one for each of the cultures of the islands (the Basque, Breton and Norman ones), flown by the territorial council, without official status. Wikidata's choice for the place.",
+        whyJa: "3隻の船が描かれた旗で、島の3つの文化（バスク、ブルターニュ、ノルマンディー）を1隻ずつで表します。地方議会が掲げていますが、公式なものではありません。Wikidataがこの地域の旗として選んでいます。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Saint_Pierre_and_Miquelon",
         file: "Flag of Saint-Pierre and Miquelon.svg",
       },
@@ -591,7 +612,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "france",
     variants: [
-      { ...france("Wallis and Futuna", "https://en.wikipedia.org/wiki/Flag_of_Wallis_and_Futuna"), file: null },
+      { ...france("Wallis and Futuna", "ウォリス・フツナ", "https://en.wikipedia.org/wiki/Flag_of_Wallis_and_Futuna"), file: null },
       {
         id: "local",
         name: "The local flag of Wallis and Futuna",
@@ -600,6 +621,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: null,
         until: null,
         why: "A red flag with a white saltire and the French tricolour in the canton, flown by the territory, without official status. Wikidata's choice for the place.",
+        whyJa: "赤地に白い斜め十字があり、左上にフランスの三色旗があります。この地域が掲げていますが、公式なものではありません。Wikidataがこの地域の旗として選んでいます。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Wallis_and_Futuna",
         file: "Flag of Wallis and Futuna.svg",
       },
@@ -617,10 +639,11 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "2010",
         until: null,
         why: "The flag of the FLNKS, the Kanak independence movement, which has flown beside France's in New Caledonia since 2010, by agreement between the French State and the territory's institutions: the territory's own flag and Wikidata's choice.",
+        whyJa: "カナック独立運動FLNKSの旗で、フランス政府と地域の機関の合意により、2010年からニューカレドニアでフランスの旗と並んで掲げられています。この地域独自の旗で、Wikidataが選んでいる旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_New_Caledonia",
         file: null,
       },
-      france("New Caledonia", "https://en.wikipedia.org/wiki/Flag_of_New_Caledonia"),
+      france("New Caledonia", "ニューカレドニア", "https://en.wikipedia.org/wiki/Flag_of_New_Caledonia"),
     ],
   },
   PF: {
@@ -635,10 +658,11 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1984",
         until: null,
         why: "French Polynesia's own flag, official since the territory's statute of 1984, and Wikidata's preferred flag.",
+        whyJa: "仏領ポリネシア独自の旗で、1984年の自治法から公式になりました。Wikidataが優先している旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_French_Polynesia",
         file: null,
       },
-      france("French Polynesia", "https://en.wikipedia.org/wiki/Flag_of_French_Polynesia"),
+      france("French Polynesia", "仏領ポリネシア", "https://en.wikipedia.org/wiki/Flag_of_French_Polynesia"),
     ],
   },
   "FR-BRE": {
@@ -653,6 +677,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1923",
         until: null,
         why: "The black and white flag of Brittany with its ermine canton, designed in 1923 and flown across the region by its people and its towns. It is the flag in real use, but not the region's official symbol: the Région Bretagne's official symbol is a logo.",
+        whyJa: "ブルターニュの黒と白の旗で、左上にアーミン（オコジョの毛皮）の模様があります。1923年にデザインされ、地域の人々や町が掲げています。実際によく使われている旗ですが、地域の公式なシンボルではありません。ブルターニュ地域圏の公式なシンボルは、ロゴです。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Brittany",
         file: null,
       },
@@ -671,7 +696,8 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         status: "official",
         from: "1955-08-19",
         until: "1991-12-25",
-        why: "The red flag with the gold hammer and sickle and the gold-edged red star in the canton that the Soviet Union flew from 1955 until it was dissolved, at every Games from 1956 to 1988.",
+        why: "The red flag with the gold hammer and sickle and the gold-edged red star in the canton that the Soviet Union flew from 1955 until it was dissolved, at every Games from 1956 to 1988 except the 1984 Summer Games.",
+        whyJa: "鎌とハンマーと、金のふちのある赤い星が左上にある赤い旗で、ソ連が1955年から解体するまで掲げていました。1956年から1988年までのオリンピック大会（1984年の夏季大会を除く）で使われました。",
         source: "https://en.wikipedia.org/wiki/Flag_of_the_Soviet_Union",
         file: null,
       },
@@ -683,6 +709,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1936-12-05",
         until: "1955-08-19",
         why: "The earlier version of the flag, in a darker red with the emblem drawn a little differently, which the Soviet Union flew at its first Olympic Games, Helsinki 1952.",
+        whyJa: "それより前の旗で、赤がより濃く、紋章の描き方が少し違います。ソ連が初めて参加したオリンピック、1952年のヘルシンキ大会で使われました。",
         source: "https://en.wikipedia.org/wiki/Flag_of_the_Soviet_Union",
         file: "Flag of the Soviet Union (1936 – 1955).svg",
       },
@@ -700,6 +727,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1946",
         until: "1992-04-27",
         why: "The blue, white and red tricolour with a gold-edged red star, the flag of Yugoslavia's years as a sporting power (every Games from 1948 to 1988): the default.",
+        whyJa: "青・白・赤の三色旗に、金のふちのある赤い星がある旗で、ユーゴスラビアがスポーツの強国だった時代の旗です（1948年から1988年のすべての大会）。初期設定の旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Yugoslavia",
         file: null,
       },
@@ -711,6 +739,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1992-04-27",
         until: "2003-02-04",
         why: "The plain blue, white and red tricolour of the Federal Republic of Yugoslavia (Serbia and Montenegro), which competed as Yugoslavia at the Games of 1996 and 2000. The same drawing is the flag of Serbia and Montenegro (CSXX).",
+        whyJa: "ユーゴスラビア連邦共和国（セルビア・モンテネグロ）の、星のない青・白・赤の三色旗で、1996年と2000年の大会にユーゴスラビアとして参加しました。同じ絵がセルビア・モンテネグロ（CSXX）の旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Yugoslavia",
         file: "Flag of Serbia and Montenegro (1992–2006).svg",
       },
@@ -722,6 +751,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1918",
         until: "1941",
         why: "The blue, white and red tricolour of the Kingdom of the Serbs, Croats and Slovenes and then of Yugoslavia, without a star, under which the country competed at the Games of 1920 to 1936.",
+        whyJa: "セルビア・クロアチア・スロベニア王国、のちのユーゴスラビア王国の、星のない青・白・赤の三色旗で、1920年から1936年の大会にこの旗で参加しました。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Yugoslavia",
         file: "Flag of Yugoslavia (1918–1941).svg",
       },
@@ -739,6 +769,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1974-01-03",
         until: "2010-10-21",
         why: "The red flag with the blue canton, the cogwheel and ears of rice and the ring of fourteen stars, adopted with the 1974 constitution and kept by Myanmar until 2010: the default.",
+        whyJa: "赤地に、左上の青い四角があり、歯車と稲穂、14個の星の輪があります。1974年憲法で採択され、2010年までミャンマーが使いました。初期設定の旗です。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Myanmar",
         file: null,
       },
@@ -750,6 +781,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         from: "1948-01-04",
         until: "1974-01-03",
         why: "The flag of the Union of Burma from its independence: red, with a blue canton holding one large white star among five small ones.",
+        whyJa: "ビルマ連邦が独立したときからの旗です。赤地で、左上の青い四角に、大きな白い星が1つと、小さな星が5つあります。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Myanmar",
         file: "Flag of Burma (1948–1974).svg",
       },

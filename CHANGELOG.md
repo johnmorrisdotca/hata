@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Japanese for the history notes** (MODULES-1605). Every flag of a place with more than one flag has `whyJa`, the Japanese of `why`, and a flag with a `roleNote` has `roleNoteJa`, its reason in Japanese (`null` where `roleNote` is). `variantOn(...).other` has `noteJa` beside `note`. The Historic flags page shows each flag's reason and each role note in the page's language: the role notes were English only, and a flag's reason was not shown. The Japanese was reviewed. The English of `BYAA/1951` is corrected (red over green, not light blue), and `SUHH/1955` no longer says every Games from 1956 to 1988 (the Soviet Union stayed away from the 1984 Summer Games). The build refuses a flag with no `whyJa`.
+
 ## [1.31.0] - 2026-11-27
 
 ### Added

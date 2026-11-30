@@ -146,6 +146,7 @@ const figure = (row, flag, again = false) => {
     item.append(role);
   }
   item.append(source);
+  if (flag.id !== null) item.append(Object.assign(document.createElement("p"), { className: "why", textContent: ja() ? flag.whyJa : flag.why, lang: ja() ? "ja" : "en" }));
   if (flag.restricted !== undefined) {
     // The context note, factual and plain: why the flag is here and that the law restricts it elsewhere.
     const note = Object.assign(document.createElement("p"), { className: "restricted-note", textContent: ja() ? flag.restricted.ja : flag.restricted.en, lang: ja() ? "ja" : "en" });
@@ -187,7 +188,7 @@ const split = (row, flags) => {
   const reasons = new Map(flags.map((flag) => [flag.note.why, flag.note]));
   const why = Object.assign(document.createElement("div"), { className: "split-why" });
   for (const note of reasons.values()) {
-    const line = Object.assign(document.createElement("p"), { textContent: `${say("splitWhy")}: ${note.why} ` });
+    const line = Object.assign(document.createElement("p"), { textContent: `${say("splitWhy")}: ${ja() ? note.whyJa : note.why} `, lang: ja() ? "ja" : "en" });
     line.append(Object.assign(document.createElement("a"), { href: note.source, textContent: say(KINDS[note.kind]), rel: "noopener", target: "_blank" }));
     line.setAttribute("data-testid", "historic-reason");
     why.append(line);
