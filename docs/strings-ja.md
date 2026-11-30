@@ -34,6 +34,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `set_ch` | Switzerland | スイス |
 | `set_at` | Austria | オーストリア |
 | `set_br` | Brazil | ブラジル |
+| `set_reserved` | Reserved codes | ISO予約コード |
 | `set_historical` | Former countries | 旧国 |
 | `region` | Continent | 大陸 |
 | `region_all` | Every continent | すべての大陸 |
