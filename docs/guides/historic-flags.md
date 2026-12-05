@@ -5,11 +5,11 @@ order: 18
 description: Ask for the flag a country had in use on a day, list a country's earlier flags with their dates and sources, and see every country's flags on one page.
 ---
 
-A medal table, a timeline or a history lesson needs the flag a country had on the day, not today's. Hata has the earlier flags of 35 countries that still exist (the United States' 48 stars, Canada's Red Ensign, Japan's 1870 Hinomaru and more), each a variant with its dates, and the flag of each of the 12 former countries.
+Hata has dated flag entries for 38 present-day countries. They include earlier designs like the United States' 48 stars, Canada's Red Ensign and Japan's 1870 Hinomaru, as well as entries for current flags with a documented start date. The [former countries list](former-countries.md) covers earlier states and teams.
 
 ## The flag of a day
 
-`flag(code, { date })` loads the flag of a day, and `variantOn(code, date)` finds its variant: by default the legal flag, the one the law made the country's (see the next section for the flag flown in practice). A date is `"1962-09-29"`, `"1962-09"`, `"1962"` (the first day of that month or year) or a `Date` (read in UTC).
+`flag(code, { date })` loads the flag of a day, and `variantOn(code, date)` finds its variant: by default the legal flag, the one the law made the country's (see the next section for the flag flown in practice). A date is `"1962-09-29"`, `"1962-09"`, `"1962"` (the first day of that month or year) or a `Date` (read in UTC). Both forms accept years 0000–9999.
 
 ```ts
 import { flag } from "@johnmorrisdotca/hata/load";

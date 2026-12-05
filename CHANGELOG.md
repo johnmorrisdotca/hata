@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Date lookups cover the current flags of Greece, Ireland and Romania from their documented legal dates, using the existing drawings.
+
 ### Fixed
 
 - Date lookups accept real calendar dates with four-digit years, including years before 0100, and read `Date` objects in UTC.

@@ -1220,14 +1220,14 @@ ${formerFlags
 
 ## Earlier flags of present-day countries
 
-Hata also has the flags that countries which still exist flew before today's, each with the dates it was in use: ${historicCount} flags of ${historicSets.length} countries,
-every national flag change since 1900 for the countries with a space programme or satellites in orbit that the research reached, and the flag in force on 1900-01-01 where there was one.
-A country with no change since 1900 has one dated entry, the day its flag came in. What is left for later, and why, is in [decisions.md](decisions.md#historic-flags-of-present-day-countries).
+This list contains ${historicCount} dated flag entries for ${historicSets.length} present-day countries. It includes earlier designs and current flags
+with a documented start date. [The decisions](decisions.md#historic-flags-of-present-day-countries) describe the scope of the research and gaps in coverage.
 \`flag(code, { date })\` from \`/load\` loads the flag in use on a day, \`variantOn(code, date)\` from \`/manifest\` finds its variant, and
 \`<hata-flag code date>\` draws it; each flag is also a variant by its \`id\` (\`flag("CA", { variant: "red-ensign-1957" })\`).
 
 **How a date is read.** \`from\` is the first day a flag was in force and \`until\` the first day of the flag that followed, so the day of a
-change belongs to the new flag. A bare year or month means the whole of it. A date is \`"1962-09-29"\`, \`"1962-09"\`, \`"1962"\` or a \`Date\` (UTC).
+change belongs to the new flag. A bare year or month in \`until\` includes the whole period. For a lookup, \`"1962-09"\` and \`"1962"\` mean the first day
+of the month or year. A full day such as \`"1962-09-29"\` or a \`Date\` in UTC can also be used. The supported years are 0000–9999.
 Only \`official\` and \`historical\` flags have a turn; the default is the answer after the newest change. **\`null\` means "not known here"**:
 before a place's first dated flag, in a gap where the flag of that day is not shipped (docs/decisions.md says which), after a former country's last
 day or before its first, and for a place with no dated flags. A former country has an answer only within its years and only where a dated flag of it covers the day:

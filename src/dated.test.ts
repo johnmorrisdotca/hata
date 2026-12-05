@@ -24,8 +24,8 @@ const endOf = (variant: Variant): string | null => (variant.until === null ? nul
 const dated = MANIFEST.filter((record) => record.variants.some((one) => (one.status === "official" || one.status === "historical") && (one.from !== null || one.until !== null)));
 
 describe("the earlier flags of present-day countries", () => {
-  it("are 35 countries' histories, each with the flag of today as its default and every one with a source, dates and two names", () => {
-    expect(Object.keys(HISTORIC)).toHaveLength(35);
+  it("cover 38 present-day countries, each with its current flag as the default, sourced dates and two names", () => {
+    expect(Object.keys(HISTORIC)).toHaveLength(38);
     const total = Object.values(HISTORIC).reduce((sum, set) => sum + set.variants.length, 0);
     expect(total).toBeGreaterThan(70);
     for (const [code, set] of Object.entries(HISTORIC)) {
@@ -193,6 +193,16 @@ describe("variantOn", () => {
 });
 
 describe("flag(code, { date })", () => {
+  it.each([
+    ["GR", "1978-12-21", "1978-12-22", "national-flag"],
+    ["IE", "1937-12-28", "1937-12-29", "tricolour"],
+    ["RO", "1989-12-26", "1989-12-27", "tricolour"],
+  ])("uses %s's existing drawing from the documented date", async (code, before, from, id) => {
+    expect(variantOn(code, before)).toBeNull();
+    expect(variantOn(code, from)).toMatchObject({ id, sourceKind: "official", default: true });
+    expect(await flag(code, { date: from })).toBe(await flag(code));
+  });
+
   it("loads the flag of the day: the variant's own drawing, and today's after the newest change", async () => {
     expect(await flag("CA", { date: "1962-09-29", role: "in-use" })).toBe(await flag("CA", { variant: "red-ensign-1957" }));
     expect(await flag("CA", { date: "1962-09-29" })).toBe(await flag("CA", { variant: "union-flag" }));

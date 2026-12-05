@@ -1448,6 +1448,66 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
       },
     ],
   },
+  GR: {
+    disputed: false,
+    default: "national-flag",
+    variants: [
+      {
+        id: "national-flag",
+        name: "Greek national flag (nine stripes and a cross)",
+        nameJa: "ギリシャの国旗（9本の横縞と十字）",
+        status: "official",
+        roles: BOTH,
+        from: "1978-12-22",
+        until: null,
+        why: "Article 1 of Law 851/1978 specifies nine blue and white stripes, a white cross in the upper hoist and a 2:3 ratio. Article 11 brought the law into force on publication in Government Gazette A 233 on 22 December 1978. Article 10 allowed two years to replace the flags already in use.",
+        whyJa: "法律第851/1978号の第1条は、青と白の横縞9本、旗ざお側の上部に白い十字、縦横比2対3と定めています。第11条により、同法は1978年12月22日の官報（A第233号）掲載日に施行されました。第10条は、従来の旗の交換に2年間の猶予を設けています。",
+        source: "https://api.et.gr/apiLAW/1/1978/851/pdf",
+        sourceKind: "official",
+        file: null,
+      },
+    ],
+  },
+  IE: {
+    disputed: false,
+    default: "tricolour",
+    variants: [
+      {
+        id: "tricolour",
+        name: "Irish national flag (green, white and orange)",
+        nameJa: "アイルランドの国旗（緑・白・オレンジ）",
+        status: "official",
+        roles: BOTH,
+        from: "1937-12-29",
+        until: null,
+        why: "Article 7 of the Constitution names the green, white and orange tricolour as the national flag. This record begins on 29 December 1937, when the Constitution took effect.",
+        whyJa: "憲法第7条は、緑・白・オレンジの三色旗を国旗と定めています。この記録は憲法が施行された1937年12月29日からです。",
+        source: "https://www.irishstatutebook.ie/eli/cons/en/html",
+        sourceKind: "official",
+        file: null,
+      },
+    ],
+  },
+  RO: {
+    disputed: false,
+    default: "tricolour",
+    variants: [
+      {
+        id: "tricolour",
+        name: "Romanian national flag (blue, yellow and red)",
+        nameJa: "ルーマニアの国旗（青・黄・赤）",
+        status: "official",
+        roles: BOTH,
+        from: "1989-12-27",
+        until: null,
+        why: "Article 1 of Decree-Law No. 2 restored the plain tricolour with vertical bands of blue, yellow and red from the hoist. It was adopted and published in Monitorul Oficial No. 4 on 27 December 1989.",
+        whyJa: "政令法第2号の第1条により、旗ざお側から青・黄・赤の縦帯を並べた、紋章のない三色旗が復活しました。同法は1989年12月27日に採択され、同日付の官報第4号に掲載されました。",
+        source: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Monitorul_Oficial_al_Rom%C3%A2niei._Partea_I_1989-12-27%2C_nr._4.pdf#page=2",
+        sourceKind: "official",
+        file: null,
+      },
+    ],
+  },
 };
 
 export { HISTORIC };

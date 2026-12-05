@@ -70,14 +70,14 @@ had, and the IOC's three letters. `flagCode`, `flag`, `flagName`, `manifest`, `l
 
 ## Earlier flags of present-day countries
 
-Hata also has the flags that countries which still exist flew before today's, each with the dates it was in use: 81 flags of 35 countries,
-every national flag change since 1900 for the countries with a space programme or satellites in orbit that the research reached, and the flag in force on 1900-01-01 where there was one.
-A country with no change since 1900 has one dated entry, the day its flag came in. What is left for later, and why, is in [decisions.md](decisions.md#historic-flags-of-present-day-countries).
+This list contains 84 dated flag entries for 38 present-day countries. It includes earlier designs and current flags
+with a documented start date. [The decisions](decisions.md#historic-flags-of-present-day-countries) describe the scope of the research and gaps in coverage.
 `flag(code, { date })` from `/load` loads the flag in use on a day, `variantOn(code, date)` from `/manifest` finds its variant, and
 `<hata-flag code date>` draws it; each flag is also a variant by its `id` (`flag("CA", { variant: "red-ensign-1957" })`).
 
 **How a date is read.** `from` is the first day a flag was in force and `until` the first day of the flag that followed, so the day of a
-change belongs to the new flag. A bare year or month means the whole of it. A date is `"1962-09-29"`, `"1962-09"`, `"1962"` or a `Date` (UTC).
+change belongs to the new flag. A bare year or month in `until` includes the whole period. For a lookup, `"1962-09"` and `"1962"` mean the first day
+of the month or year. A full day such as `"1962-09-29"` or a `Date` in UTC can also be used. The supported years are 0000–9999.
 Only `official` and `historical` flags have a turn; the default is the answer after the newest change. **`null` means "not known here"**:
 before a place's first dated flag, in a gap where the flag of that day is not shipped (docs/decisions.md says which), after a former country's last
 day or before its first, and for a place with no dated flags. A former country has an answer only within its years and only where a dated flag of it covers the day:
@@ -85,7 +85,7 @@ day or before its first, and for a place with no dated flags. A former country h
 
 **The source of each date** is the page in `source`, and `sourceKind` says what kind it is: `official` (a government, parliament, archive or law text),
 `reference` (Flags of the World, a scholarly article or another vexillological reference) or `encyclopedia` (Wikipedia, because nothing better was found: a better source is wanted).
-Of the 81 flags, 45 have an official source, 35 a reference and 1 an encyclopedia page.
+Of the 84 flags, 48 have an official source, 35 a reference and 1 an encyclopedia page.
 
 | Code | Place | Id | Years | Status | Roles | Name | Source | Drawing | Licence | Why |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -170,12 +170,15 @@ Of the 81 flags, 45 have an official source, 35 a reference and 1 an encyclopedi
 | `AE` | United Arab Emirates (アラブ首長国連邦) | `pan-arab-tricolour` | 1971-12-02 to today | official | legal and in use | Union flag | [reference](https://www.fotw.info/flags/ae.html) | [Flag of the United Arab Emirates.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg) | Public domain | Red vertical band at the hoist and three equal horizontal bands, green over white over black, ratio 1:2, designed by Abdullah Mohammed Al Maainah. |
 | `PT` | Portugal (ポルトガル) | `republic` | 1911-06-19 to today | official | legal and in use | The national flag (green and red) | [official](https://www.presidencia.pt/presidente-da-republica/a-presidencia/simbolos-nacionais/bandeira-nacional/) | [Flag of Portugal (official).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg) | Public domain | Vertical green at the hoist and red in the fly, with the national arms on the armillary sphere over the join. The Presidency's page gives the Constituent Assembly's decree of 19 June 1911, published in the Diário do Governo the next day. The monarchy's flag has no dates here. |
 | `CZ` | Czechia (チェコ) | `state-flag` | 1993-01-01 to today | official | legal and in use | The state flag (white over red, blue wedge) | [official](https://www.zakonyprolidi.cz/cs/1993-3) | [Flag of the Czech Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg) | Public domain | White over red, with a blue wedge at the hoist reaching the middle of the length, ratio 2:3. Act 3/1993 of the Czech National Council, adopted 17 December 1992, takes effect on 1 January 1993. |
+| `GR` | Greece (ギリシャ) | `national-flag` | 1978-12-22 to today | official | legal and in use | Greek national flag (nine stripes and a cross) | [official](https://api.et.gr/apiLAW/1/1978/851/pdf) | [Flag of Greece.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg) | Public domain | Article 1 of Law 851/1978 specifies nine blue and white stripes, a white cross in the upper hoist and a 2:3 ratio. Article 11 brought the law into force on publication in Government Gazette A 233 on 22 December 1978. Article 10 allowed two years to replace the flags already in use. |
+| `IE` | Ireland (アイルランド) | `tricolour` | 1937-12-29 to today | official | legal and in use | Irish national flag (green, white and orange) | [official](https://www.irishstatutebook.ie/eli/cons/en/html) | [Flag of Ireland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | Public domain | Article 7 of the Constitution names the green, white and orange tricolour as the national flag. This record begins on 29 December 1937, when the Constitution took effect. |
+| `RO` | Romania (ルーマニア) | `tricolour` | 1989-12-27 to today | official | legal and in use | Romanian national flag (blue, yellow and red) | [official](https://upload.wikimedia.org/wikipedia/commons/d/d7/Monitorul_Oficial_al_Rom%C3%A2niei._Partea_I_1989-12-27%2C_nr._4.pdf#page=2) | [Flag of Romania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | Public domain | Article 1 of Decree-Law No. 2 restored the plain tricolour with vertical bands of blue, yellow and red from the hoist. It was adopted and published in Monitorul Oficial No. 4 on 27 December 1989. |
 
 ### Legal flag and flag in use
 
 What the law made a country's flag and what its people flew were sometimes two flags. Every earlier flag has `roles`: `legal` (the flag the law made the
 national flag), `in-use` (the flag flown as the country's own in practice) or both, with the days of each (`roleDates`; a role's days may differ from the flag's own).
-69 of the 81 flags are both on the same days as their own, and need no more. The 12 below are not, and each has a reason and a source (`roleNote`).
+72 of the 84 flags are both on the same days as their own, and need no more. The 12 below are not, and each has a reason and a source (`roleNote`).
 `flag(code, { date })` and `variantOn(code, date)` give the legal flag by default, with `other` naming the flag of the other role and why;
 `{ role: "in-use" }` (`which="in-use"` on `<hata-flag>`) picks the other. A flag whose display the law restricts (Germany's of 1935 to 1945) is in no table here: see [decisions.md](decisions.md#restricted-flags).
 
