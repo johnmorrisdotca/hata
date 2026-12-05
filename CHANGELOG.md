@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-06
+
 ### Added
 
 - Date lookups cover the current flags of Greece, Ireland and Romania from their documented legal dates, using the existing drawings.
