@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Date lookups cover ten additional national flags, the 1975–1978 Greek cross flag, the Kingdom of Libya's flag, and the Burmese and Myanmar flags of 1948–1974 and 1974–2010. Ireland's tricolour lookup distinguishes Free State use from constitutional recognition.
+- 日付指定で新たに10か国の国旗、1975〜1978年のギリシャの十字旗、リビア王国の旗、1948〜1974年と1974〜2010年のビルマ・ミャンマーの国旗を取得できます。アイルランドの三色旗は、自由国での使用と憲法での制定を区別します。
+
 ## [1.34.0] - 2026-12-06
 
 ### Added

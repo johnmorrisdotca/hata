@@ -12,6 +12,10 @@ bytes are not the recorded ones.
 | `commons/<file name>` | Each file Wikidata names as a place's flag, or `NAMED` names by hand, as Commons serves it (503 files, 18 MB) | 2026-11-17 | Each file's own, as Commons states it: see `commons-2026-11-17.json` and the file's page |
 | `flag-tags-2026-11-17.json` | https://query.wikidata.org/sparql, the two queries written in the file: what each flag's Wikidata item depicts (P180), and of which named kinds those things are; https://commons.wikimedia.org/w/api.php: the categories of each flag's file (`pnpm data:tags:fetch`) | 2026-11-17 | CC0 (Wikidata); facts about the files (Commons) |
 
+The Commons snapshot also records the former Greek white-cross flag. Its file and metadata were
+checked separately on 2026-12-05 (UTC). / コモンズのスナップショットにはギリシャの旧十字旗も
+収録しています。図版とメタデータは2026年12月5日（UTC）に個別に確認しました。
+
 The flag sets the build also reads (flag-icons, country-flag-icons and circle-flags) are npm packages, pinned
 to exact versions in `package.json` and checked by the lockfile's integrity hashes; they are not copied here.
 

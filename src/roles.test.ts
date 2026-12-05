@@ -33,8 +33,8 @@ describe("every earlier flag has a role", () => {
         expect(["official", "reference", "encyclopedia"]).toContain(variant.roleNote!.sourceKind);
       }
     }
-    // Canada 4, Australia 4, New Zealand 2, Ukraine 2.
-    expect(noted).toBe(12);
+    // Canada 4, Australia 4, New Zealand 2, Ukraine 2, Ireland 1.
+    expect(noted).toBe(13);
   });
 
   it("keeps a flag a role has no days for out of that role's answers", () => {

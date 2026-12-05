@@ -213,7 +213,7 @@ const SIDES: Readonly<Record<string, Focus>> = {
     "AS", "AU-NT", "BR-MS", "CA-SK", "CA-NL", "CA-NU", "CX", "TF", "TK", "US-AK", "US-DC", "LK",
   ]),
   ...group("left", "The emblem sits in a canton at the hoist on a plain field, so a crop from the centre is a square of one colour; a crop from the left keeps the emblem, as a hand-drawn square of the flag would.", ["SUHH", "SUHH--1936"]),
-  ...group("left", "The blue canton with its stars or its wheel sits at the hoist, and a crop from the centre cuts half of it away; a crop from the left keeps it whole with the red field beside it.", ["BUMM", "BUMM--union"]),
+  ...group("left", "The blue canton with its stars or its wheel sits at the hoist, and a crop from the centre cuts half of it away; a crop from the left keeps it whole with the red field beside it.", ["BUMM", "BUMM--union", "MM--union-of-burma"]),
   QA: {
     at: "whole",
     why: "The serrated white band covers the hoist for more than a third of the flag, so a square at the hoist is white and a square from the centre is plain maroon; neither is the flag, which is both.",

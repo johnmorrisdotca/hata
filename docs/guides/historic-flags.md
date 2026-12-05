@@ -5,7 +5,7 @@ order: 18
 description: Ask for the flag a country had in use on a day, list a country's earlier flags with their dates and sources, and see every country's flags on one page.
 ---
 
-Hata has dated flag entries for 38 present-day countries. They include earlier designs like the United States' 48 stars, Canada's Red Ensign and Japan's 1870 Hinomaru, as well as entries for current flags with a documented start date. The [former countries list](former-countries.md) covers earlier states and teams.
+Hata has dated flag entries for 48 present-day countries. They include earlier designs like the United States' 48 stars, Canada's Red Ensign and Japan's 1870 Hinomaru, as well as entries for current flags with a documented start date. The [former countries list](former-countries.md) covers earlier states and teams.
 
 ## The flag of a day
 

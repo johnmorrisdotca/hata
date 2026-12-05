@@ -21,7 +21,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `stripes-horizontal` | Bands across the flag, one above another. | 175 | 0 | 58 | 30 | 87 |
 | `stripes-vertical` | Bands down the flag, side by side. | 61 | 0 | 13 | 7 | 41 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
-| `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 65 | 0 | 0 | 43 | 22 |
+| `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
 | `saltire` | A diagonal cross, as on Scotland's or Jamaica's flag. | 45 | 0 | 0 | 34 | 11 |
 | `canton` | A rectangle of its own in the corner by the hoist, as on the flag of the United States. | 43 | 0 | 0 | 12 | 31 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-64 of the 536 pictures have no tag yet.
+65 of the 538 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -557,6 +557,8 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `BR--republic-23-stars` | Brazil: 23 stars (Acre) |  |
 | `MX--carranza-1916` | Mexico: Profile eagle (Carranza, 1916) | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (unreviewed: 14 colours, as a seal or a coat of arms has) |
 | `MX--enciso-1934` | Mexico: 1934 eagle | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (unreviewed: 14 colours, as a seal or a coat of arms has) |
+| `GR--land-cross` | Greece: Greek national flag (white cross on blue) | `cross` (unreviewed: a band across and a band down, each the same at both edges) |
+| `MM--union-of-burma` | Myanmar (Burma): Union of Burma flag (six stars) |  |
 | `XCS--stars-and-bars` | Confederate States of America: The first national flag ("Stars and Bars") |  |
 | `XCS--blood-stained-banner` | Confederate States of America: The third national flag ("Blood-Stained Banner") |  |
 | `BYAA--1937` | Byelorussian Soviet Socialist Republic: The flag of 1937 to 1951 |  |

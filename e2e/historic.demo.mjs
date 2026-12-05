@@ -142,8 +142,8 @@ test("fits a phone without sideways scrolling, and the docs and gallery link to 
 test("shows the legal flag and the flag in use side by side wherever they differ, each with its reason and source", async ({ page }) => {
   await open(page, "?lang=en");
   const noted = MANIFEST.filter((record) => record.variants.some((variant) => variant.roleNote !== null)).map((record) => record.code);
-  expect(noted.sort()).toEqual(["AU", "CA", "NZ", "UA", "XAH", "XBA", "XHW", "XNF", "XQI", "XTB"]);
-  await expect(page.locator(at("historic-split"))).toHaveCount(10);
+  expect(noted.sort()).toEqual(["AU", "CA", "IE", "NZ", "UA", "XAH", "XBA", "XHW", "XNF", "XQI", "XTB"]);
+  await expect(page.locator(at("historic-split"))).toHaveCount(noted.length);
   for (const code of noted) {
     const block = page.locator(`${at("historic-split")}[data-code="${code}"]`);
     await expect(block, code).toHaveCount(1);
@@ -162,6 +162,10 @@ test("shows the legal flag and the flag in use side by side wherever they differ
   const australia = page.locator(`${at("historic-split")}[data-code="AU"]`);
   await expect(australia.locator(`${at("historic-split-legal")} .years`)).toHaveText(["1901-01-01 → 1954-04-14", "1954-04-14 → today"]);
   await expect(australia.locator(`${at("historic-split-in-use")} .years`)).toHaveText(["1901-01-01 → 1901-09-03", "1901-09-03 → 1903-02-20", "1903-02-20 → 1908-12-19", "1908-12-19 → today"]);
+  await page.locator(at("search")).fill("Ireland");
+  const ireland = page.locator(`${at("historic-split")}[data-code="IE"]`);
+  await expect(ireland.locator(`${at("historic-split-legal")} .years`)).toHaveText(["1937-12-29 → today"]);
+  await expect(ireland.locator(`${at("historic-split-in-use")} .years`)).toHaveText(["1922-12-06 → today"]);
   await noSidewaysScroll(page);
 });
 

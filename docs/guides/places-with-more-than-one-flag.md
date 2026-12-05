@@ -63,7 +63,7 @@ manifest("SUHH")?.historical;              // { from: "1922", until: "1991", ali
 
 ## Historic flags, and the flag of a date
 
-Hata has dated flag entries for 38 present-day countries. Earlier flags are `historical` variants with `from`, `until`
+Hata has dated flag entries for 48 present-day countries. Earlier flags are `historical` variants with `from`, `until`
 (the day of a change belongs to the new flag), a `source` and its kind. **`flag(code, { date })`** loads the flag of a day, **`variantOn(code, date)`** from `/manifest`
 finds its variant, and **`<hata-flag date>`** draws it.
 

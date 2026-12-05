@@ -24,8 +24,8 @@ const endOf = (variant: Variant): string | null => (variant.until === null ? nul
 const dated = MANIFEST.filter((record) => record.variants.some((one) => (one.status === "official" || one.status === "historical") && (one.from !== null || one.until !== null)));
 
 describe("the earlier flags of present-day countries", () => {
-  it("cover 38 present-day countries, each with its current flag as the default, sourced dates and two names", () => {
-    expect(Object.keys(HISTORIC)).toHaveLength(38);
+  it("cover 48 present-day countries, each with its current flag as the default, sourced dates and two names", () => {
+    expect(Object.keys(HISTORIC)).toHaveLength(48);
     const total = Object.values(HISTORIC).reduce((sum, set) => sum + set.variants.length, 0);
     expect(total).toBeGreaterThan(70);
     for (const [code, set] of Object.entries(HISTORIC)) {
@@ -104,6 +104,35 @@ describe("variantOn", () => {
     expect(variantOn("JP", "1999-08-12")?.id).toBe("hinomaru-1870");
     expect(variantOn("JP", "1999-08-13")?.id).toBe("hinomaru");
     expect(variantOn("DE", "1925-01-01")?.id).toBe("weimar-bkrg");
+  });
+
+  it("uses the documented boundaries for the Greek and Myanmar flags", async () => {
+    expect(variantOn("GR", "1975-06-06")).toBeNull();
+    expect(variantOn("GR", "1975-06-07")?.id).toBe("land-cross");
+    expect(variantOn("GR", "1978-12-21")?.id).toBe("land-cross");
+    expect(variantOn("GR", "1978-12-22")?.id).toBe("national-flag");
+    expect(await flag("GR", { date: "1976" })).toContain('data-hata="gr--land-cross"');
+    expect(variantOn("MM", "1948-01-03")).toBeNull();
+    expect(variantOn("MM", "1948-01-04")?.id).toBe("union-of-burma");
+    expect(variantOn("MM", "1974-01-02")?.id).toBe("union-of-burma");
+    expect(variantOn("MM", "1974-01-03")?.id).toBe("fourteen-stars");
+    expect(variantOn("MM", "2010-10-20")?.id).toBe("fourteen-stars");
+    expect(variantOn("MM", "2010-10-21")?.id).toBe("white-star");
+    expect(await flag("MM", { date: "1990" })).toBe(await flag("BUMM"));
+  });
+
+  it("reuses the same Libyan drawing on both sides of the gap in coverage", async () => {
+    expect(variantOn("LY", "1951-12-23")).toBeNull();
+    expect(variantOn("LY", "1951-12-24")?.id).toBe("kingdom");
+    expect(variantOn("LY", "1969-09-01")).toBeNull();
+    expect(await flag("LY", { date: "1952" })).toBe(await flag("LY"));
+  });
+
+  it("distinguishes Ireland's Free State use from constitutional recognition", () => {
+    expect(variantOn("IE", "1922-12-05", { role: "in-use" })).toBeNull();
+    expect(variantOn("IE", "1922-12-06", { role: "in-use" })?.id).toBe("tricolour");
+    expect(variantOn("IE", "1937-12-28")).toBeNull();
+    expect(variantOn("IE", "1937-12-29")?.id).toBe("tricolour");
   });
 
   it("gives today's flag after the newest change, and the default is the same variant flag(code) draws", () => {
@@ -194,9 +223,17 @@ describe("variantOn", () => {
 
 describe("flag(code, { date })", () => {
   it.each([
-    ["GR", "1978-12-21", "1978-12-22", "national-flag"],
     ["IE", "1937-12-28", "1937-12-29", "tricolour"],
     ["RO", "1989-12-26", "1989-12-27", "tricolour"],
+    ["BG", "1990-12-06", "1990-12-07", "tricolour"],
+    ["CL", "1912-01-11", "1912-01-12", "lone-star"],
+    ["CU", "1902-05-19", "1902-05-20", "lone-star"],
+    ["ET", "1996-10-30", "1996-10-31", "emblem"],
+    ["HU", "1957-05-22", "1957-05-23", "tricolour"],
+    ["IQ", "2008-01-28", "2008-01-29", "kufic-takbir"],
+    ["KH", "1993-09-23", "1993-09-24", "angkor-wat"],
+    ["LY", "2011-08-02", "2011-08-03", "crescent-and-star"],
+    ["PL", "1919-08-24", "1919-08-25", "white-and-red"],
   ])("uses %s's existing drawing from the documented date", async (code, before, from, id) => {
     expect(variantOn(code, before)).toBeNull();
     expect(variantOn(code, from)).toMatchObject({ id, sourceKind: "official", default: true });
