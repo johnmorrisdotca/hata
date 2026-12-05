@@ -236,7 +236,7 @@ describe("flag(code, { date })", () => {
     ["PL", "1919-08-24", "1919-08-25", "white-and-red"],
   ])("uses %s's existing drawing from the documented date", async (code, before, from, id) => {
     expect(variantOn(code, before)).toBeNull();
-    expect(variantOn(code, from)).toMatchObject({ id, sourceKind: "official", default: true });
+    expect(variantOn(code, from)).toMatchObject({ id, sourceKind: code === "KH" ? "reference" : "official", default: true });
     expect(await flag(code, { date: from })).toBe(await flag(code));
   });
 
