@@ -19,9 +19,9 @@ const words = {
     search: "Search",
     show: "Show",
     continent: "Continent",
-    showAll: "Every country",
-    showChanged: "Changed since 1900",
-    showSame: "Not changed since 1900",
+    showAll: "All countries",
+    showChanged: "With earlier flags listed",
+    showSame: "Without earlier flags listed",
     showFormer: "Former countries",
     allContinents: "Every continent",
     count: "{countries} countries, {flags} flags",
@@ -66,8 +66,8 @@ const words = {
     show: "表示",
     continent: "大陸",
     showAll: "すべての国",
-    showChanged: "1900年以降に変わった国",
-    showSame: "1900年以降変わっていない国",
+    showChanged: "以前の旗を収録している国",
+    showSame: "以前の旗を収録していない国",
     showFormer: "かつての国",
     allContinents: "すべての大陸",
     count: "{countries}か国、旗{flags}枚",
@@ -108,7 +108,7 @@ const norm = (text) => String(text).normalize("NFKC").toLowerCase();
 const KINDS = { official: "kindOfficial", reference: "kindReference", encyclopedia: "kindEncyclopedia", commons: "kindDrawing" };
 
 const years = (flag) => (flag.from !== null && flag.until !== null ? say("between", flag) : flag.from !== null ? say("sinceYear", flag) : flag.until !== null ? say("untilYear", flag) : "");
-const changed = (row) => row.flags.some((flag) => flag.until !== null || flag.status === "historical");
+const hasEarlierFlag = (row) => row.flags.some((flag) => flag.status === "historical");
 
 // Both only where the two roles run on the same days; a flag that was one of them for part of its years says which, in the side-by-side block.
 const roleWords = (flag) => (flag.roles.length === 2 && JSON.stringify(flag.roleDates.legal) === JSON.stringify(flag.roleDates["in-use"]) ? "roleBoth" : flag.roles.length === 2 ? "roleBoth" : flag.roles[0] === "legal" ? "roleLegal" : "roleInUse");
@@ -251,8 +251,8 @@ function shown() {
   const show = $("show").value;
   const continent = $("continent").value;
   const rows = ROWS.filter((row) => {
-    if (show === "changed" && !changed(row)) return false;
-    if (show === "same" && (changed(row) || row.former)) return false;
+    if (show === "changed" && (row.former || !hasEarlierFlag(row))) return false;
+    if (show === "same" && (row.former || hasEarlierFlag(row))) return false;
     if (show === "former" && !row.former) return false;
     if (continent !== "" && row.continent !== continent) return false;
     if (query === "") return true;

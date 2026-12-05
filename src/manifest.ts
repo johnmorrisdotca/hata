@@ -184,10 +184,9 @@ const turnOf = (list: readonly Variant[], day: string, role: FlagRole): Variant 
   for (const variant of list) {
     if (variant.status !== "official" && variant.status !== "historical") continue;
     const dates = variant.roleDates[role];
-    if (dates === undefined) continue;
+    if (dates === undefined || (dates.from === null && dates.until === null)) continue;
     const start = startOf(dates.from);
     const end = endOf(dates.until);
-    if (start === null && end === null) continue;
     if ((start !== null && day < start) || (end !== null && day >= end)) continue;
     if (found === null || (start ?? "") > foundStart) {
       found = variant;
@@ -253,7 +252,7 @@ interface OtherFlag {
  * Flag was the legal flag and the Red Ensigns were flown). The variant whose years cover the day, the default (the flag of today) when the
  * date is after the newest change, and `null` where the package knows no flag for that day (`flagOn` says why). Only the `official` and
  * `historical` variants have a turn; a `de-facto` or `local` flag is never the answer, and a variant with no dates is left out. A date
- * is a `Date` (read in UTC) or a string, `"1962-09-29"`, `"1962-09"` or `"1962"` (the first day of that month or year). The day a flag
+ * is a `Date` (read in UTC) or a string, `"1962-09-29"`, `"1962-09"` or `"1962"` (the first day of that month or year). Both take years 0000–9999. The day a flag
  * changed belongs to the new flag, and where two variants cover a date (a year-only change) the later one wins. A former
  * country has an answer only within the years it existed, and only where one of its dated flags covers the day: the Soviet Union's
  * `1936` flag from 1936-12-05, its `1955` flag to 1991-12-25, and `null` before and after. `null` also means the place has no

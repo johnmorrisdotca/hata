@@ -9,8 +9,8 @@ import { expect, test } from "@playwright/test";
 import { at, noSidewaysScroll, open as openDemo, serve, tap } from "./demo.mjs";
 
 const { MANIFEST, RESTRICTED } = await import(pathToFileURL(join(import.meta.dirname, "..", "dist", "manifest.js")).href);
-// A country is two letters; a former country has its years. Each is a row, and a flag in it is a variant, or its one flag. The restricted flag is on this page, in its place's row, and nowhere else.
-const ROWS = MANIFEST.filter((record) => record.code.length === 2 || record.historical !== undefined);
+// A country is two letters, excluding the reserved codes; a former country has its years. Each is a row, and a flag in it is a variant, or its one flag. The restricted flag is on this page, in its place's row, and nowhere else.
+const ROWS = MANIFEST.filter((record) => (record.code.length === 2 && !["CP", "IC"].includes(record.code)) || record.historical !== undefined);
 const FLAGS = ROWS.flatMap((record) => (record.variants.length === 0 ? [{ code: record.code, id: "", source: record.page }] : [...record.variants, ...RESTRICTED.filter((one) => one.code === record.code).map((one) => one.variant)].map((variant) => ({ code: record.code, id: variant.id, source: variant.source, status: variant.status, from: variant.from, until: variant.until }))));
 
 async function open(page, query = "") {
@@ -81,17 +81,22 @@ test("lists the former countries, with their years", async ({ page }) => {
   await expect(soviet.locator(".years")).toHaveText(["1936-12-05 to 1955-08-19", "1955-08-19 to 1991-12-25"]);
 });
 
-test("narrows by what changed since 1900 and by continent, and searches names, codes and flags' names", async ({ page }) => {
+test("filters by earlier flags in the catalogue and by continent, and searches names, codes and flags' names", async ({ page }) => {
   await open(page, "?lang=en");
+  await expect(page.locator(at("show")).locator('option[value="same"]')).toHaveText("Without earlier flags listed");
   await page.locator(at("show")).selectOption("changed");
-  const changed = ROWS.filter((record) => record.historical === undefined && record.variants.some((variant) => variant.until !== null || variant.status === "historical"));
-  await expect(page.locator(at("historic-country"))).toHaveCount(changed.length + ROWS.filter((record) => record.historical !== undefined && record.variants.some((variant) => variant.until !== null || variant.status === "historical")).length);
+  const changed = ROWS.filter((record) => record.historical === undefined && record.variants.some((variant) => variant.status === "historical"));
+  await expect(page.locator(at("historic-country"))).toHaveCount(changed.length);
   await expect(page.locator(`${at("historic-country")}[data-code="US"]`)).toHaveCount(1);
   await expect(page.locator(`${at("historic-country")}[data-code="AO"]`)).toHaveCount(0);
   await page.locator(at("continent")).selectOption("EU");
   await expect(page.locator(`${at("historic-country")}[data-code="US"]`)).toHaveCount(0);
   await expect(page.locator(`${at("historic-country")}[data-code="DE"]`)).toHaveCount(1);
   await page.locator(at("continent")).selectOption("");
+  await page.locator(at("show")).selectOption("same");
+  await expect(page.locator(`${at("historic-country")}[data-code="AO"]`)).toHaveCount(1);
+  await expect(page.locator(`${at("historic-country")}[data-code="US"]`)).toHaveCount(0);
+  await expect(page.locator(`${at("historic-country")}[data-code="SUHH"]`)).toHaveCount(0);
   await page.locator(at("show")).selectOption("all");
   await page.locator(at("search")).fill("red ensign");
   await expect(page.locator(at("historic-country"))).toHaveCount(2);
@@ -112,6 +117,7 @@ test("is the same page in Japanese, with the same flags, and has no folds", asyn
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator(at("historic-flag"))).toHaveCount(FLAGS.length);
   await expect(page.locator(at("count"))).toHaveText(`${ROWS.length}か国、旗${FLAGS.length}枚`);
+  await expect(page.locator(at("show")).locator('option[value="changed"]')).toHaveText("以前の旗を収録している国");
   await page.locator(at("search")).fill("カナダ");
   const canada = page.locator(`${at("historic-country")}[data-code="CA"]`);
   await expect(canada.locator(".years").first()).toHaveText("1867-07-01 → 1965-02-15");

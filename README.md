@@ -294,7 +294,7 @@ toDataUri(svg);                         // "data:image/svg+xml,…", smaller tha
 import { leftOut, manifest } from "@johnmorrisdotca/hata/manifest";
 
 manifest("JP-13");   // { source: "commons", file: "Flag of Tokyo Metropolis.svg", licence: { kind: "public-domain", … }, author, why, … }
-manifest("YE")?.why; // why country-flag-icons' drawing was chosen over Commons'
+manifest("YE")?.why; // why the Commons drawing ships
 manifest("CA")?.framings["1:1"]; // { method: "adapted", fit: "contain", source: "flag-icons", coverLoses: ["red 65% to 29%"], … }
 leftOut("EH");       // { kind: "no-flag", reason: "Western Sahara has no flag of its own on Wikidata …" }
 ```
@@ -418,7 +418,7 @@ shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a sh
 
 ## Limits
 
-246 of the 250 countries Kuni knows; the first level of ten countries' subdivisions; 52 former countries; 35 codes with a reason and no flag (`LEFT_OUT`); only public domain, CC0, CC BY and MIT drawings; and the largest flag is 372 KB (Virginia), with 55 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, ensigns, standards and raster pictures. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
+246 of the 250 countries Kuni knows; the first level of ten countries' subdivisions; 52 former countries; 35 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
 
 ## Accessibility
 
@@ -454,7 +454,7 @@ English as their sources give them. The demo speaks English and Japanese, with t
 Not here yet; each is welcome as an [issue](https://github.com/johnmorrisdotca/hata/issues):
 
 - More countries' regions, a whole country at a time: Spain and Italy once their drawings are free, Mexico and India for states with an official flag.
-- The four flags left out for their licence ([decisions](./docs/decisions.md)).
+- The three flags left out for their licence ([decisions](./docs/decisions.md)).
 - A simplified drawing of the heaviest seals, beside the full one.
 - Dated earlier flags for the countries not yet researched ([docs/decisions.md](./docs/decisions.md#historic-flags-of-present-day-countries)).
 
@@ -469,10 +469,9 @@ The root keeps codes and pure SVG helpers separate from lazy loading, names, pro
 | What | From | Licence |
 | --- | --- | --- |
 | Which file is each place's flag | Wikidata, a snapshot of 2026-10-09 | CC0 |
-| 462 flags' drawings | Wikimedia Commons, each file's own licence: 450 public domain, 10 CC0, 2 CC BY 2.5 (Saint Barthélemy's one picture, under two codes) | as stated on each file's page |
-| Yemen's drawing | country-flag-icons 1.6.20 | MIT |
-| The 425 drawings made for a frame | flag-icons 7.5.0 | MIT |
-| The drawings compared but not shipped | circle-flags 2.8.3 | MIT |
+| The default flags | Wikimedia Commons, with the file, author and terms in the [provenance list](./docs/provenance.md) | as stated on each file's page, including the accepted terms for Oman and Mississippi |
+| The drawings made for a frame | flag-icons 7.5.0 | MIT |
+| The other drawings compared | country-flag-icons 1.6.20 and circle-flags 2.8.3 | MIT |
 | The places' names, in the docs, the demo, `/names` and `<hata-flag>` | Kuni 1.1.0 (Unicode CLDR and Wikidata) | MIT, Unicode-3.0, CC0 |
 | The alpha-3, numeric and IOC lookup, and the flag emoji, in `/names` | Kuni 1.18.0 | MIT |
 | The pipeline, the frames, the lookups and the demo | written for this package | MIT |
@@ -606,4 +605,4 @@ See [CHANGELOG.md](./CHANGELOG.md). The first version is 1.0.0.
 
 ## Licence
 
-MIT, © John Morris. The flags are Wikimedia Commons' drawings, each under its own licence (public domain, CC0 or CC BY), and one from country-flag-icons (MIT); Wikidata (CC0) says which. [NOTICE.md](./NOTICE.md), which ships with the package, gives the credits and notices.
+MIT, © John Morris. The default flags come from Wikimedia Commons under each drawing's own terms. The drawings made for frames are from flag-icons (MIT). [NOTICE.md](./NOTICE.md), which ships with the package, gives the credits and notices.

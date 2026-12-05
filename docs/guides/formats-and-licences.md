@@ -11,9 +11,9 @@ One drawing, in the forms below. Sizes are from [docs/sizes.md](../sizes.md), ma
 
 | Form | What you get | How | What it weighs |
 | --- | --- | --- | --- |
-| SVG file | one `.svg` for each flag, `dist/svg/<code>.svg` | `flagUrl(code)` for a jsDelivr address, or `flagUrl(code, { base })` for your own copy | the median flag is 806 B; every flag together is 8890.7 KB, 3081.6 KB gzipped, and the countries alone 2119.6 KB, 725.0 KB gzipped |
+| SVG file | one `.svg` for each flag, `dist/svg/<code>.svg` | `flagUrl(code)` for a jsDelivr address, or `flagUrl(code, { base })` for your own copy | [drawing totals and median](../sizes.md) |
 | Module | the SVG as a string, one module a flag | `import jp from "@johnmorrisdotca/hata/flags/jp"` | the same bytes; a page pays only for the flags it imports |
-| Module for a frame | the drawing made for a 4:3 or a square frame | `@johnmorrisdotca/hata/flags/<code>.4x3` and `.1x1` | 429 drawings, 2869.6 KB, 957.8 KB gzipped |
+| Module for a frame | the drawing made for a 4:3 or a square frame | `@johnmorrisdotca/hata/flags/<code>.4x3` and `.1x1` | [totals for frame drawings](../sizes.md) |
 | By code at run time | a flag chosen while the page runs | `flag(code)` from `/load`, which loads one flag's own file | the lookup is 25 KB, then the flag |
 | Data URI | the SVG as a `data:image/svg+xml` address, smaller than base64 | `toDataUri(svg)`, `flagDataUri(code)` | the SVG, a little larger |
 | Element | `<hata-flag code="JP-13" shape="round" size="48">` | `@johnmorrisdotca/hata/element/define` | the core is 13 KB, 4.5 KB gzipped, with no flag in it |
@@ -27,17 +27,17 @@ The largest flags carry a coat of arms or a seal drawn as their source draws it:
 
 ## Licences
 
-The code of the package is MIT. The flags are not the package's own work: each is a drawing on Wikimedia Commons under the licence Commons states for that file, and it travels with the flag. Read it in code with `manifest(code).licence`, or all of them in [docs/provenance.md](../provenance.md). Of the 512 primary drawings there:
+The code of the package is MIT. The flags are not the package's own work: each is a drawing on Wikimedia Commons under the licence Commons states for that file, and it travels with the flag. Read it in code with `manifest(code).licence`, or all of them in [docs/provenance.md](../provenance.md). The table counts default flags by code and lists a separately licensed local variant.
 
 | Licence | Flags | What you must do |
 | --- | --- | --- |
-| Public domain | 496 | nothing is required; the author is kept in the manifest anyway |
+| Public domain | 510 | nothing is required; the author is kept in the manifest anyway |
 | CC0 | 9 | nothing is required |
 | OGL-om 1.0 | 1 (Oman) | keep the credit [NOTICE.md](../../NOTICE.md) gives for it |
 | Copyrighted free use | 1 (Mississippi) | the holder allows any use with no condition, freer than CC BY; [NOTICE.md](../../NOTICE.md) still gives its credit, and keeping it is courteous |
-| CC BY 2.5 | 1 variant (the local flag of Saint-Barthélemy, `BL--local`) | credit the author, link the licence and say if you changed the drawing; [NOTICE.md](../../NOTICE.md) has the credit |
+| CC BY 2.5 | a variant (the local flag of Saint-Barthélemy, `BL--local`) | credit the author, link the licence and say if you changed the drawing; [NOTICE.md](../../NOTICE.md) has the credit |
 
-Only drawings under the public domain, CC0 or CC BY are shipped, with the two accepted exceptions above ([decisions](../decisions.md)). A flag under CC BY-SA, the GFDL or a licence Commons does not state in a form the build reads is left out and listed with its reason in [docs/left-out.md](../left-out.md): hata does not ship anything share-alike or GPL.
+The default flags and their variants use public-domain, CC0 and CC BY drawings, with the two accepted exceptions above ([decisions](../decisions.md)). A flag under CC BY-SA, the GFDL or a licence Commons does not state in a form the build reads is left out and listed with its reason in [docs/left-out.md](../left-out.md): hata does not ship anything share-alike or GPL.
 
 The drawings made for the 4:3 and square frames come from flag-icons (MIT), and the places' names in the docs, the demo, `/names` and the element come from Kuni (MIT, Unicode-3.0 and CC0). [NOTICE.md](../../NOTICE.md), which ships in the package, carries those notices and says where every input came from.
 

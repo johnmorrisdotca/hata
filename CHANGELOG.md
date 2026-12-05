@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Date lookups accept real calendar dates with four-digit years, including years before 0100, and read `Date` objects in UTC.
+- Historic flags filters describe the earlier flags in the catalogue. The country list excludes reserved codes.
+- The English and Japanese guides describe current flag sources, licences, sizes and PNG downloads. The Japanese architecture guide includes the source tree.
+- Selected Node and server usage examples can run without starting Chromium.
+
 ## [1.33.0] - 2026-11-29
 
 ### Added

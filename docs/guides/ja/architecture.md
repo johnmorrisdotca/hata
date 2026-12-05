@@ -5,9 +5,47 @@ order: 9
 description: 元のソース全体と生成の境界を読みます。
 ---
 
-## データと表示を分ける
+## ソースの構成
 
-コード・名前・読み込み・資料・SVGの道具・任意の要素を分けます。絵の生成は元の資料のハッシュを確認し、旗の選択、最適化、枠の判断を既存の処理に保ちます。[英語の構成](../architecture.md)に元の木と説明を省略せず保ちます。
+```text
+src/
+├── index.ts            メインの入口。旗のコード、flagCode、flagUrl、SVG の関数
+├── svg.ts              SVG 文字列の処理。aspectOf、frame、toDataUri
+├── load.ts             /load。コードで旗を必要なときに読み込み、枠に収める
+├── nameFold.ts         名前の比較に使う表記の正規化
+├── names.ts            /names。旗の名前、別のコードや絵文字からの検索
+├── names/              /names/<language>。言語ごとの国名
+├── organisations.ts    /organisations。国際機関の旗
+├── signals.ts          /signals。国際信号旗
+├── samurai.ts          /samurai。戦国大名の旗印
+├── military.ts         /military。軍艦旗、艦首旗、軍用旗
+├── medieval.ts         /medieval。中世の旗
+├── drawn.ts            各旗セットで共通の情報。ID、名前、説明、出典、縦横比
+├── sets/               各旗セットのデータ。scripts/draw-*.ts で生成
+├── search.ts           /search。旗の色とタグによる検索
+├── organisations.data.ts   国際機関の旗の名前、図版、利用条件
+├── organisations.commons.data.ts   コモンズ由来の図版。pnpm draw:organisations で生成
+├── custom.ts           /custom。利用者が登録する custom:<slug> の旗
+├── custom-svg.ts       登録前の SVG の検査と書き出し
+├── dates.ts            歴史旗の日付の検査と比較
+├── data-door.ts        登録する旗の利用条件とクレジットの検査
+├── element.ts          /element。カスタム要素 <hata-flag>
+├── element-define.ts   /element/define。<hata-flag> を登録
+├── reflect.ts          要素の属性とプロパティーの同期
+├── bind.ts             フレームワーク向けコンポーネントに共通の処理
+├── react.ts            /react。React コンポーネント
+├── vue.ts              /vue。Vue コンポーネント
+├── svelte/             /svelte。Svelte コンポーネント
+├── react-native.ts     /react-native。createFlag(SvgXml) で使うコンポーネント
+├── manifest.ts         /manifest。旗の記録と未収録の理由
+├── manifest.types.ts   旗の記録と未収録コードの型
+├── manifest-framing.types.ts   枠と切り抜きの型
+├── version.ts          パッケージのバージョン
+├── data/               pnpm data で生成するコード、読み込み表、名前、枠、マニフェスト
+└── flags/              pnpm data で生成する旗、別旗、正方形・4:3 の図版
+```
+
+`scripts/build-data.ts` は `data-sources/` の入力ファイルを SHA-256 で検証し、指定された旗セットと合わせて旗を生成します。通常の生成にネットワークやブラウザーは不要です。図版の比較、枠や色、縞の測定にはブラウザーを使います。各言語の国名は `scripts/build-name-languages.ts` が Kuni の CLDR データから個別に生成します。
 
 ## 説明を生成する
 

@@ -116,4 +116,4 @@ for (const one of variantsOf("US")) console.log(`${one.from} to ${one.until ?? "
 
 ## すべての国を1つのページで
 
-[歴代の旗](https://johnmorrisdotca.github.io/hata/historic.html)のページでは、すべての国とかつての国について、旗を年代順に並べ、それぞれの年、位置づけ、出典を示します。大陸や、1900年以降に変わったかどうかで絞り込めます。ページはマニフェストから作られるので、パッケージにあるものと一致します。同じデータは[historical.md](../../historical.md#earlier-flags-of-present-day-countries)にあり、その判断と、あとに回した課題は[decisions.md](../../decisions.md#historic-flags-of-present-day-countries)にあります。
+[歴代の旗](https://johnmorrisdotca.github.io/hata/historic.html)のページでは、すべての国とかつての国について、旗を年代順に並べ、それぞれの年、位置づけ、出典を示します。大陸や、以前の旗を収録しているかどうかで絞り込めます。かつての国だけを表示することもできます。ページはマニフェストから作られるので、パッケージにあるものと一致します。同じデータは[historical.md](../../historical.md#earlier-flags-of-present-day-countries)にあり、その判断と、あとに回した課題は[decisions.md](../../decisions.md#historic-flags-of-present-day-countries)にあります。

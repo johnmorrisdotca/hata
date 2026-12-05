@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { HISTORIC } from "../scripts/historic-flags";
+import { dayAfter } from "./dates";
 import { flag } from "./load";
 import { leftOut, manifest, MANIFEST, variantOn, variantsOf } from "./manifest";
 import type { Variant } from "./manifest";
@@ -134,6 +135,18 @@ describe("variantOn", () => {
     expect(variantOn("US", new Date(Date.UTC(1959, 6, 4)))?.id).toBe("stars-49");
     for (const bad of ["", "yesterday", "1959-13-01", "1959-02-30", "59", "1959/07/04", "1959-07-04T00:00", Number.NaN, 1959, null, undefined, new Date(Number.NaN)]) expect(() => variantOn("US", bad as unknown as string), String(bad)).toThrow(TypeError);
     expect(() => variantOn(1 as unknown as string, "1959")).toThrow(TypeError);
+  });
+
+  it("compares four-digit UTC years consistently at both ends of the range", async () => {
+    expect(variantOn("US", "0000-02-29")).toBeNull();
+    expect(await flag("US", { date: new Date("0099-12-31T12:00:00Z") })).toBeNull();
+    expect(variantOn("US", "9999-12-31")?.id).toBe("stars-50");
+    expect(() => variantOn("US", "0001-02-29")).toThrow(TypeError);
+    for (const date of [new Date("-000001-01-01T00:00:00Z"), new Date("+010000-01-01T00:00:00Z")]) {
+      expect(() => variantOn("US", date)).toThrow(TypeError);
+    }
+    expect(dayAfter("0099-12")).toBe("0100-01-01");
+    expect(dayAfter("9999-12")).toBeNull();
   });
 
   it("finds a place by any of its codes, and gives null for a place with no dated flags", () => {

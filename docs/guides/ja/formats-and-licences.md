@@ -11,9 +11,9 @@ description: Hataの旗が提供される形式のすべてと、その大きさ
 
 | 種類 | 得られるもの | 使い方 | 大きさ |
 | --- | --- | --- | --- |
-| SVGファイル | 旗ごとの`.svg`、`dist/svg/<code>.svg` | jsDelivrのアドレスには`flagUrl(code)`、自分のコピーには`flagUrl(code, { base })` | 旗の中央値は806 B。すべての旗で8890.7 KB（gzipで3081.6 KB）、国だけで2119.6 KB（gzipで725.0 KB） |
+| SVGファイル | 旗ごとの`.svg`、`dist/svg/<code>.svg` | jsDelivrのアドレスには`flagUrl(code)`、自分のコピーには`flagUrl(code, { base })` | [図版の合計と中央値](../../sizes.md) |
 | モジュール | SVGの文字列。旗ごとに1つのモジュール | `import jp from "@johnmorrisdotca/hata/flags/jp"` | 同じバイト数。ページは、インポートした旗の分だけがページに加わります |
-| 枠のためのモジュール | 4:3または正方形の枠のために作った図 | `@johnmorrisdotca/hata/flags/<code>.4x3`と`.1x1` | 429の図、2869.6 KB（gzipで957.8 KB） |
+| 枠のためのモジュール | 4:3または正方形の枠のために作った図 | `@johnmorrisdotca/hata/flags/<code>.4x3`と`.1x1` | [枠用図版の合計](../../sizes.md) |
 | 実行時にコードで | ページの動作中に選ぶ旗 | `/load`の`flag(code)`。その旗自身のファイルを1つ読み込みます | コードから旗を引く部分は25 KB、そのあとに旗 |
 | データURI | `data:image/svg+xml`のアドレスにしたSVG。base64より小さい | `toDataUri(svg)`、`flagDataUri(code)` | SVGより少し大きい |
 | 要素 | `<hata-flag code="JP-13" shape="round" size="48">` | `@johnmorrisdotca/hata/element/define` | 中核は13 KB（gzipで4.5 kB）で、旗は入っていません |
@@ -27,17 +27,17 @@ description: Hataの旗が提供される形式のすべてと、その大きさ
 
 ## ライセンス
 
-パッケージのコードはMITです。旗はパッケージ自身の作品ではなく、それぞれがWikimedia Commonsにある描画で、Commonsがそのファイルについて示すライセンスのもとにあり、そのライセンスは旗に付随します。コードでは`manifest(code).licence`で読め、すべては[docs/provenance.md](../../provenance.md)にあります。そのうち、512の既定の図は次のとおりです：
+パッケージのコードはMITです。旗はパッケージ自身の作品ではなく、それぞれがWikimedia Commonsにある描画で、Commonsがそのファイルについて示すライセンスのもとにあり、そのライセンスは旗に付随します。コードでは`manifest(code).licence`で読め、すべては[docs/provenance.md](../../provenance.md)にあります。下の表は既定の旗をコード単位で数えており、地方旗の別図版も1点挙げています。
 
 | ライセンス | 旗の数 | しなければならないこと |
 | --- | --- | --- |
-| パブリックドメイン | 496 | 必要なことはありません。それでも、作者はマニフェストに残してあります |
+| パブリックドメイン | 510 | 必要なことはありません。それでも、作者はマニフェストに残してあります |
 | CC0 | 9 | 必要なことはありません |
 | OGL-om 1.0 | 1（オマーン） | [NOTICE.md](../../../NOTICE.md)にあるクレジットを残してください |
 | Copyrighted free use（著作権はあるが自由に使える） | 1（ミシシッピ州） | 権利者は、条件なしでどんな使い方も許しています。CC BYよりも自由です。[NOTICE.md](../../../NOTICE.md)にクレジットがあるので、残すと礼儀にかないます |
 | CC BY 2.5 | 別の旗が1つ（サン・バルテルミーの地方旗、`BL--local`） | 作者を表示し、ライセンスへのリンクをつけ、図を変えたなら、その旨を明記してください。クレジットは[NOTICE.md](../../../NOTICE.md)にあります |
 
-載せるのは、パブリックドメイン、CC0、CC BYの図だけです。上の2件は、例外として受け入れています（[判断の記録](../../decisions.md)）。CC BY-SA、GFDL、またはビルドが読める形でCommonsが示していないライセンスの旗は、除外して、理由とともに[docs/left-out.md](../../left-out.md)に載せています。Hataは、シェアアライクやGPLのものを載せません。
+既定の旗と別図版には、パブリックドメイン、CC0、CC BY、および上の例外2件の条件を適用しています（[判断の記録](../../decisions.md)）。CC BY-SA、GFDL、またはビルドが読める形でCommonsが示していないライセンスの旗は、除外して、理由とともに[docs/left-out.md](../../left-out.md)に載せています。Hataは、シェアアライクやGPLのものを載せません。
 
 4:3と正方形の枠のための図は、flag-icons（MIT）のものです。ドキュメント、デモ、`/names`、要素にある国や地域の名前は、Kuni（MIT、Unicode-3.0、CC0）のものです。パッケージに入っている[NOTICE.md](../../../NOTICE.md)に、それらのライセンス表記があり、すべての入力データの出どころも記しています。
 

@@ -29,7 +29,7 @@ Hata is the flag set a site that already knows its countries and regions by ISO 
   when that is what a layout needs, never stretched.
 - **Frames that keep the flag, whole and cropped.** A crop from the centre would turn Canada's square into a white square
   with a leaf, so every flag is offered both ways, `fit: "whole"` and `fit: "crop"`, and `auto` takes the crop only where it
-  shows the flag fairly: kept at the side a person chose for 121 flags (the United States' canton, Uruguay's Sun of May), from
+  shows the flag fairly: kept at the side chosen for the flag (the United States' canton, Uruguay's Sun of May), from
   the centre where that keeps every colour, and the whole flag otherwise. The manifest says which, and why ([frames](frames-whole-and-cropped.md)).
 - **Embed it anywhere.** `<hata-flag>`, a custom element named for a screen reader in the page's language, an
   iframe page, and a builder in the demo that writes the code for an element, an `<img>`, an iframe, an ES module,

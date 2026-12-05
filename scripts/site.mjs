@@ -283,7 +283,7 @@ const roleFields = (variant) => ({
   roleDates: variant.roleDates,
   note: variant.roleNote === null ? null : { why: variant.roleNote.why, whyJa: variant.roleNoteJa, source: variant.roleNote.source, kind: variant.roleNote.sourceKind },
 });
-const historicRows = MANIFEST.filter((record) => record.code.length === 2 || record.historical !== undefined)
+const historicRows = MANIFEST.filter((record) => (record.code.length === 2 && RESERVED[record.code] === undefined) || record.historical !== undefined)
   .map((record) => {
     // The restricted flags are on this page and no other (docs/decisions.md, "Restricted flags"): in the row of their place, with their context note.
     const restricted = RESTRICTED.filter((one) => one.code === record.code).map(({ variant }) => ({ ...variant, restrictedHere: true }));

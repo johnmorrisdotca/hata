@@ -74,7 +74,9 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
   });
 };
 
-const opened = async (browser: Browser, run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+let browserRun: Promise<Browser> | undefined;
+const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+  const browser = await (browserRun ??= chromium.launch());
   const context = await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
@@ -158,7 +160,6 @@ const unpkgAnswer = async (pathname: string): Promise<string | null> => {
 };
 
 const pageOf = (file: string) => readFileSync(file, "utf8");
-const browser = await chromium.launch();
 
 await step("node", () => {
   const out = execFileSync(process.execPath, [join(examples("node"), "server.mjs")], {
@@ -260,7 +261,7 @@ await step("typescript", () => {
 });
 
 await step("cdn-jsdelivr", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", (route) => {
       const found = /^\/npm\/@johnmorrisdotca\/hata(?:@[^/]+)?\/(.+)$/.exec(new URL(route.request().url()).pathname);
       const file = found ? join(installed, found[1]!) : "";
@@ -277,7 +278,7 @@ await step("cdn-jsdelivr", async () => {
 });
 
 await step("cdn-unpkg", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://unpkg.com/**", async (route) => {
       const { pathname, searchParams } = new URL(route.request().url());
       if (!searchParams.has("module")) return route.fulfill({ status: 404, body: "" });
@@ -297,7 +298,7 @@ await step("cdn-unpkg", async () => {
 await step("iframe", async () => {
   if (!existsSync(at("site", "embed", "index.html")))
     throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/hata");
     await page.route("https://page.test/**", (route) =>
       route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }),
@@ -320,7 +321,7 @@ const viteApp = async (name: string, plugins: unknown[] = [], sees = seesFlag): 
     base: "./",
     configFile: false,
   });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await sees(page);
@@ -399,7 +400,7 @@ await step("webpack", async () => {
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
   const out = join(usage, "out", "webpack");
   writeFileSync(join(out, "index.html"), `<!doctype html><html><body><script src="main.js"></script></body></html>`);
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesFlag(page);
@@ -432,14 +433,15 @@ await step("angular", async () => {
     minify: true,
   });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesFlag(page);
   });
 });
 
-await browser.close();
+// A launch failure is already reported by the browser-backed steps.
+await browserRun?.then((browser) => browser.close(), () => undefined);
 
 // 4. The guides and the README hold what was tested, word for word.
 const everything = only.length === 0;

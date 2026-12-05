@@ -48,10 +48,12 @@ describe("the README", () => {
   });
 
   it("names in its Architecture tree every hand-written source file, and nothing that is not one", () => {
-    const tree = readFileSync("docs/guides/architecture.md", "utf8");
-    const named = [...tree.matchAll(/[├└]── ([\w.-]+\.ts)\b/g)].map((match) => match[1]).sort();
     const files = readdirSync("src").filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts")).sort();
-    expect(named).toEqual(files);
+    for (const guide of ["architecture.md", "ja/architecture.md"]) {
+      const tree = readFileSync(`docs/guides/${guide}`, "utf8");
+      const named = [...tree.matchAll(/[├└]── ([\w.-]+\.ts)\b/g)].map((match) => match[1]).sort();
+      expect(named, guide).toEqual(files);
+    }
   });
 
   it("gives the counts the data gives", () => {
