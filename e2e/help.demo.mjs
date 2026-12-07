@@ -13,6 +13,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const grid = page.locator('[data-testid="grid"]');
   const before = await grid.boundingBox();
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator("[data-help-switch]").click();
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
@@ -34,6 +35,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(lines.first()).not.toHaveText(english);
   await page.reload();
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-help-switch]").click();
   await expect(lines.first()).toBeHidden();
