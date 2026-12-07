@@ -1,14 +1,14 @@
 // The quiz: ten flags from a seed, the same in every browser; scores and streaks; a link that gives the same game.
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, open, tap } from "./demo.mjs";
+import { at, open, tap } from "./demo.ts";
 
-const questionCode = (page) => page.locator(at("question")).getAttribute("data-code");
-const rightChoice = async (page) => {
+const questionCode = (page: Page) => page.locator(at("question")).getAttribute("data-code");
+const rightChoice = async (page: Page) => {
   const code = await questionCode(page);
   return page.locator(`${at("choices")} button[data-code="${code}"]`);
 };
-const wrongChoice = async (page) => {
+const wrongChoice = async (page: Page) => {
   const code = await questionCode(page);
   return page.locator(`${at("choices")} button:not([data-code="${code}"])`).first();
 };
@@ -30,8 +30,8 @@ test("asks the same ten flags, in the same order with the same names, for the sa
 
 test("asks each mode about its own places, four names each, one of them right", async ({ page }) => {
   await open(page, "?lang=en&tab=quiz&seed=modes");
-  const modes = [["country", /^[A-Z]{2}$/], ["jp", /^JP-/], ["ca", /^CA-/], ["us", /^US-/], ["au", /^AU-/], ["br", /^BR-/], ["de", /^DE-/], ["ch", /^CH-/], ["europe", /^(GB|DE|FR|CH|AT)-/], ["historical", /^[A-Z]{3,4}$/]];
-  expect(await page.locator(`${at("mode")} option`).evaluateAll((options) => options.map((option) => option.value))).toEqual(modes.map(([mode]) => mode));
+  const modes = [["country", /^[A-Z]{2}$/], ["jp", /^JP-/], ["ca", /^CA-/], ["us", /^US-/], ["au", /^AU-/], ["br", /^BR-/], ["de", /^DE-/], ["ch", /^CH-/], ["europe", /^(GB|DE|FR|CH|AT)-/], ["historical", /^[A-Z]{3,4}$/]] as const;
+  expect(await page.locator(`${at("mode")} option`).evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))).toEqual(modes.map(([mode]) => mode));
   for (const [mode, pattern] of modes) {
     await page.locator(at("mode")).selectOption(mode);
     const code = await questionCode(page);
@@ -82,7 +82,7 @@ test("shares a link to the same game, and a new game or today's changes the seed
   const first = await questionCode(page);
   await tap(page, at("share"), testInfo);
   await expect(page.locator(at("shared"))).toContainText("tab=quiz&mode=us&seed=share1");
-  const link = (/(http\S+)/.exec(await page.locator(at("shared")).textContent()) ?? [])[1];
+  const link = (/(http\S+)/.exec((await page.locator(at("shared")).textContent())!) ?? [])[1];
   const friend = await page.context().newPage();
   await open(friend, link.slice(link.indexOf("?")));
   expect(await questionCode(friend)).toBe(first);

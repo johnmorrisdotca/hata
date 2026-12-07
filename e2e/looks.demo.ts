@@ -2,9 +2,9 @@
 // and Japanese, with the detail panel open and with the quiz; finger-sized controls; fields that do not zoom.
 import { expect, test } from "@playwright/test";
 
-import { at, noSidewaysScroll, open, tap } from "./demo.mjs";
+import { at, noSidewaysScroll, open, tap } from "./demo.ts";
 
-for (const scheme of ["light", "dark"]) {
+for (const scheme of ["light", "dark"] as const) {
   for (const lang of ["en", "ja"]) {
     test(`fits the page without a sideways scroll, in ${scheme} and ${lang}`, async ({ page }, testInfo) => {
       await page.emulateMedia({ colorScheme: scheme });
@@ -32,7 +32,7 @@ for (const scheme of ["light", "dark"]) {
 test("every button, field and link in the bar is a finger tall", async ({ page }) => {
   await open(page);
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll("main button, main input, main select, nav a, nav button")]
+    [...document.querySelectorAll<HTMLElement>("main button, main input, main select, nav a, nav button")]
       .filter((one) => one.offsetParent !== null)
       .map((one) => ({ name: one.textContent.trim() || one.id || one.dataset.lang, ...one.getBoundingClientRect().toJSON() }))
       .filter((one) => one.height < 43.5 || (one.width < 43.5 && one.name !== "")),
@@ -54,5 +54,5 @@ test("the quiz's stage keeps its size from one flag to the next, so the names do
   await tap(page, `${at("choices")} button >> nth=0`, testInfo);
   await tap(page, at("next"), testInfo);
   const after = await question.boundingBox();
-  expect(Math.abs(after.height - before.height)).toBeLessThan(0.5);
+  expect(Math.abs(after!.height - before!.height)).toBeLessThan(0.5);
 });

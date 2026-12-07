@@ -15,7 +15,7 @@ somebody does, and each is one line in `scripts/data-config.ts`.
 3. **A flag set's drawing may ship instead** (flag-icons, country-flag-icons; circle-flags never, because a circle
    is a framing), but only where it is drawn at the flag's own proportions, draws the same flag (no more than 0.5%
    of pixels differ at 480 pixels wide, no colour channel off by more than 32), and is at least 10% smaller, or is
-   free where Commons' file is not. `scripts/choose.mjs` applies these rules in Chromium and writes its reasons
+   free where Commons' file is not. `scripts/choose.ts` applies these rules in Chromium and writes its reasons
    into each flag's manifest entry.
 4. **Nothing is redrawn.** The shipped SVG is the chosen drawing optimised, and `pnpm data:compare` proves every one
    draws within 0.1% of pixels of its source at 960 pixels wide.
@@ -490,12 +490,12 @@ the Soviet Union, East and West Germany, Yugoslavia and the rest, and found none
 
 1.0.0 framed a flag at 4:3, square or round by cropping it from the centre unless asked otherwise. That turned
 Canada's square into a white square with a leaf, which reads as another flag. Since 1.1.0 each flag's frames are
-measured (`pnpm data:framing`, `scripts/framing.mjs`) and recorded in `scripts/framings.data.json` and every
+measured (`pnpm data:framing`, `scripts/framing.ts`) and recorded in `scripts/framings.data.json` and every
 record's `framings`:
 
 - **The test of a frame**: every colour that covers at least 5% of the flag still covers at least half that share
   of the frame (colours by name, so a shade does not count). The same test runs in the browser suite on every frame
-  of every flag as `/load` hands it out (`e2e/framing.demo.mjs`), and it fails on Canada's centre crop.
+  of every flag as `/load` hands it out (`e2e/framing.demo.ts`), and it fails on Canada's centre crop.
 - **What is used**, for 4:3 and square: the flag itself where it is that shape; else **flag-icons' drawing made by
   hand for that shape**, where it passes the test and flag-icons is not listed in `docs/compared.md` as drawing
   another design (it is MIT, ships as `/flags/<code>.4x3` and `.1x1`, and is optimised and proved pixel by pixel

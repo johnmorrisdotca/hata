@@ -4,21 +4,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, serve } from "./demo.mjs";
+import type { DrawnRecord } from "../src/drawn.ts";
+
+import { at, noSidewaysScroll, serve } from "./demo.ts";
 
 const SETS = await Promise.all(
   readdirSync(join(import.meta.dirname, "..", "demo", "sets")).filter((file) => file.endsWith(".json")).sort().map(async (file) => {
-    const config = JSON.parse(readFileSync(join(import.meta.dirname, "..", "demo", "sets", file), "utf8"));
-    const records = Object.values(await import(pathToFileURL(join(import.meta.dirname, "..", "src", "sets", `${config.name}.data.ts`)).href))[0].filter((one) => one.restricted === undefined);
+    const config = JSON.parse(readFileSync(join(import.meta.dirname, "..", "demo", "sets", file), "utf8")) as { name: string; groups: Record<string, { en: string; ja: string }> };
+    const records = Object.values(await import(pathToFileURL(join(import.meta.dirname, "..", "src", "sets", `${config.name}.data.ts`)).href) as Record<string, readonly DrawnRecord[]>)[0].filter((one) => one.restricted === undefined);
     return { config, records };
   }),
 );
 
 for (const { config, records } of SETS) {
-  const open = async (page, query = "") => {
-    const errors = [];
+  const open = async (page: Page, query = "") => {
+    const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
     await serve(page);

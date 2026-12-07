@@ -3,7 +3,9 @@
 // builder drawing a variant.
 import { expect, test } from "@playwright/test";
 
-import { at, noSidewaysScroll, open, serve, tap } from "./demo.mjs";
+import type { HataFlagElement } from "../src/element.ts";
+
+import { at, noSidewaysScroll, open, serve, tap } from "./demo.ts";
 
 test("marks a disputed flag on its card, and no other", async ({ page }) => {
   const errors = await open(page, "?lang=en&set=country");
@@ -99,7 +101,7 @@ test("draws a variant in the element and in the embed page, at its own proportio
   // The Taliban's flag is 2:1, and the Republic's 3:2.
   await expect.poll(() => flag.evaluate((node) => node.getBoundingClientRect().width / node.getBoundingClientRect().height)).toBeCloseTo(2, 1);
   await flag.evaluate((node) => {
-    node.variant = "";
+    (node as HataFlagElement).variant = "";
   });
   // An empty variant is no variant: the default is drawn.
   await expect(flag).toHaveAttribute("variant", "");
@@ -136,7 +138,7 @@ test("asks Canada's panel for the flag of a day (the legal one, and says which w
   await expect(page.locator(at("variant-date-note"))).toHaveText("No flag is known here for 1850-01-01.");
   await expect(picture).toHaveAttribute("src", "dist/svg/ca.svg");
   // A place whose only flag is a local one has no dated flags, so no date to ask for.
-  await page.locator(at("detail")).evaluate((dialog) => dialog.close());
+  await page.locator(at("detail")).evaluate((dialog) => (dialog as HTMLDialogElement).close());
   await page.goto("https://hata.test/?lang=en&set=fr");
   await page.waitForSelector('main[data-ready="true"]');
   await tap(page, at("tile-FR-BRE"), testInfo);

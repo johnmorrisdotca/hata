@@ -5,18 +5,18 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, serve } from "./demo.mjs";
+import { at, noSidewaysScroll, serve } from "./demo.ts";
 
-const dist = (file) => pathToFileURL(join(import.meta.dirname, "..", "dist", file)).href;
-const { FLAG_CODES } = await import(dist("index.js"));
-const { LEFT_OUT } = await import(dist("manifest.js"));
-const { flagName } = await import(dist("names.js"));
+const dist = (file: string) => pathToFileURL(join(import.meta.dirname, "..", "dist", file)).href;
+const { FLAG_CODES } = await import(dist("index.js")) as typeof import("../src/index.ts");
+const { LEFT_OUT } = await import(dist("manifest.js")) as typeof import("../src/manifest.ts");
+const { flagName } = await import(dist("names.js")) as typeof import("../src/names.ts");
 const CODES = [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)];
 
-async function open(page, query = "") {
-  const errors = [];
+async function open(page: Page, query = "") {
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
@@ -25,15 +25,15 @@ async function open(page, query = "") {
   return errors;
 }
 
-const listed = (page) => page.locator(at("codes-row")).evaluateAll((rows) => rows.map((row) => row.dataset.code));
+const listed = (page: Page) => page.locator(at("codes-row")).evaluateAll((rows) => rows.map((row) => (row as HTMLTableRowElement).dataset.code!));
 
 test("lists every code the package knows, once, with the names the package gives", async ({ page }) => {
   const errors = await open(page, "?lang=en");
   expect((await listed(page)).sort()).toEqual([...CODES].sort());
   await expect(page.locator(at("codes-count"))).toHaveText(`${CODES.length} of ${CODES.length} codes`);
   // The names are the package's own, English and Japanese, for every flag.
-  const names = await page.locator(at("codes-row")).evaluateAll((rows) => rows.map((row) => [row.dataset.code, row.cells[2].firstChild.textContent, row.cells[3].textContent]));
-  for (const [code, en, ja] of names.filter(([code]) => FLAG_CODES.includes(code))) {
+  const names = await page.locator(at("codes-row")).evaluateAll((rows) => rows.map((row) => [(row as HTMLTableRowElement).dataset.code!, (row as HTMLTableRowElement).cells[2].firstChild!.textContent, (row as HTMLTableRowElement).cells[3].textContent] as const));
+  for (const [code, en, ja] of names.filter(([code]) => (FLAG_CODES as readonly string[]).includes(code))) {
     expect(en, code).toBe(flagName(code, "en"));
     expect(ja, code).toBe(flagName(code, "ja"));
   }
@@ -69,7 +69,7 @@ test("narrows by a code, an English name, a Japanese name and a kind, and says w
   await search.fill("");
   await page.locator(at("codes-show")).selectOption("former");
   await expect.poll(() => listed(page)).toContain("SUHH");
-  expect((await listed(page)).every((code) => !FLAG_CODES.includes(code) || code.length > 2)).toBe(true);
+  expect((await listed(page)).every((code) => !(FLAG_CODES as readonly string[]).includes(code) || code.length > 2)).toBe(true);
   await page.locator(at("codes-show")).selectOption("reserved");
   await expect.poll(() => listed(page)).toEqual(["CP", "IC"]);
   await page.locator(at("codes-show")).selectOption("all");

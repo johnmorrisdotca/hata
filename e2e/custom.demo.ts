@@ -3,14 +3,18 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+import type { HataFlagElement } from "../src/element.ts";
+
+type TestWindow = Window & { ready?: boolean; done?: Awaited<ReturnType<typeof import("../src/custom.ts").registerFlags>>; drawn?: string | null; pwned?: number };
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml" };
 
 // A page served from the built package, with the script given.
-async function open(page, script) {
-  const requested = [];
+async function open(page: Page, script: string) {
+  const requested: string[] = [];
   page.on("request", (request) => requested.push(new URL(request.url()).pathname));
   await page.route("https://hata.test/**", (route) => {
     const { pathname } = new URL(route.request().url());
@@ -37,21 +41,21 @@ test("a registered flag is drawn by <hata-flag>, named for a screen reader, and 
     document.body.insertAdjacentHTML("beforeend", '<hata-flag code="custom:club" size="48"></hata-flag>');
     window.ready = true;`,
   );
-  await page.waitForFunction(() => window.ready === true);
-  expect(await page.evaluate(() => window.done.added)).toEqual(["custom:club"]);
+  await page.waitForFunction(() => (window as TestWindow).ready === true);
+  expect(await page.evaluate(() => (window as TestWindow).done!.added)).toEqual(["custom:club"]);
   // The element draws its image after the page's script is done: wait for it, then count both in one call.
-  expect(await page.evaluate(() => document.querySelector("hata-flag").ready)).toBe(true);
+  expect(await page.evaluate(() => document.querySelector<HataFlagElement>("hata-flag")!.ready)).toBe(true);
   // The hostile title came out as text: no image, no handler ran, and the one svg is the flag.
   expect(await page.locator("#host img").count()).toBe(0);
   expect(await page.evaluate(() => [document.querySelectorAll("img").length, document.querySelectorAll("hata-flag img").length])).toEqual([1, 1]);
-  expect(await page.evaluate(() => window.pwned)).toBeUndefined();
+  expect(await page.evaluate(() => (window as TestWindow).pwned)).toBeUndefined();
   expect(await page.locator("#host svg").count()).toBe(1);
   expect(await page.locator("#host svg title").textContent()).toBe("</svg><img src=x onerror=window.pwned=1>");
   const element = page.locator("hata-flag");
   await expect(element.locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   await expect(element).toHaveAccessibleName("The Club");
   const box = await element.boundingBox();
-  expect(box.width / box.height).toBeCloseTo(1.5, 1);
+  expect(box!.width / box!.height).toBeCloseTo(1.5, 1);
 });
 
 test("a flag with a script in it is refused and nothing of it reaches the page", async ({ page }) => {
@@ -63,13 +67,16 @@ test("a flag with a script in it is refused and nothing of it reaches the page",
     window.drawn = customFlag("custom:bad");
     window.ready = true;`,
   );
-  await page.waitForFunction(() => window.ready === true);
-  expect(await page.evaluate(() => [window.done.added, window.done.rejected.length, window.drawn, window.pwned])).toEqual([[], 1, null, undefined]);
+  await page.waitForFunction(() => (window as TestWindow).ready === true);
+  expect(await page.evaluate(() => {
+    const { done, drawn, pwned } = window as TestWindow;
+    return [done!.added, done!.rejected.length, drawn, pwned];
+  })).toEqual([[], 1, null, undefined]);
 });
 
 test("a page that draws no custom flag never fetches the custom entry", async ({ page }) => {
   const requested = await open(page, `import "/dist/element-define.js"; document.body.insertAdjacentHTML("beforeend", '<hata-flag code="JP" size="48"></hata-flag>'); window.ready = true;`);
-  await page.waitForFunction(() => window.ready === true);
+  await page.waitForFunction(() => (window as TestWindow).ready === true);
   await expect(page.locator("hata-flag img")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   expect(requested.filter((path) => path.includes("custom"))).toEqual([]);
 });
