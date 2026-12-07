@@ -41,7 +41,7 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 
 | セット | 受け付けるコード | 名前とデータ | READMEが述べるライセンス |
 | --- | --- | --- | --- |
-| hata | ISO 3166-1 alpha-2とISO 3166-2のコード（大小文字とアンダースコアの形は正規化される）と、かつての国の別名 | 英語と日本語の名前、そして旗ごとの出典、作者、ライセンス、縦横比、色、タグ | コードはMIT。旗は旗ごとのライセンス（パブリックドメイン、CC0、ほかにいくつか）で、一覧は[形式、大きさ、ライセンス](formats-and-licences.md)にある |
+| hata | 主な入口はISO 3166-1の2文字コード、ISO 3166-2のコード、かつての国の別コードに対応。[`/names`](codes-and-names.md) は3文字・数字・IOC・FIFAコード、名前、旗の絵文字にも対応 | 英語と日本語の名前、そして旗ごとの出典、作者、ライセンス、縦横比、色、タグ | コードはMIT。旗は旗ごとのライセンス（パブリックドメイン、CC0、ほかにいくつか）で、一覧は[形式、大きさ、ライセンス](formats-and-licences.md)にある |
 | flag-icons | alpha-2 | READMEには書かれていない | READMEには書かれていない |
 | country-flag-icons | alpha-2 | READMEには書かれていない | READMEには書かれていない |
 | circle-flags | alpha-2 | コントリビューター向けの、11色に固定されたパレット | MIT |
@@ -69,7 +69,6 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 | --- | --- | --- | --- |
 | CSSのクラスと、1枚のスプライトシート（`fi-xx`形式） | flag-icons、country-flag-icons、world-flags-sprite | まだ作っていません。Hataが提供するのはSVGの文字列とファイルです | MODULES-1426 |
 | 決まった幅のPNGやWebP、すべてをまとめたzip | svg-country-flags（PNG 100・250・1000 px） | デモはブラウザーでPNGを作ります。PNGのファイルは配布していません | MODULES-1427 |
-| alpha-3、数字コード、絵文字での指定と`flagEmoji` | react-world-flags、world-flags-sprite、country-flag-icons | 指定できるのはalpha-2と行政区画のコードだけです。絵文字を描かない理由はREADMEにあります | MODULES-1425 |
 | EU以外の組織の旗（国連、アフリカ連合、NATOなど） | | 組織の旗は、その使用条件がMITのパッケージに載せることを許す場合だけ入れます | MODULES-1417 |
 | 文化的な旗、先住民の旗、国を持たない民族の旗 | | どこまで扱うかの判断が必要です。ページは`/custom`で独自の旗を登録できます | MODULES-1418 |
 | スペインとイタリアの地域、ロシア・インド・ポルトガル・オランダ・インドネシア・パキスタン・エチオピアの地域 | circle-flagsのREADMEには`es-ib`が挙げられている | スペインとイタリアの地域の図のいくつかはCC BY-SAで、Hataは載せません（[判断の記録](../../decisions.md)） | MODULES-1412、MODULES-1415 |

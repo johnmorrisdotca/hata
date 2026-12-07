@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `/names` resolves FIFA member-association codes such as `ENG`, `SCO` and `EQG`. Codes shared by multiple places return `null` (MODULES-1425).
+- `/names` で `ENG`、`SCO`、`EQG` などのFIFA加盟協会コードから旗を探せます。複数の場所で使われるコードは `null` を返します（MODULES-1425）。
+
 ## [1.34.0] - 2026-12-06
 
 ### Added

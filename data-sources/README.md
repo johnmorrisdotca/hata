@@ -11,6 +11,10 @@ bytes are not the recorded ones.
 | `commons-2026-11-17.json` | https://commons.wikimedia.org/w/api.php: each chosen file's address, size, SHA-1, upload time, licence and author fields, licence templates, and the SHA-256 of the copy kept here | 2026-11-17 | Facts about the files; each file's own licence is recorded in it |
 | `commons/<file name>` | Each file Wikidata names as a place's flag, or `NAMED` names by hand, as Commons serves it (503 files, 18 MB) | 2026-11-17 | Each file's own, as Commons states it: see `commons-2026-11-17.json` and the file's page |
 | `flag-tags-2026-11-17.json` | https://query.wikidata.org/sparql, the two queries written in the file: what each flag's Wikidata item depicts (P180), and of which named kinds those things are; https://commons.wikimedia.org/w/api.php: the categories of each flag's file (`pnpm data:tags:fetch`) | 2026-11-17 | CC0 (Wikidata); facts about the files (Commons) |
+| `fifa-2026-12-07.json` | [FIFA Member Associations](https://inside.fifa.com/associations), the three-letter codes from all 211 association links, matched to ISO 3166-1 or the four UK nations' ISO 3166-2 codes | 2026-12-07 | Code facts |
+
+The FIFA snapshot maps the Tahiti association to French Polynesia (`PF`) and Chinese Taipei to `TW`. It records Northern Ireland as `GB-NIR`, which has no primary flag in Hata. /
+FIFAのスナップショットでは、タヒチの協会を仏領ポリネシア（`PF`）に、チャイニーズタイペイを `TW` に対応させています。北アイルランドは `GB-NIR` で、Hataでは異なる版のみを収録しています。
 
 The Commons snapshot also records the former Greek white-cross flag. Its file and metadata were
 checked separately on 2026-12-05 (UTC). / コモンズのスナップショットにはギリシャの旧十字旗も

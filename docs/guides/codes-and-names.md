@@ -18,11 +18,12 @@ console.log(flagName("JP-13","ja"),flagAspect("JP-13"));
 
 ## Look up by another code, a name, or an emoji
 
-The main entry stays small, so alpha-3, a numeric code, an IOC code, a name and a flag emoji are read by `flagCode` from `@johnmorrisdotca/hata/names`. `flagEmoji` gives the emoji back for a country, and the tag sequence for England, Scotland and Wales. A code or a name that two places held (`CS`, `England`, `Georgia`) is null. FIFA codes are not listed: Kuni does not have them.
+Use `flagCode` from `@johnmorrisdotca/hata/names` for ISO alpha-3 and numeric strings, IOC and FIFA codes, English and Japanese names, and flag emoji. `flagEmoji` returns the country emoji or the tag sequence for England, Scotland or Wales. Shared codes such as `CS`, `ANT`, `BRN` and `BUR` return null, as do ambiguous names such as `England` and `Georgia`. FIFA's `NIR` returns null because Hata offers Northern Ireland flags only as variants. [FIFA Member Associations](https://inside.fifa.com/associations)
 
 ```ts
 import { flagCode, flagEmoji } from "@johnmorrisdotca/hata/names";
 console.log(flagCode("JPN"), flagCode("392"), flagCode("GER"), flagCode("Holland"), flagCode("日本"));
+console.log(flagCode("ENG"), flagCode("EQG")); // "GB-ENG", "GQ"
 console.log(flagEmoji("JP"), flagEmoji("GB-ENG"), flagCode("CS"));
 ```
 

@@ -76,10 +76,9 @@ const flagAspect = (code: string): number | null => NAMES[codeOf(code)]?.[2] ?? 
 /**
  * The code of a flag, from any of the names a table uses for the place. Besides what the main entry's
  * `flagCode` reads (an alpha-2 or a subdivision code, in any case, and a former country's alias), this one
- * also reads an alpha-3 (`JPN`), a numeric code (`392`), an IOC code (`GER`, `SUI`), the place's name in
+ * also reads an alpha-3 (`JPN`), a numeric code (`392`), an IOC code (`GER`, `SUI`), a FIFA code (`ENG`, `EQG`), the place's name in
  * English or Japanese (`Holland`, `UK`, `日本`, and katakana as hiragana), and a flag emoji. A code or a
- * name that two places hold (`CS`, `England`, `Georgia`) is null, because a near miss would draw the wrong flag.
- * FIFA codes are not here: Kuni does not list them.
+ * name that two places hold (`CS`, `ANT`, `England`, `Georgia`) is null.
  *
  * @param input - A code, a name, or a flag emoji.
  * @returns The code as this package writes it (`"JP"`, `"JP-13"`, `"SUHH"`), or `null` when nothing here has that flag.
@@ -90,6 +89,7 @@ const flagAspect = (code: string): number | null => NAMES[codeOf(code)]?.[2] ?? 
  * import { flagCode, flagEmoji } from "@johnmorrisdotca/hata/names";
  *
  * console.log(flagCode("JPN"), flagCode("392"), flagCode("GER")); // "JP", "JP", "DE"
+ * console.log(flagCode("ENG"), flagCode("EQG")); // "GB-ENG", "GQ"
  * console.log(flagCode("Holland"), flagCode("UK"), flagCode("日本")); // "NL", "GB", "JP"
  * console.log(flagCode("🇯🇵")); // "JP"
  * console.log(flagCode("CS"), flagCode("England")); // null, null
@@ -102,12 +102,13 @@ const flagCode = (input: string): string | null => {
   const fromEmoji = EMOJI_OF.get(raw);
   if (fromEmoji !== undefined) return fromEmoji;
   const written = raw.toUpperCase().replace(/_/g, "-");
-  const aliased = FLAG_ALIASES[written] ?? written;
-  if (NAMES[aliased] !== undefined) return aliased;
   const coded = CODE_LOOKUP[written];
   if (coded !== undefined) return coded;
+  const aliased = FLAG_ALIASES[written] ?? written;
+  if (NAMES[aliased] !== undefined) return aliased;
 
-  return NAME_LOOKUP[foldKey(raw)] ?? null;
+  const name = foldKey(raw);
+  return Object.hasOwn(NAME_LOOKUP, name) ? (NAME_LOOKUP[name] ?? null) : null;
 };
 
 /**

@@ -15,6 +15,18 @@ describe("flagCode in /names", () => {
     expect(flagCode("SUI")).toBe("CH");
   });
 
+  it("reads FIFA codes, including the three UK nations with primary flags", () => {
+    expect(flagCode("CTA")).toBe("CF");
+    expect(flagCode(" eqg ")).toBe("GQ");
+    expect(flagCode("TRI")).toBe("TT");
+    expect(flagCode("TAH")).toBe("PF");
+    expect(flagCode("ENG")).toBe("GB-ENG");
+    expect(flagCode("SCO")).toBe("GB-SCT");
+    expect(flagCode("WAL")).toBe("GB-WLS");
+    expect(flagCode("NIR")).toBeNull();
+    expect(flagCode("BES")).toBeNull();
+  });
+
   it("reads a name in English or Japanese, with Kuni's folding", () => {
     expect(flagCode("Holland")).toBe("NL");
     expect(flagCode("UK")).toBe("GB");
@@ -23,6 +35,8 @@ describe("flagCode in /names", () => {
     expect(flagCode("ドイツ")).toBe("DE");
     expect(flagCode("どいつ")).toBe("DE");
     expect(flagCode("Cote d'Ivoire")).toBe("CI");
+    expect(flagCode("Clipperton Island")).toBe("FR-CP");
+    expect(flagCode("French Polynesia")).toBe("PF");
   });
 
   it("reads a flag emoji, and still reads a subdivision and a former country", () => {
@@ -34,11 +48,17 @@ describe("flagCode in /names", () => {
 
   it("is null for a near miss, and the main entry still leaves alpha-3 to /names", () => {
     expect(flagCode("CS")).toBeNull();
+    expect(flagCode("ANT")).toBeNull();
+    expect(flagCode("BRN")).toBeNull();
+    expect(flagCode("BUR")).toBeNull();
+    expect(flagCode("constructor")).toBeNull();
     expect(flagCode("England")).toBeNull();
     expect(flagCode("Georgia")).toBeNull();
     expect(flagCode("")).toBeNull();
     expect(flagCode("XX")).toBeNull();
     expect(coreFlagCode("JPN")).toBeNull();
+    expect(coreFlagCode("ENG")).toBeNull();
+    expect(coreFlagCode("ANT")).toBe("ANHH");
   });
 
   it("throws only for an argument that is not a string", () => {
@@ -53,6 +73,7 @@ describe("flagEmoji", () => {
     expect(flagEmoji("GB-ENG")).toBe(tag("gbeng"));
     expect(flagEmoji("GB-SCT")).toBe(tag("gbsct"));
     expect(flagEmoji("GB-WLS")).toBe(tag("gbwls"));
+    expect(flagEmoji("SCO")).toBe(tag("gbsct"));
     expect(flagCode(flagEmoji("CH")!)).toBe("CH");
   });
 
@@ -60,6 +81,7 @@ describe("flagEmoji", () => {
     expect(flagEmoji("JP-13")).toBeNull();
     expect(flagEmoji("SUHH")).toBeNull();
     expect(flagEmoji("GB-NIR")).toBeNull();
+    expect(flagEmoji("NIR")).toBeNull();
     expect(flagEmoji("England")).toBeNull();
   });
 });

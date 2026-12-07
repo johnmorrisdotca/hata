@@ -44,7 +44,7 @@ import us from "@johnmorrisdotca/hata/flags/us";   // SVGの文字列。旗ご�
 
 `<img src="…/3x2/US.svg">`には、jsDelivrのアドレスを返す`flagUrl("US")`を使います。自分のサイトに`dist/svg/`のコピーを置くなら`flagUrl("US", { base: "/flags" })`です。country-flag-iconsの`hasFlag(code)`は`isFlagCode(code)`、`countries`の一覧は`FLAG_CODES`にあたります。
 
-変わる点：旗は3:2ではなく、本来の縦横比で描かれます。country-flag-iconsのUnicode絵文字の出力には、Hataに同等のものがありません。Hataが絵文字を描かない理由は、[README](../../../README.md#where-it-comes-from-and-where-it-is-used)にあります（MODULES-1425）。
+Hataは出典の旗の縦横比を使います。Unicodeの旗の絵文字を出力するには、`@johnmorrisdotca/hata/names` の `flagEmoji("US")` を使います。
 
 ## circle-flagsから
 
@@ -82,7 +82,7 @@ import { Flag } from "@johnmorrisdotca/hata/react";
 <Flag code="NO" size={16} />
 ```
 
-変わる点：Hataは2文字のコードだけを受け付ける（MODULES-1425）ので、3文字や数字のコードは先に変換してください。READMEによると、react-world-flagsのバンドルにはすべての旗が入り、gzipで約1.3 MBです。Hataの中核は旗を含まず、gzipで3.7 kBです。旗は旗ごとに別のモジュールで、ページが求めたときに読み込まれます。
+`"nor"` や `"578"` のような3文字または数字の文字列を `@johnmorrisdotca/hata/names` の `flagCode` に渡し、返された `"NO"` をコンポーネントに渡します。旗は必要になったときに読み込まれます。[コード検索のガイド](codes-and-names.md)
 
 ## flagpack-coreから
 
