@@ -11,12 +11,15 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+type ExportTarget = string | { [condition: string]: ExportTarget };
+type PackedFile = { filename: string; files: { path: string }[]; size: number; unpackedSize: number };
+
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as { name: string; main: string; module: string; types: string; exports: Record<string, ExportTarget>; files: string[]; version: string };
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "hata-package-"));
 
 // Run a command and hand back what it printed. On Windows, npm is a .cmd file, which only a shell runs.
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, { cwd, encoding: "utf8", shell, maxBuffer: 64 * 1024 * 1024 });
   if (ran.status !== 0) {
@@ -27,15 +30,15 @@ function run(command, args, cwd, viaShell = false) {
   return ran.stdout;
 }
 
-function fail(message) {
+function fail(message: string) {
   console.error(`FAIL ${message}`);
   process.exit(1);
 }
 
-const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href);
+const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
 
 // 1. Pack, with npm.
-const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true));
+const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true)) as PackedFile[];
 const tarball = join(scratch, packed[0].filename);
 const inTarball = new Set(packed[0].files.map((file) => file.path));
 console.log(`ok   npm pack: ${packed[0].filename}, ${packed[0].files.length} files, ${(packed[0].size / 1024 / 1024).toFixed(2)} MB packed, ${(packed[0].unpackedSize / 1024 / 1024).toFixed(2)} MB unpacked`);
@@ -44,7 +47,7 @@ if (shipped.length > 0) fail(`the tarball holds pictures, sources, docs or data 
 console.log("ok   nothing from src/, docs/ or data-sources/ and no raster picture is in the tarball");
 
 // 2. Everything package.json points at is in the tarball; a wildcard is checked through every flag, and a set's through every drawing in its folder.
-const targets = (entry) => (typeof entry === "string" ? [entry] : Object.values(entry).flatMap(targets));
+const targets = (entry: ExportTarget): string[] => (typeof entry === "string" ? [entry] : Object.values(entry).flatMap(targets));
 const pointed = [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports).flatMap(targets)].flatMap((file) => (/^\.\/dist\/(signals|samurai|military|medieval|organisations)\//.test(file) && file.includes("*") ? readdirSync(join(root, "dist", file.split("/")[2])).filter((name) => name.endsWith(".js")).map((name) => file.replace("*", name.slice(0, -3))) : file.includes("*") ? FLAG_CODES.map((code) => file.replace("*", file.includes("/svg/") ? `${code.toLowerCase()}.svg` : code.toLowerCase())) : [file]));
 for (const file of new Set(pointed)) if (!inTarball.has(file.replace(/^\.\//, ""))) fail(`package.json points at ${file}, which is not in the tarball`);
 console.log(`ok   every file package.json points at is in the tarball (${new Set(pointed).size}, every flag's module, types and SVG among them)`);

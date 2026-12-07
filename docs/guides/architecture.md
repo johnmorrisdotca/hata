@@ -47,8 +47,8 @@ src/
 
 `scripts/build-name-languages.ts` writes `src/data/name-languages/` and the `src/names/<language>.ts` entries from Kuni's CLDR name tables. It is not part of `pnpm data`. `scripts/build-data.ts` (`pnpm data`) makes `src/flags/` and `src/data/` from the inputs in `data-sources/` and the
 flag sets in `node_modules`, with no network and no browser, and checks every input's SHA-256 first; run twice, it
-leaves the tree as it was. `scripts/choose.mjs` (`pnpm data:choose`) is the comparison that decides which drawing
-ships; `scripts/framing.mjs` (`pnpm data:framing`) measures how each flag is framed; `scripts/colours.mjs` (`pnpm data:colours`) measures each flag's colours, and `scripts/colour-data.ts` names them; `scripts/tags.mjs` (`pnpm data:tags`) measures each flag's bands, `scripts/fetch-tags.ts` (`pnpm data:tags:fetch`) asks Wikidata and Commons what is on it, and `scripts/tag-data.ts` makes the tags by the tables in `scripts/tag-config.ts`; `scripts/optimise.ts` is the SVGO settings and the safety checks; `scripts/data-config.ts` holds the few
+leaves the tree as it was. `scripts/choose.ts` (`pnpm data:choose`) is the comparison that decides which drawing
+ships; `scripts/framing.ts` (`pnpm data:framing`) measures how each flag is framed; `scripts/colours.ts` (`pnpm data:colours`) measures each flag's colours, and `scripts/colour-data.ts` names them; `scripts/tags.ts` (`pnpm data:tags`) measures each flag's bands, `scripts/fetch-tags.ts` (`pnpm data:tags:fetch`) asks Wikidata and Commons what is on it, and `scripts/tag-data.ts` makes the tags by the tables in `scripts/tag-config.ts`; `scripts/optimise.ts` is the SVGO settings and the safety checks; `scripts/data-config.ts` holds the few
 things decided by hand. Tests sit beside the code (`*.test.ts`). `scripts/` also builds the demo and its API page,
 checks every export's documentation and checks the package as npm packs it; `demo/` is the page and `e2e/` its
 browser tests.

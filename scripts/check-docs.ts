@@ -37,11 +37,11 @@ const program = ts.createProgram(entries.map(([, file]) => join(DIST, file)), { 
 const checker = program.getTypeChecker();
 const problems = [];
 const examples = new Map();
-const text = (parts) => ts.displayPartsToString(parts ?? []).trim();
+const text = (parts: ts.SymbolDisplayPart[] | undefined) => ts.displayPartsToString(parts ?? []).trim();
 
 for (const [entry, file] of entries) {
-  const module = checker.getSymbolAtLocation(program.getSourceFile(join(DIST, file)));
-  for (const exported of checker.getExportsOfModule(module)) {
+  const module = checker.getSymbolAtLocation(program.getSourceFile(join(DIST, file))!);
+  for (const exported of checker.getExportsOfModule(module!)) {
     if (exported.name === "default") continue;
     const symbol = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
     const where = `${entry} ${exported.name}`;
@@ -65,7 +65,7 @@ for (const [entry, file] of entries) {
 // The examples, type-checked against the built package. A flag's example differs from the next only in its code,
 // so one of them stands for all.
 const scratch = mkdtempSync(join(tmpdir(), "hata-examples-"));
-const flagDom = (code) => /\/flags\/[^"']+["']/.test(code) && /\b(?:element|host)\.innerHTML/.test(code);
+const flagDom = (code: string) => /\/flags\/[^"']+["']/.test(code) && /\b(?:element|host)\.innerHTML/.test(code);
 const unique = [...examples].filter(([code], at, all) => !flagDom(code) || all.findIndex(([other]) => flagDom(other)) === at);
 const files = unique.map(([code, where], at) => {
   const name = join(scratch, `example-${at}.ts`);

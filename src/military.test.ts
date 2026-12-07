@@ -103,7 +103,7 @@ describe("the restricted flags", () => {
   it("sit beside the United States' flags of the same years, and are in no demo list", () => {
     expect(MILITARY_IDS).toContain("mil:us-flag-1861");
     expect(MILITARY_IDS).toContain("mil:us-flag-1863");
-    const page = readFileSync("scripts/site.mjs", "utf8");
+    const page = readFileSync("scripts/site.ts", "utf8");
     expect(page).toMatch(/restricted === undefined/);
   });
 });

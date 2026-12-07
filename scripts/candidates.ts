@@ -1,6 +1,6 @@
 // The drawings of each flag this package can choose between: Wikimedia Commons' file (the one Wikidata names), and
 // the same flag in three MIT-licensed flag sets on npm, pinned in package.json and installed as development
-// dependencies. None is redrawn here; one is chosen (scripts/choose.mjs) and shipped as it is drawn, optimised.
+// dependencies. None is redrawn here; one is chosen (scripts/choose.ts) and shipped as it is drawn, optimised.
 //
 //   - flag-icons by Panayiotis Lipiridis: 4:3 and 1:1 drawings, careful, of every country and a few regions.
 //   - country-flag-icons by @catamphetamine: 3:2 and 1:1 drawings, simplified, of every country.

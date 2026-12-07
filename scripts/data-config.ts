@@ -169,7 +169,7 @@ const NO_FLAG: Readonly<Record<string, string>> = {
   EH: "Western Sahara has no flag of its own on Wikidata. The flag often shown for it is the Sahrawi Arab Democratic Republic's, one claimant's; it is left out rather than chosen for the territory (see docs/decisions.md).",
 };
 
-// Where a square, 4:3 or round crop of a flag should sit, judged flag by flag (scripts/framing.mjs reads it). A crop
+// Where a square, 4:3 or round crop of a flag should sit, judged flag by flag (scripts/framing.ts reads it). A crop
 // from the centre passes the colour test for most flags, and is right for the ones whose meaning is in the middle
 // (Japan's disc, a coat of arms, a plain tricolour), so those have no line here. A line says the centre is wrong: the
 // meaning sits at the hoist or in a canton (the United States' stars and its stripes, Uruguay's Sun of May), at the

@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Hata's build scripts and test helpers use TypeScript, checked by `pnpm check`.
+- Hata のビルドスクリプトとテスト用ヘルパーを TypeScript に移行し、`pnpm check` で型を検査します。
+
 ## [1.34.0] - 2026-12-06
 
 ### Added

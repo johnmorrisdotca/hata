@@ -1,4 +1,4 @@
-// The numbers and the arithmetic of `pnpm data:colours` (scripts/colours.mjs, which says what the measure is): how
+// The numbers and the arithmetic of `pnpm data:colours` (scripts/colours.ts, which says what the measure is): how
 // a flag's exact pixel counts become its colours. No browser and no file is read here, so a test can call it.
 
 /** The width every flag is drawn at, in pixels; its height follows its own proportions. */
@@ -19,7 +19,7 @@ const byCount = ([a, countA]: readonly [number, number], [b, countB]: readonly [
 
 /**
  * The flag's colours from its exact pixel counts ([a colour as one number, 0xrrggbb, how many pixels]) and how many
- * pixels were drawn: see THE MEASURE in scripts/colours.mjs. Pure, and tested in src/search.test.ts.
+ * pixels were drawn: see THE MEASURE in scripts/colours.ts. Pure, and tested in src/search.test.ts.
  */
 function coloursFrom(counts: readonly (readonly [number, number])[], drawn: number, { min = MIN, cell = CELL, near = NEAR }: { min?: number; cell?: number; near?: number } = {}): { colours: [hex: string, share: number][]; merged: number } {
   const least = min * drawn;

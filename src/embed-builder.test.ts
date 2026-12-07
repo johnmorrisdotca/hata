@@ -1,9 +1,11 @@
 // The family's embed builder (demo/embed-builder.js): the code it writes for each format from a product's options,
-// held here without a page. Plain JavaScript, as the builder is. Hata's own side (demo/embed-hata.js) needs the
-// built package and a browser, and is driven in e2e/element.demo.mjs.
+// held here without a page. Hata's own side (demo/embed-hata.js) needs the
+// built package and a browser, and is driven in e2e/element.demo.ts.
 import { describe, expect, it } from "vitest";
 
 import { allCode, attributesFor, codeFor, embedAddress, FORMATS, formatLabel, settingsFrom } from "../demo/embed-builder.js";
+
+type Settings = { id: string; size: number };
 
 // A product that is not Hata, so nothing here can lean on Hata's names.
 const product = {
@@ -14,9 +16,9 @@ const product = {
   cdn: "https://cdn.example/thing/element-define.js",
   embed: "https://example.org/embed.html",
   formats: ["element", "iframe", "react", "vue", "svelte", "angular", "note"],
-  frameSize: (settings) => ({ width: settings.size + 8, height: settings.size + 8 }),
-  title: (settings) => `Thing ${settings.id}`,
-  writers: { note: { label: { en: "Note", ja: "メモ" }, language: "text", write: (settings, attributes) => `${settings.id}: ${attributes.length}` } },
+  frameSize: (settings: Settings) => ({ width: settings.size + 8, height: settings.size + 8 }),
+  title: (settings: Settings) => `Thing ${settings.id}`,
+  writers: { note: { label: { en: "Note", ja: "メモ" }, language: "text", write: (settings: Settings, attributes: [string, string][]) => `${settings.id}: ${attributes.length}` } },
 };
 const schema = [
   { id: "id", kind: "fixed", attribute: "id-code", default: "A", required: true, label: { en: "Id", ja: "ID" } },

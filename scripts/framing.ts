@@ -34,17 +34,20 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
-import { LIMIT, WIDTH } from "./compare.mjs";
-import { openComparer } from "./comparer.mjs";
+import type { Choice, FramedShape, Framing } from "./build-data.ts";
+import type { Anchor } from "./data-config.ts";
+import { LIMIT, WIDTH } from "./compare.ts";
+import { openComparer } from "./comparer.ts";
+
+import { optimiseFlag } from "./optimise.ts";
+import { setCandidates } from "./candidates.ts";
+import { RECORDS as FLAG_RECORDS, VARIANT_PICTURES } from "../src/data/manifest.data.ts";
+import { FOCUS } from "./data-config.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const FILE = join(ROOT, "scripts", "framings.data.json");
-const { optimiseFlag } = await import(join(ROOT, "scripts", "optimise.ts"));
-const { setCandidates } = await import(join(ROOT, "scripts", "candidates.ts"));
-const { RECORDS: FLAG_RECORDS, VARIANT_PICTURES } = await import(join(ROOT, "src", "data", "manifest.data.ts"));
 // A variant with a picture of its own is measured like a flag, under "<code>--<id>" ("AF--de-facto").
 const RECORDS = [...FLAG_RECORDS, ...VARIANT_PICTURES.map((one) => ({ code: one.code, sameAs: null, width: one.width, height: one.height, source: "commons" }))];
-const { FOCUS } = await import(join(ROOT, "scripts", "data-config.ts"));
 
 /** A colour must cover this share of the flag to count, and keep at least KEEP of its share in a frame. */
 export const COUNTS = 0.05;
@@ -54,18 +57,18 @@ const NEW_BELOW = 0.01;
 const MEASURE = 160;
 const SHAPES = { "4:3": { width: 640, height: 480, set: "flag-icons 4:3" }, "1:1": { width: 512, height: 512, set: "flag-icons 1:1" } };
 
-const choices = JSON.parse(readFileSync(join(ROOT, "scripts", "choices.data.json"), "utf8"));
+const choices = JSON.parse(readFileSync(join(ROOT, "scripts", "choices.data.json"), "utf8")) as Record<string, Choice>;
 const comparer = await openComparer();
-const shipped = (code) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${code.toLowerCase()}.ts`), "utf8"))[1]);
-const viewBoxOf = (svg) => {
-  const root = /<svg\b[^>]*>/.exec(svg)[0];
-  const [, , width, height] = /\sviewBox\s*=\s*["']([^"']*)["']/.exec(root)[1].trim().split(/[\s,]+/).map(Number);
+const shipped = (code: string) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${code.toLowerCase()}.ts`), "utf8"))![1]) as string;
+const viewBoxOf = (svg: string) => {
+  const root = /<svg\b[^>]*>/.exec(svg)![0];
+  const [, , width, height] = /\sviewBox\s*=\s*["']([^"']*)["']/.exec(root)![1].trim().split(/[\s,]+/).map(Number);
   return { width, height };
 };
 
 /** A picture framed at a size, as frame() frames it: nested whole, placed by preserveAspectRatio, maybe in a circle; `at` is the side a crop keeps. */
 export const PLACEMENT = { centre: "xMidYMid", left: "xMinYMid", right: "xMaxYMid", top: "xMidYMin", bottom: "xMidYMax" };
-export function framed(svg, width, height, fit, round = false, at = "centre") {
+export function framed(svg: string, width: number, height: number, fit: Framing["fit"], round = false, at: Anchor = "centre") {
   const placement = fit === "contain" ? "xMidYMid meet" : `${PLACEMENT[at]} slice`;
   const box = viewBoxOf(svg);
   const aspect = box.width / box.height;
@@ -76,7 +79,7 @@ export function framed(svg, width, height, fit, round = false, at = "centre") {
 }
 
 /** The colours the flag has that a frame loses, and the ones a frame brings: empty lists when the frame keeps it. */
-function judge(full, frame) {
+function judge(full: Record<string, number>, frame: Record<string, number>) {
   const lost = Object.entries(full)
     .filter(([colour, share]) => share >= COUNTS && (frame[colour] ?? 0) < share * KEEP)
     .map(([colour, share]) => `${colour} ${Math.round(share * 100)}% to ${Math.round((frame[colour] ?? 0) * 100)}%`);
@@ -87,7 +90,7 @@ function judge(full, frame) {
 }
 
 // The fewest decimals at which an adapted drawing still draws as its set has it.
-const tune = async (text, code) => {
+const tune = async (text: string, code: string) => {
   const box = viewBoxOf(optimiseFlag(text, code, { precision: 5 }).svg);
   const height = Math.round((WIDTH * box.height) / box.width);
   for (const keepPaths of [false, true]) {
@@ -105,7 +108,7 @@ const kept = JSON.parse((() => {
   } catch {
     return "{}";
   }
-})());
+})()) as Record<string, Record<FramedShape, Framing>>;
 const asked = process.argv.slice(2).map((code) => code.toLowerCase());
 for (const code of Object.keys(FOCUS)) if (!RECORDS.some((record) => record.code === code && record.sameAs === null)) throw new Error(`FOCUS names ${code}, which is not a flag's own picture (see scripts/data-config.ts)`);
 const owners = RECORDS.filter((record) => record.sameAs === null && (asked.length === 0 || asked.includes(record.code.toLowerCase())));
@@ -114,11 +117,11 @@ for (const record of owners) {
   const aspect = record.width / record.height;
   const fullHeight = Math.round(MEASURE / aspect);
   const full = await comparer.shares(svg, MEASURE, fullHeight);
-  const entry = {};
+  const entry: Partial<Record<FramedShape, Framing>> = {};
   const focus = FOCUS[record.code];
-  const sharesOf = async (fit, width, height, round, at) => comparer.shares(framed(svg, width, height, fit, round, at), MEASURE, Math.round((MEASURE * height) / width));
+  const sharesOf = async (fit: Framing["fit"], width: number, height: number, round: boolean, at?: Anchor) => comparer.shares(framed(svg, width, height, fit, round, at), MEASURE, Math.round((MEASURE * height) / width));
   // What `fit: "auto"` does with the flag's own SVG at a size, and which crop that is.
-  const fitFor = async (width, height, round) => {
+  const fitFor = async (width: number, height: number, round: boolean): Promise<{ fit: Framing["fit"]; crop: Framing["crop"]; lost: string[] }> => {
     const cover = judge(full, await sharesOf("cover", width, height, round));
     if (focus !== undefined && focus.at !== "whole") {
       const result = judge(full, await sharesOf("crop", width, height, round, focus.at));
@@ -130,7 +133,8 @@ for (const record of owners) {
     if (focus === undefined && cover.keeps) return { fit: "cover", crop: { rule: "centre", at: "centre" }, lost: [] };
     return { fit: "contain", crop: { rule: "whole", at: "centre" }, lost: cover.lost };
   };
-  for (const [shape, { width, height, set }] of Object.entries(SHAPES)) {
+  for (const shape of ["4:3", "1:1"] as const) {
+    const { width, height, set } = SHAPES[shape];
     const target = width / height;
     if (Math.abs(aspect - target) / target < 0.01) {
       entry[shape] = { method: "own", fit: "cover", crop: { rule: "own", at: "centre" } };
@@ -151,24 +155,24 @@ for (const record of owners) {
     entry[shape] = { method: fallback.fit, fit: fallback.fit, crop: fallback.crop, ...(fallback.lost.length > 0 ? { coverLoses: fallback.lost } : {}) };
   }
   // Round: the square's choice, in a circle.
-  const square = entry["1:1"];
-  let round;
+  const square = entry["1:1"]!;
+  let round: Pick<Framing, "method" | "source" | "file"> | undefined;
   if (square.method === "adapted") {
-    const candidate = setCandidates(record.code).find((one) => one.label === SHAPES["1:1"].set);
+    const candidate = setCandidates(record.code).find((one) => one.label === SHAPES["1:1"].set)!;
     const result = judge(full, await comparer.shares(framed(candidate.text, 512, 512, "cover", true), MEASURE, MEASURE));
     if (result.keeps) round = { method: "adapted", source: "flag-icons", file: candidate.file };
   }
   // A circle is the square crop clipped again, so it may crop only where the square may.
-  const roundFallback = entry["1:1"].fit === "contain" ? { fit: "contain", crop: entry["1:1"].crop, lost: entry["1:1"].coverLoses ?? [] } : await fitFor(512, 512, true);
+  const roundFallback = square.fit === "contain" ? { fit: "contain" as const, crop: square.crop, lost: square.coverLoses ?? [] } : await fitFor(512, 512, true);
   round ??= { method: square.method === "own" && roundFallback.fit === "cover" ? "own" : roundFallback.fit };
   entry.round = { ...round, ...(roundFallback.lost.length > 0 ? { coverLoses: roundFallback.lost } : {}), fit: roundFallback.fit, crop: square.method === "own" && roundFallback.fit === "cover" ? { rule: "own", at: "centre" } : roundFallback.crop };
-  kept[record.code] = entry;
-  process.stdout.write(`${record.code}:${entry["4:3"].method}/${entry["1:1"].method}/${entry.round.method} `);
+  kept[record.code] = { "4:3": entry["4:3"]!, "1:1": square, round: entry.round };
+  process.stdout.write(`${record.code}:${entry["4:3"]!.method}/${square.method}/${entry.round.method} `);
 }
 await comparer.close();
 
 const sorted = Object.fromEntries(Object.entries(kept).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(FILE, `{\n${Object.entries(sorted).map(([code, value]) => `  ${JSON.stringify(code)}: ${JSON.stringify(value)}`).join(",\n")}\n}\n`);
-const counts = {};
-for (const value of Object.values(sorted)) for (const shape of ["4:3", "1:1", "round"]) counts[`${shape} ${value[shape].method}`] = (counts[`${shape} ${value[shape].method}`] ?? 0) + 1;
+const counts: Record<string, number> = {};
+for (const value of Object.values(sorted)) for (const shape of ["4:3", "1:1", "round"] as const) counts[`${shape} ${value[shape].method}`] = (counts[`${shape} ${value[shape].method}`] ?? 0) + 1;
 console.log(`\nwrote scripts/framings.data.json: ${JSON.stringify(counts)}`);

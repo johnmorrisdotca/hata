@@ -1,6 +1,6 @@
 // Takes demo pictures for a person to look at, from the built demo in site/, served to Chromium without a port:
 //
-//   node scripts/screenshots.mjs <folder> [prefix]
+//   node scripts/screenshots.ts <folder> [prefix]
 //
 // The gallery on a desk and a phone, in light and dark, English and Japanese; a detail panel; the quiz after an
 // answer. Not the README's pictures (those are `pnpm screenshots:readme`); these are for review.
@@ -12,9 +12,9 @@ import { chromium } from "@playwright/test";
 
 const [folder, prefix = "hata"] = process.argv.slice(2);
 const site = join(import.meta.dirname, "..", "site");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 const browser = await chromium.launch();
-const shots = [
+const shots: { name: string; width: number; height: number; scheme: "light" | "dark"; query: string; phone?: boolean; open?: string; answer?: boolean }[] = [
   { name: "desk-light-en", width: 1280, height: 1000, scheme: "light", query: "?lang=en" },
   { name: "phone-dark-ja", width: 390, height: 844, scheme: "dark", query: "?lang=ja", phone: true },
   { name: "detail-desk", width: 1280, height: 1000, scheme: "light", query: "?lang=en&set=jp", open: "JP-13" },

@@ -9,41 +9,46 @@ import { build } from "esbuild";
 import { continentName, country } from "@johnmorrisdotca/kuni";
 import { subdivision } from "@johnmorrisdotca/kuni/subdivisions";
 
-import { API_CSS, apiBody, apiPage } from "./api.mjs";
-import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import type { DrawnRecord } from "../src/drawn.ts";
+import type { Variant } from "../src/manifest.types.ts";
+// The former countries and teams of sport are Hata's own list, not Kuni's (which knows the countries of today).
+import { HISTORICAL, RESERVED } from "./data-config.ts";
+import { API_CSS, apiBody, apiPage } from "./api.ts";
+import type { FamilyHead, FamilyHeader } from "./family-header.types.ts";
+import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed } from "./family-template.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
-const id = "hata";
-const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href);
-const { LEFT_OUT, MANIFEST, RESTRICTED } = await import(new URL("../dist/manifest.js", import.meta.url).href);
-// The former countries and teams of sport are Hata's own list, not Kuni's (which knows the countries of today).
-const { HISTORICAL, RESERVED } = await import(new URL("./data-config.ts", import.meta.url).href);
+const familyHead = sharedHead as FamilyHead;
+const familyHeader = sharedHeader as FamilyHeader;
 
+const id = "hata";
+const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
+const { LEFT_OUT, MANIFEST, RESTRICTED } = await import(new URL("../dist/manifest.js", import.meta.url).href) as typeof import("../src/manifest.ts");
 
 // A flag on a pole, in the family's green.
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Cpath d='M28 84V16' stroke='%23f3efe4' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M31 20h44l-9 14 9 14H31z' fill='%23f3efe4'/%3E%3Ccircle cx='50' cy='34' r='6' fill='%23b5452c'/%3E%3C/svg%3E";
 
 // The names of every place, in English and Japanese, and each country's continent: what the gallery searches and
 // the quiz asks. Written into the site as a module.
-const names = {};
+const names: Record<string, { en: string; ja: string; reading: string | null; short?: string | null; shortJa?: string | null; continent?: string; reserved?: boolean }> = {};
 for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) {
   if (HISTORICAL[code] !== undefined) {
     names[code] = { en: HISTORICAL[code].en, ja: HISTORICAL[code].ja, reading: null };
   } else if (RESERVED[code] !== undefined) {
     names[code] = { en: RESERVED[code].en, ja: RESERVED[code].ja, reading: null, reserved: true };
   } else if (code.length === 2) {
-    const one = country(code);
+    const one = country(code)!;
     names[code] = { en: one.name.en, ja: one.name.ja, short: one.shortName?.en ?? null, shortJa: one.shortName?.ja ?? null, reading: one.reading ?? null, continent: one.continent };
   } else {
-    const one = subdivision(code);
+    const one = subdivision(code)!;
     names[code] = { en: one.name.en, ja: one.name.ja ?? one.name.en, reading: one.reading ?? null };
   }
 }
-const continents = Object.fromEntries(["AF", "AN", "AS", "EU", "NA", "OC", "SA"].map((code) => [code, { en: continentName(code, "en"), ja: continentName(code, "ja") }]));
+const continents = Object.fromEntries((["AF", "AN", "AS", "EU", "NA", "OC", "SA"] as const).map((code) => [code, { en: continentName(code, "en"), ja: continentName(code, "ja") }]));
 
-const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const row = (help, content, extra = "") => `<div class="fam-row"${extra} data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
-const seg = (name, say, options, help) => `<div class="fam-seg" role="group" id="${name}" data-testid="${name}" data-say-label="${say}" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${options.map(([value, key]) => `<button type="button" data-value="${value}" data-say="${key}"></button>`).join("")}</div>`;
+const escape = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const row = (help: readonly [string, string], content: string, extra = "") => `<div class="fam-row"${extra} data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
+const seg = (name: string, say: string, options: readonly (readonly [string, string])[], help: readonly [string, string]) => `<div class="fam-seg" role="group" id="${name}" data-testid="${name}" data-say-label="${say}" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${options.map(([value, key]) => `<button type="button" data-value="${value}" data-say="${key}"></button>`).join("")}</div>`;
 
 const uses = [
   `import japan from "@johnmorrisdotca/hata/flags/jp";  // one flag, one module`,
@@ -152,7 +157,7 @@ const INDEX_DESCRIPTION =
 const BUILDER_DESCRIPTION = "Choose a flag, preview it and copy its embed code.";
 const CODES_DESCRIPTION = "Every code the package knows, with its English and Japanese names and a link to its flag, searchable by code or name: the countries, the regions, the former countries and the codes with no flag.";
 const HISTORIC_DESCRIPTION = "Every country and all of its flags in date order: the earlier flags of countries that still exist and of former countries, each with its years, status and source.";
-const FRAME_TEXTS = {
+const FRAME_TEXTS: Record<string, Parameters<typeof pageHeaderHtml>[0]> = {
   "index.html": {
     en: { name: "Hata 旗", what: "flags of countries and regions", description: INDEX_DESCRIPTION },
     ja: { name: "旗 Hata", what: "国と地域の旗", description: "国の旗と、日本、カナダ、アメリカ、オーストラリア、イギリス、ドイツ、フランス、スイス、オーストリア、ブラジルの地域の旗を、本来の縦横比のSVGで見られます。旗を選ぶと、出どころ、ライセンス、埋め込みのコード、ダウンロードが見られ、クイズもできます。" },
@@ -178,7 +183,7 @@ const FRAME_CREDITS = pageCreditsHtml(
   { href: NOTICE },
 );
 /** A page's <!--frame:header--> and <!--frame:credits--> filled with its frame. */
-const framed = (html, file) => html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", FRAME_CREDITS);
+const framed = (html: string, file: string) => html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", FRAME_CREDITS);
 
 const pageParts = {
   head: familyHead({
@@ -199,14 +204,14 @@ const pageParts = {
   dialog,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]), "index.html");
+const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof pageParts) => pageParts[key]), "index.html");
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 // The page imports the ESM build and shows the SVG files; the type declarations are left out.
 cpSync("dist", "site/dist", { recursive: true, filter: (source) => !/\.d\.ts$/.test(source) });
-writeFileSync("site/names.js", `// Made by scripts/site.mjs from Kuni ${JSON.parse((await import("node:fs")).readFileSync("node_modules/@johnmorrisdotca/kuni/package.json", "utf8")).version}: every place's names, and the continents.\nexport const NAMES = ${JSON.stringify(names)};\nexport const CONTINENTS = ${JSON.stringify(continents)};\n`);
+writeFileSync("site/names.js", `// Made by scripts/site.ts from Kuni ${JSON.parse((await import("node:fs")).readFileSync("node_modules/@johnmorrisdotca/kuni/package.json", "utf8")).version}: every place's names, and the continents.\nexport const NAMES = ${JSON.stringify(names)};\nexport const CONTINENTS = ${JSON.stringify(continents)};\n`);
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
@@ -243,8 +248,8 @@ console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 // kazoku-ui's credit pieces: the licence linked to its address (CC BY 2.5, section 4(a)) and the source linked to the
 // drawing's Commons page, which names its author in full. The builder measures the line at the frame's width. A flag that owes none keeps its frame its own size and loads
 // nothing more. Keyed by "CODE|variant" ("|" alone for the flag's default drawing).
-const owed = {};
-const credit = (drawing) => {
+const owed: Record<string, ReturnType<typeof credit>> = {};
+const credit = (drawing: Pick<Variant["drawing"], "licence" | "page">) => {
     const licence = drawing.licence.url ? { text: drawing.licence.name, href: drawing.licence.url } : drawing.licence.name;
     const source = { text: "Wikimedia Commons", href: drawing.page };
     return { en: ["Flag: ", licence, ", ", source], ja: ["旗：", licence, "、", source] };
@@ -255,7 +260,7 @@ for (const record of MANIFEST) {
 }
 for (const place of LEFT_OUT)
   for (const variant of place.variants ?? []) if (variant.drawing.attributionRequired) owed[`${place.code}|${variant.id}`] = credit(variant.drawing);
-writeFileSync("site/embed-credits.js", `// Made by scripts/site.mjs from the manifest: the credit each embed owes, by "CODE|variant".\nexport const OWED = ${JSON.stringify(owed)};\n`);
+writeFileSync("site/embed-credits.js", `// Made by scripts/site.ts from the manifest: the credit each embed owes, by "CODE|variant".\nexport const OWED = ${JSON.stringify(owed)};\n`);
 await build({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/kazoku-page-frame.js",
@@ -273,12 +278,12 @@ const builderWords = {
   "builderHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderWords[key]), "builder.html"));
+writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof builderWords) => builderWords[key]), "builder.html"));
 
 // The Historic flags page: every country and former country with all of its flags in date order, made from the manifest here so
-// that it lists exactly what the package holds (e2e/historic.demo.mjs holds the page to the manifest).
+// that it lists exactly what the package holds (e2e/historic.demo.ts holds the page to the manifest).
 // A flag's roles for the page: which of legal and in-use it is, the days of each, and why it is only one (the reason and its source).
-const roleFields = (variant) => ({
+const roleFields = (variant: Variant) => ({
   roles: variant.roles,
   roleDates: variant.roleDates,
   note: variant.roleNote === null ? null : { why: variant.roleNote.why, whyJa: variant.roleNoteJa, source: variant.roleNote.source, kind: variant.roleNote.sourceKind },
@@ -294,43 +299,45 @@ const historicRows = MANIFEST.filter((record) => (record.code.length === 2 && RE
     return { code: record.code, en: names[record.code].en, ja: names[record.code].ja, continent: names[record.code].continent ?? null, former: record.historical !== undefined, years: record.historical === undefined ? null : [record.historical.from, record.historical.until], flags };
   })
   .sort((a, b) => a.en.localeCompare(b.en));
-writeFileSync("site/historic-data.js", `// Made by scripts/site.mjs from the manifest: every country and former country with all of its flags, in date order.\nexport const ROWS = ${JSON.stringify(historicRows)};\nexport const CONTINENTS = ${JSON.stringify(continents)};\n`);
+writeFileSync("site/historic-data.js", `// Made by scripts/site.ts from the manifest: every country and former country with all of its flags, in date order.\nexport const ROWS = ${JSON.stringify(historicRows)};\nexport const CONTINENTS = ${JSON.stringify(continents)};\n`);
 const historicWords = {
   "head": familyHead({ id, title: pageTitle(FRAME_TEXTS["historic.html"].en), description: HISTORIC_DESCRIPTION }),
   "historicHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-writeFileSync("site/historic.html", framed(readFileSync("demo/historic.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => historicWords[key]), "historic.html"));
+writeFileSync("site/historic.html", framed(readFileSync("demo/historic.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof historicWords) => historicWords[key]), "historic.html"));
 
 // The Codes page: every code the package knows (the flags' and the codes with no flag), with its names and a link to its flag,
-// made from the manifest and the names here so that it lists exactly what the package holds (e2e/codes.demo.mjs holds the page to them).
-const kindOf = (code) => (HISTORICAL[code] !== undefined ? "former" : RESERVED[code] !== undefined ? "reserved" : code.length === 2 ? "country" : "region");
+// made from the manifest and the names here so that it lists exactly what the package holds (e2e/codes.demo.ts holds the page to them).
+const kindOf = (code: string) => (HISTORICAL[code] !== undefined ? "former" : RESERVED[code] !== undefined ? "reserved" : code.length === 2 ? "country" : "region");
 const codeRows = [
-  ...FLAG_CODES.map((code) => [code, names[code].en, names[code].ja, kindOf(code), names[code].reading, ""]),
-  ...LEFT_OUT.map((one) => [one.code, names[one.code].en, names[one.code].ja, "none", names[one.code].reading, one.reason]),
+  ...FLAG_CODES.map((code: string) => [code, names[code].en, names[code].ja, kindOf(code), names[code].reading, ""] as const),
+  ...LEFT_OUT.map((one) => [one.code, names[one.code].en, names[one.code].ja, "none", names[one.code].reading, one.reason] as const),
 ].sort((a, b) => a[0].localeCompare(b[0]));
-writeFileSync("site/codes-data.js", `// Made by scripts/site.mjs from the names and the manifest: every code, [code, English, Japanese, kind, reading, reason].\nexport const ROWS = ${JSON.stringify(codeRows)};\n`);
+writeFileSync("site/codes-data.js", `// Made by scripts/site.ts from the names and the manifest: every code, [code, English, Japanese, kind, reading, reason].\nexport const ROWS = ${JSON.stringify(codeRows)};\n`);
 const codesWords = {
   "head": familyHead({ id, title: pageTitle(FRAME_TEXTS["codes.html"].en), description: CODES_DESCRIPTION }),
   "codesHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-writeFileSync("site/codes.html", framed(readFileSync("demo/codes.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => codesWords[key]), "codes.html"));
+writeFileSync("site/codes.html", framed(readFileSync("demo/codes.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof codesWords) => codesWords[key]), "codes.html"));
 
 // The pages of the sets drawn for this package (demo/sets/<name>.json: the ship signal flags, the samurai banners ...), each one demo/set.html
-// with its set's records (src/sets/<name>.data.ts) written beside it as <name>-data.js (e2e/sets.demo.mjs holds each page to them).
+// with its set's records (src/sets/<name>.data.ts) written beside it as <name>-data.js (e2e/sets.demo.ts holds each page to them).
 rmSync("site/sets", { recursive: true, force: true });
 rmSync("site/set.html", { force: true });
+type SetText = { en: string; ja: string };
+type SetConfig = { name: string; what: SetText; description: SetText; groups: Record<string, SetText>; intro: SetText; spell?: SetText };
 for (const file of readdirSync("demo/sets").filter((one) => one.endsWith(".json")).sort()) {
-  const config = JSON.parse(readFileSync(`demo/sets/${file}`, "utf8"));
+  const config = JSON.parse(readFileSync(`demo/sets/${file}`, "utf8")) as SetConfig;
   // The records have no drawings (each is a module of its own, src/sets/<set>/<slug>.ts): the page's data file brings each in, but not the restricted ones.
   const records = await Promise.all(
-    Object.values(await import(new URL(`../src/sets/${config.name}.data.ts`, import.meta.url).href))[0]
+    Object.values(await import(new URL(`../src/sets/${config.name}.data.ts`, import.meta.url).href) as Record<string, readonly DrawnRecord[]>)[0]
       .filter((one) => one.restricted === undefined)
-      .map(async (one) => ({ ...one, svg: (await import(new URL(`../src/sets/${config.name}/${one.id.slice(one.id.indexOf(":") + 1)}.ts`, import.meta.url).href)).svg })),
+      .map(async (one) => ({ ...one, svg: (await import(new URL(`../src/sets/${config.name}/${one.id.slice(one.id.indexOf(":") + 1)}.ts`, import.meta.url).href) as { svg: string }).svg })),
   );
   const page = `${config.name}.html`;
-  writeFileSync(`site/${config.name}-data.js`, `// Made by scripts/site.mjs from src/sets/${config.name}.data.ts: the set's config and every record.\nexport const CONFIG = ${JSON.stringify({ groups: config.groups, intro: config.intro, spell: config.spell })};\nexport const ITEMS = ${JSON.stringify(records)};\n`);
+  writeFileSync(`site/${config.name}-data.js`, `// Made by scripts/site.ts from src/sets/${config.name}.data.ts: the set's config and every record.\nexport const CONFIG = ${JSON.stringify({ groups: config.groups, intro: config.intro, spell: config.spell })};\nexport const ITEMS = ${JSON.stringify(records)};\n`);
   FRAME_TEXTS[page] = { en: { name: "Hata 旗", what: config.what.en, description: config.description.en }, ja: { name: "旗 Hata", what: config.what.ja, description: config.description.ja } };
   const parts = {
     head: `${familyHead({ id, title: pageTitle(FRAME_TEXTS[page].en), description: config.description.en })}\n    <meta name="hata-set" content="${config.name}" />`,
@@ -339,5 +346,5 @@ for (const file of readdirSync("demo/sets").filter((one) => one.endsWith(".json"
     footer: familyFooter({ id }),
     script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
   };
-  writeFileSync(`site/${page}`, framed(readFileSync("demo/set.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key]), page));
+  writeFileSync(`site/${page}`, framed(readFileSync("demo/set.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof parts) => parts[key]), page));
 }

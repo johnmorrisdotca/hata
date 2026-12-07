@@ -80,7 +80,7 @@ not published again.
 ## Particular to Hata
 
 Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/hata/issues). Hata needs Node 24 or
-later to build, because its data scripts are TypeScript that Node runs as it is.
+later to build, because its scripts are TypeScript that Node runs as it is. Hata's page builder is `scripts/site.ts`.
 
 ### Commands
 

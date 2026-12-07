@@ -1,5 +1,4 @@
-// The documents and the demo, held to the source. Plain JavaScript, so that `pnpm docs:make` (scripts/docs.mjs)
-// can run this file with leave to write docs/strings-ja.md.
+// The documents and the demo, held to the source. `pnpm docs:make` (scripts/docs.ts) runs this file with leave to write docs/strings-ja.md.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
@@ -25,7 +24,7 @@ const readme = readFileSync("README.md", "utf8");
 const documented = readme + readFileSync("docs/guides/flag-resources.md", "utf8");
 
 // A README section's text, from its heading to the next heading of the same level.
-const section = (heading, level = "##") => {
+const section = (heading: string, level = "##") => {
   const from = readme.indexOf(`\n${level} ${heading}\n`);
   if (from < 0) throw new Error(`no "${level} ${heading}" in the README`);
   const next = readme.indexOf(`\n${level} `, from + 5);
@@ -40,7 +39,7 @@ describe("the README", () => {
 
   it("names in its API table every runtime export of every entry", () => {
     const table = section("API");
-    const rowOf = (entry) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
+    const rowOf = (entry: string) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
     for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/load`, load], [`${pkg.name}/manifest`, manifest], [`${pkg.name}/names`, names], [`${pkg.name}/organisations`, organisations], [`${pkg.name}/signals`, signals], [`${pkg.name}/samurai`, samurai], [`${pkg.name}/military`, military], [`${pkg.name}/medieval`, medieval], [`${pkg.name}/search`, search], [`${pkg.name}/custom`, custom], [`${pkg.name}/element`, element]]) {
       const row = rowOf(entry);
       for (const name of Object.keys(module)) expect(row, `${name} is not in the API table's row for ${entry}`).toContain(`\`${name}\``);
@@ -57,7 +56,7 @@ describe("the README", () => {
   });
 
   it("gives the counts the data gives", () => {
-    const count = (prefix) => main.FLAG_CODES.filter((code) => (prefix === "" ? code.length === 2 && RESERVED[code] === undefined : code.startsWith(prefix))).length;
+    const count = (prefix: string) => main.FLAG_CODES.filter((code) => (prefix === "" ? code.length === 2 && RESERVED[code] === undefined : code.startsWith(prefix))).length;
     expect(readme).toContain(`${main.FLAG_CODES.length} flags`);
     expect(readme).toContain(`${count("")} of the 250 countries`);
     expect(readme).toContain(`${count("JP-")} of Japan's 47 prefectures`);
@@ -126,15 +125,15 @@ describe("the other documents", () => {
 describe("the demo's words", () => {
   it("are in both languages, the same keys in each, with the same placeholders", () => {
     expect(Object.keys(WORDS.ja).sort()).toEqual(Object.keys(WORDS.en).sort());
-    for (const key of Object.keys(WORDS.ja)) {
+    for (const key of Object.keys(WORDS.ja) as (keyof typeof WORDS.ja)[]) {
       expect(WORDS.ja[key], key).not.toBe("");
-      const holes = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
+      const holes = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
       expect(holes(WORDS.ja[key]), key).toEqual(holes(WORDS.en[key]));
     }
   });
 
   it("keep docs/strings-ja.md as the demo's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
+    const cell = (text: string) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
     const lines = [
       "# Hata's demo words, in English and Japanese",
       "",
@@ -146,7 +145,7 @@ describe("the demo's words", () => {
       "| Name | English | Japanese |",
       "| --- | --- | --- |",
     ];
-    for (const key of Object.keys(WORDS.en)) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
+    for (const key of Object.keys(WORDS.en) as (keyof typeof WORDS.en)[]) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
     const made = `${lines.join("\n")}\n`;
     if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
     expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);

@@ -2,7 +2,7 @@
 // write. On any platform: no shell syntax is involved.
 import { spawnSync } from "node:child_process";
 import process from "node:process";
-import "./flag-catalogue.mjs";
+import "./flag-catalogue.ts";
 
-const made = spawnSync("pnpm", ["exec", "vitest", "run", "src/docs.test.js"], { stdio: "inherit", shell: process.platform === "win32", env: { ...process.env, UPDATE_DOCS: "1" } });
+const made = spawnSync("pnpm", ["exec", "vitest", "run", "src/docs.test.ts"], { stdio: "inherit", shell: process.platform === "win32", env: { ...process.env, UPDATE_DOCS: "1" } });
 process.exit(made.status ?? 1);
