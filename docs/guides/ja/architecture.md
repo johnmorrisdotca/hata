@@ -13,7 +13,7 @@ src/
 ├── svg.ts              SVG 文字列の処理。aspectOf、frame、toDataUri
 ├── load.ts             /load。コードで旗を必要なときに読み込み、枠に収める
 ├── nameFold.ts         名前の比較に使う表記の正規化
-├── names.ts            /names。旗の名前、別のコードや絵文字からの検索
+├── names.ts            /names。旗の名前、3文字・数字・IOC・FIFAコードからの検索、旗の絵文字
 ├── names/              /names/<language>。言語ごとの国名
 ├── organisations.ts    /organisations。国際機関の旗
 ├── signals.ts          /signals。国際信号旗
@@ -46,6 +46,8 @@ src/
 ```
 
 `scripts/build-data.ts` は `data-sources/` の入力ファイルを SHA-256 で検証し、指定された旗セットと合わせて旗を生成します。通常の生成にネットワークやブラウザーは不要です。図版の比較、枠や色、縞の測定にはブラウザーを使います。各言語の国名は `scripts/build-name-languages.ts` が Kuni の CLDR データから個別に生成します。
+
+`scripts/build-lookups.ts` は Kuni 1.18.0 とFIFAのスナップショットから、追加コード、表記を正規化した名前、旗の絵文字の表を生成します。実行時は `KUNI_ENTRY` に Kuni 1.18.0 の `dist/index.js` を指定します。
 
 ## 説明を生成する
 

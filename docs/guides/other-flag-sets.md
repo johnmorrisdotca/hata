@@ -41,7 +41,7 @@ The sets: [flag-icons](https://github.com/lipis/flag-icons), [country-flag-icons
 
 | Set | Codes it takes | Names and data | Licence its README states |
 | --- | --- | --- | --- |
-| hata | ISO 3166-1 alpha-2 and ISO 3166-2 codes (case and underscore forms are normalised), and aliases for former countries | English and Japanese names, and for each flag its source, author, licence, proportions, colours and tags | MIT for the code; each flag's own licence, public domain, CC0 and a few others, listed on the [formats, sizes and licences](formats-and-licences.md) page |
+| hata | ISO 3166-1 alpha-2, ISO 3166-2 and former aliases in the main entry. [`/names`](codes-and-names.md) also reads alpha-3, numeric, IOC and FIFA codes, names and flag emoji | English and Japanese names, and for each flag its source, author, licence, proportions, colours and tags | MIT for the code; each flag's own licence, public domain, CC0 and a few others, listed on the [formats, sizes and licences](formats-and-licences.md) page |
 | flag-icons | alpha-2 | its README does not say | its README does not say |
 | country-flag-icons | alpha-2 | its README does not say | its README does not say |
 | circle-flags | alpha-2 | a fixed palette of eleven colours for contributors | MIT |
@@ -69,7 +69,6 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | --- | --- | --- | --- |
 | CSS classes and one sprite sheet (`fi-xx` style) | flag-icons, country-flag-icons, world-flags-sprite | not built yet; hata ships SVG strings and files | MODULES-1426 |
 | PNG or WebP files at set widths, and a zip of everything | svg-country-flags (PNG 100, 250, 1000 px) | the demo makes PNG in the browser; no file is shipped | MODULES-1427 |
-| Lookup by alpha-3, numeric or emoji, and a `flagEmoji` | react-world-flags, world-flags-sprite, country-flag-icons | the lookup takes alpha-2 and subdivision codes only; the README says why it does not draw emoji | MODULES-1425 |
 | Flags of organisations beyond the EU (the UN, the African Union, NATO…) | | an organisation's flag goes in only where its terms let an MIT package carry it | MODULES-1417 |
 | Cultural, indigenous and stateless-nation flags | | needs a decision on how far to go; a page can register its own with `/custom` | MODULES-1418 |
 | Spain's and Italy's regions, and the regions of Russia, India, Portugal, the Netherlands, Indonesia, Pakistan and Ethiopia | circle-flags' README names `es-ib` | several of Spain's and Italy's regional drawings are CC BY-SA, which hata does not ship ([decisions](../decisions.md)) | MODULES-1412, MODULES-1415 |

@@ -18,11 +18,12 @@ console.log(flagName("JP-13","ja"),flagAspect("JP-13"));
 
 ## 別のコード、名前、絵文字で引く
 
-主な入口を小さく保つため、alpha-3、数字のコード、IOCのコード、名前、旗の絵文字は `@johnmorrisdotca/hata/names` の `flagCode` が読みます。`flagEmoji` は国の絵文字を返し、イングランド、スコットランド、ウェールズにはタグシーケンスを返します。二つの場所が使ったコードや名前（`CS`、`England`、`Georgia`）はnullです。FIFAのコードは収録しません。Kuniにないためです。
+`@johnmorrisdotca/hata/names` の `flagCode` は、ISOの3文字コードと数字の文字列、IOC・FIFAコード、英語・日本語の名称、旗の絵文字から旗を探せます。`flagEmoji` は国旗の絵文字を返し、イングランド、スコットランド、ウェールズにはタグシーケンスを返します。`CS`、`ANT`、`BRN`、`BUR` のように複数の場所が使うコードや、`England`、`Georgia` のように意味が一つに決まらない名前には null を返します。北アイルランドの旗は異なる版としてのみ収録しているため、FIFAコードの `NIR` も null になります。[FIFA加盟協会](https://inside.fifa.com/associations)
 
 ```ts
 import { flagCode, flagEmoji } from "@johnmorrisdotca/hata/names";
 console.log(flagCode("JPN"), flagCode("392"), flagCode("GER"), flagCode("Holland"), flagCode("日本"));
+console.log(flagCode("ENG"), flagCode("EQG")); // "GB-ENG", "GQ"
 console.log(flagEmoji("JP"), flagEmoji("GB-ENG"), flagCode("CS"));
 ```
 

@@ -44,7 +44,7 @@ import us from "@johnmorrisdotca/hata/flags/us";   // the SVG as a string, one m
 
 For `<img src="…/3x2/US.svg">`, use `flagUrl("US")`, which gives a jsDelivr address, or `flagUrl("US", { base: "/flags" })` for a copy of `dist/svg/` on your own site. Its `hasFlag(code)` is `isFlagCode(code)`, and its `countries` list is `FLAG_CODES`.
 
-What changes: the flags are drawn at their true proportions, not 3:2. Its Unicode emoji output has no equal; the [README](../../README.md#where-it-comes-from-and-where-it-is-used) says why hata does not draw emoji (MODULES-1425).
+Hata uses the flag's source proportions. To output the Unicode flag emoji, call `flagEmoji("US")` from `@johnmorrisdotca/hata/names`.
 
 ## From circle-flags
 
@@ -82,7 +82,7 @@ import { Flag } from "@johnmorrisdotca/hata/react";
 <Flag code="NO" size={16} />
 ```
 
-What changes: hata takes the two-letter code only (MODULES-1425), so convert a three-letter or numeric code first. Its bundle holds every flag and is about 1.3 MB gzipped, according to its README; hata's core is 3.7 kB gzipped with no flag in it, and each flag is a module of its own, loaded when a page asks.
+Pass a three-letter or numeric string such as `"nor"` or `"578"` to `flagCode` from `@johnmorrisdotca/hata/names`, then pass the resulting `"NO"` to the component. Each flag is loaded on demand. [Code lookup guide](codes-and-names.md)
 
 ## From flagpack-core
 
