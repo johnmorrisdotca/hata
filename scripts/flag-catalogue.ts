@@ -1,5 +1,5 @@
 import { readFileSync,writeFileSync,mkdirSync } from "node:fs";
-const pkg=JSON.parse(readFileSync("package.json","utf8"));
+const pkg=JSON.parse(readFileSync("package.json","utf8")) as { name: string; exports: Record<string, unknown> };
 const paths=Object.keys(pkg.exports).filter(key=>key.startsWith("./flags/")&&!key.includes("*"));
 for(const lang of ["en","ja"]){
  const ja=lang==="ja";const dir=`docs/guides${ja?"/ja":""}`;mkdirSync(dir,{recursive:true});

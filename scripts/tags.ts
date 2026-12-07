@@ -22,21 +22,26 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
-import { chromium } from "@playwright/test";
+import { chromium, type Page } from "@playwright/test";
+
+import { RECORDS, VARIANT_PICTURES } from "../src/data/manifest.data.ts";
+import { ALPHA, WIDTH } from "./colour-measure.ts";
+
+import type { Measured } from "./tag-data.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const FILE = join(ROOT, "scripts", "tags.data.json");
-const { RECORDS, VARIANT_PICTURES } = await import(join(ROOT, "src", "data", "manifest.data.ts"));
-const { ALPHA, WIDTH } = await import(join(ROOT, "scripts", "colour-measure.ts"));
+
+type Run = [colour: number, length: number];
 
 const EDGE = 0.02;
 const NEAR = 2;
 const THIN = 0.01;
 
-const shipped = (key) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${key.toLowerCase()}.ts`), "utf8"))[1]);
+const shipped = (key: string) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${key.toLowerCase()}.ts`), "utf8"))![1]) as string;
 
 /** The bands of every row and column that is one colour, and of the lines near the four edges, as runs of [colour, length]. */
-const lines = (page, svg, width, height) =>
+const lines = (page: Page, svg: string, width: number, height: number) =>
   page.evaluate(
     async ({ svg, width, height, alpha, edge }) => {
       const image = new Image();
@@ -45,16 +50,16 @@ const lines = (page, svg, width, height) =>
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
-      const context = canvas.getContext("2d", { colorSpace: "srgb" });
+      const context = canvas.getContext("2d", { colorSpace: "srgb" })!;
       context.imageSmoothingEnabled = false;
       context.drawImage(image, 0, 0, width, height);
       const data = context.getImageData(0, 0, width, height).data;
-      const at = (x, y) => {
+      const at = (x: number, y: number) => {
         const index = (y * width + x) * 4;
         return data[index + 3] < alpha ? -1 : (data[index] << 16) | (data[index + 1] << 8) | data[index + 2];
       };
       // The one colour of each row and of each column, or null where a line has two.
-      const one = (count, length, pixel) => {
+      const one = (count: number, length: number, pixel: (line: number, along: number) => number) => {
         const found = [];
         for (let line = 0; line < count; line += 1) {
           const first = pixel(line, 0);
@@ -63,18 +68,18 @@ const lines = (page, svg, width, height) =>
         }
         return found;
       };
-      const runs = (colours) => {
-        const made = [];
+      const runs = (colours: number[]) => {
+        const made: Run[] = [];
         for (const colour of colours) {
-          if (made.length > 0 && made.at(-1)[0] === colour) made.at(-1)[1] += 1;
+          if (made.length > 0 && made.at(-1)![0] === colour) made.at(-1)![1] += 1;
           else made.push([colour, 1]);
         }
         return made;
       };
       const rows = one(height, width, (y, x) => at(x, y));
       const columns = one(width, height, (x, y) => at(x, y));
-      const column = (x) => runs(Array.from({ length: height }, (_, y) => at(x, y)));
-      const row = (y) => runs(Array.from({ length: width }, (_, x) => at(x, y)));
+      const column = (x: number) => runs(Array.from({ length: height }, (_, y) => at(x, y)));
+      const row = (y: number) => runs(Array.from({ length: width }, (_, x) => at(x, y)));
       const inX = Math.round(width * edge);
       const inY = Math.round(height * edge);
       return {
@@ -89,11 +94,11 @@ const lines = (page, svg, width, height) =>
     { svg, width, height, alpha: ALPHA, edge: EDGE },
   );
 
-const hex = (colour) => `#${colour.toString(16).padStart(6, "0")}`;
-const share = (length, whole) => Math.round((length / whole) * 10000) / 10000;
-const bands = (runs, whole) => (runs === null || runs.some(([colour]) => colour < 0) ? null : runs.map(([colour, length]) => [hex(colour), share(length, whole)]));
+const hex = (colour: number) => `#${colour.toString(16).padStart(6, "0")}`;
+const share = (length: number, whole: number) => Math.round((length / whole) * 10000) / 10000;
+const bands = (runs: Run[] | null, whole: number): Measured["across"] => (runs === null || runs.some(([colour]) => colour < 0) ? null : runs.map(([colour, length]) => [hex(colour), share(length, whole)]));
 // The bands two lines share: the same colours in the same order, each end within NEAR pixels, none thinner than THIN.
-const same = (a, b, whole) => {
+const same = (a: Run[], b: Run[], whole: number): Measured["across"] => {
   const [one, two] = [a, b].map((runs) => runs.filter(([, length]) => length >= THIN * whole));
   if (one.length !== two.length || one.some(([colour]) => colour < 0)) return null;
   let [endA, endB] = [0, 0];
@@ -112,7 +117,7 @@ const kept = JSON.parse((() => {
   } catch {
     return "{}";
   }
-})());
+})()) as Record<string, Measured>;
 const asked = process.argv.slice(2).map((code) => code.toLowerCase());
 const all = [...RECORDS.filter((record) => record.sameAs === null), ...VARIANT_PICTURES];
 const pictures = all.filter((one) => asked.length === 0 || asked.includes(one.code.toLowerCase()));
@@ -139,5 +144,5 @@ await browser.close();
 const now = new Set(all.map((one) => one.code));
 const sorted = Object.entries(kept).filter(([code]) => now.has(code)).sort(([a], [b]) => (a < b ? -1 : 1));
 writeFileSync(FILE, `{\n${sorted.map(([code, value]) => `  ${JSON.stringify(code)}: ${JSON.stringify(value)}`).join(",\n")}\n}\n`);
-const count = (test) => sorted.filter(([, value]) => test(value)).length;
+const count = (test: (record: Measured) => boolean) => sorted.filter(([, value]) => test(value)).length;
 console.log(`\nwrote scripts/tags.data.json: ${sorted.length} pictures; bands across the whole flag ${count((one) => one.across !== null)}, down it ${count((one) => one.down !== null)}; the same bands at both edges, across ${count((one) => one.edgesAcross !== null && one.edgesAcross.length > 1)}, down ${count((one) => one.edgesDown !== null && one.edgesDown.length > 1)}; with a text element ${count((one) => one.text)}`);

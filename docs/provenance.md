@@ -7,7 +7,7 @@ Authors are as Commons gives them; where its Artist field is empty, the author t
 law, apart from copyright; see NOTICE.md.
 
 Which drawing won, of 521 flags: commons 521. How the choice is
-made is in `scripts/choose.mjs`; the reason for each flag is in its row.
+made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 246 of 250
 

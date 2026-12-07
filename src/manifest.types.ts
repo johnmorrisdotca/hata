@@ -122,7 +122,7 @@ type ColourName = "red" | "orange" | "yellow" | "green" | "light-blue" | "blue" 
 /**
  * One colour of a flag, measured from the shipped drawing (the flag's own, never a frame or a crop) drawn 1200 pixels
  * wide: every pixel counted by its exact colour, the smoothed edges and the steps of a gradient given to the nearest
- * colour that covers at least 0.1% of the flag (`pnpm data:colours`, scripts/colours.mjs).
+ * colour that covers at least 0.1% of the flag (`pnpm data:colours`, scripts/colours.ts).
  *
  * @example
  * ```ts

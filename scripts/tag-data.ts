@@ -1,4 +1,4 @@
-// The tags of each flag as the package ships them: what scripts/tags.mjs measured (scripts/tags.data.json), what
+// The tags of each flag as the package ships them: what scripts/tags.ts measured (scripts/tags.data.json), what
 // Wikidata says each flag depicts and what Commons files each drawing under (data-sources/flag-tags-<day>.json,
 // taken by scripts/fetch-tags.ts), and what a person found (TAG_REVIEWS), put through the tables of
 // scripts/tag-config.ts. scripts/build-data.ts reads this for the manifest's `tags`, src/data/tags.data.ts and
@@ -12,7 +12,7 @@ import { CATEGORY_DESCRIBES, CATEGORY_TAGS, EMBLEM_COLOURS, FLAG_TAGS, TAG_REVIE
 import type { FlagTag, TagSource } from "./tag-config.ts";
 
 type Bands = [hex: string, share: number][];
-interface Measured {
+export interface Measured {
   across: Bands | null;
   down: Bands | null;
   edgesAcross: Bands | null;

@@ -15,6 +15,10 @@ All notable changes to this project are written here. The format follows
 
 - The flag audit compares eight small emblems with official illustrations and records the Commons alternatives reviewed (MODULES-1606).
 - 旗の監査記録に、8件の小さな紋章を公式図版と照合した結果と、確認したコモンズの別図版を記載しました（MODULES-1606）。
+### Changed
+
+- Hata's build scripts and test helpers use TypeScript, checked by `pnpm check`.
+- Hata のビルドスクリプトとテスト用ヘルパーを TypeScript に移行し、`pnpm check` で型を検査します。
 
 ## [1.34.0] - 2026-12-06
 

@@ -45,7 +45,7 @@ import type { TagRecord } from "./tag-data.ts";
 
 import { readManifest, readSource, ROOT, sha256, SOURCES_DIR } from "./sources.ts";
 
-interface CommonsFile {
+export interface CommonsFile {
   file: string;
   page: string;
   url: string;
@@ -62,12 +62,12 @@ interface CommonsFile {
   fetched?: string; // the day this file was added to a snapshot read on an earlier day (pnpm data:commons writes none: every file was fetched on the snapshot's day)
 }
 
-interface CommonsSnapshot {
+export interface CommonsSnapshot {
   read: string;
   files: CommonsFile[];
 }
 
-interface Choice {
+export interface Choice {
   source: Exclude<SourceName, "circle-flags"> | null;
   file?: string;
   precision?: number;
@@ -278,11 +278,11 @@ shipped.sort(byCode);
 
 const owners = shipped.filter((one) => one.owner === one.place.code);
 
-// How each picture is framed at 4:3, square and round (scripts/framing.mjs, `pnpm data:framing`), and the
+// How each picture is framed at 4:3, square and round (scripts/framing.ts, `pnpm data:framing`), and the
 // hand-adapted drawings that ship for the frames that use one.
-type FramedShape = "4:3" | "1:1" | "round";
+export type FramedShape = "4:3" | "1:1" | "round";
 const FRAMED_SHAPES: FramedShape[] = ["4:3", "1:1", "round"];
-interface Framing {
+export interface Framing {
   method: "own" | "adapted" | "cover" | "crop" | "contain";
   fit: "cover" | "crop" | "contain";
   crop: { rule: "own" | "curated" | "centre" | "whole"; at: Anchor; loses?: string[] };
@@ -310,7 +310,7 @@ const unmeasuredFlags: string[] = [];
 for (const one of owners) {
   const framing = FRAMINGS_FILE[one.place.code];
   if (framing === undefined || FRAMED_SHAPES.some((shape) => framing[shape] === undefined)) {
-    // Not measured yet (a flag new to this build: scripts/framing.mjs reads this build's records, so it cannot measure it before). Everything is
+    // Not measured yet (a flag new to this build: scripts/framing.ts reads this build's records, so it cannot measure it before). Everything is
     // written as if it were cropped from the centre, and the build stops at its end, naming what to measure.
     unmeasuredFlags.push(one.place.code);
     const placeholder: Framing = { method: "cover", fit: "cover", crop: { rule: "centre", at: "centre" } };
@@ -775,9 +775,9 @@ export { NAMES };
 // each (c cover, a a crop kept at the side CROPS names, w the whole flag), keyed by the name the picture carries
 // (data-hata). CROPS is every picture's side for `fit: "crop"` asked for by name, wherever it is not the centre.
 const LETTER: Record<Framing["fit"], string> = { cover: "c", crop: "a", contain: "w" };
-// A variant with a picture of its own is framed like any flag (scripts/framing.mjs measures it under "<code>--<id>").
+// A variant with a picture of its own is framed like any flag (scripts/framing.ts measures it under "<code>--<id>").
 const variantPictures = variantModules.filter((one) => one.optimised !== null).map((one) => ({ module: one.module, key: one.spec.replace(" ", "--"), optimised: one.optimised! }));
-// The colours of every picture, measured by scripts/colours.mjs (scripts/colours.data.json) and named by
+// The colours of every picture, measured by scripts/colours.ts (scripts/colours.data.json) and named by
 // scripts/colour-data.ts: for the manifest's `colours`, and for /search's table (src/data/colours.data.ts), which has a
 // line for every code and every "<code>--<id>", so that a code or a variant that has another's picture finds its colours.
 const pictureOfModule = new Map<string, string>([...shipped.map((one) => [moduleName(one.place.code), one.owner] as const), ...variantPictures.map((one) => [one.module, one.key] as const)]);
@@ -941,7 +941,7 @@ writeDocumentedFile(
 
 import type { FlagRecord, LeftOutRecord, RestrictedVariant } from "../manifest.types";
 
-// The pictures that only a variant has, for scripts/framing.mjs to measure: "<code>--<id>" and the picture's box.
+// The pictures that only a variant has, for scripts/framing.ts to measure: "<code>--<id>" and the picture's box.
 const VARIANT_PICTURES: readonly { code: string; width: number; height: number }[] = [
 ${variantPictures.map((one) => `  ${JSON.stringify({ code: one.key, width: one.optimised.width, height: one.optimised.height })},`).join("\n")}
 ];
@@ -999,7 +999,7 @@ Authors are as Commons gives them; where its Artist field is empty, the author t
 law, apart from copyright; see NOTICE.md.
 
 Which drawing won, of ${shipped.length} flags: ${Object.entries(tally(shipped, (one) => one.drawing.source)).map(([source, number]) => `${source} ${number}`).join(", ")}. How the choice is
-made is in \`scripts/choose.mjs\`; the reason for each flag is in its row.
+made is in \`scripts/choose.ts\`; the reason for each flag is in its row.
 
 ${groups
   .map((group) => {

@@ -12,12 +12,14 @@ import process from "node:process";
 
 import { chromium } from "@playwright/test";
 
-import { commonsFiles } from "./compare.mjs";
+import type { Choice } from "./build-data.ts";
+import { commonsFiles } from "./compare.ts";
+
+import { setCandidates } from "./candidates.ts";
+import { RECORDS } from "../src/data/manifest.data.ts";
 
 const ROOT = join(import.meta.dirname, "..");
-const { setCandidates } = await import(join(ROOT, "scripts", "candidates.ts"));
-const { RECORDS } = await import(join(ROOT, "src", "data", "manifest.data.ts"));
-const choices = JSON.parse(readFileSync(join(ROOT, "scripts", "choices.data.json"), "utf8"));
+const choices = JSON.parse(readFileSync(join(ROOT, "scripts", "choices.data.json"), "utf8")) as Record<string, Choice>;
 const { byFile, raw } = commonsFiles();
 
 const [out, ...rest] = process.argv.slice(2);
@@ -26,17 +28,17 @@ if (out === undefined || !out.endsWith(".png")) {
   process.exit(1);
 }
 const codes = rest.includes("--compared") ? [...readFileSync(join(ROOT, "docs", "compared.md"), "utf8").matchAll(/^\| `([A-Z-]+)` /gm)].map((match) => match[1]) : rest.map((code) => code.toUpperCase());
-const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const picture = (svg, label) => `<figure><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}"><figcaption>${escape(label)}</figcaption></figure>`;
+const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const picture = (svg: string, label: string) => `<figure><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}"><figcaption>${escape(label)}</figcaption></figure>`;
 
 let rows = "";
 for (const code of codes) {
   const record = RECORDS.find((one) => one.code === code);
-  const shipped = record ? JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${(record.sameAs ?? code).toLowerCase()}.ts`), "utf8"))[1]) : null;
+  const shipped = record ? JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${(record.sameAs ?? code).toLowerCase()}.ts`), "utf8"))![1]) as string : null;
   const reference = record ? (record.reference?.file ?? record.file) : null;
   const pictures = [];
-  if (shipped) pictures.push(picture(shipped, `shipped: ${record.source}`));
-  if (reference && byFile.has(reference) && record.source !== "commons") pictures.push(picture(raw(reference), "Commons"));
+  if (record && shipped) pictures.push(picture(shipped, `shipped: ${record.source}`));
+  if (record && reference && byFile.has(reference) && record.source !== "commons") pictures.push(picture(raw(reference), "Commons"));
   for (const candidate of setCandidates(code)) pictures.push(picture(candidate.text, candidate.label));
   rows += `<section><h2>${code} <small>${escape(choices[code]?.why?.slice(0, 160) ?? "left out")}</small></h2><div>${pictures.join("")}</div></section>`;
 }

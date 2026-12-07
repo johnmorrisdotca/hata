@@ -23,17 +23,20 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
-import { chromium } from "@playwright/test";
+import { chromium, type Page } from "@playwright/test";
+
+import { RECORDS, VARIANT_PICTURES } from "../src/data/manifest.data.ts";
+import { ALPHA, coloursFrom, WIDTH } from "./colour-measure.ts";
+
+import type { Measured } from "./colour-data.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const FILE = join(ROOT, "scripts", "colours.data.json");
-const { RECORDS, VARIANT_PICTURES } = await import(join(ROOT, "src", "data", "manifest.data.ts"));
-const { ALPHA, coloursFrom, WIDTH } = await import(join(ROOT, "scripts", "colour-measure.ts"));
 
-const shipped = (key) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${key.toLowerCase()}.ts`), "utf8"))[1]);
+const shipped = (key: string) => JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${key.toLowerCase()}.ts`), "utf8"))![1]) as string;
 
 /** The exact colours of an SVG's drawn pixels, as [[rgb as one number, count], ...], and how many were drawn. */
-const histogram = (page, svg, width, height) =>
+const histogram = (page: Page, svg: string, width: number, height: number) =>
   page.evaluate(
     async ({ svg, width, height, alpha }) => {
       const image = new Image();
@@ -42,11 +45,11 @@ const histogram = (page, svg, width, height) =>
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
-      const context = canvas.getContext("2d", { colorSpace: "srgb" });
+      const context = canvas.getContext("2d", { colorSpace: "srgb" })!;
       context.imageSmoothingEnabled = false;
       context.drawImage(image, 0, 0, width, height);
       const data = context.getImageData(0, 0, width, height).data;
-      const counts = new Map();
+      const counts = new Map<number, number>();
       let drawn = 0;
       for (let at = 0; at < data.length; at += 4) {
         if (data[at + 3] < alpha) continue;
@@ -66,7 +69,7 @@ const histogram = (page, svg, width, height) =>
     } catch {
       return "{}";
     }
-  })());
+  })()) as Record<string, Measured>;
   const asked = process.argv.slice(2).map((code) => code.toLowerCase());
   // A variant with a picture of its own is measured like a flag, under "<code>--<id>" ("AF--de-facto").
   const pictures = [...RECORDS.filter((record) => record.sameAs === null), ...VARIANT_PICTURES].filter((one) => asked.length === 0 || asked.includes(one.code.toLowerCase()));

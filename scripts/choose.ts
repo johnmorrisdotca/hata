@@ -27,44 +27,49 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
-import { commonsFiles, LIMIT, WIDTH } from "./compare.mjs";
-import { openComparer } from "./comparer.mjs";
+import type { Choice } from "./build-data.ts";
+import type { Optimised } from "./optimise.ts";
+import type { WikidataSnapshot } from "./select.ts";
+import type { Manifest } from "./sources.ts";
+import { commonsFiles, LIMIT, WIDTH } from "./compare.ts";
+import { openComparer } from "./comparer.ts";
+
+import { optimiseFlag } from "./optimise.ts";
+import { setCandidates } from "./candidates.ts";
+import { places } from "./places.ts";
+import { selectPlace } from "./select.ts";
+import { classify } from "./licence.ts";
+import { ACCEPTED, NO_FLAG } from "./data-config.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const FILE = join(ROOT, "scripts", "choices.data.json");
-const { optimiseFlag } = await import(join(ROOT, "scripts", "optimise.ts"));
-const { setCandidates } = await import(join(ROOT, "scripts", "candidates.ts"));
-const { places } = await import(join(ROOT, "scripts", "places.ts"));
-const { selectPlace } = await import(join(ROOT, "scripts", "select.ts"));
-const { classify } = await import(join(ROOT, "scripts", "licence.ts"));
-const { ACCEPTED, NO_FLAG } = await import(join(ROOT, "scripts", "data-config.ts"));
 
 const SAME_WIDTH = 480;
 const SAME_SHARE = 0.005;
 const SAME_CHANNEL = 32;
 const SMALLER = 0.9;
-// The design check: at 96 pixels wide, by the names of the colours (scripts/comparer.mjs), so that fine detail, a
+// The design check: at 96 pixels wide, by the names of the colours (scripts/comparer.ts), so that fine detail, a
 // shade and a line's width do not count, and a different emblem, colour or arrangement does. Commons' drawing is put in the
 // set's shape both by cropping and by stretching (sets do either), and the closer of the two counts. A set whose
 // closest drawing is still this different from it is listed for a person to look at.
 const DESIGN_WIDTH = 96;
 const LOOK_AT = 0.25;
 
-const sources = JSON.parse(readFileSync(join(ROOT, "data-sources", "sources.json"), "utf8"));
-const wikidata = JSON.parse(readFileSync(join(ROOT, "data-sources", sources.files.find((file) => file.path.startsWith("wikidata-")).path), "utf8"));
+const sources = JSON.parse(readFileSync(join(ROOT, "data-sources", "sources.json"), "utf8")) as Manifest;
+const wikidata = JSON.parse(readFileSync(join(ROOT, "data-sources", sources.files.find((file) => file.path.startsWith("wikidata-"))!.path), "utf8")) as WikidataSnapshot;
 const { byFile, raw } = commonsFiles();
 const comparer = await openComparer();
 
-const viewBoxOf = (svg) => {
-  const root = /<svg\b[^>]*>/.exec(svg)[0];
+const viewBoxOf = (svg: string) => {
+  const root = /<svg\b[^>]*>/.exec(svg)![0];
   const box = /\sviewBox\s*=\s*["']([^"']*)["']/.exec(root)?.[1];
-  const [, , width, height] = box.trim().split(/[\s,]+/).map(Number);
+  const [, , width, height] = box!.trim().split(/[\s,]+/).map(Number);
   return { width, height };
 };
 
 // A drawing framed to another shape, at any aspect: cropped from the centre as frame() does ("xMidYMid slice"),
 // or stretched ("none"), to compare a set's drawing at its shape with Commons' put in the same shape either way.
-const framed = (svg, aspect, round, placement = "xMidYMid slice") => {
+const framed = (svg: string, aspect: number, round: boolean, placement = "xMidYMid slice") => {
   const width = 1000;
   const height = Math.round(width / aspect);
   const inner = svg.replace(/^<svg\b[^>]*>/, (root) => `${root.slice(0, -1).replace(/\s(width|height|x|y|preserveAspectRatio)\s*=\s*["'][^"']*["']/g, "")} x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="${placement}">`);
@@ -73,12 +78,14 @@ const framed = (svg, aspect, round, placement = "xMidYMid slice") => {
 };
 
 // The fewest decimals at which a drawing still draws as it did; then the same with its paths kept as drawn.
-const tuned = new Map();
-const tune = async (key, text, code) => {
-  if (tuned.has(key)) return tuned.get(key);
+type Tuned = { precision: number; keepPaths: boolean; optimised: Optimised; stubborn?: boolean };
+const tuned = new Map<string, Tuned>();
+const tune = async (key: string, text: string, code: string) => {
+  const previous = tuned.get(key);
+  if (previous !== undefined) return previous;
   const box = viewBoxOf(optimiseFlag(text, code, { precision: 5 }).svg);
   const height = Math.round((WIDTH * box.height) / box.width);
-  let found = null;
+  let found: Tuned | null = null;
   for (const keepPaths of [false, true]) {
     for (let precision = 0; precision <= 5 && found === null; precision += 1) {
       const optimised = optimiseFlag(text, code, { precision, keepPaths });
@@ -91,11 +98,11 @@ const tune = async (key, text, code) => {
   return found;
 };
 
-const kept = JSON.parse(readFileSync(FILE, "utf8"));
+const kept = JSON.parse(readFileSync(FILE, "utf8")) as Record<string, Choice>;
 const asked = process.argv.slice(2).map((code) => code.toUpperCase());
-const percent = (share) => `${(share * 100).toFixed(share < 0.01 ? 2 : 1)}%`;
-const ratioWords = (aspect) => {
-  const names = [[1, "1:1"], [4 / 3, "4:3"], [3 / 2, "3:2"], [5 / 3, "5:3"], [2, "2:1"], [19 / 10, "19:10"], [8 / 5, "8:5"], [7 / 4, "7:4"], [5 / 4, "5:4"]];
+const percent = (share: number) => `${(share * 100).toFixed(share < 0.01 ? 2 : 1)}%`;
+const ratioWords = (aspect: number) => {
+  const names = [[1, "1:1"], [4 / 3, "4:3"], [3 / 2, "3:2"], [5 / 3, "5:3"], [2, "2:1"], [19 / 10, "19:10"], [8 / 5, "8:5"], [7 / 4, "7:4"], [5 / 4, "5:4"]] as const;
   return names.find(([value]) => Math.abs(value - aspect) / value < 0.01)?.[1] ?? `${aspect.toFixed(2)}:1`;
 };
 
@@ -118,18 +125,19 @@ for (const place of places()) {
   const reference = await tune(`commons:${commons.file}`, raw(commons.file), place.code);
   const box = viewBoxOf(reference.optimised.svg);
   const aspect = box.width / box.height;
-  const compared = {};
+  const compared: Choice["compared"] = {};
   const verdicts = [];
   const same = [];
   for (const candidate of sets) {
-    const theirs = framed(candidate.text, candidate.aspect, candidate.round);
-    const height = Math.round(DESIGN_WIDTH / candidate.aspect);
+    const drawnAspect = candidate.aspect!;
+    const theirs = framed(candidate.text, drawnAspect, candidate.round);
+    const height = Math.round(DESIGN_WIDTH / drawnAspect);
     const design = Math.min(
-      await comparer.difference(framed(reference.optimised.svg, candidate.aspect, candidate.round), theirs, DESIGN_WIDTH, height, { colours: true }),
-      await comparer.difference(framed(reference.optimised.svg, candidate.aspect, candidate.round, "none"), theirs, DESIGN_WIDTH, height, { colours: true }),
+      await comparer.difference(framed(reference.optimised.svg, drawnAspect, candidate.round), theirs, DESIGN_WIDTH, height, { colours: true }),
+      await comparer.difference(framed(reference.optimised.svg, drawnAspect, candidate.round, "none"), theirs, DESIGN_WIDTH, height, { colours: true }),
     );
-    const entry = { design: Number(design.toFixed(4)) };
-    const trueShape = !candidate.round && Math.abs(candidate.aspect - aspect) / aspect < 0.01;
+    const entry: Choice["compared"][string] = { design: Number(design.toFixed(4)) };
+    const trueShape = !candidate.round && Math.abs(drawnAspect - aspect) / aspect < 0.01;
     if (candidate.round) verdicts.push(`${candidate.source} draws it round, a framing`);
     else if (!trueShape) verdicts.push(`${candidate.label} is not the true ${ratioWords(aspect)}`);
     else {
@@ -146,19 +154,19 @@ for (const place of places()) {
   }
   const commonsBytes = Buffer.byteLength(reference.optimised.svg);
   const smallest = same.sort((a, b) => Buffer.byteLength(a.option.optimised.svg) - Buffer.byteLength(b.option.optimised.svg))[0];
-  let choice;
+  let choice: Omit<Choice, "compared">;
   if (commonsShips && (smallest === undefined || Buffer.byteLength(smallest.option.optimised.svg) > commonsBytes * SMALLER)) {
     const head = sets.length === 0 ? "the only drawing of it" : smallest === undefined ? "the only drawing at its true proportions and in its full design" : `kept over ${smallest.candidate.label}, the same flag but not 10% smaller`;
     choice = { source: "commons", file: commons.file, ...pick(reference), why: `Commons, ${head} (${ratioWords(aspect)}, ${commonsBytes} bytes)${sets.length > 0 ? `: ${verdicts.join("; ")}` : ""}.` };
   } else if (smallest !== undefined) {
     const bytes = Buffer.byteLength(smallest.option.optimised.svg);
     const reason = commonsShips ? `the same flag as Commons' ${ratioWords(aspect)}, ${Math.round((1 - bytes / commonsBytes) * 100)}% smaller (${bytes} bytes, Commons ${commonsBytes})` : `the same flag as Commons' ${ratioWords(aspect)}, whose file is ${licence.name} and cannot ship`;
-    choice = { source: smallest.candidate.source, file: smallest.candidate.file, ...pick(smallest.option), why: `${smallest.candidate.label}: ${reason}; ${verdicts.join("; ")}.` };
+    choice = { source: smallest.candidate.source as NonNullable<Choice["source"]>, file: smallest.candidate.file, ...pick(smallest.option), why: `${smallest.candidate.label}: ${reason}; ${verdicts.join("; ")}.` };
   } else {
     choice = { source: null, why: `No drawing can ship: Commons' is ${licence.name}, and ${verdicts.length === 0 ? "no flag set draws it" : verdicts.join("; ")}.` };
   }
   // A set is judged by its closest drawing: one set's 4:3 may move a 2:1 flag's parts where its 1:1 does not.
-  const closest = {};
+  const closest: Record<string, number> = {};
   for (const candidate of sets) closest[candidate.source] = Math.min(closest[candidate.source] ?? 1, compared[candidate.label].design);
   const differ = Object.entries(closest).filter(([, design]) => design > LOOK_AT).map(([source]) => source);
   kept[place.code] = { ...choice, compared, ...(differ.length > 0 ? { designDiffers: differ } : {}) };
@@ -166,13 +174,13 @@ for (const place of places()) {
 }
 await comparer.close();
 
-function pick(found) {
+function pick(found: Tuned) {
   return { precision: found.precision, ...(found.keepPaths ? { keepPaths: true } : {}), ...(found.stubborn ? { stubborn: true } : {}) };
 }
 
 const sorted = Object.fromEntries(Object.entries(kept).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(FILE, `{\n${Object.entries(sorted).map(([code, value]) => `  ${JSON.stringify(code)}: ${JSON.stringify(value)}`).join(",\n")}\n}\n`);
-const counts = {};
+const counts: Record<string, number> = {};
 for (const value of Object.values(sorted)) counts[value.source ?? "none"] = (counts[value.source ?? "none"] ?? 0) + 1;
 console.log(`\nwrote scripts/choices.data.json: ${JSON.stringify(counts)}`);
 const look = Object.entries(sorted).filter(([, value]) => value.designDiffers !== undefined);

@@ -15,7 +15,7 @@ import { COLOUR_NAMES, coloursOf, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf } fr
 
 const measured = JSON.parse(readFileSync("scripts/colours.data.json", "utf8")) as Record<string, { width: number; height: number; drawn: number; colours: [string, number][]; merged: number }>;
 
-describe("the measure (scripts/colours.mjs)", () => {
+describe("the measure (scripts/colours.ts)", () => {
   it("has a line for every picture that ships, a flag's own or a variant's, and for nothing else", () => {
     expect(Object.keys(measured).sort()).toEqual([...MANIFEST.filter((one) => one.sameAs === null).map((one) => one.code), ...VARIANT_PICTURES.map((one) => one.code)].sort());
   });

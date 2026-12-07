@@ -3,9 +3,12 @@
   "compilerOptions": {
     "noEmit": true,
     "rootDir": ".",
+    "allowJs": true,
     "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["src", "scripts/**/*.ts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "e2e/**/*.ts"],
   "exclude": []
 }

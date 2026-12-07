@@ -5,14 +5,16 @@
 //   pnpm data:compare            every flag, at 960 pixels wide
 //   pnpm data:compare jp us-ny   only these
 //
-// A flag fails when more than 0.1% of its pixels differ (scripts/comparer.mjs says what differing is), and the
+// A flag fails when more than 0.1% of its pixels differ (scripts/comparer.ts says what differing is), and the
 // script exits 1 listing them. It reads data-sources/ and src/flags/ (run `pnpm data` first) and needs
 // Playwright's Chromium; nothing is fetched.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
-import { openComparer } from "./comparer.mjs";
+import type { CommonsSnapshot } from "./build-data.ts";
+import type { Manifest } from "./sources.ts";
+import { openComparer } from "./comparer.ts";
 
 export const WIDTH = 960;
 export const LIMIT = 0.001;
@@ -20,22 +22,22 @@ const ROOT = join(import.meta.dirname, "..");
 
 /** The Commons snapshot's files by name, and each one's text as Commons serves it. */
 export function commonsFiles() {
-  const sources = JSON.parse(readFileSync(join(ROOT, "data-sources", "sources.json"), "utf8"));
-  const commons = JSON.parse(readFileSync(join(ROOT, "data-sources", sources.files.find((file) => file.path.startsWith("commons-")).path), "utf8"));
+  const sources = JSON.parse(readFileSync(join(ROOT, "data-sources", "sources.json"), "utf8")) as Manifest;
+  const commons = JSON.parse(readFileSync(join(ROOT, "data-sources", sources.files.find((file) => file.path.startsWith("commons-"))!.path), "utf8")) as CommonsSnapshot;
   const byFile = new Map(commons.files.map((file) => [file.file, file]));
-  return { byFile, raw: (file) => readFileSync(join(ROOT, "data-sources", byFile.get(file).stored), "utf8") };
+  return { byFile, raw: (file: string) => readFileSync(join(ROOT, "data-sources", byFile.get(file)!.stored), "utf8") };
 }
 
 if (process.argv[1] === import.meta.filename) {
   const { raw } = commonsFiles();
-  const { RECORDS } = await import(join(ROOT, "src", "data", "manifest.data.ts"));
+  const { RECORDS } = await import("../src/data/manifest.data.ts");
   const asked = process.argv.slice(2).map((code) => code.toUpperCase());
   const records = RECORDS.filter((record) => record.sameAs === null && (asked.length === 0 || asked.includes(record.code)));
   const comparer = await openComparer();
   const failures = [];
   let worst = { code: "", share: 0 };
   for (const record of records) {
-    const shipped = JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${record.code.toLowerCase()}.ts`), "utf8"))[1]);
+    const shipped = JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${record.code.toLowerCase()}.ts`), "utf8"))![1]) as string;
     const source = record.source === "commons" ? raw(record.file) : readFileSync(join(ROOT, "node_modules", record.source, record.file), "utf8");
     const share = await comparer.difference(source, shipped, WIDTH, Math.round((WIDTH * record.height) / record.width));
     if (share > worst.share) worst = { code: record.code, share };
@@ -44,12 +46,12 @@ if (process.argv[1] === import.meta.filename) {
   // The drawings made for a frame, against the flag set's file they were optimised from.
   let framedCount = 0;
   for (const record of records) {
-    for (const shape of ["4:3", "1:1"]) {
+    for (const shape of ["4:3", "1:1"] as const) {
       const framing = record.framings[shape];
       if (framing.method !== "adapted") continue;
       const module = `${record.code.toLowerCase()}.${shape.replace(":", "x")}`;
-      const shipped = JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${module}.ts`), "utf8"))[1]);
-      const source = readFileSync(join(ROOT, "node_modules", framing.source, framing.file), "utf8");
+      const shipped = JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${module}.ts`), "utf8"))![1]) as string;
+      const source = readFileSync(join(ROOT, "node_modules", framing.source!, framing.file!), "utf8");
       const share = await comparer.difference(source, shipped, WIDTH, shape === "4:3" ? 720 : WIDTH);
       framedCount += 1;
       if (share > worst.share) worst = { code: module, share };

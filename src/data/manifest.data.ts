@@ -5,7 +5,7 @@
 
 import type { FlagRecord, LeftOutRecord, RestrictedVariant } from "../manifest.types";
 
-// The pictures that only a variant has, for scripts/framing.mjs to measure: "<code>--<id>" and the picture's box.
+// The pictures that only a variant has, for scripts/framing.ts to measure: "<code>--<id>" and the picture's box.
 const VARIANT_PICTURES: readonly { code: string; width: number; height: number }[] = [
   {"code":"US--stars-45","width":36.1,"height":19},
   {"code":"US--stars-46","width":36.1,"height":19},

@@ -1,4 +1,4 @@
-// The colours of each flag as the package ships them: what scripts/colours.mjs measured (scripts/colours.data.json),
+// The colours of each flag as the package ships them: what scripts/colours.ts measured (scripts/colours.data.json),
 // each colour given the nearest name of a closed list. scripts/build-data.ts reads this for the manifest's `colours`
 // and for src/data/colours.data.ts; nothing here is typed by hand but the list of names and the rule that picks one.
 
@@ -57,7 +57,7 @@ const colourName = (hex: string): ColourName => {
   return "purple";
 };
 
-interface Measured {
+export interface Measured {
   width: number;
   height: number;
   drawn: number;
@@ -88,7 +88,7 @@ const coloursDataFile = (header: string, rows: readonly (readonly [key: string, 
   };
 
   return `${header}
-// Every flag's colours, measured by scripts/colours.mjs (pnpm data:colours) from the shipped drawing and named by
+// Every flag's colours, measured by scripts/colours.ts (pnpm data:colours) from the shipped drawing and named by
 // scripts/colour-data.ts: by code, and by "<code>--<id>" for a variant. A colour is [hex, the share of the flag it
 // covers, its name's place in COLOUR_NAMES]; a key whose picture is another's has that key instead of a list.
 
