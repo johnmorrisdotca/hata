@@ -46,6 +46,7 @@ export async function type(page, id, text) {
 
 /** Nothing the demo drew sits beyond the page's own width. */
 export async function noSidewaysScroll(page) {
+  await page.waitForLoadState("load");
   const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(scroll).toBeLessThanOrEqual(client);
 }
