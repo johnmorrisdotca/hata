@@ -4,17 +4,17 @@
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, noSidewaysScroll, open as openDemo, serve, tap } from "./demo.mjs";
+import { at, noSidewaysScroll, open as openDemo, serve, tap } from "./demo.ts";
 
-const { MANIFEST, RESTRICTED } = await import(pathToFileURL(join(import.meta.dirname, "..", "dist", "manifest.js")).href);
+const { MANIFEST, RESTRICTED } = await import(pathToFileURL(join(import.meta.dirname, "..", "dist", "manifest.js")).href) as typeof import("../src/manifest.ts");
 // A country is two letters, excluding the reserved codes; a former country has its years. Each is a row, and a flag in it is a variant, or its one flag. The restricted flag is on this page, in its place's row, and nowhere else.
 const ROWS = MANIFEST.filter((record) => (record.code.length === 2 && !["CP", "IC"].includes(record.code)) || record.historical !== undefined);
 const FLAGS = ROWS.flatMap((record) => (record.variants.length === 0 ? [{ code: record.code, id: "", source: record.page }] : [...record.variants, ...RESTRICTED.filter((one) => one.code === record.code).map((one) => one.variant)].map((variant) => ({ code: record.code, id: variant.id, source: variant.source, status: variant.status, from: variant.from, until: variant.until }))));
 
-async function open(page, query = "") {
-  const errors = [];
+async function open(page: Page, query = "") {
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
@@ -32,10 +32,10 @@ test("lists every country and every one of its flags, from the manifest", async 
   expect(listed.sort()).toEqual(FLAGS.map((flag) => `${flag.code}|${flag.id}`).sort());
   await expect(page.locator(at("count"))).toHaveText(`${ROWS.length} countries, ${FLAGS.length} flags`);
   // Each flag has its years or its status, and a source that is the page the manifest names.
-  const sources = await page.locator(at("historic-flag")).evaluateAll((items) => items.map((item) => [item.dataset.code, item.dataset.id, item.querySelector("a").getAttribute("href"), item.querySelector(".status").textContent]));
+  const sources = await page.locator(at("historic-flag")).evaluateAll((items) => items.map((item) => [item.dataset.code, item.dataset.id, item.querySelector("a")!.getAttribute("href"), item.querySelector(".status")!.textContent!] as const));
   for (const [code, id, href, status] of sources) {
     const expected = FLAGS.find((flag) => flag.code === code && flag.id === id);
-    expect(href, `${code} ${id}`).toBe(expected.source);
+    expect(href, `${code} ${id}`).toBe(expected!.source);
     expect(status.length, `${code} ${id}`).toBeGreaterThan(0);
   }
   expect(errors).toEqual([]);
@@ -150,7 +150,7 @@ test("shows the legal flag and the flag in use side by side wherever they differ
     await expect(block.locator(at("historic-split-legal")), code).toBeVisible();
     await expect(block.locator(at("historic-split-in-use")), code).toBeVisible();
     // Each reason names a source, and the page's reasons are the manifest's.
-    const reasons = MANIFEST.find((record) => record.code === code).variants.filter((variant) => variant.roleNote !== null).map((variant) => variant.roleNote.why);
+    const reasons = MANIFEST.find((record) => record.code === code)!.variants.filter((variant) => variant.roleNote !== null).map((variant) => variant.roleNote!.why);
     const shown = await block.locator(at("historic-reason")).allTextContents();
     expect(shown.length, code).toBe(new Set(reasons).size);
     for (const why of new Set(reasons)) expect(shown.some((text) => text.includes(why.slice(0, 60))), code).toBe(true);
@@ -171,15 +171,15 @@ test("shows the legal flag and the flag in use side by side wherever they differ
 
 test("gives each flag's reason and each role note in the page's language", async ({ page }) => {
   await open(page, "?lang=en&q=United States");
-  const us = MANIFEST.find((record) => record.code === "US").variants.find((variant) => variant.id === "stars-45");
-  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us.why);
+  const us = MANIFEST.find((record) => record.code === "US")!.variants.find((variant) => variant.id === "stars-45");
+  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us!.why);
   await page.goto("https://hata.test/historic.html?lang=ja&q=United States");
   await page.waitForSelector('main[data-ready="true"]');
-  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us.whyJa);
+  await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us!.whyJa);
   await page.goto("https://hata.test/historic.html?lang=ja&q=Canada");
   await page.waitForSelector('main[data-ready="true"]');
-  const canada = MANIFEST.find((record) => record.code === "CA").variants.find((variant) => variant.id === "union-flag");
-  await expect(page.locator(`${at("historic-split")}[data-code="CA"] ${at("historic-reason")}`)).toContainText(canada.roleNoteJa);
+  const canada = MANIFEST.find((record) => record.code === "CA")!.variants.find((variant) => variant.id === "union-flag");
+  await expect(page.locator(`${at("historic-split")}[data-code="CA"] ${at("historic-reason")}`)).toContainText(canada!.roleNoteJa!);
 });
 
 test("shows Germany's restricted flag in Germany's row, with the context note in English and in Japanese, and nowhere else on the page", async ({ page }) => {
@@ -214,7 +214,7 @@ test("keeps the restricted flag out of the gallery, the panel's variant switch, 
   await page.locator(at("variant-date")).fill("1940-06-01");
   await expect(page.locator(at("variant-date-note"))).toContainText("restricted by law in Germany and Austria");
   await expect(page.locator(at("detail-flag"))).not.toHaveAttribute("src", /swastika/);
-  await page.locator(at("detail")).evaluate((dialog) => dialog.close());
+  await page.locator(at("detail")).evaluate((dialog) => (dialog as HTMLDialogElement).close());
   // The quiz draws its questions from the codes, which never include a variant.
   await page.goto("https://hata.test/?lang=en&tab=quiz&seed=1");
   await page.waitForSelector('main[data-ready="true"]');

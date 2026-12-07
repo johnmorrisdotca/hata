@@ -1,23 +1,25 @@
 // The element's optional looks: `rounded`, `gloss` and `wave`, all off until an attribute asks. The wave must cost nothing out of sight, stop for a reader who asks for reduced motion,
 // and never crop or recolour the flag.
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { serve } from "./demo.mjs";
+import type { HataFlagElement } from "../src/element.ts";
+
+import { serve } from "./demo.ts";
 
 // The suite runs with reduced motion on; these tests turn it off where the wave is to be seen, and on where it is to be still.
 test.use({ reducedMotion: "no-preference" });
 
 // The embed page loads the built element; flags are added to its body.
-async function open(page, html) {
-  const said = [];
+async function open(page: Page, html: string) {
+  const said: string[] = [];
   page.on("pageerror", (error) => said.push(`error: ${error}`));
   await serve(page);
   await page.goto("https://hata.test/embed.html?code=JP&size=24");
   await page.evaluate((markup) => document.body.insertAdjacentHTML("beforeend", markup), html);
   return said;
 }
-const imageOf = (page, id) => page.locator(`#${id} > img`);
-const animation = (page, id) => imageOf(page, id).evaluate((node) => ({ name: getComputedStyle(node).animationName, state: getComputedStyle(node).animationPlayState }));
+const imageOf = (page: Page, id: string) => page.locator(`#${id} > img`);
+const animation = (page: Page, id: string) => imageOf(page, id).evaluate((node) => ({ name: getComputedStyle(node).animationName, state: getComputedStyle(node).animationPlayState }));
 
 test("nothing is added unless an attribute asks: no animation, no gloss, no rounding", async ({ page }) => {
   const said = await open(page, '<hata-flag id="plain" code="JP" size="48"></hata-flag>');
@@ -37,8 +39,8 @@ test("wave: the picture sways while the flag is on the screen, and stays inside 
   const insides = [];
   for (let i = 0; i < 6; i += 1) {
     insides.push(await page.evaluate(() => {
-      const flag = document.querySelector("#wave").getBoundingClientRect();
-      const picture = document.querySelector("#wave > img").getBoundingClientRect();
+      const flag = document.querySelector("#wave")!.getBoundingClientRect();
+      const picture = document.querySelector("#wave > img")!.getBoundingClientRect();
       return picture.left >= flag.left - 0.5 && picture.right <= flag.right + 0.5 && picture.top >= flag.top - 0.5 && picture.bottom <= flag.bottom + 0.5;
     }));
     await page.waitForTimeout(280);
@@ -47,7 +49,7 @@ test("wave: the picture sways while the flag is on the screen, and stays inside 
   // the SVG is the same as without the look: nothing is recoloured
   await page.evaluate(() => document.body.insertAdjacentHTML("beforeend", '<hata-flag id="same" code="CA" size="96"></hata-flag>'));
   await expect(imageOf(page, "same")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
-  const sources = await page.evaluate(() => [document.querySelector("#wave > img").src, document.querySelector("#same > img").src]);
+  const sources = await page.evaluate(() => [document.querySelector<HTMLImageElement>("#wave > img")!.src, document.querySelector<HTMLImageElement>("#same > img")!.src]);
   expect(sources[0]).toBe(sources[1]);
 });
 
@@ -85,7 +87,7 @@ test("rounded softens the corners of the box; a round frame stays round; gloss l
   expect(tile).toMatchObject({ after: '""', events: "none", image: true });
   expect(await page.locator("#disc").evaluate((node) => getComputedStyle(node).borderRadius)).toBe("50%");
   // the property and the attribute are one thing, for a framework that sets properties
-  await page.locator("#disc").evaluate((node) => { node.wave = true; node.gloss = true; });
+  await page.locator("#disc").evaluate((node) => { (node as HataFlagElement).wave = true; (node as HataFlagElement).gloss = true; });
   await expect(page.locator("#disc")).toHaveAttribute("wave", "");
   await expect(page.locator("#disc")).toHaveAttribute("gloss", "");
 });

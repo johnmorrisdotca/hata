@@ -3,13 +3,15 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { FLAG_CODES } from "../dist/index.js";
-import { LEFT_OUT, manifest as recordOf } from "../dist/manifest.js";
-import { at, open, tap, type } from "./demo.mjs";
+import type { FlagRecord, LeftOutRecord } from "../src/manifest.types.ts";
+import { at, open, tap, type } from "./demo.ts";
 
-const shown = (page) => page.locator(`${at("grid")} li:not([hidden])`);
+const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
+const { LEFT_OUT, manifest: recordOf } = await import(new URL("../dist/manifest.js", import.meta.url).href) as typeof import("../src/manifest.ts");
+
+const shown = (page: Page) => page.locator(`${at("grid")} li:not([hidden])`);
 
 test("shows every flag, each with its name and code, and says how many", async ({ page }) => {
   const errors = await open(page, "?lang=en");
@@ -41,7 +43,7 @@ test("narrows to a country's regions, or the countries of one continent", async 
   await expect(shown(page)).toHaveCount(45);
   await expect(page.locator(at("count"))).toHaveText(`45 of ${total} flags`);
   await expect(page.locator(at("region"))).toBeHidden();
-  for (const [set, count, one] of [["ca", 13, "CA-ON"], ["us", 57, "US-TX"], ["au", 8, "AU-NSW"], ["gb", 3, "GB-SCT"], ["de", 16, "DE-BY"], ["fr", 17, "FR-20R"], ["ch", 26, "CH-ZH"], ["at", 9, "AT-9"], ["br", 27, "BR-SP"], ["historical", 52, "SUHH"]]) {
+  for (const [set, count, one] of [["ca", 13, "CA-ON"], ["us", 57, "US-TX"], ["au", 8, "AU-NSW"], ["gb", 3, "GB-SCT"], ["de", 16, "DE-BY"], ["fr", 17, "FR-20R"], ["ch", 26, "CH-ZH"], ["at", 9, "AT-9"], ["br", 27, "BR-SP"], ["historical", 52, "SUHH"]] as const) {
     await page.locator(at("set")).selectOption(set);
     await expect(shown(page), set).toHaveCount(count);
     await expect(page.locator(at(`tile-${one}`))).toBeVisible();
@@ -64,18 +66,18 @@ test("narrows to a country's regions, or the countries of one continent", async 
 test("frames every flag at 4:3, square or round without stretching it, as the package measured, and back", async ({ page }, testInfo) => {
   await open(page, "?lang=en&set=ca");
   const image = page.locator(`${at("tile-CA-ON")} img`);
-  for (const [shape, ratio] of [["4:3", 4 / 3], ["1:1", 1], ["round", 1]]) {
+  for (const [shape, ratio] of [["4:3", 4 / 3], ["1:1", 1], ["round", 1]] as const) {
     await tap(page, `${at("shape")} [data-value="${shape}"]`, testInfo);
     await expect(page.locator(at("grid"))).toHaveAttribute("data-shape", shape);
     const box = await image.boundingBox();
-    expect(box.width / box.height, shape).toBeCloseTo(ratio, 1);
-    const framing = recordOf("CA-ON").framings[shape];
+    expect(box!.width / box!.height, shape).toBeCloseTo(ratio, 1);
+    const framing = recordOf("CA-ON")!.framings[shape];
     expect(await image.evaluate((node) => getComputedStyle(node).objectFit), shape).toBe(framing.fit === "contain" && framing.method !== "adapted" ? "contain" : "cover");
   }
   expect(await image.evaluate((node) => getComputedStyle(node).borderRadius)).toBe("50%");
   await tap(page, `${at("shape")} [data-value="flag"]`, testInfo);
   const own = await image.boundingBox();
-  expect(own.width / own.height).toBeCloseTo(2, 1);
+  expect(own!.width / own!.height).toBeCloseTo(2, 1);
   // Canada's square is flag-icons' drawing made for it, never a crop that drops its red bars.
   await page.locator(at("set")).selectOption("country");
   await tap(page, `${at("shape")} [data-value="1:1"]`, testInfo);
@@ -88,7 +90,7 @@ test("offers the whole flag and a crop of it for every frame, with the crop kept
   await tap(page, `${at("shape")} [data-value="1:1"]`, testInfo);
   await expect(page.locator(at("fit"))).toBeVisible();
   const texas = page.locator(`${at("tile-US-TX")} img`);
-  const style = (name) => texas.evaluate((node, property) => getComputedStyle(node)[property], name);
+  const style = (name: "objectFit" | "objectPosition") => texas.evaluate((node, property) => getComputedStyle(node)[property], name);
   // Best: Texas's crop, kept at the hoist so that the star and the blue bar show.
   await expect(texas).toHaveAttribute("data-fit", "crop");
   await expect(texas).toHaveAttribute("data-at", "left");
@@ -121,7 +123,7 @@ test("saves the list of the flags shown, and the whole manifest", async ({ page 
   expect(lines).toHaveLength(46);
   expect(lines.find((line) => line.startsWith("JP-13\t"))).toContain("Tokyo\t東京都\tcommons\tPublic domain");
   const [json] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-manifest"), testInfo)]);
-  const manifest = JSON.parse(readFileSync(await json.path(), "utf8"));
+  const manifest = JSON.parse(readFileSync(await json.path(), "utf8")) as { flags: FlagRecord[]; leftOut: LeftOutRecord[] };
   expect(manifest.flags).toHaveLength(FLAG_CODES.length);
   expect(manifest.leftOut.map((one) => one.code)).toContain("EH");
 });
@@ -138,8 +140,8 @@ test("saves the list of the flags shown as a Markdown table and as SQL that load
   expect(sql.suggestedFilename()).toBe("hata-flags.sql");
   const database = new DatabaseSync(":memory:");
   database.exec(readFileSync(await sql.path(), "utf8"));
-  expect(database.prepare('SELECT COUNT(*) AS n FROM "flags"').get().n).toBe(45);
-  expect(database.prepare('SELECT "japanese" AS name FROM "flags" WHERE "code" = ?').get("JP-13").name).toBe("東京都");
+  expect(database.prepare('SELECT COUNT(*) AS n FROM "flags"').get()!.n).toBe(45);
+  expect(database.prepare('SELECT "japanese" AS name FROM "flags" WHERE "code" = ?').get("JP-13")!.name).toBe("東京都");
   database.close();
 });
 
@@ -155,11 +157,11 @@ test("draws every flag in the gallery at its own proportions, the widest and the
   await open(page, "?lang=en");
   const drawn = await page.evaluate(async () => {
     const out = [];
-    for (const image of document.querySelectorAll('[data-testid="grid"] img')) {
+    for (const image of document.querySelectorAll<HTMLImageElement>('[data-testid="grid"] img')) {
       const box = image.getBoundingClientRect();
       if (box.height === 0) continue;
-      const own = await fetch(image.src).then((answer) => answer.text()).then((svg) => /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(svg)).then((match) => Number(match[1]) / Number(match[2]));
-      out.push({ code: image.closest("button").dataset.code, drawn: box.width / box.height, own });
+      const own = await fetch(image.src).then((answer) => answer.text()).then((svg) => /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(svg)).then((match) => Number(match![1]) / Number(match![2]));
+      out.push({ code: image.closest("button")!.dataset.code, drawn: box!.width / box!.height, own });
     }
     return out;
   });

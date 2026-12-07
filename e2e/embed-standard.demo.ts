@@ -1,8 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import type { FlagElementEventDetail, HataFlagElement } from "../src/element.ts";
+import { serve } from "./demo.ts";
+
+type TestWindow = Window & { __copied?: string; messages?: { type: string; detail: FlagElementEventDetail }[] };
 
 test("the standalone builder restores a flag, writes every host format and fits a phone", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text) => void (window.__copied = text) } }));
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => void ((window as TestWindow).__copied = text) } }));
   await serve(page);
   await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=CA&width=120&shape=round&border=1");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
@@ -19,7 +22,7 @@ test("the standalone builder restores a flag, writes every host format and fits 
   }
   await expect(page.locator('[data-testid="bld-embed"] [part="code"]')).toContainText("/hata/embed/?");
   await page.locator("#bld-link").click();
-  expect(await page.evaluate(() => window.__copied)).toContain("code=JP");
+  expect(await page.evaluate(() => (window as TestWindow).__copied)).toContain("code=JP");
   await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator("#opt-code")).toContainText("日本");
@@ -53,14 +56,14 @@ test("element events cross shadow roots and agree with reflected false flags", a
   const result = await page.evaluate(async () => {
     const host = document.createElement("div");
     const shadow = host.attachShadow({ mode: "open" });
-    const flag = document.createElement("hata-flag");
+    const flag = document.createElement("hata-flag") as HataFlagElement;
     flag.setAttribute("code", "JP");
     flag.setAttribute("loading", "eager");
     flag.setAttribute("width", "120");
     flag.setAttribute("border", "OFF");
     flag.setAttribute("shadow", "no");
     let event;
-    host.addEventListener("hata-load", (made) => { event = { composed: made.composed, detail: made.detail }; });
+    host.addEventListener("hata-load", (made) => { event = { composed: made.composed, detail: (made as CustomEvent<FlagElementEventDetail>).detail }; });
     shadow.append(flag);
     document.body.append(host);
     await flag.ready;
@@ -73,8 +76,8 @@ test("the iframe posts the native JSON-safe event payload", async ({ page }) => 
   await serve(page);
   await page.route("https://host.test/", (route) => route.fulfill({ contentType: "text/html", body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="https://hata.test")messages.push(event.data);});</script><iframe src="https://hata.test/embed/?code=JP&width=120"></iframe>' }));
   await page.goto("https://host.test/");
-  await expect.poll(() => page.evaluate(() => window.messages.some((message) => message.type === "hata-load"))).toBe(true);
-  const message = await page.evaluate(() => window.messages.find((made) => made.type === "hata-load"));
+  await expect.poll(() => page.evaluate(() => (window as TestWindow).messages!.some((message) => message.type === "hata-load"))).toBe(true);
+  const message = await page.evaluate(() => (window as TestWindow).messages!.find((made) => made.type === "hata-load"));
   expect(message).toEqual({ type: "hata-load", detail: { code: "JP", shape: "own" } });
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
 });

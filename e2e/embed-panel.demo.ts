@@ -2,8 +2,8 @@
 // the eleven ways a page is made (<img> and the data: URI among them), Copy, "Copy a link to this flag"
 // and "Start again", and adds the embed page, the guide and the credit of the chosen flag's drawing. The builder's
 // preview and its choices stay the package's, so the panel shows neither.
-import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { expect, test, type Page } from "@playwright/test";
+import { serve } from "./demo.ts";
 
 const TABS = [
   "Custom element",
@@ -18,12 +18,12 @@ const TABS = [
   "Plain HTML",
   "iframe URL",
 ];
-const panel = (page) => page.getByTestId("bld-embed");
+const panel = (page: Page) => page.getByTestId("bld-embed");
 
 test("the code section is the embed panel, with every item it had and the guide, the embed page and the flag's credit", async ({
   page,
 }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
   await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=JP");

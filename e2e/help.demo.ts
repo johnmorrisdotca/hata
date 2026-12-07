@@ -2,7 +2,7 @@
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
 import { expect, test } from "@playwright/test";
 
-import { open } from "./demo.mjs";
+import { open } from "./demo.ts";
 
 test("Help is off at first, and on it shows a line under each option row, in either language, without moving the grid sideways", async ({ page }) => {
   const errors = await open(page);
@@ -28,12 +28,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
     expect(((await row.getAttribute("data-help-ja")) ?? "").length).toBeGreaterThan(4);
   }
   const after = await grid.boundingBox();
-  expect(Math.abs(after.width - before.width)).toBeLessThan(0.5);
-  const untitled = await page.evaluate(() => [...document.querySelectorAll("[data-help-en] button")].filter((b) => !b.title).map((b) => b.textContent.trim()));
+  expect(Math.abs(after!.width - before!.width)).toBeLessThan(0.5);
+  const untitled = await page.evaluate(() => [...document.querySelectorAll<HTMLButtonElement>("[data-help-en] button")].filter((b) => !b.title).map((b) => b.textContent.trim()));
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
-  await expect(lines.first()).not.toHaveText(english);
+  await expect(lines.first()).not.toHaveText(english!);
   await page.reload();
   await page.locator("kazoku-menu.fam-menu button.opener").click();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");

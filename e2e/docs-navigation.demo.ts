@@ -1,5 +1,5 @@
 import { expect,test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { serve } from "./demo.ts";
 for(const file of ["index.html","builder.html"]){
  test(`Docs follows initial and live language on ${file}`,async({page})=>{
   await serve(page);await page.goto(`https://hata.test/${file}?lang=ja`);

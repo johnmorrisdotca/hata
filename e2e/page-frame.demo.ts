@@ -4,8 +4,12 @@
 // own size and loads nothing more.
 import { readdirSync, readFileSync } from "node:fs";
 import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { expect, test, type Page } from "@playwright/test";
+import { serve } from "./demo.ts";
+
+import type { FlagElementEventDetail } from "../src/element.ts";
+
+type LoadWindow = Window & { __loads?: (string | null)[] };
 
 const NOTICE = "https://github.com/johnmorrisdotca/hata/blob/main/NOTICE.md";
 const PAGES = [
@@ -46,18 +50,20 @@ for (const lang of ["en", "ja"]) {
 }
 
 /** Record each hata-load from the start, so a test can wait for the flag to be drawn. */
-const recordLoads = (page) =>
+const recordLoads = (page: Page) =>
   page.addInitScript(() => {
-    globalThis.__loads = [];
-    globalThis.addEventListener("hata-load", (event) => globalThis.__loads.push(event.detail.code), true);
+    const frame = window as LoadWindow;
+    const loads: (string | null)[] = [];
+    frame.__loads = loads;
+    frame.addEventListener("hata-load", (event) => loads.push((event as CustomEvent<FlagElementEventDetail>).detail.code), true);
   });
-const drawn = (page, code) => expect.poll(() => page.evaluate(() => globalThis.__loads)).toContain(code);
+const drawn = (page: Page, code: string) => expect.poll(() => page.evaluate(() => (window as LoadWindow).__loads)).toContain(code);
 
 for (const path of ["embed.html", "embed/"]) {
   test(`${path} credits a CC BY drawing in its frame, and adds nothing for a public-domain flag`, async ({ page }) => {
     await serve(page);
     await recordLoads(page);
-    const fetched = [];
+    const fetched: string[] = [];
     page.on("request", (request) => fetched.push(new URL(request.url()).pathname));
     // Japan's flag is public domain: once it is drawn, no credit line, and the page-frame part was not fetched
     await page.goto(`https://hata.test/${path}?code=JP`);
@@ -101,7 +107,7 @@ test("embed.html takes its credit away when the address moves to a flag that owe
 });
 
 /** The builder's iframe for these choices, from a builder page in `lang`: its width, its height and the address it loads (on the test host). */
-async function frameSize(page, hash, lang = "en") {
+async function frameSize(page: Page, hash: string, lang = "en") {
   await page.goto("about:blank");
   await page.goto(`https://hata.test/builder.html?lang=${lang}#make=flag&${hash}&show=iframe`);
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
@@ -124,12 +130,12 @@ for (const width of [480, 240, 120])
       const shown = chosen ? "ja" : lang;
       expect(new URL(owed.src).searchParams.get("lang"), "the frame's language: the one chosen, else the builder page's").toBe(shown);
       // the frame the code loads, at the size the builder gives it
-      const measure = async (size, src, words) => {
+      const measure = async (size: { width: number; height: number }, src: string, words?: string) => {
         const frame = await browser.newPage({ viewport: size });
         await serve(frame);
         await frame.goto(src);
         await expect(frame.locator("hata-flag img, hata-flag svg").first()).toBeVisible();
-        const flag = (await frame.locator("hata-flag").boundingBox()).height;
+        const flag = (await frame.locator("hata-flag").boundingBox())!.height;
         const credits = frame.locator("kazoku-page-credits");
         const box = (await credits.isVisible()) ? await credits.boundingBox() : null;
         // the frame shows the credit in its own language

@@ -1,13 +1,13 @@
 // The gallery opens on the flags at their own proportions, still, with the shape bar and its Play button in the first screen on a phone and on a desk. The flags go from their own proportions to 4:3, square and round while the
 // mouse is over them and stop when it leaves; Play keeps them going wherever the pointer is, searching or filtering leaves them going, and choosing a shape, or Pause, stops them. A reader who prefers reduced motion is never played to by the pointer.
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { at, open } from "./demo.mjs";
+import { at, open } from "./demo.ts";
 
-const shapeNow = (page) => page.locator(at("grid")).getAttribute("data-shape");
+const shapeNow = (page: Page) => page.locator(at("grid")).getAttribute("data-shape");
 // Measured in the page in one go, since the grid is drawn again at every shape.
-const inView = (page, selector) =>
-  page.evaluate((query) => {
+const inView = (page: Page, selector: string) =>
+  page.evaluate((query: string) => {
     const box = document.querySelector(query)?.getBoundingClientRect();
     return box !== undefined && box.y >= 0 && box.y + Math.min(box.height, 60) <= window.innerHeight;
   }, selector);
@@ -42,7 +42,7 @@ test.describe("a reader who has not asked for less motion", () => {
     await page.waitForTimeout(1200);
     expect(await shapeNow(page)).toBe(held);
     // The address says the shape it stopped on.
-    if (held !== "flag") await expect(page).toHaveURL(new RegExp(`shape=${held.replace(":", "(:|%3A)")}`));
+    if (held !== "flag") await expect(page).toHaveURL(new RegExp(`shape=${held!.replace(":", "(:|%3A)")}`));
     await page.locator(at("tile-AD")).hover();
     await expect.poll(() => shapeNow(page), { timeout: 8000 }).not.toBe(held);
   });

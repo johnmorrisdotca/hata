@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";
 
-import { at, noSidewaysScroll, open, tap } from "./demo.mjs";
+import { at, noSidewaysScroll, open, tap } from "./demo.ts";
 
 test("opens on a tap with the flag's names, code, proportions, source, licence and frames, and closes", async ({ page }, testInfo) => {
   const errors = await open(page, "?lang=en&set=jp");
