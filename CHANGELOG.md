@@ -11,6 +11,11 @@ All notable changes to this project are written here. The format follows
 - `/names` resolves FIFA member-association codes such as `ENG`, `SCO` and `EQG`. Codes shared by multiple places return `null` (MODULES-1425).
 - `/names` で `ENG`、`SCO`、`EQG` などのFIFA加盟協会コードから旗を探せます。複数の場所で使われるコードは `null` を返します（MODULES-1425）。
 
+### Documentation
+
+- The flag audit compares eight small emblems with official illustrations and records the Commons alternatives reviewed (MODULES-1606).
+- 旗の監査記録に、8件の小さな紋章を公式図版と照合した結果と、確認したコモンズの別図版を記載しました（MODULES-1606）。
+
 ## [1.34.0] - 2026-12-06
 
 ### Added
