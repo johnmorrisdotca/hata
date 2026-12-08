@@ -1,6 +1,6 @@
 // Hata's existing inline panel, using the shared family code writers.
 // The flag-specific image writers and asynchronous context remain in embed-hata.js.
-import { familyEmbedBuilder } from "../scripts/family-template.mjs";
+import { familyEmbedBuilder } from "@johnmorrisdotca/kazoku-ui/family-template";
 export const FORMATS = familyEmbedBuilder({ packageName: "@example/embed", major: 1, site: "https://example.test/", makers: {} }).formats;
 /** The builder's own words; a page may pass others. */
 export const BUILDER_WORDS = {
