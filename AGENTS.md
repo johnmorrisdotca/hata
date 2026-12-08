@@ -6,7 +6,7 @@ Everything above the marker is the same in every package repo: change it here, t
 Everything below the marker belongs to the repo. Public repo: no private hosts, addresses, home paths, logins or keys.
 -->
 
-This repo is one of a family of npm packages. The rules every package repo shares are below; what differs is in the **Facts** table under the marker.
+This repo is one of the family of John Morris's npm packages. The rules every package repo shares are below; what differs is in the **Facts** table under the marker.
 
 ## Read first
 
@@ -21,18 +21,18 @@ This repo is one of a family of npm packages. The rules every package repo share
 - **One agent per repo**, in a new git worktree from `origin/main`. Never work in the main checkout or in another agent's worktree.
 - **The must-have list.** A package is not released without its demo on Pages, an embed page, a documentation site in English and Japanese, the family files and tested usage examples (spx-stats `docs/package-work.md`, "The must-have list"; kazoku-ui `docs/package-standard.md`). `scripts/check-standard.mjs`, copied unchanged from kazoku-ui `templates/check-standard.mjs`, fails `pnpm check` when one is missing.
 - **Ports.** Only the block in Facts. Check `lsof -iTCP:<port> -sTCP:LISTEN` first, stop only your own process by its PID, never `pkill`.
-- **Commits.** Under the maintainer's own name and email, Conventional Commits, subject 50 characters or less, no AI attribution, files added by name (never `git add -A`). Push fast-forward to `main` after `git fetch` and a rebase.
+- **Commits.** As John Morris <john@johnmorris.ca>, Conventional Commits, subject 50 characters or less, no AI attribution, files added by name (never `git add -A`). Push fast-forward to `main` after `git fetch` and a rebase.
 - **Live 3D (WebGL) needs a freeze test and software drawing.** A package with WebGL has `e2e/freeze.demo.*` and `pnpm test:freeze` (one frame at a time, nothing drawn at rest or out of sight, live contexts and GPU objects flat, canvas within 6 million pixels and 4096 a side), its `release.yml` passes `freeze-command: pnpm test:freeze` to the shared release, and every Chromium project in `playwright.config` draws in software (`SOFTWARE_GL_ARGS` from `@johnmorrisdotca/kazoku-ui/testing`), never on the Mac's graphics card. One headless browser at a time, closed when finished. Details: spx-stats `docs/package-work.md`, "No 3D release without a freeze test".
 - **No long pages of fold-open sections.** A stack or loop of `<details>` or accordions that a reader scrolls through to find things is not allowed in a demo or site. Put choices in clicks in a row (kind, then family, then model), tabs, a grid or a search, with the chosen thing and its options on one screen. One small "More options" fold, or one "The call that draws it" fold beside its own demo, is fine. Details: spx-stats `docs/package-work.md`, "No long pages of fold-open sections".
-- **Never.** GitHub issues, pull requests, discussions or comments; a token, key or private address in any file, commit or ticket; the maintainer's SPX, SPXN or SPXIS marks in an MIT package; anything that bills; a new package name, first publish, major version, deprecation or licence change without the maintainer's approval.
-- **Japanese.** Whatever is written in Japanese for the maintainer, give the English beside it. A docs page is in one language.
+- **Never.** GitHub issues, pull requests, discussions or comments; a token, key or private address in any file, commit or ticket; John's SPX, SPXN or SPXIS marks in an MIT package; anything that bills; a new package name, first publish, major version, deprecation or licence change without John's yes.
+- **Japanese.** Whatever you write for John, give the English beside it. A docs page is in one language.
 
 ## Checks, release, hand-off
 
 - **Before every push** run the checks in Facts. Green locally, then green in CI after the push (`gh run watch`).
-- **Release.** Make a release commit (bump `package.json`, move the CHANGELOG's Unreleased block under the version), push it, wait for CI. **Do not tag and do not publish.** The maintainer runs the Release workflow (Actions → Release → Run workflow, from `main`). It checks the tag against `package.json`, runs the repo's check script, skips a version already on npm, tags `v<version>`, and publishes by trusted publishing. The repo's `release.yml` should call kazoku-ui's `reusable-release.yml` (kazoku-ui `docs/release-workflow.md`); the trusted-publisher entry on npmjs.com names `release.yml`.
+- **Release.** Make a release commit (bump `package.json`, move the CHANGELOG's Unreleased block under the version), push it, wait for CI. **Do not tag and do not publish.** John runs the Release workflow (Actions → Release → Run workflow, from `main`). It checks the tag against `package.json`, runs the repo's check script, skips a version already on npm, tags `v<version>`, and publishes by trusted publishing. The repo's `release.yml` should call kazoku-ui's `reusable-release.yml` (kazoku-ui `docs/release-workflow.md`); the trusted-publisher entry on npmjs.com names `release.yml`.
 - **Hand-off** for every finished ticket: write `<ticket-id>.json` and run `SPX_HANDOFF_PROJECT=<hand-off project> python3 -I scripts/handoff/handoff.py check|write <file>` from the spx-stats checkout (the variable on the same command line; the id is the ticket's whole id). Read the replies at the start and before you finish. Then release your hold: `pnpm task --board <board> release <id> --by "<who>"`.
-- **Report** in under 12 lines, first line `<your name>, ticket <id> (<title>)` (`subagent of <name>` for a subagent): what changed, shas, CI, anything the maintainer must decide, new tickets, and last `HAND-OFF WRITTEN: <path>`. If you stop for any reason, say so at once.
+- **Report** in under 12 lines, first line `<your name>, ticket <id> (<title>)` (`subagent of <name>` for a subagent): what changed, shas, CI, anything John must decide, new tickets, and last `HAND-OFF WRITTEN: <path>`. If you stop for any reason, say so at once.
 
 <!-- repo-specific: everything below this line belongs to this repo. A template update never touches it. -->
 
@@ -44,7 +44,7 @@ This repo is one of a family of npm packages. The rules every package repo share
 | Repo | `johnmorrisdotca/hata` |
 | Board | `modules` (Modules and misc; see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `hata` |
-| Ports | none: the demo tests serve `site/` to the browser through routes, with no port; a server of your own asks the maintainer for a block first |
+| Ports | none: the demo tests serve `site/` to the browser through routes, with no port; a server of your own asks John for a block first |
 | Checks before a push | `pnpm check`, `pnpm test:usage`, `pnpm test:demo` (or the files you touched with `pnpm exec playwright test`) |
 | Release | `release.yml` (waits for CI to be green on the commit) → `reusable-release.yml`, with the GitHub release page; trusted publisher entry: `release.yml` |
 | Hand-off project | `hata` |
@@ -59,4 +59,4 @@ Country and region flags as SVG, keyed by ISO 3166 code, with the source, author
 - Every drawing is from Wikimedia Commons or an MIT flag set, with its licence kept in the manifest and `NOTICE.md`.
 - Shared files are copied unchanged and held to recorded hashes (`src/family.test.js`, `src/docs-site.test.js`, `src/standard.test.js`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
 - The README stays under 64,000 characters (npm cuts it at 65,536); reference material goes to `docs/`.
-- First npm publication and trusted publisher setup are the maintainer's.
+- First npm publication and trusted publisher setup are John's.

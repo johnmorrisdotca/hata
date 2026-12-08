@@ -39,35 +39,35 @@ const SAME_PLACE: Readonly<Record<string, string>> = {
 const NAMED: Readonly<Record<string, { file: string; why: string }>> = {
   AF: {
     file: "Flag of Afghanistan (2013–2021).svg",
-    why: "decided 2026-10-09: Afghanistan's flag is the Islamic Republic's black, red and green tricolour, still the flag at the United Nations and the one every flag set draws. Wikidata's preferred flag since 2021-08-15 is the Taliban's, which is the de-facto variant (`variants`, docs/decisions.md: Disputed and alternative flags).",
+    why: "John, 2026-10-09: Afghanistan's flag is the Islamic Republic's black, red and green tricolour, still the flag at the United Nations and the one every flag set draws. Wikidata's preferred flag since 2021-08-15 is the Taliban's, which is the de-facto variant (`variants`, docs/decisions.md: Disputed and alternative flags).",
   },
   SH: {
     file: "Flag of Saint Helena.svg",
-    why: "decided 2026-10-09: Saint Helena's own flag, the blue ensign with the island's badge. Wikidata gives the Union Flag for the territory as a whole, which is the `union-flag` variant.",
+    why: "John, 2026-10-09: Saint Helena's own flag, the blue ensign with the island's badge. Wikidata gives the Union Flag for the territory as a whole, which is the `union-flag` variant.",
   },
   YT: {
     file: "Flag of France.svg",
-    why: "decided 2026-10-09: each French territory's official flag, else France's. Mayotte's flag with the hibiscus and the lettering (Wikidata's choice) is a local one used by the departmental council, the `local` variant.",
+    why: "John, 2026-10-09: each French territory's official flag, else France's. Mayotte's flag with the hibiscus and the lettering (Wikidata's choice) is a local one used by the departmental council, the `local` variant.",
   },
   BL: {
     file: "Flag of France.svg",
-    why: "decided 2026-10-09: each French territory's official flag, else France's. Saint-Barthélemy's flag with its arms (Wikidata's choice) is a local one, the `local` variant.",
+    why: "John, 2026-10-09: each French territory's official flag, else France's. Saint-Barthélemy's flag with its arms (Wikidata's choice) is a local one, the `local` variant.",
   },
   PM: {
     file: "Flag of France.svg",
-    why: "decided 2026-10-09: each French territory's official flag, else France's. The flag of Saint-Pierre and Miquelon with its three ships (Wikidata's choice) is a local, unofficial one, the `local` variant.",
+    why: "John, 2026-10-09: each French territory's official flag, else France's. The flag of Saint-Pierre and Miquelon with its three ships (Wikidata's choice) is a local, unofficial one, the `local` variant.",
   },
   WF: {
     file: "Flag of France.svg",
-    why: "decided 2026-10-09: each French territory's official flag, else France's. The red flag with the saltire and the tricolour canton (Wikidata's choice) is a local, unofficial one, the `local` variant.",
+    why: "John, 2026-10-09: each French territory's official flag, else France's. The red flag with the saltire and the tricolour canton (Wikidata's choice) is a local, unofficial one, the `local` variant.",
   },
   "FR-BRE": {
     file: "Flag of Brittany (Gwenn ha du).svg",
-    why: "decided 2026-10-09: Brittany is wanted. The Gwenn-ha-du is the flag flown across Brittany, by its people, its towns and its council's buildings, though the Région Bretagne's official symbol is a logo. Wikidata names \"Flag of Brittany.svg\", which Commons marks CC BY-SA 4.0; this drawing of the same flag is marked public domain (Open Clip Art Library, PD-OpenClipart, CC0, PD-old, PD-France), so it ships with no share-alike. Its status is `local` (`variants`).",
+    why: "John, 2026-10-09: \"Brittany. Why would I not want it?\" The Gwenn-ha-du is the flag flown across Brittany, by its people, its towns and its council's buildings, though the Région Bretagne's official symbol is a logo. Wikidata names \"Flag of Brittany.svg\", which Commons marks CC BY-SA 4.0; this drawing of the same flag is marked public domain (Open Clip Art Library, PD-OpenClipart, CC0, PD-old, PD-France), so it ships with no share-alike. Its status is `local` (`variants`).",
   },
   "CA-MB": {
     file: "Flag of Manitoba.svg",
-    why: "decided 2026-10-09: Manitoba stays out unless a public-domain drawing of the same flag is named on Commons. Wikidata names \"Flag of the Province of Manitoba.svg\", which Commons marks CC BY-SA 4.0; \"Flag of Manitoba.svg\" (Kooma's drawing, kept up to date by Echando una mano) draws the same flag, the Red Ensign with the province's shield (adopted in 1966), at its true 2:1, and Commons marks it public domain (PD-author, PD-Layout; Copyrighted: False), so it ships with no share-alike.",
+    why: "John, 2026-10-09: Manitoba stays out unless a public-domain drawing of the same flag is named on Commons. Wikidata names \"Flag of the Province of Manitoba.svg\", which Commons marks CC BY-SA 4.0; \"Flag of Manitoba.svg\" (Kooma's drawing, kept up to date by Echando una mano) draws the same flag, the Red Ensign with the province's shield (adopted in 1966), at its true 2:1, and Commons marks it public domain (PD-author, PD-Layout; Copyrighted: False), so it ships with no share-alike.",
   },
   "AT-4": {
     file: "Flag of Tirol and Upper Austria.svg",
@@ -110,9 +110,9 @@ const ITEM: Readonly<Record<string, { item: string; why: string }>> = {
 // docs/left-out.md until somebody decides.
 const ACCEPTED: Readonly<Record<string, string>> = {
   "Flag of Mississippi.svg":
-    "the holder allows any use for any purpose with no condition, freer than CC BY; decided 2026-10-09: include Mississippi",
+    "the holder allows any use for any purpose with no condition, freer than CC BY; John, 2026-10-09: include Mississippi",
   "Flag of Oman.svg":
-    "held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; decided 2026-11-17: Oman is allowed, because flags are world data (docs/decisions.md)",
+    "held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; John, 2026-11-17: Oman should be allowed, it is world data, keep (docs/decisions.md)",
 };
 
 // What a person found on looking at each place where a flag set draws something quite different from Commons

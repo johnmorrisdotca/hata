@@ -3,7 +3,7 @@
 
 /**
  * The flag of Oman (オマーン), OM, as an SVG string: viewBox 1050 by 600 (7:4), 51.7 KB.
- * From Wikimedia Commons, "Flag of Oman.svg" (OGL-om 1.0 (accepted: held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; decided 2026-11-17: Oman is allowed, because flags are world data (docs/decisions.md))); the /manifest entry gives its author, licence and why it was chosen.
+ * From Wikimedia Commons, "Flag of Oman.svg" (OGL-om 1.0 (accepted: held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; John, 2026-11-17: Oman should be allowed, it is world data, keep (docs/decisions.md))); the /manifest entry gives its author, licence and why it was chosen.
  * It has a viewBox and no width or height, so it fills the box it is put in at its own aspect ratio.
  *
  * @example

@@ -3,7 +3,7 @@
 
 /**
  * The flag of Mississippi (ミシシッピ州), US-MS, as an SVG string: viewBox 36000 by 21600 (5:3), 14.7 KB.
- * From Wikimedia Commons, "Flag of Mississippi.svg" (Copyrighted free use (accepted: the holder allows any use for any purpose with no condition, freer than CC BY; decided 2026-10-09: include Mississippi)); the /manifest entry gives its author, licence and why it was chosen.
+ * From Wikimedia Commons, "Flag of Mississippi.svg" (Copyrighted free use (accepted: the holder allows any use for any purpose with no condition, freer than CC BY; John, 2026-10-09: include Mississippi)); the /manifest entry gives its author, licence and why it was chosen.
  * It has a viewBox and no width or height, so it fills the box it is put in at its own aspect ratio.
  *
  * @example
