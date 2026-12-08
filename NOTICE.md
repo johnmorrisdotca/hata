@@ -45,8 +45,8 @@ country's law withholds; check before using a flag commercially.
 The flags whose licence asks that the author be credited, and the credit:
 
 <!-- attributions:start -->
-- `OM` Oman: "Flag of Oman.svg", author as Commons gives it: See File history below for details.; OGL-om 1.0 (accepted: held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; John, 2026-11-17: Oman should be allowed, it is world data, keep (docs/decisions.md)) (https://www.oman.om/en/home-footer-level/faq/open-government-licence-oman); https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg
-- `US-MS` Mississippi: "Flag of Mississippi.svg", author as Commons gives it: Rocky Vaughn, Sue Anna Joe, Dominique Pugh, Clay Moss, Kara Giles, Micah Whitson and the Mississippi Department of Archives and History; Copyrighted free use (accepted: the holder allows any use for any purpose with no condition, freer than CC BY; John, 2026-10-09: include Mississippi); https://commons.wikimedia.org/wiki/File:Flag_of_Mississippi.svg
+- `OM` Oman: "Flag of Oman.svg", author as Commons gives it: See File history below for details.; OGL-om 1.0 (accepted: held back on 2026-10-09 because Article 6 of the licence excludes official government emblems and the file was vectorised from qanoon.om, a site the licence does not name, so it could not be confirmed to cover a flag; decided 2026-11-17: Oman is allowed, because flags are world data (docs/decisions.md)) (https://www.oman.om/en/home-footer-level/faq/open-government-licence-oman); https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg
+- `US-MS` Mississippi: "Flag of Mississippi.svg", author as Commons gives it: Rocky Vaughn, Sue Anna Joe, Dominique Pugh, Clay Moss, Kara Giles, Micah Whitson and the Mississippi Department of Archives and History; Copyrighted free use (accepted: the holder allows any use for any purpose with no condition, freer than CC BY; decided 2026-10-09: include Mississippi); https://commons.wikimedia.org/wiki/File:Flag_of_Mississippi.svg
 - `BL--local` St. Barthélemy, Saint-Barthélemy's local flag: "Flag of Saint Barthélemy (local).svg", author as Commons gives it: The arms are from User:Manassas's Image:Blason St Barthélémy TOM entire.svg.; CC BY 2.5 (https://creativecommons.org/licenses/by/2.5); https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Barth%C3%A9lemy_(local).svg
 <!-- attributions:end -->
 
@@ -105,7 +105,7 @@ flag or emblem let a package under the MIT licence carry it. What the terms say,
 | --- | --- | --- | --- |
 | `org:eu` | European Union | Anyone may use the EU emblem or its elements without permission, if the use suggests no connection with or support from the EU institutions or the Council of Europe, is not tied to anything against their aims, and is lawful; registering it or an imitation as a trademark is not acceptable. | https://european-union.europa.eu/legal-notice_en |
 
-Taken from Wikimedia Commons (added 2026-11-24, MODULES-1813, John: a body whose own terms or law restrict its flag or emblem stays out, and a body with no terms found for its flag or emblem may come in, with a
+Taken from Wikimedia Commons (added 2026-11-24, MODULES-1813, decided: a body whose own terms or law restrict its flag or emblem stays out, and a body with no terms found for its flag or emblem may come in, with a
 note saying so and the day read). Each is a public-domain or CC0 file, read through the licence check and optimised as a country's flag is (`data-sources/organisations-commons-2026-11-24.json`, made by `pnpm data:organisations`;
 `pnpm draw:organisations` makes the data). No terms were found for any of them, which is not a licence: use of a flag can still be limited by the law of a country or a body's own rules, as for any flag.
 
@@ -120,7 +120,7 @@ note saying so and the day read). Each is a public-domain or CC0 file, read thro
 | `org:oic` | Organisation of Islamic Cooperation (the flag of 1981 to 2011) | No terms for the flag or emblem were found on the page: its footer reads "© 2026 Organisation of Islamic Cooperation. All rights reserved.", a notice for the site, with no terms link and nothing on the flag. | https://www.oic-oci.org/ | Flag of the Organization of Islamic Cooperation (1981–2011).svg | CC0 | Germenfer | https://commons.wikimedia.org/wiki/File:Flag_of_the_Organization_of_Islamic_Cooperation_(1981%E2%80%932011).svg |
 <!-- organisations-files:end -->
 
-Left out, read on 2026-11-13 and read again on 2026-11-24 (MODULES-1813). The rule (John, 2026-11-24): a body whose own terms or law explicitly restrict its flag or emblem stays out; a body with
+Left out, read on 2026-11-13 and read again on 2026-11-24 (MODULES-1813). The rule (decided 2026-11-24): a body whose own terms or law explicitly restrict its flag or emblem stays out; a body with
 no terms found for its flag or emblem may come in (the table above). What each page said on 2026-11-24 is in the last column, and where a page could not be read the earlier reading stands:
 
 | Body | Why | Page | Read again on 2026-11-24 |
