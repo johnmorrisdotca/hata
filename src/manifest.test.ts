@@ -70,7 +70,7 @@ describe("the manifest", () => {
     const oman = accepted.find((one) => one.code === "OM")!;
     expect(oman.licence.name).toContain("OGL-om 1.0");
     expect(oman.licence.name).toContain("Article 6");
-    expect(oman.licence.name).toContain("John, 2026-11-17");
+    expect(oman.licence.name).toContain("decided 2026-11-17");
     expect(oman.page).toBe("https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg");
     expect(LEFT_OUT.map((one) => one.code)).not.toContain("OM");
     expect(LEFT_OUT.filter((one) => one.kind === "licence").map((one) => one.code)).toEqual(["CC", "JP-34", "JP-37"]);

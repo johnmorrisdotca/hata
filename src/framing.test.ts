@@ -72,7 +72,7 @@ describe("the framings", () => {
     }
   });
 
-  it("offer a curated crop for the flags John named: the United States and Uruguay kept at the hoist, Rwanda at the fly", () => {
+  it("offer a curated crop for the flags that were named: the United States and Uruguay kept at the hoist, Rwanda at the fly", () => {
     for (const code of ["US", "UY", "RW"]) {
       for (const shape of SHAPES) expect(manifest(code)!.framings[shape].crop.rule, `${code} ${shape}`).toBe("curated");
     }
