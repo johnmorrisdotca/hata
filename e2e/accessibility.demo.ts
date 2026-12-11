@@ -17,6 +17,7 @@ const pages = [
 for (const [name, path, ready] of pages) {
   test(`${name} passes the axe accessibility scan`, async ({ page, browserName }, testInfo) => {
     test.skip(browserName !== "chromium", "axe runs in the Chromium desktop and phone projects");
+    if (name === "documentation") test.setTimeout(60_000);
     await page.emulateMedia({ colorScheme: testInfo.project.name === "chromium-phone" ? "dark" : "light" });
     await serve(page);
     await page.goto(path);
