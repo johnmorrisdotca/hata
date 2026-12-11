@@ -41,6 +41,21 @@ test("lists every country and every one of its flags, from the manifest", async 
   expect(errors).toEqual([]);
 });
 
+test("counts in the singular where there is one, in English, and keeps the Japanese counter", async ({ page }) => {
+  const errors = await open(page, "?lang=en&q=Andorra");
+  await expect(page.locator(at("count"))).toHaveText("1 country, 1 flag");
+  await page.goto("https://hata.test/historic.html?lang=en&q=Canada");
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(page.locator(at("count"))).toHaveText("1 country, 5 flags");
+  await page.goto("https://hata.test/historic.html?lang=en&q=zzzzzz");
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(page.locator(at("count"))).toHaveText("0 countries, 0 flags");
+  await page.goto("https://hata.test/historic.html?lang=ja&q=Canada");
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(page.locator(at("count"))).toHaveText("1か国、旗5枚");
+  expect(errors).toEqual([]);
+});
+
 test("shows a country's flags oldest first, each with its years, status and kind of source", async ({ page }) => {
   await open(page, "?lang=en&q=Canada");
   const canada = page.locator(`${at("historic-country")}[data-code="CA"]`);

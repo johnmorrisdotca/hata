@@ -24,7 +24,11 @@ const words = {
     showSame: "Without earlier flags listed",
     showFormer: "Former countries",
     allContinents: "Every continent",
-    count: "{countries} countries, {flags} flags",
+    count: "{countries} {countryWord}, {flags} {flagWord}",
+    countryOne: "country",
+    countryMany: "countries",
+    flagOne: "flag",
+    flagMany: "flags",
     empty: "No country matches. Try another name or a code.",
     today: "Today's flag",
     itsFlag: "Its flag",
@@ -260,7 +264,8 @@ function shown() {
   });
   $("list").replaceChildren(...rows.map(card));
   $("empty").hidden = rows.length > 0;
-  $("count").textContent = say("count", { countries: rows.length, flags: rows.reduce((sum, row) => sum + row.flags.length, 0) });
+  const flagCount = rows.reduce((sum, row) => sum + row.flags.length, 0);
+  $("count").textContent = say("count", { countries: rows.length, flags: flagCount, countryWord: say(rows.length === 1 ? "countryOne" : "countryMany"), flagWord: say(flagCount === 1 ? "flagOne" : "flagMany") });
   document.querySelector("main").dataset.ready = "true";
 }
 
