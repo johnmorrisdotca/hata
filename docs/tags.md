@@ -18,8 +18,8 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
 | `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 75 | 0 | 75 | 0 | 0 |
-| `stripes-horizontal` | Bands across the flag, one above another. | 186 | 0 | 61 | 30 | 95 |
-| `stripes-vertical` | Bands down the flag, side by side. | 66 | 0 | 14 | 7 | 45 |
+| `stripes-horizontal` | Bands across the flag, one above another. | 190 | 0 | 61 | 30 | 99 |
+| `stripes-vertical` | Bands down the flag, side by side. | 68 | 0 | 14 | 7 | 47 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
 | `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
@@ -30,7 +30,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `sun` | A sun, as a disc or with rays. | 36 | 0 | 0 | 21 | 15 |
 | `circle` | A disc or a ring that is a shape of the flag itself. | 32 | 0 | 0 | 20 | 12 |
 | `triangle` | A triangle, most often at the hoist. | 31 | 0 | 0 | 25 | 6 |
-| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 110 | 0 | 0 | 52 | 58 |
+| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 111 | 0 | 0 | 52 | 59 |
 | `coat-of-arms` | A coat of arms. | 66 | 0 | 0 | 48 | 18 |
 | `animal` | An animal or a bird, real or of legend. | 54 | 0 | 0 | 23 | 31 |
 | `plant` | A tree, a leaf, a flower or another plant. | 49 | 0 | 0 | 23 | 26 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-91 of the 582 pictures have no tag yet.
+97 of the 595 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -390,6 +390,17 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `ES-NC` | Navarra Chartered Community |  |
 | `ES-RI` | La Rioja | `stripes-horizontal` (unreviewed: the same four bands at the hoist and at the fly); `emblem` (unreviewed: 11 colours, as a seal or a coat of arms has) |
 | `ES-VC` | Valencian Community | `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
+| `ET-AA` | Addis Ababa | `emblem` (unreviewed: 9 colours, as a seal or a coat of arms has) |
+| `ET-AF` | Afar |  |
+| `ET-AM` | Amhara |  |
+| `ET-BE` | Benishangul-Gumuz |  |
+| `ET-GA` | Gambela | `stripes-horizontal` (unreviewed: the same four bands at the hoist and at the fly) |
+| `ET-HA` | Harari | `stripes-horizontal` (unreviewed: the same five bands at the hoist and at the fly) |
+| `ET-OR` | Oromia | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
+| `ET-SI` | Sidama | `stripes-horizontal` (unreviewed: the same five bands at the hoist and at the fly) |
+| `ET-SO` | Somali |  |
+| `ET-SW` | Southwest Ethiopia Peoples | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom) |
+| `ET-TI` | Tigray | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom) |
 | `FR-20R` | Corse |  |
 | `FR-BRE` | Brittany | `stripes-horizontal` (unreviewed: Commons category "Flags with five black stripes (horizontal)"); `canton` (wikidata: Q12188 depicts canton (Q1267314)) |
 | `FR-NAQ` | Nouvelle-Aquitaine | `stripes-vertical` (unreviewed: the same seven bands at the top and at the bottom) |
@@ -470,6 +481,8 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `NL-UT` | Utrecht |  |
 | `NL-ZE` | Zeeland | `stripes-horizontal` (unreviewed: the same seven bands at the hoist and at the fly) |
 | `NL-ZH` | South Holland |  |
+| `PK-BA` | Balochistan |  |
+| `PK-SD` | Sindh |  |
 | `PT-20` | Azores | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `US-AK` | Alaska | `stars` (wikidata: Q156564 depicts Polaris (Q12980), a kind of star (Q523)) |
 | `US-AL` | Alabama | `cross` (unreviewed: a band across and a band down, each the same at both edges); `saltire` (wikidata: Q497997 depicts saltire (Q201960)) |

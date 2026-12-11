@@ -1,7 +1,7 @@
 # The codes with no flag in this version, and why
 
-Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (562: the
-250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT, NL, PT), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
+Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (582: the
+250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT, NL, PT, PK, ET), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
 The decisions behind the reasons are in [decisions.md](decisions.md).
 
 | Code | Place | Why | Commons file |
@@ -16,6 +16,8 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `ES-CE` | Ceuta | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Ceuta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ceuta.svg) |
 | `ES-ML` | Melilla | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Melilla.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg) |
 | `ES-PV` | Basque Country | Commons gives its licence as CC BY-SA 2.5, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of the Basque Country.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg) |
+| `ET-DD` | Dire Dawa | Dire Dawa has a flag on Commons (Flag of Dire Dawa, Ethiopia.svg), but the file declares more XML entities than the optimiser reads (its limit guards against an entity-expansion attack), so it cannot be shipped as it is, and nothing is redrawn. Held back until Commons has a cleaner drawing of the same flag. |  |
+| `ET-SN` | Southern Nations, Nationalities, and Peoples | Wikidata has no current item with this code |  |
 | `FR-ARA` | Auvergne-Rhône-Alpes | Auvergne-Rhône-Alpes has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of the old provinces in a design that no authority adopted. |  |
 | `FR-BFC` | Burgundy-Franche-Comté | Bourgogne-Franche-Comté has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of Burgundy and Franche-Comté in a design that no authority adopted. |  |
 | `FR-CVL` | Centre-Val de Loire | Centre-Val de Loire has no flag: its regional council uses a logo, and the banner on Commons that Wikidata names is one no authority adopted. |  |
@@ -35,6 +37,11 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `JP-37` | Kagawa | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) |
 | `NL-BQ2` | Saba | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) |
 | `NL-BQ3` | Sint Eustatius | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) |
+| `PK-GB` | Gilgit-Baltistan | Wikidata gives no current flag image (P41) for this place |  |
+| `PK-IS` | Islamabad | Wikidata gives no current flag image (P41) for this place |  |
+| `PK-JK` | Azad Kashmir | Azad Jammu and Kashmir is administered by Pakistan and claimed by India. Wikidata names a flag for it, but the rule for a place whose territory is contested is for the maintainer to set (MODULES-1415: Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet), so it is held back until then. |  |
+| `PK-KP` | Khyber Pakhtunkhwa | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Khyber Pakhtunkhwa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Khyber_Pakhtunkhwa.svg) |
+| `PK-PB` | Punjab | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Punjab.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Punjab.svg) |
 | `PT-01` | Aveiro | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
 | `PT-02` | Beja | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
 | `PT-03` | Braga | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
@@ -100,4 +107,6 @@ package to share alike), or naming a public-domain drawing of the same flag on C
 | `JP-37` | Kagawa | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) | CC BY-SA 3.0 | no |
 | `NL-BQ2` | Saba | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) | CC BY-SA 3.0 | no |
 | `NL-BQ3` | Sint Eustatius | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) | CC BY-SA 4.0 | no |
+| `PK-KP` | Khyber Pakhtunkhwa | [Flag of Khyber Pakhtunkhwa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Khyber_Pakhtunkhwa.svg) | CC BY-SA 3.0 | no |
+| `PK-PB` | Punjab | [Flag of Punjab.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Punjab.svg) | CC BY-SA 3.0 | no |
 | `PT-30` | Madeira | [Flag of Madeira.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg) | CC BY-SA 1.0 | no |

@@ -97,13 +97,24 @@ licence check, the same comparison with the flag sets and the same pixel proof a
 - **Portugal** (MODULES-1415): 1 of 20. The Azores' flag (`PT-20`) is public domain. Madeira's (`PT-30`) is CC BY-SA 1.0 and is left
   out. The 18 districts are administrative divisions of the State with no official flag, and Wikidata names none: each is listed
   in `docs/left-out.md` with that reason.
+- **Pakistan** (MODULES-1415): 2 of 7, Balochistan and Sindh. Khyber Pakhtunkhwa's and Punjab's drawings are CC BY-SA and are left out;
+  Gilgit-Baltistan and Islamabad have no flag on Wikidata. **Azad Kashmir (`PK-JK`) is held back**: it is administered by Pakistan and
+  claimed by India, and the rule for such places (Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet) is for John to set. Until he does, no
+  flag is shipped for any place whose territory is contested.
+- **Ethiopia** (MODULES-1415): 11 of 13. Dire Dawa's Commons file declares more XML entities than the optimiser reads, so it is held back
+  rather than redrawn; the Southern Nations region ended in 2023 and has no current Wikidata item.
 
 **Waiting, and why.** Each could come in with a decision; none could be made complete and clean today:
 
 - **Mexico**: most states have no official flag; Wikidata names one for 14 of the 32, several of them unofficial
   white banners with the state's arms.
 - **India**: no state has an official flag (Jammu and Kashmir's ended in 2019); Wikidata names two, Karnataka's
-  proposed one and Delhi's, and neither is adopted.
+  proposed one and Delhi's, and neither is adopted. Adding the country would list all 36 codes as left out, so it stays out
+  (MODULES-1415).
+- **Indonesia**: Kuni's first level is the seven island groups; the provinces with flags (`ID-JB`, `ID-JT`) are its second level, which Hata
+  does not carry (MODULES-1415).
+- **Russia**: its 83 subjects include places whose status is contested (Crimea, Sevastopol, Donetsk, Luhansk and others), and the rule for
+  them is for John to set (MODULES-1415).
 
 ## Authors Commons does not name
 

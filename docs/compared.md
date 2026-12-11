@@ -61,6 +61,7 @@ difference is the design itself, [decisions.md](decisions.md) says which ships a
 | `IT-65` | Abruzzo | commons | circle-flags 67% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `IT-78` | Calabria | commons | circle-flags 27% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `NL-FR` | Friesland | commons | circle-flags 43% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
+| `PK-SD` | Sindh | commons | circle-flags 71% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `US-DC` | Washington DC | commons | circle-flags 27% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `US-MS` | Mississippi | commons | circle-flags 45% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `US-SC` | South Carolina | commons | circle-flags 73% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |

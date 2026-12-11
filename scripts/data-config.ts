@@ -9,7 +9,7 @@ import { HISTORIC } from "./historic-flags.ts";
 // the build writes itself, such as a licence that is not free). Japan, Canada and the United States came in 1.0.0;
 // Australia, the United Kingdom, Germany and France in 1.1.0, with Switzerland, Austria and Brazil; Spain and Italy
 // after them, each community and region with a flag or a reason, then the Netherlands and Portugal. Mexico and India wait (docs/decisions.md says why).
-const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT", "NL", "PT"] as const;
+const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT", "NL", "PT", "PK", "ET"] as const;
 
 // Subdivision codes that are the same place as a country code: France's overseas regions and collectivities, which
 // ISO 3166 lists both as countries and as French subdivisions. The subdivision takes whatever the country's code
@@ -141,7 +141,7 @@ const REVIEWED: Readonly<Record<string, string>> = {
   YT: "design: France's flag ships (NAMED); Commons' local flag, with its lettering, is the `local` variant, and flag-icons draws France's.",
 };
 const SAME_DESIGN = "same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one";
-for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78", "NL-FR"]) {
+for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78", "NL-FR", "PK-SD"]) {
   (REVIEWED as Record<string, string>)[code] = SAME_DESIGN;
 }
 
@@ -149,6 +149,10 @@ for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET",
 // line here (or a line the build writes itself, such as a licence that is not free).
 const PORTUGAL_DISTRICT = "Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none.";
 const NO_FLAG: Readonly<Record<string, string>> = {
+  "ET-DD":
+    "Dire Dawa has a flag on Commons (Flag of Dire Dawa, Ethiopia.svg), but the file declares more XML entities than the optimiser reads (its limit guards against an entity-expansion attack), so it cannot be shipped as it is, and nothing is redrawn. Held back until Commons has a cleaner drawing of the same flag.",
+  "PK-JK":
+    "Azad Jammu and Kashmir is administered by Pakistan and claimed by India. Wikidata names a flag for it, but the rule for a place whose territory is contested is for the maintainer to set (MODULES-1415: Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet), so it is held back until then.",
   "PT-01": PORTUGAL_DISTRICT,
   "PT-02": PORTUGAL_DISTRICT,
   "PT-03": PORTUGAL_DISTRICT,

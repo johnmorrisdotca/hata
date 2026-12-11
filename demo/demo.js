@@ -29,7 +29,7 @@ const GROUPS = ["country", ...new Set(FLAG_CODES.filter((code) => code.length > 
 // The quiz's modes: a set with at least four flags of its own to ask about, and Europe's regions together, since the
 // United Kingdom, France and Austria each have fewer than four flags no other place flies.
 const EUROPE = ["gb", "de", "fr", "ch", "at", "es", "it", "nl", "pt"];
-const MODES = ["country", "jp", "ca", "us", "au", "br", "es", "it", "nl", "de", "ch", "europe", "historical"];
+const MODES = ["country", "jp", "ca", "us", "au", "br", "es", "it", "nl", "et", "de", "ch", "europe", "historical"];
 const fileOf = (code) => `dist/svg/${code.toLowerCase()}.svg`;
 const KB = (bytes) => (bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`);
 const RATIOS = [[1, "1:1"], [4 / 3, "4:3"], [3 / 2, "3:2"], [5 / 3, "5:3"], [8 / 5, "8:5"], [5 / 4, "5:4"], [7 / 4, "7:4"], [13 / 7, "13:7"], [19 / 10, "19:10"], [2, "2:1"], [11 / 8, "11:8"], [7 / 5, "7:5"], [10 / 7, "10:7"], [9 / 7, "9:7"], [11 / 6, "11:6"], [5 / 2, "5:2"]];

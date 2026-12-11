@@ -980,6 +980,8 @@ const groupName: Record<Group, string> = {
   it: "Italy's regions",
   nl: "The Netherlands' provinces and Caribbean territories",
   pt: "Portugal's districts and autonomous regions",
+  pk: "Pakistan's provinces and territories",
+  et: "Ethiopia's regions and chartered cities",
   reserved: "Places with a code ISO 3166-1 reserves",
   historical: "Former countries",
 };

@@ -6,7 +6,7 @@ Commons file's is the one Commons states on its page, linked here, and a flag se
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 566 flags: commons 566. How the choice is
+Which drawing won, of 579 flags: commons 579. How the choice is
 made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 247 of 250
@@ -595,6 +595,29 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | Code | Place | Drawing | Licence | Author | Size | Why this drawing |
 | --- | --- | --- | --- | --- | --- | --- |
 | `PT-20` | Azores (アゾレス諸島) | [Flag of the Azores.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg) | public domain | Tonyjeff | 23.1 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 23664 bytes): circle-flags draws it round, a framing. |
+
+## Pakistan's provinces and territories: 2 of 7
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `PK-BA` | Balochistan (バローチスターン州) | [Flag of Balochistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Balochistan.svg) | CC0 | Baba66 | 20.0 KB | Commons, the only drawing of it (3:2, 20411 bytes). |
+| `PK-SD` | Sindh (シンド州) | [Flag of Sindh.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sindh.svg) | CC0 | User:Baba66 | 47.0 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 48145 bytes): circle-flags draws it round, a framing. |
+
+## Ethiopia's regions and chartered cities: 11 of 13
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ET-AA` | Addis Ababa (アディスアベバ) | [Flag of Addis Ababa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Addis_Ababa.svg) | public domain | Addis Ababa City Administration | 34.5 KB | Commons, the only drawing of it (3:2, 35322 bytes). |
+| `ET-AF` | Afar (アファール州) | [Flag of the Afar Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Afar_Region.svg) | public domain | Goran tek-en | 1.6 KB | Commons, the only drawing at its true proportions and in its full design (1.55:1, 1643 bytes): circle-flags draws it round, a framing. |
+| `ET-AM` | Amhara (アムハラ州) | [Flag of the Amhara Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Amhara_Region.svg) | public domain | made by J. Ollé reshaped and resized by MaxxL | 270 B | Commons, the only drawing at its true proportions and in its full design (2:1, 252 bytes): circle-flags draws it round, a framing. |
+| `ET-BE` | Benishangul-Gumuz (ベニシャングル・グムズ州) | [Flag of the Benishangul-Gumuz Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Benishangul-Gumuz_Region.svg) | public domain | TFlag of Benishangul-Gumaz Region; Image made by J. Ollé also see es:Wikipedia:Autorizaciones/Banderas de Jaume Ollé | 240 B | Commons, the only drawing at its true proportions and in its full design (2:1, 222 bytes): circle-flags draws it round, a framing. |
+| `ET-GA` | Gambela (ガンベラ州) | [Flag of the Gambella Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Gambella_Region.svg) | public domain | Flag of Gambella Region; Image made by J. Ollé also see es:Wikipedia:Autorizaciones/Banderas de Jaume Ollé | 346 B | Commons, the only drawing at its true proportions and in its full design (1.71:1, 328 bytes): circle-flags draws it round, a framing. |
+| `ET-HA` | Harari (ハラリ州) | [Harari Flag.svg](https://commons.wikimedia.org/wiki/File:Harari_Flag.svg) | public domain | Unknown authorUnknown author | 20.1 KB | Commons, the only drawing at its true proportions and in its full design (2:1, 20567 bytes): circle-flags draws it round, a framing. |
+| `ET-OR` | Oromia (オロミア州) | [Flag of the Oromia Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Oromia_Region.svg) | public domain | Own work | 6.8 KB | Commons, the only drawing at its true proportions and in its full design (2:1, 6922 bytes): circle-flags draws it round, a framing. |
+| `ET-SI` | Sidama (シダマ県) | [Flag of Sidama.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sidama.svg) | public domain | Basque mapping | 738 B | Commons, the only drawing at its true proportions and in its full design (2:1, 720 bytes): circle-flags draws it round, a framing. |
+| `ET-SO` | Somali (ソマリ州) | [Flag of the Somali Region (1994-2008, 2018-).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Somali_Region_(1994-2008,_2018-).svg) | public domain | Unknown author | 794 B | Commons, the only drawing at its true proportions and in its full design (5:3, 776 bytes): circle-flags draws it round, a framing. |
+| `ET-SW` | Southwest Ethiopia Peoples (南西エチオピア諸民族州) | [Flag of South West Ethiopia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_West_Ethiopia.svg) | public domain | AquaVacation | 484 B | Commons, the only drawing at its true proportions and in its full design (2:1, 466 bytes): circle-flags draws it round, a framing. |
+| `ET-TI` | Tigray (ティグレ州) | [Flag of the Tigray Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Tigray_Region.svg) | public domain | Flag of the Tigray Region; Image made by J. Ollé also see es:Wikipedia:Autorizaciones/Banderas de Jaume Ollé | 238 B | Commons, the only drawing at its true proportions and in its full design (7:4, 220 bytes): circle-flags draws it round, a framing. |
 
 ## Places with a code ISO 3166-1 reserves: 2 of 2
 
