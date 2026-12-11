@@ -92,8 +92,12 @@ licence check, the same comparison with the flag sets and the same pixel proof a
 - **The Netherlands** (MODULES-1415): 16 of Kuni's 18 first-level codes: the twelve provinces, and the three countries of the
   Kingdom that are also ISO 3166-1 countries (`NL-AW`, `NL-CW`, `NL-SX`, which draw what `AW`, `CW` and `SX` draw) and Bonaire
   (`NL-BQ1`, the same drawing as the `bonaire` variant of `BQ`). Saba (`NL-BQ2`) and Sint Eustatius (`NL-BQ3`) are CC BY-SA and
-  are left out. The Frisian flag's Commons file is drawn at 1.446:1 though its category says 3:2; no official ratio was read for it,
-  so it ships as drawn (filed for a later look).
+  are left out. The Frisian flag's Commons file is drawn at 910 by 630 (13:9, 1.444:1; the first note said 1.446:1, which was
+  a misreading), though its category says 3:2. Checked on 2026-12-12 (MODULES-2085): the decree of 9 July 1957 (Royal Decree of 21 April 1958)
+  describes seven diagonal stripes of equal width, the middle one from corner to corner, and gives no ratio, so any ratio satisfies it; the
+  province's flag page (fryslan.frl/friese-vlag) gives none; Flags of the World (flagspot.net/flags/nl-fr.html) gives 9:13, which is the
+  drawing's, and the Dutch Wikipedia says 9:13 and, in practice, often 2:3. No official page states a ratio, so none is recorded in
+  `scripts/official-ratios.data.json` and the flag ships as drawn, 13:9.
 - **Portugal** (MODULES-1415): 1 of 20. The Azores' flag (`PT-20`) is public domain. Madeira's (`PT-30`) is CC BY-SA 1.0 and is left
   out. The 18 districts are administrative divisions of the State with no official flag, and Wikidata names none: each is listed
   in `docs/left-out.md` with that reason.
