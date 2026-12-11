@@ -216,9 +216,7 @@ const registerFlags = async (source: CustomFlagSource, options: { signal?: Abort
   const held: FlagSet = { info: taken.info, enabled: true, flags: new Map() };
   SETS.set(id, held);
   const done: FlagsRegistered = { status: "ok", source: id, added: [], skipped: 0, rejected: [], remove: () => removeFlags(id) };
-  const controller = new AbortController();
-  options.signal?.addEventListener("abort", () => controller.abort(), { once: true });
-  const read = await loadRecords(taken, controller.signal);
+  const read = await loadRecords(taken, options.signal ?? new AbortController().signal);
   if (read.status !== "ok" || SETS.get(id) !== held) {
     if (SETS.get(id) === held) SETS.delete(id);
     done.status = read.status === "ok" ? "aborted" : read.status;

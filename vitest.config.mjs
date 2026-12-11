@@ -13,13 +13,17 @@ export default defineConfig({
         "scripts/{candidates,colour-data,colour-measure,data-docs,draw-*,licence,optimise,places,select,sources,tag-data}.ts",
       ],
       exclude: ["**/*.test.*", "**/*.data.ts", "**/*.d.ts", "src/{data,flags,sets}/**"],
-      thresholds: { lines: 69, branches: 64, functions: 70, statements: 68 },
+      thresholds: { lines: 76, branches: 71, functions: 78, statements: 75 },
     },
     projects: [
       {
         // The Svelte binding is a .svelte file, compiled for the server here.
         plugins: [svelte({ compilerOptions: { runes: true } })],
-        test: { name: "native", exclude: [...configDefaults.exclude, "src/docs-site.test.js"] },
+        test: {
+          name: "native",
+          include: configDefaults.include.map((pattern) => `{src,scripts}/${pattern}`),
+          exclude: [...configDefaults.exclude, "src/docs-site.test.js"],
+        },
       },
       // The shared size check bundles all 910 public entries, including 904 separate flag drawing resources.
       // Keep the native tests' deadlines unchanged while allowing this larger documentation inventory to finish.
