@@ -401,6 +401,7 @@ The [API reference](https://johnmorrisdotca.github.io/hata/api.html) lists every
 | `@johnmorrisdotca/hata/element` | `defineFlag`, `FLAG_ELEMENT_NAME`, `FLAG_ELEMENT_ATTRIBUTES`, and the types `HataFlagElement` and `FlagElementEventDetail` |
 | `@johnmorrisdotca/hata/element/define` | `defineFlag`, after registering `<hata-flag>` |
 | `@johnmorrisdotca/hata/react` | `Flag`, `preloadFlags`, `useFlag`: a component that draws the flag's SVG inline |
+| `@johnmorrisdotca/hata/react-picked` | `pickFlags(loaders)`: the same component for the flags a page names, so a server build carries only those |
 | `@johnmorrisdotca/hata/vue` | `Flag` and `preloadFlags` |
 | `@johnmorrisdotca/hata/svelte` | the default export, `Flag` (a `.svelte` file) |
 | `@johnmorrisdotca/hata/react-native` | `createFlag(SvgXml)` and `preloadFlags`, over react-native-svg |

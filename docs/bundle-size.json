@@ -90,20 +90,24 @@
       "gzip": 5140986
     },
     "./bind": {
-      "minified": 16716281,
-      "gzip": 5119667
+      "minified": 16716507,
+      "gzip": 5120689
     },
     "./react": {
-      "minified": 16747495,
-      "gzip": 5132200
+      "minified": 16747864,
+      "gzip": 5131016
+    },
+    "./react-picked": {
+      "minified": 38452,
+      "gzip": 13573
     },
     "./vue": {
-      "minified": 16762006,
-      "gzip": 5137159
+      "minified": 16762232,
+      "gzip": 5138120
     },
     "./react-native": {
-      "minified": 16746568,
-      "gzip": 5131762
+      "minified": 16748231,
+      "gzip": 5133032
     },
     "./flags/ad.1x1": {
       "minified": 28262,

@@ -33,7 +33,11 @@ src/
 ├── element-define.ts   the "/element/define" entry: registers <hata-flag>
 ├── reflect.ts          an element's attributes as properties too, the family's way
 ├── bind.ts             the "/bind" entry: the framework-free core of the typed components (props, the inline SVG, a cache a server can fill)
+├── bind-core.ts        what "/bind" and "/react-picked" share: the props, the box, and the cache over a source of flags (it imports no flag)
 ├── react.ts            the "/react" entry: the React component
+├── react-core.ts       the React component and its hook, made over a binding; "/react" and "/react-picked" share it
+├── react-picked.ts     the "/react-picked" entry: the React component for a table of flags the page gives
+├── pick.ts             a flag source over that table (the page's loaders, framed as "/load" frames), with no flag, no table of flags and no manifest
 ├── vue.ts              the "/vue" entry: the Vue component
 ├── svelte/             the "/svelte" entry: Flag.svelte, copied to dist/svelte by scripts/build-extras.ts
 ├── react-native.ts     the "/react-native" entry: createFlag(SvgXml), the React Native component

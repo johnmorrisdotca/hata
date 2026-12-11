@@ -185,6 +185,10 @@
       "types": "./dist/react.d.ts",
       "default": "./dist/react.js"
     },
+    "./react-picked": {
+      "types": "./dist/react-picked.d.ts",
+      "default": "./dist/react-picked.js"
+    },
     "./vue": {
       "types": "./dist/vue.d.ts",
       "default": "./dist/vue.js"

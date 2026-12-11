@@ -1,13 +1,14 @@
 // The entry @johnmorrisdotca/hata/react: a flag as a React component that draws the flag's SVG inline, from the per-flag modules, so that it works in a
 // server render and in a static build as well as in the browser. The props are the element's (`<hata-flag>`), typed. React is an optional peer dependency.
 
-import * as React from "react";
+import type * as React from "react";
 
-import { boxStyle, cachedFlag, inlineSvg, preloadFlags, resolveFlag } from "./bind.js";
+import { cachedFlag, preloadFlags, resolveFlag } from "./bind.js";
 import type { BoundFlag, FlagProps } from "./bind.js";
+import { createReactFlag } from "./react-core";
+import type { ReactFlagProps } from "./react-core";
 
-// React 19's `use` suspends on a promise, which is what lets a server stream wait for a flag and a client hydrate without a mismatch; React 18 has none, and loads in an effect.
-const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
+const made = createReactFlag({ cachedFlag, resolveFlag });
 
 /**
  * The flag of a component's props, as a hook: the flag if it is already loaded (`preloadFlags`), else it is loaded: React 19 suspends until it is, and
@@ -28,22 +29,7 @@ const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
  * console.log(renderToStaticMarkup(createElement(Name))); // "<b>Japan</b>"
  * ```
  */
-const useFlag = (props: FlagProps): BoundFlag | null => {
-  const hit = cachedFlag(props);
-  if (hit !== undefined) return hit;
-  if (use !== undefined) return use(resolveFlag(props));
-  const [state, set] = React.useState<BoundFlag | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void resolveFlag(props).then((found) => live && set(found));
-
-    return () => {
-      live = false;
-    };
-  }, [props.code, props.shape, props.fit, props.variant, props.date, props.which, props.allowRestricted, props.label, props.lang]);
-
-  return state;
-};
+const useFlag = (props: FlagProps): BoundFlag | null => made.useFlag(props);
 
 /**
  * A flag, drawn inline: a `<span role="img">` holding the flag's SVG, with the element's box (its height, proportions, round corners, border and shadow).
@@ -66,14 +52,7 @@ const useFlag = (props: FlagProps): BoundFlag | null => {
  * console.log(html.includes('aria-label="Tokyo"'), html.includes("<svg")); // true true
  * ```
  */
-const Flag = (props: FlagProps & Omit<React.HTMLAttributes<HTMLSpanElement>, keyof FlagProps | "role" | "dangerouslySetInnerHTML" | "children">): React.ReactElement | null => {
-  const { code, shape, fit, size, width, label, lang, border, shadow, theme, date, variant, which, allowRestricted, style, ...rest } = props;
-  const asked: FlagProps = { code, shape, fit, size, width, label, lang, border, shadow, theme, date, variant, which, allowRestricted };
-  const found = useFlag(asked);
-  if (found === null) return null;
-
-  return React.createElement("span", { ...rest, role: "img", "aria-label": found.name, "data-hata-flag": "", style: { ...boxStyle(asked, found.aspect), ...style }, dangerouslySetInnerHTML: { __html: inlineSvg(found.svg) } });
-};
+const Flag = (props: ReactFlagProps): React.ReactElement | null => made.Flag(props);
 
 export { Flag, preloadFlags, useFlag };
 export type { BoundFlag, FlagProps };

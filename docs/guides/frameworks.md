@@ -203,3 +203,20 @@ void bootstrapApplication(FlagComponent, { providers: [provideZonelessChangeDete
 ## Next.js, Nuxt, SvelteKit
 
 They render on a server first, and the import above is safe there, so the components work unchanged. In Next.js's App Router the component file starts with `"use client"`.
+
+### A server build that carries only the flags it shows
+
+`@johnmorrisdotca/hata/react` finds a flag through `/load`, whose table has one dynamic import for every flag. A server build (Next.js's, for one) follows each of them and puts every flag in each page's function: about 16 MB, which pushed one site's function from 35 MB to 51 MB. When the build is on a server, give the component the flags instead, with `@johnmorrisdotca/hata/react-picked`:
+
+```tsx
+// flags.ts
+import { pickFlags } from "@johnmorrisdotca/hata/react-picked";
+
+export const { Flag, preloadFlags } = pickFlags({
+  JP: () => import("@johnmorrisdotca/hata/flags/jp"),
+  CA: () => import("@johnmorrisdotca/hata/flags/ca"),
+  "AF--de-facto": () => import("@johnmorrisdotca/hata/flags/af--de-facto"),
+});
+```
+
+The server function carries those three flags and nothing else. The keys are `/load`'s: a code (`JP`, `JP-13`), a code and a variant (`AF--de-facto`, asked for with `variant="de-facto"`), and a drawing made for a frame (`CA 1:1`, used for `shape="1:1"`). A code that is not in the table draws nothing. It takes the props of `/react`, with two differences, because it has no manifest: `date` and `which` are not there (a `date` with no `variant` throws), and a flag with no `label` is named by its code, unless you pass the names as the second argument, `pickFlags(loaders, () => import("@johnmorrisdotca/hata/names"))` (about 90 KB). The flag is framed as `/react` frames it. `/react` itself no longer loads the names when a `label` is given and the flag's own drawing says its proportions.

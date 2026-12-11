@@ -33,7 +33,11 @@ src/
 ├── element-define.ts   /element/define。<hata-flag> を登録
 ├── reflect.ts          要素の属性とプロパティーの同期
 ├── bind.ts             フレームワーク向けコンポーネントに共通の処理
+├── bind-core.ts        /bind と /react-picked に共通の処理。旗の読み込み元を渡して使う（旗は何も import しない）
 ├── react.ts            /react。React コンポーネント
+├── react-core.ts       React コンポーネントとフック。/react と /react-picked で共通
+├── react-picked.ts     /react-picked。ページが渡した旗の表だけを使う React コンポーネント
+├── pick.ts             ページが渡した読み込み表から旗を取り出す処理（枠の収め方は `/load` と同じ）。旗も、全旗の読み込み表も、マニフェストも import しない
 ├── vue.ts              /vue。Vue コンポーネント
 ├── svelte/             /svelte。Svelte コンポーネント
 ├── react-native.ts     /react-native。createFlag(SvgXml) で使うコンポーネント

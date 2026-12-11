@@ -203,3 +203,20 @@ void bootstrapApplication(FlagComponent, { providers: [provideZonelessChangeDete
 ## Next.js, Nuxt, SvelteKit
 
 どれも先にサーバーで描画しますが、上の import はサーバーでも安全なので、コンポーネントはそのまま動きます。Next.js の App Router では、コンポーネントのファイルの先頭に `"use client"` を書きます。
+
+### サーバー用のビルドに、使う旗だけを入れる
+
+`@johnmorrisdotca/hata/react` は旗を `/load` 経由で探します。`/load` の読み込み表には、すべての旗への動的 import が並んでいます。サーバー用のビルド（たとえば Next.js）はそれをすべてたどり、各ページの関数にすべての旗を入れてしまいます。その大きさは約16 MB で、あるサイトの関数は 35 MB から 51 MB に増えました。サーバー用のビルドでは、代わりに `@johnmorrisdotca/hata/react-picked` を使い、使う旗の読み込み表を自分で渡してください。
+
+```tsx
+// flags.ts
+import { pickFlags } from "@johnmorrisdotca/hata/react-picked";
+
+export const { Flag, preloadFlags } = pickFlags({
+  JP: () => import("@johnmorrisdotca/hata/flags/jp"),
+  CA: () => import("@johnmorrisdotca/hata/flags/ca"),
+  "AF--de-facto": () => import("@johnmorrisdotca/hata/flags/af--de-facto"),
+});
+```
+
+サーバーの関数に入るのは、この3つの旗だけです。表のキーは `/load` と同じで、次の3種類です。コード（`JP`、`JP-13`）、コードと別旗の組（`AF--de-facto`。`variant="de-facto"` で使います）、枠のために描き直した図（`CA 1:1`。`shape="1:1"` で使います）。表にないコードは何も描きません。props は `/react` と同じですが、マニフェストがないので違いが2つあります。1つ目は、`date` と `which` が使えないことです（`variant` を付けずに `date` を渡すとエラーになります）。2つ目は、`label` がない旗の名前がコードになることです。名前を使いたいときは、第2引数に名前の表を渡します（約90 KB）。`pickFlags(loaders, () => import("@johnmorrisdotca/hata/names"))` のように書きます。旗を枠に収める方法は `/react` と同じです。なお `/react` 自体も、`label` があり、旗の図そのものから縦横比がわかるときは、名前の表を読み込まなくなりました。
