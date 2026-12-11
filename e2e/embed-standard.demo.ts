@@ -5,9 +5,9 @@ import { serve } from "./demo.ts";
 type TestWindow = Window & { __copied?: string; messages?: { type: string; detail: FlagElementEventDetail }[] };
 
 test("the standalone builder restores a flag, writes every host format and fits a phone", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => void ((window as TestWindow).__copied = text) } }));
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => { (window as TestWindow).__copied = text; } } }));
   await serve(page);
-  await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=CA&width=120&shape=round&border=1");
+  await page.goto("/builder.html?lang=en#make=flag&code=CA&width=120&shape=round&border=1");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.locator("#bld-stage hata-flag")).toHaveAttribute("code", "CA");
   await expect(page.locator("#bld-stage hata-flag")).toHaveAttribute("width", "120");
@@ -33,7 +33,7 @@ test("the standalone builder restores a flag, writes every host format and fits 
 test("canonical iframe parameters are validated, and labels remain text", async ({ page }) => {
   await serve(page);
   const label = '<img src=x onerror="bad">';
-  await page.goto(`https://hata.test/embed/?code=JP&width=120&size=small&border=off&shadow=no&lang=ja&label=${encodeURIComponent(label)}`);
+  await page.goto(`/embed/?code=JP&width=120&size=small&border=off&shadow=no&lang=ja&label=${encodeURIComponent(label)}`);
   const flag = page.locator("hata-flag");
   await expect(flag.locator("img")).toBeVisible();
   await expect(flag).toHaveAttribute("aria-label", label);
@@ -43,7 +43,7 @@ test("canonical iframe parameters are validated, and labels remain text", async 
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   expect(await page.locator("img").count()).toBe(1);
   expect(await page.evaluate(() => [document.documentElement.scrollWidth <= window.innerWidth, document.documentElement.scrollHeight <= window.innerHeight])).toEqual([true, true]);
-  await page.goto("https://hata.test/embed/?code=not-a-code&width=Infinity&shape=wrong&lang=wrong");
+  await page.goto("/embed/?code=not-a-code&width=Infinity&shape=wrong&lang=wrong");
   await expect(flag.locator("img")).toBeVisible();
   await expect(flag).toHaveAttribute("code", "JP");
   await expect(flag).not.toHaveAttribute("width");
@@ -51,7 +51,7 @@ test("canonical iframe parameters are validated, and labels remain text", async 
 
 test("element events cross shadow roots and agree with reflected false flags", async ({ page }) => {
   await serve(page);
-  await page.goto("https://hata.test/embed/?code=JP");
+  await page.goto("/embed/?code=JP");
   await expect(page.locator("hata-flag img")).toBeVisible();
   const result = await page.evaluate(async () => {
     const host = document.createElement("div");
@@ -62,7 +62,7 @@ test("element events cross shadow roots and agree with reflected false flags", a
     flag.setAttribute("width", "120");
     flag.setAttribute("border", "OFF");
     flag.setAttribute("shadow", "no");
-    let event;
+    let event: { composed: boolean; detail: FlagElementEventDetail } | undefined;
     host.addEventListener("hata-load", (made) => { event = { composed: made.composed, detail: (made as CustomEvent<FlagElementEventDetail>).detail }; });
     shadow.append(flag);
     document.body.append(host);
@@ -72,10 +72,10 @@ test("element events cross shadow roots and agree with reflected false flags", a
   expect(result).toMatchObject({ event: { composed: true, detail: { code: "JP", shape: "own" } }, width: "120", border: false, shadow: false, pixels: 120 });
 });
 
-test("the iframe posts the native JSON-safe event payload", async ({ page }) => {
+test("the iframe posts the native JSON-safe event payload", async ({ page, baseURL }) => {
   await serve(page);
-  await page.route("https://host.test/", (route) => route.fulfill({ contentType: "text/html", body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="https://hata.test")messages.push(event.data);});</script><iframe src="https://hata.test/embed/?code=JP&width=120"></iframe>' }));
-  await page.goto("https://host.test/");
+  await page.route("https://host.test:8170/", (route) => route.fulfill({ contentType: "text/html", body: `<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="${baseURL}")messages.push(event.data);});</script><iframe src="${baseURL}/embed/?code=JP&width=120"></iframe>` }));
+  await page.goto("https://host.test:8170/");
   await expect.poll(() => page.evaluate(() => (window as TestWindow).messages!.some((message) => message.type === "hata-load"))).toBe(true);
   const message = await page.evaluate(() => (window as TestWindow).messages!.find((made) => made.type === "hata-load"));
   expect(message).toEqual({ type: "hata-load", detail: { code: "JP", shape: "own" } });
@@ -84,18 +84,18 @@ test("the iframe posts the native JSON-safe event payload", async ({ page }) => 
 
 test("released variants and crop choices work in the canonical frame and builder", async ({ page }) => {
   await serve(page);
-  await page.goto("https://hata.test/embed/?code=AF&variant=republic&shape=1:1&fit=whole&width=120");
+  await page.goto("/embed/?code=AF&variant=republic&shape=1:1&fit=whole&width=120");
   await expect(page.locator("hata-flag")).toHaveAttribute("variant", "republic");
   await expect(page.locator("hata-flag")).toHaveAttribute("fit", "whole");
   await expect(page.locator("hata-flag img")).toBeVisible();
-  await page.goto("https://hata.test/embed/?code=GB-NIR&variant=union-flag&width=120");
+  await page.goto("/embed/?code=GB-NIR&variant=union-flag&width=120");
   await expect(page.locator("hata-flag")).toHaveAttribute("code", "GB-NIR");
   await expect(page.locator("hata-flag img")).toBeVisible();
-  await page.goto("https://hata.test/embed/?code=FR-BRE&variant=bad&fit=crop&shape=1:1");
+  await page.goto("/embed/?code=FR-BRE&variant=bad&fit=crop&shape=1:1");
   await expect(page.locator("hata-flag img")).toBeVisible();
   await expect(page.locator("hata-flag")).not.toHaveAttribute("variant", /.*/);
   await expect(page.locator("hata-flag")).toHaveAttribute("fit", "crop");
-  await page.goto("https://hata.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
   await page.locator("#opt-code").selectOption("AF");
   await page.locator("#opt-variant").fill("republic");

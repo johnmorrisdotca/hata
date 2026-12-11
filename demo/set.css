@@ -4,7 +4,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px; }
 .set-tools .fam-row { display: grid; gap: 4px; margin: 0; }
 .set-tools .fam-field { width: 100%; box-sizing: border-box; }
 .set-tools .fam-fine { grid-column: 1 / -1; margin: 0; }
-.set-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.set-chips { display: flex; flex-wrap: wrap; gap: 6px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .set-chips button { font: inherit; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--fam-line, rgba(127, 127, 127, .55)); background: transparent; color: inherit; cursor: pointer; }
 .set-chips button[aria-pressed="true"] { background: var(--fam-accent, #2f5d4a); border-color: var(--fam-accent, #2f5d4a); color: var(--fam-on-accent, #fff); }
 .set-grid, .set-hoist { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }

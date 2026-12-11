@@ -28,8 +28,8 @@ if (out === undefined || !out.endsWith(".png")) {
   process.exit(1);
 }
 const codes = rest.includes("--compared") ? [...readFileSync(join(ROOT, "docs", "compared.md"), "utf8").matchAll(/^\| `([A-Z-]+)` /gm)].map((match) => match[1]) : rest.map((code) => code.toUpperCase());
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const picture = (svg: string, label: string) => `<figure><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}"><figcaption>${escape(label)}</figcaption></figure>`;
+const escapeMarkup = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const picture = (svg: string, label: string) => `<figure><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}"><figcaption>${escapeMarkup(label)}</figcaption></figure>`;
 
 let rows = "";
 for (const code of codes) {
@@ -40,7 +40,7 @@ for (const code of codes) {
   if (record && shipped) pictures.push(picture(shipped, `shipped: ${record.source}`));
   if (record && reference && byFile.has(reference) && record.source !== "commons") pictures.push(picture(raw(reference), "Commons"));
   for (const candidate of setCandidates(code)) pictures.push(picture(candidate.text, candidate.label));
-  rows += `<section><h2>${code} <small>${escape(choices[code]?.why?.slice(0, 160) ?? "left out")}</small></h2><div>${pictures.join("")}</div></section>`;
+  rows += `<section><h2>${code} <small>${escapeMarkup(choices[code]?.why?.slice(0, 160) ?? "left out")}</small></h2><div>${pictures.join("")}</div></section>`;
 }
 const page = `<!doctype html><style>
 body { margin: 0; padding: 12px; font: 13px system-ui; background: #ddd; width: 1180px; }
@@ -52,7 +52,7 @@ figure { margin: 0; } img { height: 90px; display: block; outline: 1px solid #aa
 const browser = await chromium.launch();
 const page2 = await browser.newPage({ viewport: { width: 1204, height: 800 } });
 await page2.setContent(page);
-await page2.evaluate(() => Promise.all([...document.images].map((image) => image.decode().catch(() => {}))));
+await page2.evaluate(() => Promise.all([...document.images].map((image) => image.decode().catch(() => undefined))));
 await page2.screenshot({ path: out, fullPage: true });
 await browser.close();
 console.log(`wrote ${out}: ${codes.length} places`);

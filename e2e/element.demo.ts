@@ -12,7 +12,7 @@ async function embed(page: Page, query: string) {
   page.on("console", (message) => (message.type() === "warning" || message.type() === "error") && said.push(`${message.type()}: ${message.text()}`));
   page.on("pageerror", (error) => said.push(`error: ${error}`));
   await serve(page);
-  await page.goto(`https://hata.test/embed.html${query}`);
+  await page.goto(`/embed.html${query}`);
   return said;
 }
 
@@ -25,9 +25,9 @@ test("draws a flag at the size asked, named for a screen reader in the page's la
   const box = await flag.boundingBox();
   expect(box!.height).toBeCloseTo(48, 0);
   expect(box!.width / box!.height).toBeCloseTo(1.5, 1);
-  await page.goto("https://hata.test/embed.html?code=JP-13&size=48&lang=ja");
+  await page.goto("/embed.html?code=JP-13&size=48&lang=ja");
   await expect(page.locator("hata-flag")).toHaveAccessibleName("東京都");
-  await page.goto("https://hata.test/embed.html?code=JP-13&label=Home");
+  await page.goto("/embed.html?code=JP-13&label=Home");
   await expect(page.locator("hata-flag")).toHaveAccessibleName("Home");
   expect(said).toEqual([]);
 });
@@ -95,7 +95,7 @@ test("waits to load a flag far down the page until it comes near the screen", as
 test("the demo's builder writes the code for the flag that is open, as each format, and copies it", async ({ page, context, browserName }) => {
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await serve(page);
-  await page.goto("https://hata.test/?lang=en&set=de");
+  await page.goto("/?lang=en&set=de");
   await page.waitForSelector('main[data-ready="true"]');
   await page.locator(at("tile-DE-BY")).click();
   const code = page.locator(at("embed-code"));

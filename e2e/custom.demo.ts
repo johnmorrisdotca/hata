@@ -16,14 +16,14 @@ const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javas
 async function open(page: Page, script: string) {
   const requested: string[] = [];
   page.on("request", (request) => requested.push(new URL(request.url()).pathname));
-  await page.route("https://hata.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     if (pathname === "/") return route.fulfill({ contentType: "text/html", body: `<!doctype html><meta charset="utf-8"><title>custom</title><div id="host"></div><script type="module">${script}</script>` });
     const file = join(dist, pathname.replace(/^\/dist\//, ""));
     if (!pathname.startsWith("/dist/") || !existsSync(file)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({ body: readFileSync(file), contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream" });
   });
-  await page.goto("https://hata.test/");
+  await page.goto("/");
   return requested;
 }
 

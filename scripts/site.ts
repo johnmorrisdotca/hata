@@ -46,9 +46,9 @@ for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) {
 }
 const continents = Object.fromEntries((["AF", "AN", "AS", "EU", "NA", "OC", "SA"] as const).map((code) => [code, { en: continentName(code, "en"), ja: continentName(code, "ja") }]));
 
-const escape = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const row = (help: readonly [string, string], content: string, extra = "") => `<div class="fam-row"${extra} data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${content}</div>`;
-const seg = (name: string, say: string, options: readonly (readonly [string, string])[], help: readonly [string, string]) => `<div class="fam-seg" role="group" id="${name}" data-testid="${name}" data-say-label="${say}" data-help-en="${escape(help[0])}" data-help-ja="${escape(help[1])}">${options.map(([value, key]) => `<button type="button" data-value="${value}" data-say="${key}"></button>`).join("")}</div>`;
+const escapeMarkup = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const row = (help: readonly [string, string], content: string, extra = "") => `<div class="fam-row"${extra} data-help-en="${escapeMarkup(help[0])}" data-help-ja="${escapeMarkup(help[1])}">${content}</div>`;
+const seg = (name: string, say: string, options: readonly (readonly [string, string])[], help: readonly [string, string]) => `<div class="fam-seg" role="group" id="${name}" data-testid="${name}" data-say-label="${say}" data-help-en="${escapeMarkup(help[0])}" data-help-ja="${escapeMarkup(help[1])}">${options.map(([value, key]) => `<button type="button" data-value="${value}" data-say="${key}"></button>`).join("")}</div>`;
 
 const uses = [
   `import japan from "@johnmorrisdotca/hata/flags/jp";  // one flag, one module`,
@@ -199,7 +199,7 @@ const pageParts = {
   gallery,
   quiz,
   unreviewed: familyUnreviewed({ id }),
-  uses: uses.map((line) => `<li><code>${escape(line)}</code></li>`).join("\n          "),
+  uses: uses.map((line) => `<li><code>${escapeMarkup(line)}</code></li>`).join("\n          "),
   footer: familyFooter({ id }),
   dialog,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,

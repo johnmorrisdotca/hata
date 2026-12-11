@@ -13,7 +13,7 @@ for (const scheme of ["light", "dark"] as const) {
       const paper = await page.locator(".fam-panels").first().evaluate((node) => getComputedStyle(node).backgroundColor);
       expect(paper).toBe(scheme === "dark" ? "rgb(29, 32, 30)" : "rgb(251, 248, 241)");
       // The longest names and the widest flag still fit, and so does the open panel and the quiz.
-      await page.goto(`https://hata.test/?lang=${lang}&q=South Georgia`);
+      await page.goto(`/?lang=${lang}&q=South Georgia`);
       await page.waitForSelector('main[data-ready="true"]');
       await tap(page, at("tile-GS"), testInfo);
       await expect(page.locator(`${at("frames")} img`)).toHaveCount(6);
@@ -21,7 +21,7 @@ for (const scheme of ["light", "dark"] as const) {
       const panel = await page.locator(at("detail")).evaluate((node) => [node.scrollWidth, node.clientWidth]);
       expect(panel[0]).toBeLessThanOrEqual(panel[1]);
       await tap(page, at("close"), testInfo);
-      await page.goto(`https://hata.test/?lang=${lang}&tab=quiz&mode=country&seed=widest`);
+      await page.goto(`/?lang=${lang}&tab=quiz&mode=country&seed=widest`);
       await page.waitForSelector('main[data-ready="true"]');
       await noSidewaysScroll(page);
       expect(errors).toEqual([]);

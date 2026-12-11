@@ -9,7 +9,7 @@ test("every curated crop renders at its shape, kept at the side chosen for it", 
   test.skip(testInfo.project.name !== "chromium-desk", "one browser is enough to measure pixels");
   test.setTimeout(300_000);
   await serve(page);
-  await page.goto("https://hata.test/embed.html");
+  await page.goto("/embed.html");
   const failures = await page.evaluate(async () => {
     const { FLAG_CODES, frame, toDataUri } = await import("./dist/index.js" as string) as typeof import("../src/index.ts");
     const { flag } = await import("./dist/load.js" as string) as typeof import("../src/load.ts");

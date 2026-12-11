@@ -3,6 +3,18 @@ import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary", "html", "json-summary"],
+      // Library, shared demo helpers and the data transforms they can exercise without a browser or network.
+      include: [
+        "src/**/*.{ts,js,svelte}",
+        "demo/{downloads,embed-builder}.js",
+        "scripts/{candidates,colour-data,colour-measure,data-docs,draw-*,licence,optimise,places,select,sources,tag-data}.ts",
+      ],
+      exclude: ["**/*.test.*", "**/*.data.ts", "**/*.d.ts", "src/{data,flags,sets}/**"],
+      thresholds: { lines: 69, branches: 64, functions: 70, statements: 68 },
+    },
     projects: [
       {
         // The Svelte binding is a .svelte file, compiled for the server here.

@@ -1,6 +1,7 @@
 main { max-width: 1120px; margin: 0 auto; padding: 24px; }
 .family-bld-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; }
 .family-bld-preview, .family-bld-controls { min-width: 0; }
+#bld-makers { min-inline-size: 0; margin: 0; }
 .family-bld-stage { display: flex; justify-content: center; align-items: center; min-height: 200px; padding: 24px; overflow: hidden; }
 .family-bld-stage hata-flag { max-width: 100%; }
 .family-bld-group { margin: 12px 0; }

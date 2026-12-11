@@ -6,8 +6,27 @@ import * as React from "react";
 import { boxStyle, cachedFlag, inlineSvg, preloadFlags, resolveFlag } from "./bind.js";
 import type { BoundFlag, FlagProps } from "./bind.js";
 
-// React 19's `use` suspends on a promise, which is what lets a server stream wait for a flag and a client hydrate without a mismatch; React 18 has none, and loads in an effect.
-const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
+const useFlagWithSuspense = (props: FlagProps): BoundFlag | null => {
+  const hit = cachedFlag(props);
+  return hit === undefined ? React.use(resolveFlag(props)) : hit;
+};
+
+const useFlagWithEffect = (props: FlagProps): BoundFlag | null => {
+  const { code, shape, fit, variant, date, which, allowRestricted, label, lang } = props;
+  const hit = cachedFlag(props);
+  const [, refresh] = React.useState(0);
+  React.useEffect(() => {
+    if (hit !== undefined) return;
+    let live = true;
+    void resolveFlag({ code, shape, fit, variant, date, which, allowRestricted, label, lang }).then(() => {
+      if (live) refresh((revision) => revision + 1);
+    });
+    return () => {
+      live = false;
+    };
+  }, [hit, code, shape, fit, variant, date, which, allowRestricted, label, lang]);
+  return hit ?? null;
+};
 
 /**
  * The flag of a component's props, as a hook: the flag if it is already loaded (`preloadFlags`), else it is loaded: React 19 suspends until it is, and
@@ -28,22 +47,7 @@ const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
  * console.log(renderToStaticMarkup(createElement(Name))); // "<b>Japan</b>"
  * ```
  */
-const useFlag = (props: FlagProps): BoundFlag | null => {
-  const hit = cachedFlag(props);
-  if (hit !== undefined) return hit;
-  if (use !== undefined) return use(resolveFlag(props));
-  const [state, set] = React.useState<BoundFlag | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void resolveFlag(props).then((found) => live && set(found));
-
-    return () => {
-      live = false;
-    };
-  }, [props.code, props.shape, props.fit, props.variant, props.date, props.which, props.allowRestricted, props.label, props.lang]);
-
-  return state;
-};
+const useFlag = typeof React.use === "function" ? useFlagWithSuspense : useFlagWithEffect;
 
 /**
  * A flag, drawn inline: a `<span role="img">` holding the flag's SVG, with the element's box (its height, proportions, round corners, border and shadow).

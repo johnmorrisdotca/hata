@@ -26,7 +26,7 @@ test("the code section is the embed panel, with every item it had and the guide,
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=JP");
+  await page.goto("/builder.html?lang=en#make=flag&code=JP");
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
   // the eleven tabs, by their names, and the code of the one chosen
   await expect(panel(page).getByRole("tab")).toHaveText(TABS);
@@ -70,7 +70,7 @@ test("the code section is the embed panel, with every item it had and the guide,
 
 test("a page opened in Japanese gives the panel its Japanese tabs, note, buttons, guide and credit", async ({ page }) => {
   await serve(page);
-  await page.goto("https://hata.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
   await expect(panel(page).getByRole("tab").first()).toHaveText("カスタム要素");
   await expect(panel(page).locator("[part=note]")).toHaveText("初期値と異なる選択だけがコードに含まれます。");
@@ -81,18 +81,18 @@ test("a page opened in Japanese gives the panel its Japanese tabs, note, buttons
 
 test("the credit is the drawing shown: the chosen variant's own, not the place's default", async ({ page }) => {
   await serve(page);
-  await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=AF");
+  await page.goto("/builder.html?lang=en#make=flag&code=AF");
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
   await expect(panel(page).locator("[part=credits]")).toContainText("Unknown author");
   // a fresh load: a new hash alone does not load the page again
   await page.goto("about:blank");
-  await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=AF&variant=de-facto");
+  await page.goto("/builder.html?lang=en#make=flag&code=AF&variant=de-facto");
   await expect(page.locator("#bld-stage hata-flag")).toHaveAttribute("variant", "de-facto");
   await expect(panel(page).locator("[part=credits]")).toContainText("Original: Taliban Vector: Lexicon");
   await expect(panel(page).locator("[part=credits]")).not.toContainText("Unknown author");
   // a CC BY drawing: its licence links to the licence's address, and its source to the drawing's page
   await page.goto("about:blank");
-  await page.goto("https://hata.test/builder.html?lang=en#make=flag&code=BL&variant=local");
+  await page.goto("/builder.html?lang=en#make=flag&code=BL&variant=local");
   await expect(page.locator("#bld-stage hata-flag")).toHaveAttribute("variant", "local");
   const links = panel(page).locator("[part=credits] [part=credit-link]");
   await expect(links).toHaveText(["CC BY 2.5", "Wikimedia Commons"]);

@@ -254,7 +254,7 @@ const toDataUri = (svg: string): string | null => {
     .replace(/</g, "%3C")
     .replace(/>/g, "%3E")
     // Control characters (newlines among them) and everything past ASCII, percent-encoded as UTF-8.
-    // eslint-disable-next-line no-control-regex
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: Control characters must be percent-encoded in an SVG data URI.
     .replace(/[\u{0}-\u{1f}\u{7f}-\u{10ffff}]/gu, (character) => encodeURIComponent(character));
 
   return `data:image/svg+xml,${encoded}`;

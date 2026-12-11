@@ -14,7 +14,7 @@ async function open(page: Page, html: string) {
   const said: string[] = [];
   page.on("pageerror", (error) => said.push(`error: ${error}`));
   await serve(page);
-  await page.goto("https://hata.test/embed.html?code=JP&size=24");
+  await page.goto("/embed.html?code=JP&size=24");
   await page.evaluate((markup) => document.body.insertAdjacentHTML("beforeend", markup), html);
   return said;
 }

@@ -33,7 +33,7 @@ export async function openComparer() {
           if (light > 0.85 && saturation < 0.35) return 0;
           if (saturation < 0.18) return 2;
           const delta = high - low;
-          let hue;
+          let hue: number;
           if (high === r / 255) hue = (((g - b) / 255 / delta) % 6) * 60;
           else if (high === g / 255) hue = ((b - r) / 255 / delta + 2) * 60;
           else hue = ((r - g) / 255 / delta + 4) * 60;
@@ -79,7 +79,7 @@ export async function openComparer() {
           if (light > 0.85 && saturation < 0.35) return "white";
           if (saturation < 0.18) return "grey";
           const delta = high - low;
-          let hue;
+          let hue: number;
           if (high === r / 255) hue = (((g - b) / 255 / delta) % 6) * 60;
           else if (high === g / 255) hue = ((b - r) / 255 / delta + 2) * 60;
           else hue = ((r - g) / 255 / delta + 4) * 60;

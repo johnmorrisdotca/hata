@@ -23,6 +23,8 @@ All notable changes to this project are written here. The format follows
 - 旗の監査記録に、8件の小さな紋章を公式図版と照合した結果と、確認したコモンズの別図版を記載しました（MODULES-1606）。
 ### Changed
 
+- Repository checks now use Biome, Vitest coverage floors, Playwright screenshots and axe, and the shared pnpm dependency policy (MODULES-2080).
+- リポジトリの検査に Biome、Vitest のカバレッジ下限、Playwright のスクリーンショット比較と axe、共通の pnpm 依存関係ポリシーを導入しました（MODULES-2080）。
 - Hata's build scripts and test helpers use TypeScript, checked by `pnpm check`.
 - Hata のビルドスクリプトとテスト用ヘルパーを TypeScript に移行し、`pnpm check` で型を検査します。
 
