@@ -135,7 +135,6 @@ export const WORDS = {
     png_size: "PNG width",
     download_png: "PNG",
     download_json: "Record (JSON)",
-    tile: "{name}, {code}",
     // The quiz
     quiz_blurb: "Ten flags, four names each. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ten.",
     mode: "Ask about",
@@ -303,7 +302,6 @@ export const WORDS = {
     png_size: "PNGの幅",
     download_png: "PNG",
     download_json: "レコード（JSON）",
-    tile: "{name}（{code}）",
     quiz_blurb: "旗を見て、4つの選択肢から名前を選ぶ10問のクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ10問に挑戦できます。",
     mode: "出題範囲",
     mode_country: "国",

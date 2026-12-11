@@ -204,7 +204,6 @@ function drawGallery() {
     tile.name.textContent = nameOf(code);
     tile.name.lang = language.lang;
     if (tile.badge !== null) tile.badge.textContent = say("disputed");
-    tile.item.querySelector("button").setAttribute("aria-label", say("tile", { name: nameOf(code), code }));
     const group = groupOf(code);
     const visible = (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region)) && (wanted === "" || searchText.get(code).includes(wanted));
     tile.item.hidden = !visible;

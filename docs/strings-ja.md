@@ -138,7 +138,6 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `png_size` | PNG width | PNGの幅 |
 | `download_png` | PNG | PNG |
 | `download_json` | Record (JSON) | レコード（JSON） |
-| `tile` | {name}, {code} | {name}（{code}） |
 | `quiz_blurb` | Ten flags, four names each. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ten. | 旗を見て、4つの選択肢から名前を選ぶ10問のクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ10問に挑戦できます。 |
 | `mode` | Ask about | 出題範囲 |
 | `mode_country` | Countries | 国 |
