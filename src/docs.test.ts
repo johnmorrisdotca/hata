@@ -66,6 +66,11 @@ describe("the README", () => {
     expect(readme).toContain(`${manifest.LEFT_OUT.length} codes`);
   });
 
+  it("lists the flag changes since 2020 that the data holds, with their dates", () => {
+    const changes = readFileSync("docs/changes.md", "utf8");
+    for (const [date, code] of [["2024-12-08", "SY"], ["2023-12-26", "KG"], ["2021-08-15", "AF"], ["2023-02-02", "MQ"]]) expect(changes).toMatch(new RegExp(`\\| ${date} \\| `+"`"+`${code}`+"`"+` \\|`));
+  });
+
   it("pins a CDN address to this package's major version", () => {
     const major = pkg.version.split(".")[0];
     for (const pin of readme.split(`${pkg.name}@`).slice(1).map((rest) => /^\d+/.exec(rest)?.[0]).filter(Boolean)) expect(pin).toBe(major);

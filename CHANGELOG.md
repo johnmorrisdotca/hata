@@ -21,6 +21,8 @@ All notable changes to this project are written here. The format follows
 
 - **The demo's quiz asks four ways** (MODULES-1424). Flag to name (as before), name to flag (four flags to pick from), type the name (any spelling the names table knows, in English or Japanese, never a code), and a sixty-second round that goes on at once after each answer and keeps the best score on the device. The kind is in the link (`kind=name`, `typed`, `timed`), the questions come from the same seed in the same order, and the keys 1 to 4 pick a choice. Not done yet: look-alike distractors, colours, fragments, odd one out, name them all, capitals and continents.
 - デモのクイズが4つの遊び方になりました。旗から名前（これまでどおり）、名前から旗（4つの旗から選ぶ）、名前の入力（名前表にある表記なら英語でも日本語でも可、コードは不可）、そして答えるとすぐ次に進む60秒のラウンド（最高得点をこの端末に保存）です。遊び方はリンクに入り（`kind=name`、`typed`、`timed`）、同じシードなら同じ順で同じ問題が出ます。1〜4のキーで選択肢を選べます。まだできないこと：似た旗を選択肢に混ぜる、色当て、旗の一部だけの出題、仲間はずれ探し、全部答える、首都と大陸の出題（MODULES-1424）。
+- `pnpm data:currency` asks Commons and Wikidata today what the snapshots were made from and lists the drawings replaced or missing and the places whose Wikidata flag image differs. `docs/changes.md` lists the flag changes since 2020 that the data already holds, with their dates and sources (MODULES-1410).
+- `pnpm data:currency` は、スナップショットの元になったコモンズとウィキデータに今あらためて問い合わせ、差し替わった図、なくなった図、ウィキデータの旗画像がスナップショットと違う地域を一覧にします。`docs/changes.md` には、データがすでに持っている2020年以降の旗の変更を、日付と出典つきで載せています（MODULES-1410）。
 
 ### Documentation
 

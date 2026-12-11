@@ -3929,6 +3929,7 @@
     "data:organisations": "node scripts/fetch-organisations.ts",
     "data:wikidata": "node scripts/fetch-wikidata.ts",
     "data:commons": "node scripts/fetch-commons.ts",
+    "data:currency": "node scripts/currency.ts",
     "site": "pnpm build && node scripts/site.ts && kazoku-family-css site",
     "test:demo": "pnpm site && kazoku-docs-site build && playwright test",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.ts",

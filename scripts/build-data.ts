@@ -1173,6 +1173,50 @@ ${variantsLeftOut.length === 0 ? "None: every drawing named in VARIANTS ships." 
 `;
 writeDocumentedFile(join(ROOT, "docs", "variants.md"), variantsDoc);
 
+// Flag changes since 2020, from what the data already holds: the dates on Wikidata's flag image statements (P41, CC0) and the dated
+// variants, each with its source. docs/changes.md; `pnpm data:currency` is what asks the sources again.
+const RECENT = "2020-01-01";
+const changeRows = new Map<string, { code: string; place: string; date: string; parts: string[] }>();
+const noteChange = (code: string, date: string, part: string): void => {
+  const key = `${code}|${date}`;
+  const row = changeRows.get(key) ?? { code, place: places.find((candidate) => candidate.code === code)?.en ?? code, date, parts: [] };
+  row.parts.push(part);
+  changeRows.set(key, row);
+};
+for (const table of [wikidata.countries, wikidata.subdivisions]) {
+  for (const [code, list] of Object.entries(table)) {
+    for (const item of list.filter((one) => !one.ended)) {
+      for (const statement of item.flags) {
+        if (statement.start !== undefined && statement.start >= RECENT) noteChange(code, statement.start, `Wikidata: \`${statement.file}\` begins${statement.rank === "preferred" ? "" : " (not preferred)"}`);
+        if (statement.end !== undefined && statement.end >= RECENT) noteChange(code, statement.end, `Wikidata: \`${statement.file}\` ends`);
+      }
+    }
+  }
+}
+for (const [code, set] of listedSets) {
+  for (const variant of set.variants) {
+    if (variant.from !== null && variant.from >= RECENT.slice(0, 4)) noteChange(code, variant.from, `${variant.name} begins (\`${variant.id}\`, ${variant.status}; [source](${variant.source}))`);
+    if (variant.until !== null && variant.until >= RECENT.slice(0, 4)) noteChange(code, variant.until, `${variant.name} ends (\`${variant.id}\`; [source](${variant.source}))`);
+  }
+}
+const shippedFileOf = (code: string): string => shipped.find((one) => one.place.code === code)?.drawing.file ?? "no flag shipped";
+const changesDoc = `# Flag changes since 2020
+
+Made by \`pnpm data\`; a test fails if this list and the data differ. It lists what the data already holds: the dates on Wikidata's flag image
+statements (CC0) and the dated flags of \`variantsOf\`, each with its source. It is not a news log: a change that no snapshot or variant records is
+not here, and a new shade of one design (France's blue, 2020-07-13) is on Wikidata as a change and is listed as it records it.
+\`pnpm data:currency\` asks Commons and Wikidata today what has moved since the snapshots (MAINTENANCE.md); the earlier flags of present-day
+countries are in [historical.md](historical.md#earlier-flags-of-present-day-countries).
+
+| Date | Code | Place | What is recorded | The drawing hata ships for the code |
+| --- | --- | --- | --- | --- |
+${[...changeRows.values()]
+  .sort((a, b) => (a.date === b.date ? a.code.localeCompare(b.code) : b.date.localeCompare(a.date)))
+  .map((one) => `| ${one.date} | \`${one.code}\` | ${cell(one.place)} | ${cell(one.parts.join("; "))} | ${cell(shippedFileOf(one.code))} |`)
+  .join("\n")}
+`;
+writeDocumentedFile(join(ROOT, "docs", "changes.md"), changesDoc);
+
 // The former countries and teams of sport, with every code that finds each: docs/historical.md.
 const formerFlags = shipped.filter((one) => one.place.group === "historical");
 const formerLeftOut = leftOut.filter((one) => one.place.group === "historical");

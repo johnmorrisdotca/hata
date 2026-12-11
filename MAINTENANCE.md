@@ -8,6 +8,8 @@ Flags change: a country adopts a new flag, a territory gets one, Commons replace
 
 ## Where to look
 
+Start with `pnpm data:currency`. It asks Commons and Wikidata today what the snapshots in `data-sources/` were made from and lists the drawings replaced or missing and the places whose Wikidata flag image differs. File a ticket for each finding it lists. `docs/changes.md` is the dated list of changes the data already holds.
+
 | What | Where | What to look for |
 |---|---|---|
 | Flag news | https://flaglog.com/news | Adopted, changed or proposed national and regional flags |
@@ -23,4 +25,5 @@ Flags change: a country adopts a new flag, a territory gets one, Commons replace
 
 | Date | Checked by | Found | Tickets |
 |---|---|---|---|
+| 2026-12-11 | MacBookPro16 | First `pnpm data:currency`: 6 Commons files replaced since 2026-11-17 (Egypt, Oman, Schleswig-Holstein, Uzbekistan, Washington, Cocos) and 5 places whose Wikidata flag image differs (CC, CH-NE, FR-PDL, KP, NQ) | MODULES-2088 to MODULES-2093 |
 | 2026-11-17 | Mac Studio | First full comparison against worldometers, flaglog and the other packages (MODULES-1406) | See MODULES-1406 |
