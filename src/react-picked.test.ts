@@ -19,6 +19,7 @@ const table = {
 // The SVG a hook gives for props, read through a component's render.
 const useFlagOf = (useFlag: (props: FlagProps) => BoundFlag | null, props: FlagProps): string | undefined => {
   let svg: string | undefined;
+  // biome-ignore lint/correctness/noComponentHookFactories: The probe renders once and is thrown away.
   const Probe = () => {
     svg = useFlag(props)?.svg;
 

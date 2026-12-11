@@ -147,7 +147,6 @@ export const WORDS = {
     png_size: "PNG width",
     download_png: "PNG",
     download_json: "Record (JSON)",
-    tile: "{name}, {code}",
     // The quiz
     quiz_blurb: "Ten flags a game, or as many as you can name in sixty seconds. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ones.",
     kind: "How to play",
@@ -341,7 +340,6 @@ export const WORDS = {
     png_size: "PNGの幅",
     download_png: "PNG",
     download_json: "レコード（JSON）",
-    tile: "{name}（{code}）",
     quiz_blurb: "1ゲーム10問、または60秒でどれだけ答えられるかに挑戦するクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ問題に挑戦できます。",
     kind: "遊び方",
     kind_flag: "旗から名前",

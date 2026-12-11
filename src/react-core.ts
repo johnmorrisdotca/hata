@@ -22,23 +22,36 @@ const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
 type ReactFlagProps = FlagProps & Omit<React.HTMLAttributes<HTMLSpanElement>, keyof FlagProps | "role" | "dangerouslySetInnerHTML" | "children">;
 
 const createReactFlag = (binding: { cachedFlag: (props: FlagProps) => BoundFlag | null | undefined; resolveFlag: (props: FlagProps) => Promise<BoundFlag | null> }) => {
-  const useFlag = (props: FlagProps): BoundFlag | null => {
+  // biome-ignore lint/correctness/noComponentHookFactories: The factory runs once per entry at module level, so each hook and component keeps one identity.
+  const useFlagWithSuspense = (props: FlagProps): BoundFlag | null => {
     const hit = binding.cachedFlag(props);
-    if (hit !== undefined) return hit;
-    if (use !== undefined) return use(binding.resolveFlag(props));
-    const [state, set] = React.useState<BoundFlag | null>(null);
+
+    return hit === undefined ? (use as <T>(promise: Promise<T>) => T)(binding.resolveFlag(props)) : hit;
+  };
+
+  // biome-ignore lint/correctness/noComponentHookFactories: The factory runs once per entry at module level, so each hook and component keeps one identity.
+  const useFlagWithEffect = (props: FlagProps): BoundFlag | null => {
+    const { code, shape, fit, variant, date, which, allowRestricted, label, lang } = props;
+    const hit = binding.cachedFlag(props);
+    const [, refresh] = React.useState(0);
     React.useEffect(() => {
+      if (hit !== undefined) return;
       let live = true;
-      void binding.resolveFlag(props).then((found) => live && set(found));
+      void binding.resolveFlag({ code, shape, fit, variant, date, which, allowRestricted, label, lang }).then(() => {
+        if (live) refresh((revision) => revision + 1);
+      });
 
       return () => {
         live = false;
       };
-    }, [props.code, props.shape, props.fit, props.variant, props.date, props.which, props.allowRestricted, props.label, props.lang]);
+    }, [hit, code, shape, fit, variant, date, which, allowRestricted, label, lang]);
 
-    return state;
+    return hit ?? null;
   };
 
+  const useFlag = use !== undefined ? useFlagWithSuspense : useFlagWithEffect;
+
+  // biome-ignore lint/correctness/noComponentHookFactories: The factory runs once per entry at module level, so each hook and component keeps one identity.
   const Flag = (props: ReactFlagProps): React.ReactElement | null => {
     const { code, shape, fit, size, width, label, lang, border, shadow, theme, date, variant, which, allowRestricted, style, ...rest } = props;
     const asked: FlagProps = { code, shape, fit, size, width, label, lang, border, shadow, theme, date, variant, which, allowRestricted };

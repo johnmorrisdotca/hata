@@ -886,7 +886,8 @@ function showMapName(code) {
 }
 
 async function drawMap() {
-  const drawing = (mapState.drawing += 1);
+  mapState.drawing += 1;
+  const drawing = mapState.drawing;
   mapState.chizu ??= await import("./chizu/map.js");
   if (drawing !== mapState.drawing || state.tab !== "map") return;
   const { COUNTRY_MAPS, loadCountry, mountChizu, WORLD } = mapState.chizu;
