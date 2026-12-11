@@ -1,0 +1,31 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "*.json",
+      "*.mjs",
+      "*.ts",
+      "*.yaml",
+      ".github/**",
+      "src/**",
+      "scripts/**",
+      "demo/**",
+      "e2e/**",
+      "!!src/data",
+      "!!src/flags",
+      "!!src/sets",
+      "!src/*.data.ts",
+      "!scripts/*.data.json"
+    ]
+  },
+  "linter": {
+    "domains": { "react": "recommended" }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/**/*.js"],
+      "javascript": { "globals": ["familyHelp", "familyLanguage"] }
+    }
+  ]
+}

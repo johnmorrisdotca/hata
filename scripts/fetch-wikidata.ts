@@ -139,7 +139,8 @@ const group = (rows: Binding[]): Record<string, WikidataItem[]> => {
     }
     for (const [key, value] of [["part", row.part?.value], ["role", row.role?.value]] as const) {
       if (value === undefined) continue;
-      const list = (statement[key] ??= []);
+      statement[key] ??= [];
+      const list = statement[key];
       if (!list.includes(qid(value))) list.push(qid(value));
     }
   }

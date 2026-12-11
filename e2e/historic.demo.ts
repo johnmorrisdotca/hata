@@ -18,7 +18,7 @@ async function open(page: Page, query = "") {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`https://hata.test/historic.html${query}`);
+  await page.goto(`/historic.html${query}`);
   await page.waitForSelector('main[data-ready="true"]');
   return errors;
 }
@@ -147,7 +147,7 @@ test("fits a phone without sideways scrolling, and the docs and gallery link to 
   await open(page, "?lang=en");
   await noSidewaysScroll(page);
   await serve(page);
-  await page.goto("https://hata.test/?lang=en");
+  await page.goto("/?lang=en");
   await page.waitForSelector('main[data-ready="true"]');
   await expect(page.locator(at("historic-link"))).toHaveAttribute("href", "historic.html");
   await page.locator(at("historic-link")).click();
@@ -188,10 +188,10 @@ test("gives each flag's reason and each role note in the page's language", async
   await open(page, "?lang=en&q=United States");
   const us = MANIFEST.find((record) => record.code === "US")!.variants.find((variant) => variant.id === "stars-45");
   await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us!.why);
-  await page.goto("https://hata.test/historic.html?lang=ja&q=United States");
+  await page.goto("/historic.html?lang=ja&q=United States");
   await page.waitForSelector('main[data-ready="true"]');
   await expect(page.locator(`${at("historic-flag")}[data-code="US"][data-id="stars-45"] .why`)).toHaveText(us!.whyJa);
-  await page.goto("https://hata.test/historic.html?lang=ja&q=Canada");
+  await page.goto("/historic.html?lang=ja&q=Canada");
   await page.waitForSelector('main[data-ready="true"]');
   const canada = MANIFEST.find((record) => record.code === "CA")!.variants.find((variant) => variant.id === "union-flag");
   await expect(page.locator(`${at("historic-split")}[data-code="CA"] ${at("historic-reason")}`)).toContainText(canada!.roleNoteJa!);
@@ -213,7 +213,7 @@ test("shows Germany's restricted flag in Germany's row, with the context note in
   expect(await page.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")).filter((src) => /swastika/.test(src ?? "") && !(src ?? "").startsWith("data:")))).toEqual([]);
   // The other German flags have no note.
   await expect(germany.locator(at("historic-restricted"))).toHaveCount(1);
-  await page.goto("https://hata.test/historic.html?lang=ja&q=Germany");
+  await page.goto("/historic.html?lang=ja&q=Germany");
   await page.waitForSelector('main[data-ready="true"]');
   await expect(page.locator(`${at("historic-flag")}[data-id="swastika-1935"] ${at("historic-restricted")}`)).toHaveText("ナチス・ドイツの国旗（1935～1945年）。歴史と教育のために表示しています。ドイツとオーストリアでは、これらの目的以外での掲示は法律で制限されています。");
   expect(errors).toEqual([]);
@@ -231,7 +231,7 @@ test("keeps the restricted flag out of the gallery, the panel's variant switch, 
   await expect(page.locator(at("detail-flag"))).not.toHaveAttribute("src", /swastika/);
   await page.locator(at("detail")).evaluate((dialog) => (dialog as HTMLDialogElement).close());
   // The quiz draws its questions from the codes, which never include a variant.
-  await page.goto("https://hata.test/?lang=en&tab=quiz&seed=1");
+  await page.goto("/?lang=en&tab=quiz&seed=1");
   await page.waitForSelector('main[data-ready="true"]');
   await expect(page.locator("body")).not.toContainText("Nazi");
   const status = await page.evaluate(async () => (await fetch("dist/svg/de--swastika-1935.svg")).status);

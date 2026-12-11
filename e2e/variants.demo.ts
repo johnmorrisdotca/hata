@@ -115,7 +115,7 @@ test("draws a variant in the element and in the embed page, at its own proportio
   const said = [];
   page.on("console", (message) => message.type() === "warning" && said.push(message.text()));
   await serve(page);
-  await page.goto("https://hata.test/embed.html?code=AF&size=60&variant=de-facto");
+  await page.goto("/embed.html?code=AF&size=60&variant=de-facto");
   const flag = page.locator("hata-flag");
   await expect(flag.locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   // The Taliban's flag is 2:1, and the Republic's 3:2.
@@ -127,11 +127,11 @@ test("draws a variant in the element and in the embed page, at its own proportio
   await expect(flag).toHaveAttribute("variant", "");
   await expect.poll(() => flag.evaluate((node) => node.getBoundingClientRect().width / node.getBoundingClientRect().height)).toBeCloseTo(1.5, 1);
   // A place with no flag of its own by default draws nothing until a variant is named, and a variant it has not draws nothing.
-  await page.goto("https://hata.test/embed.html?code=GB-NIR&size=48");
+  await page.goto("/embed.html?code=GB-NIR&size=48");
   await expect(page.locator("hata-flag")).toHaveAttribute("data-missing", "");
-  await page.goto("https://hata.test/embed.html?code=GB-NIR&size=48&variant=union-flag");
+  await page.goto("/embed.html?code=GB-NIR&size=48&variant=union-flag");
   await expect(page.locator("hata-flag img")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
-  await page.goto("https://hata.test/embed.html?code=AF&size=48&variant=nothing");
+  await page.goto("/embed.html?code=AF&size=48&variant=nothing");
   await expect(page.locator("hata-flag")).toHaveAttribute("data-missing", "");
   expect(said.length).toBeGreaterThan(0);
 });
@@ -159,7 +159,7 @@ test("asks Canada's panel for the flag of a day (the legal one, and says which w
   await expect(picture).toHaveAttribute("src", "dist/svg/ca.svg");
   // A place whose only flag is a local one has no dated flags, so no date to ask for.
   await page.locator(at("detail")).evaluate((dialog) => (dialog as HTMLDialogElement).close());
-  await page.goto("https://hata.test/?lang=en&set=fr");
+  await page.goto("/?lang=en&set=fr");
   await page.waitForSelector('main[data-ready="true"]');
   await tap(page, at("tile-FR-BRE"), testInfo);
   await expect(page.locator(at("variants"))).toBeVisible();
@@ -170,17 +170,17 @@ test("asks the element and the embed page for the flag of a day", async ({ page 
   const said = [];
   page.on("console", (message) => message.type() === "warning" && said.push(message.text()));
   await serve(page);
-  await page.goto("https://hata.test/embed.html?code=JP&size=60&date=1950-01-01");
+  await page.goto("/embed.html?code=JP&size=60&date=1950-01-01");
   const flag = page.locator("hata-flag");
   await expect(flag.locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   // The Hinomaru of 1870 is 7:10, and the law of 1999 made it 2:3.
   await expect.poll(() => flag.evaluate((node) => node.getBoundingClientRect().width / node.getBoundingClientRect().height)).toBeCloseTo(10 / 7, 1);
-  await page.goto("https://hata.test/embed.html?code=JP&size=60&date=2020-01-01");
+  await page.goto("/embed.html?code=JP&size=60&date=2020-01-01");
   await expect.poll(() => page.locator("hata-flag").evaluate((node) => node.getBoundingClientRect().width / node.getBoundingClientRect().height)).toBeCloseTo(1.5, 1);
   // A day with no flag known draws nothing, and the page says so.
-  await page.goto("https://hata.test/embed.html?code=JP&size=60&date=1850-01-01");
+  await page.goto("/embed.html?code=JP&size=60&date=1850-01-01");
   await expect(page.locator("hata-flag")).toHaveAttribute("data-missing", "");
-  await page.goto("https://hata.test/embed.html?code=JP&size=60&date=notadate");
+  await page.goto("/embed.html?code=JP&size=60&date=notadate");
   await expect(page.locator("hata-flag")).toHaveAttribute("data-missing", "");
   expect(said.length).toBeGreaterThan(0);
 });

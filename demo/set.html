@@ -14,15 +14,15 @@
       </section>
       <section class="fam-panel set-tools" aria-label="Filter">
         <div class="fam-row">
-          <label class="fam-label" for="search" data-say="search"></label>
+          <label class="fam-label" for="search" data-say="search">Search</label>
           <input type="search" id="search" class="fam-field" data-testid="search" autocomplete="off" />
         </div>
         <div class="fam-row" id="chips-row">
           <span class="fam-label" id="kind-label" data-say="kind"></span>
-          <div class="set-chips" id="chips" role="group" aria-labelledby="kind-label" data-testid="chips"></div>
+          <fieldset class="set-chips" id="chips" aria-labelledby="kind-label" data-testid="chips"></fieldset>
         </div>
         <div class="fam-row" id="spell-row" hidden>
-          <label class="fam-label" for="spell" id="spell-label"></label>
+          <label class="fam-label" for="spell" id="spell-label">Spell a word</label>
           <input type="text" id="spell" class="fam-field" data-testid="spell" autocomplete="off" />
         </div>
         <p class="fam-fine" id="count" data-testid="count" aria-live="polite"></p>

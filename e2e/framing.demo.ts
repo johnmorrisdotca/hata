@@ -9,7 +9,7 @@ test("no frame of any flag loses a colour the flag is made of", async ({ page },
   test.skip(testInfo.project.name !== "chromium-desk", "one browser is enough to measure colours");
   test.setTimeout(300_000);
   await serve(page);
-  await page.goto("https://hata.test/embed.html");
+  await page.goto("/embed.html");
   const failures = await page.evaluate(async () => {
     const { FLAG_CODES, toDataUri } = await import("./dist/index.js" as string) as typeof import("../src/index.ts");
     const { flag } = await import("./dist/load.js" as string) as typeof import("../src/load.ts");
@@ -24,7 +24,7 @@ test("no frame of any flag loses a colour the flag is made of", async ({ page },
       if (light > 0.85 && saturation < 0.35) return "white";
       if (saturation < 0.18) return "grey";
       const delta = high - low;
-      let hue;
+      let hue: number;
       if (high === r / 255) hue = (((g - b) / 255 / delta) % 6) * 60;
       else if (high === g / 255) hue = ((b - r) / 255 / delta + 2) * 60;
       else hue = ((r - g) / 255 / delta + 4) * 60;

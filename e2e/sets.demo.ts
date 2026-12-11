@@ -24,7 +24,7 @@ for (const { config, records } of SETS) {
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
     await serve(page);
-    await page.goto(`https://hata.test/${config.name}.html${query}`);
+    await page.goto(`/${config.name}.html${query}`);
     await page.waitForSelector('main[data-ready="true"]');
     return errors;
   };

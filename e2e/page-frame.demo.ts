@@ -33,7 +33,7 @@ for (const lang of ["en", "ja"]) {
   for (const { path, en, ja } of PAGES) {
     test(`${path} in ${lang} says what it is, links home, and shows its credits`, async ({ page }) => {
       await serve(page);
-      await page.goto(`https://hata.test/${path}?lang=${lang}`);
+      await page.goto(`/${path}?lang=${lang}`);
       const header = page.locator("kazoku-page-header");
       const what = lang === "ja" ? ja : en;
       await expect(header).toContainText(lang === "ja" ? "旗 Hata" : "Hata 旗");
@@ -66,13 +66,13 @@ for (const path of ["embed.html", "embed/"]) {
     const fetched: string[] = [];
     page.on("request", (request) => fetched.push(new URL(request.url()).pathname));
     // Japan's flag is public domain: once it is drawn, no credit line, and the page-frame part was not fetched
-    await page.goto(`https://hata.test/${path}?code=JP`);
+    await page.goto(`/${path}?code=JP`);
     await drawn(page, "JP");
     await expect(page.locator("kazoku-page-credits")).toBeHidden();
     expect(fetched.some((one) => one.endsWith("kazoku-page-frame.js"))).toBe(false);
     // Saint Barthélemy's local flag is CC BY 2.5: the licence links to its address, and the source to the drawing's page
     await page.goto("about:blank");
-    await page.goto(`https://hata.test/${path}?code=BL&variant=local`);
+    await page.goto(`/${path}?code=BL&variant=local`);
     const credits = page.locator("kazoku-page-credits");
     await expect(credits).toBeVisible();
     await expect(credits).toHaveAttribute("embed", "");
@@ -88,7 +88,7 @@ for (const path of ["embed.html", "embed/"]) {
     }
     // in Japanese, the same two links
     await page.goto("about:blank");
-    await page.goto(`https://hata.test/${path}?code=BL&variant=local&lang=ja`);
+    await page.goto(`/${path}?code=BL&variant=local&lang=ja`);
     await expect(page.locator("kazoku-page-credits")).toContainText("旗：CC BY 2.5、Wikimedia Commons");
     await expect(page.locator("kazoku-page-credits").getByRole("link")).toHaveCount(2);
   });
@@ -97,7 +97,7 @@ for (const path of ["embed.html", "embed/"]) {
 test("embed.html takes its credit away when the address moves to a flag that owes none", async ({ page }) => {
   await serve(page);
   await recordLoads(page);
-  await page.goto("https://hata.test/embed.html#code=BL&variant=local");
+  await page.goto("/embed.html#code=BL&variant=local");
   await expect(page.locator("kazoku-page-credits")).toBeVisible();
   await page.evaluate(() => {
     location.hash = "code=JP";
@@ -109,19 +109,19 @@ test("embed.html takes its credit away when the address moves to a flag that owe
 /** The builder's iframe for these choices, from a builder page in `lang`: its width, its height and the address it loads (on the test host). */
 async function frameSize(page: Page, hash: string, lang = "en") {
   await page.goto("about:blank");
-  await page.goto(`https://hata.test/builder.html?lang=${lang}#make=flag&${hash}&show=iframe`);
+  await page.goto(`/builder.html?lang=${lang}#make=flag&${hash}&show=iframe`);
   await expect(page.locator("#bld-stage hata-flag img")).toBeVisible();
   const code = (await page.locator('[data-testid="bld-embed"] [part="code"]').textContent()) ?? "";
   // the code is HTML, so its address has &amp; between the parameters
-  const src = new URL((/src="([^"]+)"/.exec(code)?.[1] ?? "").replaceAll("&amp;", "&"), "https://hata.test/");
-  return { width: Number(/width="(\d+)"/.exec(code)?.[1]), height: Number(/height="(\d+)"/.exec(code)?.[1]), src: `https://hata.test${src.pathname.replace(/^\/hata\//, "/")}${src.search}` };
+  const src = new URL((/src="([^"]+)"/.exec(code)?.[1] ?? "").replaceAll("&amp;", "&"), page.url());
+  return { width: Number(/width="(\d+)"/.exec(code)?.[1]), height: Number(/height="(\d+)"/.exec(code)?.[1]), src: `${new URL(page.url()).origin}${src.pathname.replace(/^\/hata\//, "/")}${src.search}` };
 }
 
 // The licence asks for the credit to show, so the frame the builder writes must hold all of it: at each width the guides give, from an English and a Japanese builder page (the frame shows
 // the builder page's language unless one is chosen, and is measured in the language it will show), and with Japanese chosen from the English page.
 for (const width of [480, 240, 120])
   for (const [lang, chosen] of [["en", ""], ["ja", ""], ["en", "&lang=ja"]])
-    test(`at ${width} px, from the ${lang} builder${chosen ? " with Japanese chosen" : ""}, the frame holds a CC BY flag at its full size with the whole credit line under it`, async ({ page, browser }) => {
+    test(`at ${width} px, from the ${lang} builder${chosen ? " with Japanese chosen" : ""}, the frame holds a CC BY flag at its full size with the whole credit line under it`, async ({ page, browser, baseURL }) => {
       await serve(page);
       const plain = await frameSize(page, `code=BL&width=${width}&shape=4:3${chosen}`, lang);
       const owed = await frameSize(page, `code=BL&variant=local&width=${width}&shape=4:3${chosen}`, lang);
@@ -131,7 +131,7 @@ for (const width of [480, 240, 120])
       expect(new URL(owed.src).searchParams.get("lang"), "the frame's language: the one chosen, else the builder page's").toBe(shown);
       // the frame the code loads, at the size the builder gives it
       const measure = async (size: { width: number; height: number }, src: string, words?: string) => {
-        const frame = await browser.newPage({ viewport: size });
+        const frame = await browser.newPage({ baseURL, viewport: size });
         await serve(frame);
         await frame.goto(src);
         await expect(frame.locator("hata-flag img, hata-flag svg").first()).toBeVisible();

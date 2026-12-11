@@ -76,7 +76,8 @@ const flags: Record<string, { flag: string; depicts: [id: string, label: string]
 for (const row of await sparql(depictsQuery)) {
   const place = id(row.place!.value);
   const flag = id(row.flag!.value);
-  const list = (flags[place] ??= []);
+  flags[place] ??= [];
+  const list = flags[place];
   const found = list.find((one) => one.flag === flag) ?? list[list.push({ flag, depicts: [] }) - 1]!;
   if (row.thing !== undefined && !found.depicts.some(([thing]) => thing === id(row.thing!.value))) found.depicts.push([id(row.thing.value), row.thingLabel?.value ?? ""]);
 }
@@ -97,7 +98,11 @@ const kindsQuery = `SELECT ?thing ?kind WHERE {
   FILTER(?kind IN (${named.map((kind) => `wd:${kind}`).join(", ")}))
 }`;
 const kinds: Record<string, string[]> = {};
-for (const row of await sparql(kindsQuery)) (kinds[id(row.thing!.value)] ??= []).push(id(row.kind!.value));
+for (const row of await sparql(kindsQuery)) {
+  const thing = id(row.thing!.value);
+  kinds[thing] ??= [];
+  kinds[thing].push(id(row.kind!.value));
+}
 for (const list of Object.values(kinds)) list.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 console.log(`Wikidata: ${Object.keys(kinds).length} of ${things.length} things depicted are of a named kind`);
 
@@ -122,7 +127,8 @@ for (const part of chunks(files, 50)) {
     for (const page of answer.query.pages) {
       const file = (asked.get(page.title) ?? page.title).replace(/^File:/, "");
       if (page.missing) throw new Error(`Commons has no ${page.title}`);
-      (categories[file] ??= []).push(...(page.categories ?? []).map((category) => category.title.replace(/^Category:/, "")));
+      categories[file] ??= [];
+      categories[file].push(...(page.categories ?? []).map((category) => category.title.replace(/^Category:/, "")));
     }
     more = answer.continue;
   }

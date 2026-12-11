@@ -191,6 +191,7 @@ try {
         box.style.cssText = `width:${width}px;background:var(--surface);color:var(--ink);font-family:var(--font);margin:0`;
         document.body.replaceChildren(box);
         document.body.style.background = "var(--surface)";
+        // biome-ignore lint/security/noGlobalEval: The render script serializes its own scene function into this browser context.
         const setup = (0, eval)(`(${source})`) as (scheme: string, data: YearLabels | null) => Promise<Scene>;
         const made = await setup(scheme, data);
         (window as SceneWindow).paint = async (i) => { await made.paint(i, box); await Promise.all([...box.querySelectorAll("img")].map((image) => (image.complete ? null : new Promise((done) => { image.addEventListener("load", done, { once: true }); image.addEventListener("error", done, { once: true }); })))); };

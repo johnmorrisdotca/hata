@@ -9,7 +9,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US", acceptDownloads: true },
+  updateSnapshots: "none",
+  use: { baseURL: "https://hata.test:8170", reducedMotion: "reduce", locale: "en-US", acceptDownloads: true },
+  expect: { toHaveScreenshot: { animations: "disabled", caret: "hide", scale: "css" } },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

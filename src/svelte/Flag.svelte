@@ -10,6 +10,7 @@
   const asked = () => ({ code: props.code, shape: props.shape, fit: props.fit, size: props.size, width: props.width, label: props.label, lang: props.lang, border: props.border, shadow: props.shadow, theme: props.theme, date: props.date, variant: props.variant, which: props.which, allowRestricted: props.allowRestricted });
 
   let loaded = $state(null);
+  // biome-ignore lint/correctness/noUnusedVariables: The Svelte markup reads the derived flag below.
   const found = $derived(cachedFlag(asked()) ?? loaded);
 
   $effect(() => {

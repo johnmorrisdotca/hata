@@ -20,7 +20,7 @@ async function open(page: Page, query = "") {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`https://hata.test/codes.html${query}`);
+  await page.goto(`/codes.html${query}`);
   await page.waitForSelector('main[data-ready="true"]');
   return errors;
 }

@@ -8,10 +8,10 @@ import { expect, type Locator, type Page, type TestInfo } from "@playwright/test
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 
-/** Serve `site/` to a page at https://hata.test/. */
+/** Serve `site/` at the configured Playwright origin without opening a socket. */
 export async function serve(page: Page) {
   if (!existsSync(join(site, "index.html"))) throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("https://hata.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -33,7 +33,7 @@ export const at = (id: string) => `[data-testid="${id}"]`;
 export async function open(page: Page, query = "") {
   const errors = listen(page);
   await serve(page);
-  await page.goto(`https://hata.test/${query}`);
+  await page.goto(`/${query}`);
   await page.waitForSelector('main[data-ready="true"]');
   return errors;
 }

@@ -55,7 +55,7 @@ const lineComments = (declaration: ts.Declaration) => {
 /** Every entry point with its exports: [{ entry, name, exports: [{ name, kind, signature, doc }] }]. */
 export function apiOf() {
   const entries = Object.entries(pkg.exports).filter(([key, entry]) => !key.includes("*") && typeof entry === "object" && builtOf(entry).startsWith("./dist/") && builtOf(entry).endsWith(".js")).map(([key, entry]) => ({ key, name: key === "." ? pkg.name : `${pkg.name}/${key.slice(2)}`, file: ["ts", "tsx"].map((ext) => sourceOf(entry).replace(/\.ts$/, `.${ext}`)).find((file) => ts.sys.fileExists(file)) }));
-  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
+  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: (diagnostic) => { throw new Error(ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")); } });
   const program = ts.createProgram(entries.map((entry) => entry.file!), { ...config!.options, noEmit: true });
   const checker = program.getTypeChecker();
   return entries.map(({ key, name, file }) => {
@@ -95,20 +95,20 @@ export function apiOf() {
   });
 }
 
-const escape = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeMarkup = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A doc comment as HTML: paragraphs, and `code` in backticks. Nothing else is read as markup. */
 const prose = (doc: string) =>
   doc
     .replace(/```\w*\n([\s\S]*?)```/g, (_whole, code: string) => `\u0000${Buffer.from(code).toString("base64")}\u0000`)
     .split(/\n\s*\n/)
-    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escape(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escape(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
+    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escapeMarkup(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escapeMarkup(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
     .join("\n");
 /** A declaration's tags as HTML: parameters, what it returns, what it throws, then its examples as code. */
 const tagged = (tags: DocTag[] = []) => {
   const words: Record<string, string> = { param: "Parameter", returns: "Returns", throws: "Throws" };
   const listed = tags.filter((tag) => tag.name in words);
-  const list = listed.length === 0 ? "" : `<dl class="api-tags">${listed.map((tag) => `<dt>${words[tag.name]}</dt><dd>${escape(tag.text).replace(/`([^`]+)`/g, "<code>$1</code>")}</dd>`).join("")}</dl>`;
-  const examples = tags.filter((tag) => tag.name === "example").map((tag) => `<pre class="api-example">${escape(tag.text.replace(/^```\w*\n|```$/g, "").trim())}</pre>`).join("");
+  const list = listed.length === 0 ? "" : `<dl class="api-tags">${listed.map((tag) => `<dt>${words[tag.name]}</dt><dd>${escapeMarkup(tag.text).replace(/`([^`]+)`/g, "<code>$1</code>")}</dd>`).join("")}</dl>`;
+  const examples = tags.filter((tag) => tag.name === "example").map((tag) => `<pre class="api-example">${escapeMarkup(tag.text.replace(/^```\w*\n|```$/g, "").trim())}</pre>`).join("");
   return `${list}${examples}`;
 };
 const anchor = (entry: string, name: string) => `${entry === "." ? "main" : entry.slice(2)}-${name}`;
@@ -116,17 +116,17 @@ const anchor = (entry: string, name: string) => `${entry === "." ? "main" : entr
 /** The reference as one page, between the family's header and footer. `frame` wraps the body in the page. */
 export function apiBody(api = apiOf()) {
   const total = api.reduce((sum, entry) => sum + entry.exports.length, 0);
-  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escape(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
+  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escapeMarkup(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
   const sections = api
     .map(
       (entry) => `<section class="api-entry" id="${anchor(entry.entry, "")}">
-        <h2><code>${escape(entry.name)}</code></h2>
-        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escape(one.name)}</a>`).join(" ")}</p>
+        <h2><code>${escapeMarkup(entry.name)}</code></h2>
+        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escapeMarkup(one.name)}</a>`).join(" ")}</p>
         ${entry.exports
           .map(
             (one) => `<article id="${anchor(entry.entry, one.name)}" data-kind="${one.kind}">
-          <h3><span class="fam-badge">${one.kind}</span> ${escape(one.name)}</h3>
-          <pre>${escape(one.signature)}</pre>
+          <h3><span class="fam-badge">${one.kind}</span> ${escapeMarkup(one.name)}</h3>
+          <pre>${escapeMarkup(one.signature)}</pre>
           ${one.doc === "" ? "" : prose(one.doc)}
           ${tagged(one.tags)}
         </article>`,

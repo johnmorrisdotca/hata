@@ -42,7 +42,7 @@ interface Node {
  * a non-character or half of a surrogate pair. With `keepSpace`, tab, line feed and carriage return are let through (a title or a description may run over lines).
  */
 const hasControl = (text: string, keepSpace = false): boolean =>
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: XML forbids these code points in a numeric character reference.
   (keepSpace ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/ : /[\u0000-\u001f]/).test(text) ||
   /[\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\ufeff\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(text);
 
@@ -150,7 +150,7 @@ const read = (text: string): Node => {
 };
 
 // `'` is written as `&apos;` too, so no flag's text can end a single-quoted css url('…') it is put into.
-const escape = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+const escapeMarkup = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 /**
  * Checks an SVG a page gives as a custom flag, and writes it again as the SVG to draw: elements and attributes from an allowlist, every value read by its own rule, every reference a local `#id` that
@@ -268,14 +268,14 @@ const checkSvg = (svg: unknown, slug: string): { svg: string; aspect: number } =
   measure(tree, new Set());
 
   const write = (node: Node): string => {
-    const attributes = node.attributes.map(([name, value]) => ` ${name}="${escape(value)}"`).join("");
+    const attributes = node.attributes.map(([name, value]) => ` ${name}="${escapeMarkup(value)}"`).join("");
     if (node.children.length === 0) return `<${node.name}${attributes}/>`;
 
-    return `<${node.name}${attributes}>${node.children.map((child) => (typeof child === "string" ? escape(child) : write(child))).join("")}</${node.name}>`;
+    return `<${node.name}${attributes}>${node.children.map((child) => (typeof child === "string" ? escapeMarkup(child) : write(child))).join("")}</${node.name}>`;
   };
   const head = ` data-hata-custom="${slug}" xmlns="${SVG_NS}"${rootAttributes.has("xmlns:xlink") ? ` xmlns:xlink="${XLINK_NS}"` : ""}`;
-  const body = tree.attributes.filter(([name]) => name !== "xmlns" && name !== "xmlns:xlink").map(([name, value]) => ` ${name}="${escape(value)}"`).join("");
-  const inner = tree.children.map((child) => (typeof child === "string" ? escape(child) : write(child))).join("");
+  const body = tree.attributes.filter(([name]) => name !== "xmlns" && name !== "xmlns:xlink").map(([name, value]) => ` ${name}="${escapeMarkup(value)}"`).join("");
+  const inner = tree.children.map((child) => (typeof child === "string" ? escapeMarkup(child) : write(child))).join("");
 
   return { svg: `<svg${head}${body}>${inner}</svg>`, aspect: (box[2] ?? 1) / (box[3] ?? 1) };
 };
