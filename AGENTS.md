@@ -44,7 +44,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/hata` |
 | Board | `modules` (Modules and misc; see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `hata` |
-| Ports | 8150 to 8174 only: 8150 demo and dev, 8151 tests, 8152 pictures, 8153 and up worktrees and other servers. The demo tests serve `site/` to the browser through routes, with no port; any server of your own names its port from this block |
+| Ports | 8150 to 8174 only: 8150 demo and dev, 8151 tests, 8152 pictures, 8153 and up worktrees and other servers. The demo tests serve `site/` through Playwright route interception at the configured test origin |
 | Checks before a push | `pnpm check`, `pnpm test:usage`, `pnpm test:demo` (or the files you touched with `pnpm exec playwright test`) |
 | Release | `release.yml` (waits for CI to be green on the commit) → `reusable-release.yml`, with the GitHub release page; trusted publisher entry: `release.yml` |
 | Hand-off project | `hata` |
@@ -54,9 +54,9 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 Country and region flags as SVG, keyed by ISO 3166 code, with the source, author and licence of each drawing. Rules true only here (the long form is `CONTRIBUTING.md`):
 
 - `pnpm lint` uses Biome with the shared Kazoku UI rules. `pnpm check` also runs strict TypeScript, the build, the docs check, Vitest with V8 coverage and the packed package check. Run `pnpm build` before running `pnpm test:coverage` on its own. The line, branch, function and statement coverage floors may only rise.
-- `pnpm test:demo` runs Playwright on the built demo and docs, with screenshots in the Linux x64 CI image and axe on the main pages. `pnpm test:usage` runs the packed examples. The demo and usage routes name ports 8170 and 8171 respectively and open no sockets.
+- `pnpm test:demo` runs Playwright on the built demo and docs, with screenshots in the Linux x64 CI image and axe on the main pages. `pnpm test:usage` runs the packed examples. The demo and usage tests intercept requests at origins on ports 8170 and 8171 respectively.
 - `pnpm lint` は Biome と Kazoku UI の共通ルールを使います。`pnpm check` は厳格な TypeScript 検査、ビルド、ドキュメント検査、Vitest の V8 カバレッジ検査、パッケージの検査も実行します。`pnpm test:coverage` を単独で実行する前に `pnpm build` を実行してください。行・分岐・関数・文のカバレッジ下限は引き上げのみ可能です。
-- `pnpm test:demo` はビルド済みのデモとドキュメントに対して Playwright を実行します。Linux x64 の CI イメージではスクリーンショットを比較し、主なページは axe で検査します。`pnpm test:usage` はパッケージ化した使用例を検査します。デモと使用例のルートにはそれぞれポート 8170 と 8171 を明記し、ソケットは開きません。
+- `pnpm test:demo` はビルド済みのデモとドキュメントに対して Playwright を実行します。Linux x64 の CI イメージではスクリーンショットを比較し、主なページは axe で検査します。`pnpm test:usage` はパッケージ化した使用例を検査します。デモと使用例のテストは、それぞれポート 8170 と 8171 を指定したリクエストをルートで処理します。
 - Zero runtime dependencies. The family's shared parts (`@johnmorrisdotca/kazoku-ui`) are dev dependencies used by the demo site only.
 - `src/data`, `src/flags` and the generated docs come from `pnpm data` and the committed inputs; CI reruns it and fails on any difference. Do not edit them by hand.
 - **Run the data step as `pnpm data:image`**, not `pnpm data`, on a Mac. It runs `pnpm data` in Docker (`node:24.22.3-bookworm`, `linux/amd64`, the build CI's checks use), with a node_modules of its own in a Docker volume, so the gzip sizes it writes into `src/data/manifest.data.ts` and `docs/sizes.md` are CI's bytes; a Node that links the system's zlib (Homebrew's) writes others and CI's check then fails. Arguments go on to `pnpm data`. Copying CI's numbers in by hand is the fallback only, when Docker is not there.

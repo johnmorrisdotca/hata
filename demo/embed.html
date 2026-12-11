@@ -14,21 +14,26 @@
     <style>
       html, body { margin: 0; background: transparent; }
       body { padding: 4px; line-height: 0; }
-      kazoku-page-credits { display: block; line-height: normal; }
+      h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      kazoku-page-credits { display: block; line-height: normal; background: light-dark(#fff, #141614); }
       kazoku-page-credits[hidden] { display: none; }
     </style>
   </head>
   <body>
-    <hata-flag id="flag" loading="eager"></hata-flag>
-    <!-- The credit line, shown only for a drawing whose licence asks for credit (CC BY); a flag that owes none keeps its
-         frame its own size and loads nothing more. -->
-    <kazoku-page-credits id="credits" embed hidden></kazoku-page-credits>
+    <main>
+      <h1>Hata · a flag</h1>
+      <hata-flag id="flag" loading="eager"></hata-flag>
+      <!-- The credit line, shown only for a drawing whose licence asks for credit (CC BY); a flag that owes none keeps its
+           frame its own size and loads nothing more. -->
+      <kazoku-page-credits id="credits" embed hidden></kazoku-page-credits>
+    </main>
     <script type="module">
       import "./dist/element-define.js";
       import { OWED } from "./embed-credits.js";
       import { variantOn } from "./dist/manifest.js";
       const element = document.getElementById("flag");
       const credits = document.getElementById("credits");
+      const heading = document.querySelector("h1");
       const credit = async () => {
         const code = (element.getAttribute("code") ?? "JP").toUpperCase();
         const date = element.getAttribute("date") ?? "";
@@ -47,6 +52,9 @@
         const query = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1));
         const lang = query.get("lang");
         if (["en", "ja", "fr", "es", "de", "zh-Hans", "zh-Hant", "ko", "pt", "ar", "ru"].includes(lang)) document.documentElement.lang = lang;
+        heading.lang = document.documentElement.lang === "ja" ? "ja" : "en";
+        heading.textContent = heading.lang === "ja" ? "旗の埋め込み" : "Hata · a flag";
+        document.title = heading.textContent;
         for (const name of ATTRIBUTES) {
           const value = query.get(name);
           if (FLAGS.includes(name)) element.toggleAttribute(name, value !== null && value !== "0" && value !== "false");
