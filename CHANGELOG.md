@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-12
+
 ### Added
 
 - `@johnmorrisdotca/hata/react-picked`: `pickFlags(loaders)` gives the React `Flag`, `useFlag` and `preloadFlags` for a table of flags the page names (`{ JP: () => import("@johnmorrisdotca/hata/flags/jp") }`). A server build that follows `/react`'s table of loaders puts every flag in each page's function (about 16 MB; one site's function went from 35 MB to 51 MB); this entry imports no flag, no table of flags and no manifest, so a function carries the flags in the table and no others. The keys are `/load`'s (a code, `AF--de-facto`, `CA 1:1`); `date` and `which` need the manifest and are not there. `/react` and `/bind` no longer load the names when a `label` is given and the flag's own drawing says its proportions (MODULES-2051).
