@@ -6,7 +6,7 @@ Commons file's is the one Commons states on its page, linked here, and a flag se
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 522 flags: commons 522. How the choice is
+Which drawing won, of 549 flags: commons 549. How the choice is
 made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 247 of 250
@@ -531,6 +531,43 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | `BR-SE` | Sergipe (セルジッペ州) | [Bandeira de Sergipe.svg](https://commons.wikimedia.org/wiki/File:Bandeira_de_Sergipe.svg) | public domain | E2m | 842 B | Commons, the only drawing of it (1.43:1, 824 bytes). |
 | `BR-SP` | São Paulo (サンパウロ州) | [Bandeira do estado de São Paulo.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_estado_de_S%C3%A3o_Paulo.svg) | public domain | Felipe Micaroni Lalli, Giro720 | 10.3 KB | Commons, the only drawing of it (3:2, 10525 bytes). |
 | `BR-TO` | Tocantins (トカンティンス州) | [Bandeira do Tocantins.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_Tocantins.svg) | public domain | Own work | 495 B | Commons, the only drawing of it (1.43:1, 477 bytes). |
+
+## Spain's autonomous communities and autonomous cities: 12 of 19
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ES-CL` | Castile and León (カスティーリャ・レオン州) | [Flag of Castile and León.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Castile_and_Le%C3%B3n.svg) | CC BY 3.0 | Rastrojo (D•ES) | 11.5 KB | Commons, the only drawing of it (1.30:1, 11746 bytes). |
+| `ES-CM` | Castile-La Mancha (カスティーリャ・ラ・マンチャ州) | [Flag of Castile-La Mancha.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Castile-La_Mancha.svg) | public domain | Xinese-v | 9.0 KB | Commons, the only drawing of it (3:2, 9159 bytes). |
+| `ES-CN` | Canary Islands (カナリア諸島) | [Flag of the Canary Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Canary_Islands.svg) | public domain | No machine-readable author provided. Zirland assumed (based on copyright claims). | 60.3 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 61716 bytes): circle-flags draws it round, a framing. |
+| `ES-CT` | Catalonia (カタルーニャ州) | [Flag of Catalonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Catalonia.svg) | public domain | Motoroil | 210 B | Commons, kept over country-flag-icons 3:2, the same flag but not 10% smaller (3:2, 192 bytes): flag-icons 4:3 is not the true 3:2; flag-icons 1:1 is not the true 3:2; country-flag-icons 3:2 draws the same flag in 192 bytes; country-flag-icons 1:1 is not the true 3:2; circle-flags draws it round, a framing. |
+| `ES-EX` | Extremadura (エストレマドゥーラ州) | [Flag of Extremadura, Spain (with coat of arms).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Extremadura,_Spain_(with_coat_of_arms).svg) | public domain | BetacommandBot | 59.7 KB | Commons, the only drawing of it (3:2, 61080 bytes). |
+| `ES-GA` | Galicia (ガリシア州) | [Flag of Galicia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg) | public domain | Pedro A. Gracia Fajardo | 41.4 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 42346 bytes): flag-icons 4:3 is not the true 3:2; flag-icons 1:1 is not the true 3:2; circle-flags draws it round, a framing. |
+| `ES-IB` | Balearic Islands (バレアレス諸島) | [Flag of the Balearic Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Balearic_Islands.svg) | CC0 | Xavier Conde Rueda (Open Clip Art Library) | 3.6 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 3658 bytes): circle-flags draws it round, a framing. |
+| `ES-MC` | Murcia Region (ムルシア州) | [Flag of the Region of Murcia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Region_of_Murcia.svg) | CC0 | Unknown author (Open Clip Art Library) | 1.8 KB | Commons, the only drawing of it (3:2, 1775 bytes). |
+| `ES-MD` | Madrid Autonomous Community (マドリード州) | [Flag of the Community of Madrid.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Community_of_Madrid.svg) | CC0 | See file history | 693 B | Commons, the only drawing of it (1.57:1, 675 bytes). |
+| `ES-NC` | Navarra Chartered Community (ナバラ州) | [Bandera de Navarra.svg](https://commons.wikimedia.org/wiki/File:Bandera_de_Navarra.svg) | public domain | Miguillen | 113.2 KB | Commons, the only drawing of it (3:2, 115932 bytes). |
+| `ES-RI` | La Rioja (ラ・リオハ州) | [Flag of La Rioja (with coat of arms).svg](https://commons.wikimedia.org/wiki/File:Flag_of_La_Rioja_(with_coat_of_arms).svg) | CC BY 2.5 | jynus | 71.9 KB | Commons, the only drawing of it (3:2, 73579 bytes). |
+| `ES-VC` | Valencian Community (バレンシア州) | [Flag of the Land of Valencia (official).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Land_of_Valencia_(official).svg) | public domain | Mutxamel | 13.6 KB | Commons, the only drawing at its true proportions and in its full design (2:1, 13874 bytes): circle-flags draws it round, a framing. |
+
+## Italy's regions: 15 of 20
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `IT-21` | Piedmont (ピエモンテ州) | [Flag of Piedmont.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Piedmont.svg) | public domain | Orzetto | 416 B | Commons, the only drawing at its true proportions and in its full design (3:2, 398 bytes): circle-flags draws it round, a framing. |
+| `IT-23` | Aosta Valley (ヴァッレ・ダオスタ州) | [Flag of Valle d'Aosta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Valle_d%27Aosta.svg) | public domain | F l a n k e r | 155 B | Commons, the only drawing at its true proportions and in its full design (3:2, 137 bytes): circle-flags draws it round, a framing. |
+| `IT-25` | Lombardy (ロンバルディア州) | [Flag of Lombardy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lombardy.svg) | public domain | Pino Tovaglia, Bob Noorda, Roberto Sambonet and Bruno Munari | 362 B | Commons, the only drawing at its true proportions and in its full design (3:2, 344 bytes): circle-flags draws it round, a framing. |
+| `IT-32` | Trentino-South Tyrol (トレンティーノ＝アルト・アディジェ州) | [Flag of Trentino-South Tyrol.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Trentino-South_Tyrol.svg) | public domain | F l a n k e r | 30.3 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 31021 bytes): circle-flags draws it round, a framing. |
+| `IT-36` | Friuli–Venezia Giulia (フリウリ＝ヴェネツィア・ジュリア州) | [Flag of Friuli-Venezia Giulia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Friuli-Venezia_Giulia.svg) | public domain | Unknown authorUnknown author | 29.5 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 30201 bytes): circle-flags draws it round, a framing. |
+| `IT-42` | Liguria (リグーリア州) | [Flag of Liguria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Liguria.svg) | public domain | F l a n k e r | 2.0 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 2050 bytes): circle-flags draws it round, a framing. |
+| `IT-55` | Umbria (ウンブリア州) | [Flag of Umbria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Umbria.svg) | public domain | F l a n k e r | 1.9 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 1947 bytes): circle-flags draws it round, a framing. |
+| `IT-57` | Marche (マルケ州) | [Flag of Marche.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Marche.svg) | public domain | F l a n k e r | 3.6 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 3643 bytes): circle-flags draws it round, a framing. |
+| `IT-62` | Lazio (ラツィオ州) | [Flag of Lazio.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lazio.svg) | public domain | Flag_of_Lazio.png: User:Sinigagl derivative work: Serenthia | 119.5 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 122327 bytes): circle-flags draws it round, a framing. |
+| `IT-65` | Abruzzo (アブルッツォ州) | [Flag of Abruzzo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Abruzzo.svg) | public domain | Booyabazooka | 14.0 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 14310 bytes): circle-flags draws it round, a framing. |
+| `IT-67` | Molise (モリーゼ州) | [Flag of Molise.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Molise.svg) | public domain | F l a n k e r | 4.2 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 4330 bytes): circle-flags draws it round, a framing. |
+| `IT-72` | Campania (カンパニア州) | [Flag of Campania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Campania.svg) | public domain | F l a n k e r | 1.8 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 1860 bytes): circle-flags draws it round, a framing. |
+| `IT-77` | Basilicata (バジリカータ州) | [Flag of Basilicata.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Basilicata.svg) | public domain | F l a n k e r | 3.4 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 3444 bytes): circle-flags draws it round, a framing. |
+| `IT-78` | Calabria (カラブリア州) | [Flag of Calabria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Calabria.svg) | public domain | F l a n k e r / Coat of Arms taken from Image:Coat of arms of Calabria.svg | 38.8 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 39723 bytes): circle-flags draws it round, a framing. |
+| `IT-82` | Sicily (シチリア州) | [Flag of Sicily (revised).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sicily_(revised).svg) | public domain | Angelo Romano | 15.9 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 16270 bytes): circle-flags draws it round, a framing. |
 
 ## Places with a code ISO 3166-1 reserves: 2 of 2
 

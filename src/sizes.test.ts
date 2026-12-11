@@ -51,7 +51,7 @@ describe("the built entries", () => {
   it("list in docs/sizes.md exactly the flags over the budget", () => {
     const doc = readFileSync("docs/sizes.md", "utf8");
     const section = doc.slice(doc.indexOf("## Over the budget"), doc.indexOf("## Drawings made for a frame over the budget"));
-    const listed = [...section.matchAll(/^\| `([A-Z-]+)` /gm)].map((match) => match[1]).sort();
+    const listed = [...section.matchAll(/^\| `([A-Z0-9-]+)` /gm)].map((match) => match[1]).sort();
     const over = MANIFEST.filter((record) => record.sameAs === null && record.bytes > BUDGET_BYTES).map((record) => record.code).sort();
     expect(listed).toEqual(over);
   });

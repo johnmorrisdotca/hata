@@ -17,9 +17,9 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
-| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 71 | 0 | 71 | 0 | 0 |
-| `stripes-horizontal` | Bands across the flag, one above another. | 176 | 0 | 58 | 30 | 88 |
-| `stripes-vertical` | Bands down the flag, side by side. | 61 | 0 | 13 | 7 | 41 |
+| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 73 | 0 | 73 | 0 | 0 |
+| `stripes-horizontal` | Bands across the flag, one above another. | 180 | 0 | 59 | 30 | 91 |
+| `stripes-vertical` | Bands down the flag, side by side. | 65 | 0 | 14 | 7 | 44 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
 | `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
@@ -30,7 +30,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `sun` | A sun, as a disc or with rays. | 36 | 0 | 0 | 21 | 15 |
 | `circle` | A disc or a ring that is a shape of the flag itself. | 32 | 0 | 0 | 20 | 12 |
 | `triangle` | A triangle, most often at the hoist. | 31 | 0 | 0 | 25 | 6 |
-| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 105 | 0 | 0 | 52 | 53 |
+| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 109 | 0 | 0 | 52 | 57 |
 | `coat-of-arms` | A coat of arms. | 66 | 0 | 0 | 48 | 18 |
 | `animal` | An animal or a bird, real or of legend. | 54 | 0 | 0 | 23 | 31 |
 | `plant` | A tree, a leaf, a flower or another plant. | 49 | 0 | 0 | 23 | 26 |
@@ -38,11 +38,11 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `weapon` | A sword, a spear or another weapon. | 17 | 0 | 0 | 8 | 9 |
 | `crown` | A crown. | 11 | 0 | 0 | 7 | 4 |
 | `map` | The outline of a land. | 11 | 0 | 0 | 9 | 2 |
-| `text` | Letters or words, in any script. | 89 | 0 | 1 | 40 | 48 |
+| `text` | Letters or words, in any script. | 90 | 0 | 2 | 40 | 48 |
 
 ## Every flag
 
-68 of the 542 pictures have no tag yet.
+85 of the 569 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -378,6 +378,18 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `DE-SN` | Saxony | `plain` (computed: the whole flag is two bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is two bands across) |
 | `DE-ST` | Saxony-Anhalt | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly); `emblem` (wikidata: Q687062 depicts coat of arms of Saxony-Anhalt (Q324151), a kind of coat of arms (Q14659)); `coat-of-arms` (wikidata: Q687062 depicts coat of arms of Saxony-Anhalt (Q324151), a kind of coat of arms (Q14659)) |
 | `DE-TH` | Thuringia | `plain` (computed: the whole flag is two bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is two bands across) |
+| `ES-CL` | Castile and León |  |
+| `ES-CM` | Castile-La Mancha | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom) |
+| `ES-CN` | Canary Islands | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom) |
+| `ES-CT` | Catalonia | `plain` (computed: the whole flag is nine bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is nine bands across) |
+| `ES-EX` | Extremadura | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `emblem` (unreviewed: 9 colours, as a seal or a coat of arms has); `text` (computed: the drawing has a text element) |
+| `ES-GA` | Galicia |  |
+| `ES-IB` | Balearic Islands |  |
+| `ES-MC` | Murcia Region |  |
+| `ES-MD` | Madrid Autonomous Community |  |
+| `ES-NC` | Navarra Chartered Community |  |
+| `ES-RI` | La Rioja | `stripes-horizontal` (unreviewed: the same four bands at the hoist and at the fly); `emblem` (unreviewed: 11 colours, as a seal or a coat of arms has) |
+| `ES-VC` | Valencian Community | `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `FR-20R` | Corse |  |
 | `FR-BRE` | Brittany | `stripes-horizontal` (unreviewed: Commons category "Flags with five black stripes (horizontal)"); `canton` (wikidata: Q12188 depicts canton (Q1267314)) |
 | `FR-NAQ` | Nouvelle-Aquitaine | `stripes-vertical` (unreviewed: the same seven bands at the top and at the bottom) |
@@ -385,6 +397,21 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `GB-ENG` | England | `cross` (wikidata: Q171117 depicts cross (Q40843)); `saltire` (unreviewed: Commons category "Flags with crosses and saltires") |
 | `GB-SCT` | Scotland | `cross` (unreviewed: a band across and a band down, each the same at both edges); `saltire` (wikidata: Q102392 depicts saltire (Q201960)) |
 | `GB-WLS` | Wales | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly); `animal` (wikidata: Q185692 depicts dragon (Q1254187)) |
+| `IT-21` | Piedmont |  |
+| `IT-23` | Aosta Valley | `plain` (computed: the whole flag is two bands down, with nothing on them); `stripes-vertical` (computed: the whole flag is two bands down) |
+| `IT-25` | Lombardy |  |
+| `IT-32` | Trentino-South Tyrol | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly) |
+| `IT-36` | Friuli–Venezia Giulia |  |
+| `IT-42` | Liguria | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom) |
+| `IT-55` | Umbria |  |
+| `IT-57` | Marche |  |
+| `IT-62` | Lazio | `emblem` (unreviewed: 12 colours, as a seal or a coat of arms has) |
+| `IT-65` | Abruzzo |  |
+| `IT-67` | Molise |  |
+| `IT-72` | Campania |  |
+| `IT-77` | Basilicata |  |
+| `IT-78` | Calabria |  |
+| `IT-82` | Sicily |  |
 | `JP-01` | Hokkaidō | `stars` (wikidata: Q10903291 depicts seven-pointed star (Q3592528)) |
 | `JP-02` | Aomori | `map` (wikidata: Q7751423 depicts map (Q4006)) |
 | `JP-03` | Iwate | `text` (wikidata: Q5456760 depicts text (Q234460)) |

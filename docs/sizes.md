@@ -5,11 +5,11 @@ Made by `pnpm data`; a test fails if this list and the data differ. Sizes are of
 
 | | Pictures | SVG | Gzipped |
 | --- | --- | --- | --- |
-| Every flag | 473 (522 codes; 49 share another's picture) | 9141.3 KB | 3173.9 KB |
-| The same drawings as their sources have them | 473 | 15984.7 KB | |
-| The median flag | | 756 B | |
+| Every flag | 500 (549 codes; 49 share another's picture) | 9793.8 KB | 3353.8 KB |
+| The same drawings as their sources have them | 500 | 17269.0 KB | |
+| The median flag | | 842 B | |
 | The countries alone | 235 | 2119.6 KB | 725.0 KB |
-| Drawings made for a frame (flag-icons' 4:3 and square, `/flags/<code>.4x3`, `.1x1`) | 431 | 2870.0 KB | 958.2 KB |
+| Drawings made for a frame (flag-icons' 4:3 and square, `/flags/<code>.4x3`, `.1x1`) | 435 | 2923.9 KB | 970.5 KB |
 
 ## Over the budget
 
@@ -42,7 +42,9 @@ and listed here so a new one is noticed (the size test holds this list).
 | `US-WI` | Wisconsin | 127.0 KB | 48.8 KB | 201.0 KB |
 | `US-IA` | Iowa | 123.9 KB | 51.4 KB | 128.5 KB |
 | `XQI` | Qing Empire | 123.4 KB | 48.8 KB | 177.7 KB |
+| `IT-62` | Lazio | 119.5 KB | 46.3 KB | 171.4 KB |
 | `DE-SL` | Saarland | 114.7 KB | 38.9 KB | 187.3 KB |
+| `ES-NC` | Navarra Chartered Community | 113.2 KB | 16.3 KB | 157.9 KB |
 | `ES` | Spain | 110.1 KB | 23.3 KB | 152.2 KB |
 | `US-NJ` | New Jersey | 105.4 KB | 35.0 KB | 202.4 KB |
 | `US-WY` | Wyoming | 105.2 KB | 42.7 KB | 182.9 KB |
@@ -62,12 +64,15 @@ and listed here so a new one is noticed (the size test holds this list).
 | `HT` | Haiti | 75.4 KB | 11.1 KB | 172.6 KB |
 | `SM` | San Marino | 74.2 KB | 28.0 KB | 129.7 KB |
 | `BR-RN` | Rio Grande do Norte | 72.4 KB | 12.2 KB | 109.7 KB |
+| `ES-RI` | La Rioja | 71.9 KB | 15.7 KB | 141.1 KB |
 | `BR-RS` | Rio Grande do Sul | 71.7 KB | 25.3 KB | 203.3 KB |
 | `US-MA` | Massachusetts | 65.4 KB | 21.9 KB | 125.0 KB |
 | `DDDE` | East Germany | 65.3 KB | 14.2 KB | 135.4 KB |
 | `US-KS` | Kansas | 64.9 KB | 17.0 KB | 240.5 KB |
 | `BR-PR` | Paraná | 62.1 KB | 21.9 KB | 177.1 KB |
 | `CH-GE` | Geneva | 61.5 KB | 12.7 KB | 76.4 KB |
+| `ES-CN` | Canary Islands | 60.3 KB | 16.8 KB | 107.6 KB |
+| `ES-EX` | Extremadura | 59.7 KB | 9.6 KB | 184.8 KB |
 | `ME` | Montenegro | 56.8 KB | 22.2 KB | 120.9 KB |
 | `BR-RJ` | Rio de Janeiro | 56.7 KB | 21.5 KB | 343.5 KB |
 | `US-OK` | Oklahoma | 56.7 KB | 20.1 KB | 96.0 KB |
@@ -75,6 +80,7 @@ and listed here so a new one is noticed (the size test holds this list).
 | `BR-SC` | Santa Catarina | 47.9 KB | 17.1 KB | 77.1 KB |
 | `CA-MB` | Manitoba | 45.6 KB | 12.4 KB | 70.0 KB |
 | `US-NV` | Nevada | 45.5 KB | 17.4 KB | 128.6 KB |
+| `ES-GA` | Galicia | 41.4 KB | 5.1 KB | 89.7 KB |
 | `GS` | South Georgia & South Sandwich Islands | 41.4 KB | 15.4 KB | 51.7 KB |
 | `BZ` | Belize | 40.8 KB | 14.8 KB | 70.2 KB |
 | `DO` | Dominican Republic | 40.7 KB | 14.7 KB | 198.8 KB |
@@ -100,4 +106,4 @@ They carry the same coats of arms as the flags, drawn again by flag-icons; a pag
 
 ## Worth knowing about some pictures
 
-Nothing: no flag draws text with a font or embeds a raster picture.
+- `ES-EX` Extremadura: text drawn with a font, which looks a little different on each device.

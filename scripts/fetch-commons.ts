@@ -8,6 +8,8 @@
 //   - data-sources/commons/<file name>: the file itself, as Commons serves it.
 //
 //   pnpm data:commons
+//   pnpm data:commons -- --add     only the files the snapshot there is does not have yet, put at its end; what it holds is not
+//                                  asked for again, so no file already chosen moves
 //
 // Polite by design: the metadata is asked for fifty files a request, the files are downloaded one at a time with
 // a pause between them, every request names this project in its User-Agent, and a file already here with the
@@ -128,11 +130,17 @@ const snapshot = JSON.parse(readSource(manifest, wikidataEntry.path).text) as Wi
 const codes = [...COUNTRY_CODES, ...SUBDIVISION_COUNTRIES.flatMap((country) => (subdivisions(country) ?? []).filter((one) => one.level === 1).map((one) => one.code)), ...Object.keys(HISTORICAL), ...Object.keys(RESERVED)].filter((code) => NO_FLAG[code] === undefined);
 // And the drawings of each place's other flags in real use (VARIANTS in data-config.ts).
 const variantFiles = Object.values(VARIANTS).flatMap((set) => set.variants.map((variant) => variant.file).filter((file): file is string => file !== null));
-const wanted = [...new Set([...codes.map((code) => selectPlace(code, snapshot).file).filter((file): file is string => file !== null), ...variantFiles])].sort();
-console.log(`${codes.length} codes, ${wanted.length} distinct files to fetch`);
+const everything = [...new Set([...codes.map((code) => selectPlace(code, snapshot).file).filter((file): file is string => file !== null), ...variantFiles])].sort();
+const adding = process.argv.includes("--add");
+const commonsEntry = manifest.files.find((file) => /^commons-\d{4}-\d{2}-\d{2}\.json$/.test(file.path));
+if (adding && commonsEntry === undefined) throw new Error("no Commons snapshot in sources.json: run pnpm data:commons first");
+const kept = adding ? (JSON.parse(readSource(manifest, commonsEntry!.path).text) as { read: string; files: CommonsFile[] }) : null;
+const have = new Set((kept?.files ?? []).map((one) => one.file));
+const wanted = everything.filter((file) => !have.has(file));
+console.log(`${codes.length} codes, ${wanted.length} distinct files to fetch${adding ? ` (${have.size} already in the snapshot)` : ""}`);
 
-const read = new Date().toISOString().slice(0, 10);
-const files: CommonsFile[] = [];
+const read = kept?.read ?? new Date().toISOString().slice(0, 10);
+const files: CommonsFile[] = adding ? [...kept!.files] : [];
 mkdirSync(FILES_DIR, { recursive: true });
 for (let at = 0; at < wanted.length; at += 50) {
   const batch = wanted.slice(at, at + 50);
@@ -181,7 +189,7 @@ for (let at = 0; at < wanted.length; at += 50) {
 
 // Files no longer chosen are removed, so data-sources/commons holds exactly what the build reads.
 const keep = new Set(files.map((one) => one.stored.slice("commons/".length)));
-for (const old of readdirSync(FILES_DIR)) if (!keep.has(old)) rmSync(join(FILES_DIR, old));
+if (!adding) for (const old of readdirSync(FILES_DIR)) if (!keep.has(old)) rmSync(join(FILES_DIR, old));
 
 const name = `commons-${read}.json`;
 const text = `{

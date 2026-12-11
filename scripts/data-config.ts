@@ -7,9 +7,9 @@ import { HISTORIC } from "./historic-flags.ts";
 // The first level of these countries' subdivisions has flags in this version. Kuni's lists are the ones checked, and
 // a country is added only whole: every first-level code Kuni gives it has a flag here or a reason in NO_FLAG (or one
 // the build writes itself, such as a licence that is not free). Japan, Canada and the United States came in 1.0.0;
-// Australia, the United Kingdom, Germany and France in 1.1.0, with Switzerland, Austria and Brazil. Spain, Italy,
-// Mexico and India wait (docs/decisions.md says why).
-const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR"] as const;
+// Australia, the United Kingdom, Germany and France in 1.1.0, with Switzerland, Austria and Brazil; Spain and Italy
+// after them, each community and region with a flag or a reason. Mexico and India wait (docs/decisions.md says why).
+const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT"] as const;
 
 // Subdivision codes that are the same place as a country code: France's overseas regions and collectivities, which
 // ISO 3166 lists both as countries and as French subdivisions. The subdivision takes whatever the country's code
@@ -141,7 +141,7 @@ const REVIEWED: Readonly<Record<string, string>> = {
   YT: "design: France's flag ships (NAMED); Commons' local flag, with its lettering, is the `local` variant, and flag-icons draws France's.",
 };
 const SAME_DESIGN = "same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one";
-for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW"]) {
+for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78"]) {
   (REVIEWED as Record<string, string>)[code] = SAME_DESIGN;
 }
 

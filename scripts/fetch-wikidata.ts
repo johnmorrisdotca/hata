@@ -13,6 +13,8 @@
 //
 //   pnpm data:wikidata                   everything, as a new day's snapshot
 //   pnpm data:wikidata -- --historical   only the former countries, put into today's snapshot (the rest is not asked for again)
+//   pnpm data:wikidata -- --add ES IT    only the first-level subdivisions of these countries (already in SUBDIVISION_COUNTRIES),
+//                                        put into the snapshot there is; the rest is not asked for again, so no other flag moves
 //
 // The answer is sorted and grouped by code, so a later run shows as a readable diff. A new file is a new day's
 // snapshot; the old one is removed and sources.json names the new one. Then `pnpm data:commons` fetches the files.
@@ -49,13 +51,14 @@ const COUNTRY_QUERY = `SELECT ?code ?item ?label ?ended ?flag ?rank ?start ?end 
   ${flagPart}
 }`;
 
-const SUBDIVISION_QUERY = `SELECT ?code ?item ?label ?ended ?flag ?rank ?start ?end ?part ?role WHERE {
+const subdivisionQuery = (codes: readonly string[]): string => `SELECT ?code ?item ?label ?ended ?flag ?rank ?start ?end ?part ?role WHERE {
   ?item p:P300 ?statement .
   ?statement ps:P300 ?code ; wikibase:rank ?codeRank .
   FILTER(?codeRank != wikibase:DeprecatedRank)
-  VALUES ?code { ${SUBDIVISION_CODES.map((code) => `"${code}"`).join(" ")} }
+  VALUES ?code { ${codes.map((code) => `"${code}"`).join(" ")} }
   ${flagPart}
 }`;
+const SUBDIVISION_QUERY = subdivisionQuery(SUBDIVISION_CODES);
 
 // The former countries, asked for by Wikidata item: the code is this package's own.
 const HISTORICAL_QUERY = `SELECT ?code ?item ?label ?ended ?flag ?rank ?start ?end ?part ?role WHERE {
@@ -183,11 +186,28 @@ ${block(snapshot.historical ?? {})}
 
 const read = new Date().toISOString().slice(0, 10);
 const historicalOnly = process.argv.includes("--historical");
+const addAt = process.argv.indexOf("--add");
+const added = addAt === -1 ? [] : process.argv.slice(addAt + 1).map((code) => code.toUpperCase());
 const note = `Wikidata, the flag image (P41) of every country (P297), of the first-level subdivisions (P300) of ${SUBDIVISION_COUNTRIES.join(", ")} and of the former countries named in HISTORICAL (CC0)`;
 
 let snapshot: WikidataSnapshot;
 let name: string;
-if (historicalOnly) {
+if (addAt !== -1) {
+  // Only these countries' subdivisions are asked for again; every other record in the snapshot stays as it was read.
+  const unknown = added.filter((country) => !(SUBDIVISION_COUNTRIES as readonly string[]).includes(country));
+  if (added.length === 0 || unknown.length > 0) throw new Error(`--add takes countries in SUBDIVISION_COUNTRIES (scripts/data-config.ts); not there: ${unknown.join(", ") || "none given"}`);
+  const manifest = readManifest();
+  const entry = manifest.files.find((file) => /^wikidata-\d{4}-\d{2}-\d{2}\.json$/.test(file.path));
+  if (entry === undefined) throw new Error("no Wikidata snapshot in sources.json: run pnpm data:wikidata first");
+  name = entry.path;
+  snapshot = JSON.parse(readSource(manifest, entry.path).text) as WikidataSnapshot;
+  const codes = added.flatMap((country) => (kuniSubdivisions(country) ?? []).filter((one) => one.level === 1).map((one) => one.code)).sort();
+  console.log(`asking Wikidata for the flags of ${codes.length} subdivisions of ${added.join(", ")}`);
+  const asked = group(await ask(subdivisionQuery(codes)));
+  console.log(`  ${Object.keys(asked).length} codes`);
+  snapshot.subdivisions = Object.fromEntries(Object.entries({ ...snapshot.subdivisions, ...asked }).sort(([a], [b]) => byText(a, b)));
+  snapshot.queries.subdivisions = SUBDIVISION_QUERY;
+} else if (historicalOnly) {
   // Only the former countries are asked for again: the rest of today's snapshot (or the last one) stays as it was read.
   const manifest = readManifest();
   const entry = manifest.files.find((file) => /^wikidata-\d{4}-\d{2}-\d{2}\.json$/.test(file.path));

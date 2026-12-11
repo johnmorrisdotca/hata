@@ -83,14 +83,15 @@ licence check, the same comparison with the flag sets and the same pixel proof a
   service flags with the arms, so `NAMED` uses their plain white over red, which they share; Salzburg, Vienna and
   Vorarlberg share red over white. Six pictures for nine codes.
 - **Brazil**: all 26 states and the Federal District, each the state's official flag, every one public domain.
+- **Spain** (MODULES-1412): twelve of the nineteen autonomous communities and cities. Seven drawings on Commons are CC BY-SA (the Basque
+  Country, Cantabria, Melilla, Andalusia, Aragon, Ceuta, and Asturias' preferred gala flag) and no MIT set draws them at their
+  proportions, so they are left out with the licence as the reason (docs/left-out.md). Before this the whole country waited on
+  that; the ticket says to ship what is free and list the rest.
+- **Italy** (MODULES-1412): fifteen of the twenty regions. Five drawings are CC BY-SA (Veneto, Tuscany, Apulia, Sardinia,
+  Emilia-Romagna, the last only a de facto flag) and are left out the same way.
 
 **Waiting, and why.** Each could come in with a decision; none could be made complete and clean today:
 
-- **Spain**: seven of the nineteen communities' drawings on Commons are CC BY-SA (the Basque Country, Cantabria,
-  Melilla, Andalusia, Aragon, Ceuta, and Asturias' preferred gala flag), and no MIT set draws them at their
-  proportions. Shipping twelve of nineteen is not careful expansion.
-- **Italy**: five of twenty regions' drawings are CC BY-SA (Veneto, Tuscany, Apulia, Sardinia, Emilia-Romagna, the
-  last only a de facto flag).
 - **Mexico**: most states have no official flag; Wikidata names one for 14 of the 32, several of them unofficial
   white banners with the state's arms.
 - **India**: no state has an official flag (Jammu and Kashmir's ended in 2019); Wikidata names two, Karnataka's

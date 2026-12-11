@@ -976,6 +976,8 @@ const groupName: Record<Group, string> = {
   ch: "Switzerland's cantons",
   at: "Austria's states",
   br: "Brazil's states and Federal District",
+  es: "Spain's autonomous communities and autonomous cities",
+  it: "Italy's regions",
   reserved: "Places with a code ISO 3166-1 reserves",
   historical: "Former countries",
 };
