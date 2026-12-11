@@ -78,7 +78,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | Facts about a flag: adoption date, designer, what the colours mean | | needs sources that can be carried under MIT | MODULES-1420 |
 | A dated log of flag changes | | not built yet | MODULES-1410 |
 | More kinds of quiz question, and a matching game | | not built yet | MODULES-1424, MODULES-1419 |
-| A map to choose a flag from | | a recipe on [Chizu](https://github.com/johnmorrisdotca/chizu) is planned | MODULES-1430 |
+| A map to choose a flag from | | the demo's Map tab, and a [recipe with Chizu](flag-map-with-chizu.md) | MODULES-1430 |
 
 Not planned: redrawn flags, anything share-alike or GPL, and Angular or Solid components (the element works there).
 

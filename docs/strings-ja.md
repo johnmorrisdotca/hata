@@ -18,6 +18,16 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `moreText` | Each flag is a module of its own, so a page carries only the flags it imports; the lookup loads one by its code when it is wanted. Each line below is all it takes. | 旗は一つずつ別のモジュールなので、ページには読み込んだ旗だけが含まれます。ISOコードで旗を引く関数は、必要になったときにその旗だけを読み込みます。下の各行がそのまま使えるコードです。 |
 | `tab_gallery` | Flags | 旗の一覧 |
 | `tab_quiz` | Quiz | クイズ |
+| `tab_map` | Map | 地図 |
+| `map_blurb` | The world coloured by continent, with the number of flags on each. Point at a country, or move to it with the keyboard, to see its flag; press it to open the flag. Pick a country below to see its regions. | 世界地図を大陸ごとに色分けし、旗の数を示します。国にカーソルを合わせるか、キーボードで移動すると旗が表示され、クリック（タップ）すると旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
+| `map_all` | All ({n}) | すべて（{n}） |
+| `map_chip` | {name} ({n}) | {name}（{n}） |
+| `map_continents` | Colour one continent | 色をつける大陸 |
+| `map_regions` | Show the map of | 表示する地図 |
+| `map_world` | World | 世界 |
+| `map_regions_of` | Regions of {name} | {name}の地域 |
+| `map_hint` | Point at a place to see its flag. | 場所にカーソルを合わせると旗が表示されます。 |
+| `map_no_flag` | No flag here for this place. | この場所の旗はありません。 |
 | `gallery_blurb` | Every flag in the package. Search by name in English or Japanese, or by code; narrow it to a country's regions or a continent; and see the frames the package draws without stretching a flag. | パッケージに含まれるすべての旗です。英語名・日本語名・コードで検索し、国ごとの地域や大陸で絞り込めます。旗を引き伸ばさずに枠に収める表示も試せます。 |
 | `search` | Find | 検索 |
 | `search_hint` | Tokyo, 東京, Ontario, JP-13 … | 東京、Tokyo、オンタリオ、JP-13 … |

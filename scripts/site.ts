@@ -122,6 +122,16 @@ const quiz = `<section class="fam-panels" id="quiz-panel" role="tabpanel" aria-l
         </div>
       </section>`;
 
+const worldMap = `<section class="fam-panels" id="map-panel" role="tabpanel" aria-labelledby="tab-map" data-testid="map-panel" hidden>
+        <div class="fam-panel">
+          <p class="blurb" data-say="map_blurb"></p>
+          <div class="map-chips" id="map-chips" data-testid="map-chips" role="group" data-say-label="map_continents"></div>
+          <div class="map-view" id="map-view" data-testid="map-view"></div>
+          <p class="map-caption" aria-live="polite"><img id="map-flag" data-testid="map-flag" alt="" hidden /><span id="map-name" data-testid="map-name"></span></p>
+          <div class="map-regions" id="map-regions" data-testid="map-regions" role="group" data-say-label="map_regions"></div>
+        </div>
+      </section>`;
+
 const dialog = `<dialog id="detail" class="detail" data-testid="detail" aria-labelledby="detail-title">
       <form method="dialog" class="detail-close"><button type="submit" class="fam-button" data-testid="close" data-say="close"></button></form>
       <h2 id="detail-title" data-testid="detail-title"></h2>
@@ -205,6 +215,7 @@ const pageParts = {
   header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   gallery,
   quiz,
+  map: worldMap,
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escape(line)}</code></li>`).join("\n          "),
   footer: familyFooter({ id }),
@@ -236,6 +247,17 @@ await build({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/embed-panel/define";\n', resolveDir: process.cwd() },
   outfile: "site/kazoku-embed-panel.js",
   bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
+// The map tab: chizu's world and the divisions of the countries Hata has first-level flags for, as one bundle with a chunk for each country.
+await build({
+  entryPoints: ["demo/chizu-entry.js"],
+  outdir: "site/chizu",
+  entryNames: "map",
+  bundle: true,
+  splitting: true,
   format: "esm",
   minify: true,
   logLevel: "silent",

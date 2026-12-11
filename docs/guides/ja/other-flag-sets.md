@@ -78,7 +78,7 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 | 旗についての情報：制定日、デザイナー、色の意味 | | MITで載せられる出典が必要です | MODULES-1420 |
 | 旗の変更の履歴（日付つき） | | まだ作っていません | MODULES-1410 |
 | クイズの問題の種類を増やすこと、マッチングゲーム | | まだ作っていません | MODULES-1424、MODULES-1419 |
-| 旗を選ぶための地図 | | [Chizu](https://github.com/johnmorrisdotca/chizu)を使ったレシピを予定しています | MODULES-1430 |
+| 旗を選ぶための地図 | | デモの「地図」タブと、[chizuを使ったレシピ](flag-map-with-chizu.md)があります | MODULES-1430 |
 
 計画していないもの：描き直した旗、シェアアライクやGPLのもの、AngularやSolid向けのコンポーネント（要素はそこでも動きます）。
 

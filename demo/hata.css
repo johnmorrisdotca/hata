@@ -71,6 +71,15 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 /* The quiz: the scores, then the flag on the felt with its four names. */
 .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .stage { display: grid; gap: 14px; justify-items: center; }
+.map-chips, .map-regions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.map-chips .chip { padding-inline-start: 14px; border-inline-start: 10px solid var(--swatch, transparent); }
+.map-chips [aria-pressed="true"], .map-regions [aria-pressed="true"] { background: var(--fam-ink, #1b1b1b); color: var(--fam-paper, #fff); }
+.map-view { width: 100%; min-width: 0; max-width: 100%; }
+.map-view .czm-says { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.map-view .czm-stage { height: min(60vh, 500px); min-height: 260px; border-radius: 12px; overflow: hidden; }
+.map-caption { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 0; font-weight: 600; }
+.map-caption img { height: 32px; width: auto; box-shadow: 0 1px 6px rgba(0, 0, 0, .3); background: #fff; }
+.map-caption img[hidden] { display: none; }
 .prompt { margin: 0; font-size: 1.4rem; font-weight: 600; text-align: center; min-height: 120px; display: grid; place-items: center; }
 .choices.flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .choices.flags .choice { min-height: 96px; display: grid; place-items: center; }
