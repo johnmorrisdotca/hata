@@ -65,6 +65,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `status_de_facto` | de facto | 事実上 |
 | `status_historical` | historical | かつての旗 |
 | `status_local` | local | 非公式 |
+| `status_proposed` | proposed | 旗案 |
 | `variant_default` | the default | 既定の旗 |
 | `variant_dates_between` | {from} to {until} | {from} から {until} まで |
 | `variant_dates_since` | since {from} | {from} から |

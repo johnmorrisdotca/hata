@@ -18,7 +18,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
 | `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 71 | 0 | 71 | 0 | 0 |
-| `stripes-horizontal` | Bands across the flag, one above another. | 175 | 0 | 58 | 30 | 87 |
+| `stripes-horizontal` | Bands across the flag, one above another. | 176 | 0 | 58 | 30 | 88 |
 | `stripes-vertical` | Bands down the flag, side by side. | 61 | 0 | 13 | 7 | 41 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
 | `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-65 of the 538 pictures have no tag yet.
+68 of the 542 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -573,6 +573,10 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `AF--de-facto` | Afghanistan: The Taliban's flag | `text` (unreviewed: Commons category "Flags with shahada") |
 | `SH--union-flag` | St. Helena: The Union Flag | `cross` (unreviewed: Commons category "Flags with crosses and saltires"); `saltire` (unreviewed: Commons category "Flags with crosses and saltires") |
 | `GB-NIR--ulster-banner` | Northern Ireland: The Ulster Banner | `cross` (unreviewed: a band across and a band down, each the same at both edges); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
+| `AQ--bartram` | Antarctica: Graham Bartram's proposal |  |
+| `AQ--true-south` | Antarctica: True South | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly) |
+| `BQ--bonaire` | Caribbean Netherlands: Bonaire's flag |  |
+| `EH--sadr` | Western Sahara: The Sahrawi Arab Democratic Republic's flag |  |
 | `SY--assad-era` | Syria: The red, white and black flag | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
 | `GP--local` | Guadeloupe: Guadeloupe's local flag | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly) |
 | `GF--local` | French Guiana: French Guiana's local flag | `stripes-diagonal` (unreviewed: Commons category "Diagonal bicolor green and yellow flags"); `stars` (unreviewed: Commons category "Flags with one red five-pointed star (centered)") |

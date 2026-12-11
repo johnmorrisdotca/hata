@@ -30,6 +30,7 @@ const NAMES: Readonly<Record<string, readonly [en: string, ja: string, aspect: n
   "BM": ["Bermuda", "バミューダ", 2],
   "BN": ["Brunei", "ブルネイ", 2],
   "BO": ["Bolivia", "ボリビア", 1.4667],
+  "BQ": ["Caribbean Netherlands", "オランダ領カリブ", 1.5],
   "BR": ["Brazil", "ブラジル", 1.4286],
   "BS": ["Bahamas", "バハマ", 2],
   "BT": ["Bhutan", "ブータン", 1.5],
@@ -523,6 +524,8 @@ const NAMES: Readonly<Record<string, readonly [en: string, ja: string, aspect: n
   "YDYE": ["South Yemen", "南イエメン", 1.5],
   "YUCS": ["Yugoslavia", "ユーゴスラビア", 2],
   "ZRCD": ["Zaire", "ザイール", 1.5],
+  "AQ": ["Antarctica", "南極", 1.5],
+  "EH": ["Western Sahara", "西サハラ", 2],
   "GB-NIR": ["Northern Ireland", "北アイルランド", 1.6667],
 };
 

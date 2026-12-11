@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - `/names` resolves FIFA member-association codes such as `ENG`, `SCO` and `EQG`. Codes shared by multiple places return `null` (MODULES-1425).
 - `/names` で `ENG`、`SCO`、`EQG` などのFIFA加盟協会コードから旗を探せます。複数の場所で使われるコードは `null` を返します（MODULES-1425）。
+- Antarctica and Western Sahara have no default flag, and their flags are variants asked for by name. Antarctica has Graham Bartram's proposal and the True South proposal, with the new status `proposed`. Western Sahara has the Sahrawi Arab Democratic Republic's flag and Morocco's, both `de-facto`, with no side taken. The Caribbean Netherlands (`BQ`) draw the Netherlands' flag, and Bonaire's flag is its `bonaire` variant. Saba's and Sint Eustatius's drawings are CC BY-SA and are not shipped (MODULES-1414).
+- 南極と西サハラには既定の旗がなく、旗は名前を指定して取得する別の旗です。南極には、グラハム・バートラムの案とトゥルー・サウスの案があり、新しい状態 `proposed` が付きます。西サハラには、サハラ・アラブ民主共和国の旗とモロッコの旗があり、どちらも `de-facto` で、どちらの側にも立ちません。カリブ・オランダ（`BQ`）はオランダの旗を描き、ボネール島の旗は別の旗 `bonaire` です。サバ島とシント・ユースタティウス島の図はCC BY-SAのため同梱しません（MODULES-1414）。
 
 ### Documentation
 

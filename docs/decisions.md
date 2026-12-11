@@ -203,13 +203,20 @@ same flag drawn simplified or laid out again at another shape. These are not:
   was taken for a local one, and it is official: the Assembly of Martinique adopted it on 2023-02-02, by 44 votes to
   none. By the rule it is the default for `MQ` and `FR-972`, and France's tricolour is the `france` variant.
 - **Caribbean Netherlands (BQ)** has no flag of its own: Bonaire, Sint Eustatius and Saba each have one, and
-  the Netherlands' is the official flag. flag-icons draws the Netherlands', country-flag-icons Bonaire's. The
-  package ships none. (Wikidata's other item with the code BQ is the British Antarctic Territory, which had it
-  until 1979; `ITEM` keeps that one out.)
-- **Antarctica (AQ)** has no official flag. Wikidata's flag for the code is the Antarctic Treaty's (CC BY-SA on
-  Commons), on another item; the package ships none.
-- **Western Sahara (EH).** Wikidata gives the territory no flag. flag-icons draws the Sahrawi Arab Democratic
-  Republic's, which is one claimant's flag. The package ships none.
+  the Netherlands' is the official flag. **Decided with MODULES-1414: `BQ` draws the Netherlands' flag** (`NAMED`), as
+  flagpack does, and Bonaire's flag, whose Commons drawing is public domain, is the `bonaire` variant. Sint Eustatius's and
+  Saba's drawings are CC BY-SA on Commons and are not shipped, so the three islands are not all there. The codes `BQ-BO`, `BQ-SA` and `BQ-SE`
+  are not added: with two of three drawings unfree they would make a country's worth of plumbing for one flag. (Wikidata's other item with the code BQ
+  is the British Antarctic Territory, which had it until 1979; `ITEM` keeps that one out.)
+- **Antarctica (AQ)** has no official flag, and no default here. **Decided with MODULES-1414:** `flag("AQ")` stays `null`, and
+  two proposals are variants with status `proposed` (a status for a design put forward for a place that has no flag, adopted by no
+  government): `bartram`, Graham Bartram's white map on blue of 1996 (public domain on Commons, and the picture the flag emoji
+  draws), and `true-south`, Evan Townsend's 2018 design (CC0). The Antarctic Treaty's emblem is not a flag, and its Commons
+  drawing is CC BY-SA, so it is not offered. Wikidata's flag for the code is that emblem, on another item.
+- **Western Sahara (EH)** (`disputed`). Wikidata gives the territory no flag. **Decided with MODULES-1414:** no default, as for
+  Northern Ireland, and each claimant's flag is a `de-facto` variant, with the claim stated: `sadr`, the Sahrawi Arab Democratic
+  Republic's (public domain on Commons), which governs the part east of the Moroccan berm, and `morocco`, which administers about
+  four fifths. Offering only the first would have taken a side.
 
 ## Disputed and alternative flags
 
@@ -263,8 +270,7 @@ has one, never a flag chosen for being the one most flown.
 and Minnesota's** flags before their recent changes (the old ones are replaced everywhere they are official); **civil and state
 flags** that differ only by the arms on them (Belgium's civil flag, Bolivia's, Costa Rica's and Peru's state or war flags,
 Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); military ensigns
-and standards, which are out of scope (README); the **Caribbean Netherlands** (`BQ`: the Netherlands' flag is official, Bonaire's
-is public domain, and Sint Eustatius's and Saba's are CC BY-SA, so a partial set would mislead). Each could be a few lines in
+and standards, which are out of scope (README); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
 `VARIANTS` in `scripts/data-config.ts` if John wants it.
 
 How a variant is built: `VARIANTS` in `scripts/data-config.ts` names, for each place, the default and each variant's id, names,

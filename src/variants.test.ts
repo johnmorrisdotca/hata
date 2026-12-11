@@ -69,6 +69,26 @@ describe("variantsOf", () => {
     expect(leftOut("GB-NIR")).toMatchObject({ disputed: true, defaultVariant: null });
   });
 
+  it("gives Western Sahara and Antarctica no default and a flag to ask for, each claimant's and each proposal, none chosen for the place", async () => {
+    expect(variantsOf("EH").map((one) => [one.id, one.status, one.default])).toEqual([["sadr", "de-facto", false], ["morocco", "de-facto", false]]);
+    expect(leftOut("EH")).toMatchObject({ disputed: true, defaultVariant: null });
+    expect(await flag("EH")).toBeNull();
+    expect(await flag("EH", { variant: "sadr" })).toContain("<svg");
+    expect(await flag("EH", { variant: "morocco" })).toBe(await flag("MA"));
+    expect(variantsOf("AQ").map((one) => [one.id, one.status, one.default])).toEqual([["bartram", "proposed", false], ["true-south", "proposed", false]]);
+    expect(leftOut("AQ")).toMatchObject({ disputed: false, defaultVariant: null });
+    expect(await flag("AQ")).toBeNull();
+    for (const id of ["bartram", "true-south"]) expect(await flag("AQ", { variant: id }), id).toContain("<svg");
+  });
+
+  it("draws the Netherlands' flag for the Caribbean Netherlands, and Bonaire's own as a variant", async () => {
+    expect(variantsOf("BQ").map((one) => [one.id, one.status, one.default])).toEqual([["netherlands", "official", true], ["bonaire", "local", false]]);
+    expect(await flag("BQ")).toBe(await flag("NL"));
+    expect(await flag("BQ", { variant: "bonaire" })).not.toBe(await flag("NL"));
+    expect(await flag("BQ", { variant: "saba" })).toBeNull();
+    expect(leftOut("BQ")).toBeNull();
+  });
+
   it("offers Bavaria's two flags of equal standing and Syria's before and after 2024-12-08", () => {
     expect(variantsOf("DE-BY").map((one) => [one.id, one.status])).toEqual([["lozenges", "official"], ["stripes", "official"]]);
     expect(variantsOf("SY").map((one) => [one.id, one.status, one.until])).toEqual([["2025", "official", null], ["assad-era", "historical", "2024-12-08"]]);
@@ -81,7 +101,7 @@ describe("variantsOf", () => {
       expect(list.length, code).toBe(set.variants.length);
       expect(list.filter((one) => one.default).length, code).toBe(set.default === null ? 0 : 1);
       for (const one of list) {
-        expect(["official", "de-facto", "historical", "local"], `${code} ${one.id}`).toContain(one.status);
+        expect(["official", "de-facto", "historical", "local", "proposed"], `${code} ${one.id}`).toContain(one.status);
         expect(one.why.length, `${code} ${one.id}`).toBeGreaterThan(40);
         expect(one.source, `${code} ${one.id}`).toMatch(/^https:\/\//);
         expect(["official", "reference", "encyclopedia"], `${code} ${one.id}`).toContain(one.sourceKind);

@@ -42,7 +42,7 @@ describe("every earlier flag has a role", () => {
   });
 
   it("gives a flag that is neither official nor historical no role (it never has a turn)", () => {
-    for (const record of MANIFEST) for (const variant of record.variants) if (variant.status === "de-facto" || variant.status === "local") expect(variant.roles, `${record.code} ${variant.id}`).toEqual([]);
+    for (const record of MANIFEST) for (const variant of record.variants) if (variant.status === "de-facto" || variant.status === "local" || variant.status === "proposed") expect(variant.roles, `${record.code} ${variant.id}`).toEqual([]);
   });
 });
 

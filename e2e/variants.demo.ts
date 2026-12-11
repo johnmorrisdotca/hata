@@ -91,6 +91,26 @@ test("offers Northern Ireland's flags from the list of places with no flag of it
   await expect(page.locator(`${at("frames")} img`)).toHaveCount(6);
 });
 
+test("offers Western Sahara's two claimants' flags and Antarctica's proposals, with the status said, from the same list", async ({ page }, testInfo) => {
+  await open(page, "?lang=en");
+  await tap(page, `${at("left-out")} summary`, testInfo);
+  await tap(page, at("variants-EH"), testInfo);
+  await expect(page.locator(at("detail-title"))).toHaveText("Western Sahara");
+  await expect(page.locator(at("disputed-note"))).toBeVisible();
+  await expect(page.locator(`${at("variant-switch")} button`)).toHaveCount(2);
+  await expect(page.locator(at("variant-why"))).toContainText("de facto");
+  await expect(page.locator(at("variant-why"))).toContainText("takes no side");
+  await tap(page, at("variant-morocco"), testInfo);
+  await expect(page.locator(at("detail-flag"))).toHaveAttribute("src", "dist/svg/eh--morocco.svg");
+  await open(page, "?lang=en");
+  await tap(page, `${at("left-out")} summary`, testInfo);
+  await tap(page, at("variants-AQ"), testInfo);
+  await expect(page.locator(at("detail-title"))).toHaveText("Antarctica");
+  await expect(page.locator(at("disputed-note"))).toBeHidden();
+  await expect(page.locator(at("variant-why"))).toContainText("proposed");
+  await expect(page.locator(`${at("variant-switch")} button`)).toHaveCount(2);
+});
+
 test("draws a variant in the element and in the embed page, at its own proportions", async ({ page }) => {
   const said = [];
   page.on("console", (message) => message.type() === "warning" && said.push(message.text()));

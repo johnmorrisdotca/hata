@@ -341,6 +341,7 @@ interface RestrictedVariant {
  * - `de-facto`: flown by whoever holds the territory, without that recognition.
  * - `historical`: no longer official, and still flown.
  * - `local`: in use there, and not made the place's own flag by its authority.
+ * - `proposed`: a design put forward for a place that has no flag of its own, adopted by no government (Antarctica's).
  *
  * @example
  * ```ts
@@ -360,7 +361,7 @@ interface Variant {
   /** The same in Japanese. */
   nameJa: string;
   /** Its standing: see above. */
-  status: "official" | "de-facto" | "historical" | "local";
+  status: "official" | "de-facto" | "historical" | "local" | "proposed";
   /** When it came into use, as precisely as is known (`"2021-08-15"`, `"1953"`); null where it is not known or not dated. */
   from: string | null;
   /** When it went out of official use; null where it has not. */

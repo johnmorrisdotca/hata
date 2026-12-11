@@ -49,6 +49,10 @@ const NAMED: Readonly<Record<string, { file: string; why: string }>> = {
     file: "Flag of France.svg",
     why: "John, 2026-10-09: each French territory's official flag, else France's. Mayotte's flag with the hibiscus and the lettering (Wikidata's choice) is a local one used by the departmental council, the `local` variant.",
   },
+  BQ: {
+    file: "Flag of the Netherlands.svg",
+    why: "Bonaire, Saba and Sint Eustatius are special municipalities of the Netherlands, and the law gives the three together no flag of their own: the Netherlands' flag is the official one, as flagpack draws it. Bonaire's own flag, the one of the three whose Commons drawing is public domain, is the `bonaire` variant.",
+  },
   BL: {
     file: "Flag of France.svg",
     why: "John, 2026-10-09: each French territory's official flag, else France's. Saint-Barthélemy's flag with its arms (Wikidata's choice) is a local one, the `local` variant.",
@@ -123,6 +127,7 @@ const ACCEPTED: Readonly<Record<string, string>> = {
 const REVIEWED: Readonly<Record<string, string>> = {
   AF: "design: Wikidata's preferred flag is the Taliban's (since 2021-08-15); every set draws the Islamic Republic's tricolour, which ships as the default (NAMED) and the Taliban's is the de-facto variant.",
   BL: "design: France's flag ships (NAMED, each French territory's official flag else France's); Commons' and the sets' local flag is the `local` variant.",
+  BQ: "design: the Netherlands' flag ships (NAMED, the official flag of the three islands); country-flag-icons and circle-flags draw an island's own flag instead, and Bonaire's is the `bonaire` variant.",
   CP: "design: Clipperton Island flies France's flag, as FR-CP does; flag-icons and circle-flags draw an unofficial local design.",
   "FR-CP": "design: Wikidata gives France's flag, the only one flown on Clipperton Island; circle-flags draws an unofficial local design.",
   GF: "design: Wikidata gives France's flag; country-flag-icons and circle-flags draw the regional flag of French Guiana.",
@@ -164,9 +169,8 @@ const NO_FLAG: Readonly<Record<string, string>> = {
     "Provence-Alpes-Côte d'Azur has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of Provence, the Dauphiné and Nice in a design that no authority adopted. Provence's own flag covers only part of the region.",
   "FR-PDL":
     "Pays de la Loire has no flag: its regional council uses a logo, and the flag that Wikidata names is a cultural flag that no authority adopted.",
-  AQ: "Antarctica has no official flag. Wikidata's flag for the code is the Antarctic Treaty's, on another item; the proposed flags (True South, Graham Bartram's) are no government's.",
-  BQ: "The Caribbean Netherlands have no flag of their own: Bonaire, Sint Eustatius and Saba each have one, and the Netherlands' flag is the official one (see docs/decisions.md).",
-  EH: "Western Sahara has no flag of its own on Wikidata. The flag often shown for it is the Sahrawi Arab Democratic Republic's, one claimant's; it is left out rather than chosen for the territory (see docs/decisions.md).",
+  AQ: "Antarctica has no official flag. Wikidata's flag for the code is the Antarctic Treaty's, on another item, and its drawing is CC BY-SA; the flags proposed for the continent are no government's. It has no default flag here: Graham Bartram's and the True South proposals are its variants, asked for by name (`flag(\"AQ\", { variant: \"true-south\" })`, docs/decisions.md).",
+  EH: "Western Sahara has no flag of its own on Wikidata, and two states claim it: the Sahrawi Arab Democratic Republic and Morocco. It has no default flag here, so as to take neither side: each one's flag is a variant, asked for by name (`flag(\"EH\", { variant: \"sadr\" })`, docs/decisions.md).",
 };
 
 // Where a square, 4:3 or round crop of a flag should sit, judged flag by flag (scripts/framing.ts reads it). A crop
@@ -250,10 +254,10 @@ const FOCUS: Readonly<Record<string, Focus>> = { ...SIDES, ...Object.fromEntries
 // authority or community claims its flag at the same time; the package takes no side (README, Disputed and
 // alternative flags). `status`: official (adopted by the authority that has the right to), de-facto (flown by whoever
 // holds the territory, without that recognition), historical (no longer official, still flown) or local (a flag in
-// use there that its authority has not made the place's own). A variant whose drawing's licence cannot ship is left
-// out, and the build says so.
+// use there that its authority has not made the place's own) or proposed (a design put forward for a place that has no
+// flag of its own, adopted by no government). A variant whose drawing's licence cannot ship is left out, and the build says so.
 // `name`/`nameJa` are for a menu; the Japanese is marked for review (docs/strings-ja.md).
-type VariantStatus = "official" | "de-facto" | "historical" | "local";
+type VariantStatus = "official" | "de-facto" | "historical" | "local" | "proposed";
 // What kind of page a variant's dates come from: `official` (a government, parliament, archive or law text), `reference` (a
 // vexillological reference or a scholarly article) or `encyclopedia` (Wikipedia: a better source is wanted). Left out, `encyclopedia`.
 type SourceKind = "official" | "reference" | "encyclopedia";
@@ -434,6 +438,97 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         whyJa: "1953年から1972年までの北アイルランド政府の旗で、王冠の下にアルスターの赤い手があります。いまは公式ではありませんが、多くのユニオニストと一部のスポーツチームがいまも使っています。ナショナリストは掲げません。",
         source: "https://en.wikipedia.org/wiki/Ulster_Banner",
         file: "Ulster Banner.svg",
+      },
+    ],
+  },
+  AQ: {
+    disputed: false,
+    default: null,
+    variants: [
+      {
+        id: "bartram",
+        name: "Graham Bartram's proposal",
+        nameJa: "グラハム・バートラムの案",
+        status: "proposed",
+        from: "1996",
+        until: null,
+        why: "A plain white map of the continent on a blue field, modelled on the United Nations flag to show neutrality, designed in 1996 by Graham Bartram of the Flag Institute. It is the picture most phones and platforms draw for the flag emoji of Antarctica. No government or body of the Antarctic Treaty has adopted it.",
+        whyJa: "青地に大陸の白い地図だけを置いた旗で、中立を表すため国連旗を手本にしています。1996年にフラッグ・インスティテュートのグラハム・バートラムが考案しました。多くのスマートフォンやOSが、南極の旗の絵文字にこの図を使っています。どの政府も、南極条約の機関も採用していません。",
+        source: "https://en.wikipedia.org/wiki/Flag_of_Antarctica",
+        file: "Proposed flag of Antarctica (Graham Bartram).svg",
+      },
+      {
+        id: "true-south",
+        name: "True South",
+        nameJa: "トゥルー・サウス（南極の旗案）",
+        status: "proposed",
+        from: "2018",
+        until: null,
+        why: "Navy and white stripes with a white peak whose shadow makes an arrow pointing south, designed in 2018 by Evan Townsend and since published as a free vector. It is a proposal for the continent; no government or body of the Antarctic Treaty has adopted it.",
+        whyJa: "紺と白の縞に白い山があり、その影が南を指す矢になっています。2018年にエヴァン・タウンゼントが考案し、自由に使えるベクター画像として公開されました。大陸のための案で、どの政府も南極条約の機関も採用していません。",
+        source: "https://en.wikipedia.org/wiki/Flag_of_Antarctica",
+        file: "True South Antarctic Flag.svg",
+      },
+    ],
+  },
+  BQ: {
+    disputed: false,
+    default: "netherlands",
+    variants: [
+      {
+        id: "netherlands",
+        name: "The Netherlands' flag",
+        nameJa: "オランダの国旗",
+        status: "official",
+        from: null,
+        until: null,
+        why: "The Dutch tricolour is the official flag of the Caribbean Netherlands: Bonaire, Saba and Sint Eustatius are special municipalities of the Netherlands, and the law gives the three together no flag of their own.",
+        whyJa: "オランダの三色旗が、カリブ・オランダの公式の旗です。ボネール島、サバ島、シント・ユースタティウス島はオランダの特別自治体で、3島をまとめた独自の旗は、法律で定められていません。",
+        source: "https://en.wikipedia.org/wiki/Caribbean_Netherlands",
+        file: null,
+      },
+      {
+        id: "bonaire",
+        name: "Bonaire's flag",
+        nameJa: "ボネール島の旗",
+        status: "local",
+        from: "1981-12-11",
+        until: null,
+        why: "Bonaire's own flag, set by its island council's ordinance of 1981-12-11: a white field cut by a diagonal, with a yellow triangle at the top left, a blue one at the bottom right, and a compass ring around a red six-pointed star. It stands for one island of the three, so it is not the place's flag.",
+        whyJa: "ボネール島の旗で、1981年12月11日の島議会の条例で定められました。白地を斜めに分け、左上に黄色、右下に青の三角があり、赤い六芒星を羅針盤の輪が囲みます。3島のうちの1島の旗なので、この地域全体の旗ではありません。",
+        source: "https://lokaleregelgeving.overheid.nl/CVDR812/2",
+        sourceKind: "official",
+        file: "Flag of Bonaire.svg",
+      },
+    ],
+  },
+  EH: {
+    disputed: true,
+    default: null,
+    variants: [
+      {
+        id: "sadr",
+        name: "The Sahrawi Arab Democratic Republic's flag",
+        nameJa: "サハラ・アラブ民主共和国の旗",
+        status: "de-facto",
+        from: "1976-02-27",
+        until: null,
+        why: "Black, white and green stripes with a red triangle at the hoist and a red crescent and star in the middle: the flag of the Sahrawi Arab Democratic Republic, which the Polisario Front proclaimed in 1976 and which governs the part of the territory east of the Moroccan berm. It claims all of Western Sahara. Hata takes no side.",
+        whyJa: "黒・白・緑の縞で、旗竿側に赤い三角があり、中央に赤い三日月と星があります。ポリサリオ戦線が1976年に建国を宣言したサハラ・アラブ民主共和国の旗です。同国はモロッコの砂の壁より東の地域を治め、西サハラ全体の領有権を主張しています。Hataはどちらの側にも立ちません。",
+        source: "https://en.wikipedia.org/wiki/Flag_of_the_Sahrawi_Arab_Democratic_Republic",
+        file: "Flag of the Sahrawi Arab Democratic Republic.svg",
+      },
+      {
+        id: "morocco",
+        name: "Morocco's flag",
+        nameJa: "モロッコの旗",
+        status: "de-facto",
+        from: null,
+        until: null,
+        why: "Morocco's red flag with the green pentagram, flown in the part of the territory that Morocco administers, about four fifths of it, and the flag of the state that claims the whole of it. Hata takes no side.",
+        whyJa: "赤地に緑の五芒星のモロッコの旗です。モロッコが管理する、西サハラの約5分の4にあたる地域で掲げられています。モロッコは西サハラ全体の領有権を主張しています。Hataはどちらの側にも立ちません。",
+        source: "https://en.wikipedia.org/wiki/Western_Sahara",
+        file: "Flag of Morocco.svg",
       },
     ],
   },

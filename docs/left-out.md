@@ -6,10 +6,9 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 
 | Code | Place | Why | Commons file |
 | --- | --- | --- | --- |
-| `AQ` | Antarctica | Antarctica has no official flag. Wikidata's flag for the code is the Antarctic Treaty's, on another item; the proposed flags (True South, Graham Bartram's) are no government's. |  |
-| `BQ` | Caribbean Netherlands | The Caribbean Netherlands have no flag of their own: Bonaire, Sint Eustatius and Saba each have one, and the Netherlands' flag is the official one (see docs/decisions.md). |  |
+| `AQ` | Antarctica | Antarctica has no official flag. Wikidata's flag for the code is the Antarctic Treaty's, on another item, and its drawing is CC BY-SA; the flags proposed for the continent are no government's. It has no default flag here: Graham Bartram's and the True South proposals are its variants, asked for by name (`flag("AQ", { variant: "true-south" })`, docs/decisions.md). |  |
 | `CC` | Cocos (Keeling) Islands | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of the Cocos (Keeling) Island.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cocos_(Keeling)_Island.svg) |
-| `EH` | Western Sahara | Western Sahara has no flag of its own on Wikidata. The flag often shown for it is the Sahrawi Arab Democratic Republic's, one claimant's; it is left out rather than chosen for the territory (see docs/decisions.md). |  |
+| `EH` | Western Sahara | Western Sahara has no flag of its own on Wikidata, and two states claim it: the Sahrawi Arab Democratic Republic and Morocco. It has no default flag here, so as to take neither side: each one's flag is a variant, asked for by name (`flag("EH", { variant: "sadr" })`, docs/decisions.md). |  |
 | `FR-ARA` | Auvergne-Rhône-Alpes | Auvergne-Rhône-Alpes has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of the old provinces in a design that no authority adopted. |  |
 | `FR-BFC` | Burgundy-Franche-Comté | Bourgogne-Franche-Comté has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of Burgundy and Franche-Comté in a design that no authority adopted. |  |
 | `FR-CVL` | Centre-Val de Loire | Centre-Val de Loire has no flag: its regional council uses a logo, and the banner on Commons that Wikidata names is one no authority adopted. |  |

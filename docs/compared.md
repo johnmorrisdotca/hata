@@ -12,6 +12,7 @@ difference is the design itself, [decisions.md](decisions.md) says which ships a
 | --- | --- | --- | --- | --- |
 | `BB` | Barbados | commons | circle-flags 41% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `BL` | St. Barthélemy | commons | country-flag-icons 86%, circle-flags 57% | design: France's flag ships (NAMED, each French territory's official flag else France's); Commons' and the sets' local flag is the `local` variant. |
+| `BQ` | Caribbean Netherlands | commons | country-flag-icons 57%, circle-flags 51% | design: the Netherlands' flag ships (NAMED, the official flag of the three islands); country-flag-icons and circle-flags draw an island's own flag instead, and Bonaire's is the `bonaire` variant. |
 | `BS` | Bahamas | commons | flag-icons 25% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `BZ` | Belize | commons | flag-icons 35% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |
 | `DJ` | Djibouti | commons | flag-icons 25% | same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one |

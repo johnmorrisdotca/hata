@@ -15,7 +15,7 @@ console.log(choices.map(choice=>choice.id));
 if(choices[0]) console.log((await flag("AF",{variant:choices[0].id}))?.startsWith("<svg"));
 ```
 
-Variants are identified by a stored id, not an invented spelling or another primary country. Their metadata retains official, de-facto, historical or local status, dates, why and sources. A place without a default requires an explicit choice. The loader returns null for an invalid id; the gallery shows the native choices and explanations.
+Variants are identified by a stored id, not an invented spelling or another primary country. Their metadata retains official, de-facto, historical, local or proposed status, dates, why and sources. A place without a default requires an explicit choice. The loader returns null for an invalid id; the gallery shows the native choices and explanations.
 
 ## Avoid silent replacement
 

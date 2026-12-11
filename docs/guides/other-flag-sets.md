@@ -13,7 +13,7 @@ The sets: [flag-icons](https://github.com/lipis/flag-icons), [country-flag-icons
 
 | Set | What its README says it contains | Shapes |
 | --- | --- | --- |
-| hata | 521 flags: 246 of the 250 countries, the first-level regions of ten countries, 52 former countries and the dated earlier flags of some present-day ones | each flag at its own proportions, and 4:3, square and round frames that never stretch it |
+| hata | 522 flags: 247 of the 250 countries, the first-level regions of ten countries, 52 former countries and the dated earlier flags of some present-day ones | each flag at its own proportions, and 4:3, square and round frames that never stretch it |
 | flag-icons | "A curated collection of all country flags in SVG, plus the CSS" | 4:3, and a squared version (`fis`) |
 | country-flag-icons | every ISO 3166-1 country, plus `EU`, `IC`, `AC`, `TA`, `XK`, `XA`, `XO`, `XC`, `BQ-BO`, `BQ-SA`, `BQ-SE`, `GB-ENG`, `GB-NIR`, `GB-SCT`, `GB-WLS` and `ES-CT` | 3:2 |
 | circle-flags | "A collection of circular SVG country flags"; the README also names regional files such as `es-ib` (the Balearic Islands) and `aq-true_south` | round |
@@ -72,7 +72,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | Flags of organisations beyond the EU (the UN, the African Union, NATO…) | | an organisation's flag goes in only where its terms let an MIT package carry it | MODULES-1417 |
 | Cultural, indigenous and stateless-nation flags | | needs a decision on how far to go; a page can register its own with `/custom` | MODULES-1418 |
 | Spain's and Italy's regions, and the regions of Russia, India, Portugal, the Netherlands, Indonesia, Pakistan and Ethiopia | circle-flags' README names `es-ib` | several of Spain's and Italy's regional drawings are CC BY-SA, which hata does not ship ([decisions](../decisions.md)) | MODULES-1412, MODULES-1415 |
-| Antarctica, Western Sahara and the Caribbean Netherlands' islands | country-flag-icons and flagpack-core carry the three `BQ-` islands; circle-flags' README names `aq-true_south` | no country's official flag; to be offered as variants with no default | MODULES-1414 |
+| Antarctica, Western Sahara and the Caribbean Netherlands' islands | country-flag-icons and flagpack-core carry the three `BQ-` islands; circle-flags' README names `aq-true_south` | Antarctica and Western Sahara have no default flag, with the proposed flags and the two claimants' flags as variants; the Caribbean Netherlands draw the Netherlands' flag, with Bonaire's as a variant (Saba's and Sint Eustatius's drawings are CC BY-SA) | MODULES-1414 |
 | Ascension, Tristan da Cunha, Abkhazia, South Ossetia, Northern Cyprus | country-flag-icons | not ISO 3166-1 countries | MODULES-1416 |
 | Civil, state and war ensigns as kinds of one flag | | not built yet | MODULES-1413 |
 | Facts about a flag: adoption date, designer, what the colours mean | | needs sources that can be carried under MIT | MODULES-1420 |

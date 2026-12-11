@@ -31,7 +31,7 @@ await flag("GB-NIR", { variant: "ulster-banner" });   // Northern Ireland has no
 ```
 
 - **`variantsOf(code)`** (from `/manifest`) lists a place's flags, the default first: an `id`, an English and a Japanese `name`, a `status`
-  (`official`, `de-facto`, `historical` or `local`), `from` and `until`, a `why`, a `source`, the `module` that has its SVG and the `drawing` it comes
+  (`official`, `de-facto`, `historical`, `local` or `proposed`), `from` and `until`, a `why`, a `source`, the `module` that has its SVG and the `drawing` it comes
   from. `manifest(code)` carries the same list with `disputed` and `defaultVariant`.
 - **`flag(code, { variant })`**, `flagDataUri` and `<hata-flag variant>` draw one, framed like any flag; an unknown id gives `null`.
 - **A place with no flag of its own by default** (Northern Ireland, since 1973) is left out of `FLAG_CODES`, has a reason in `LEFT_OUT`, and its flags in

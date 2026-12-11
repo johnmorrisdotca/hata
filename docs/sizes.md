@@ -5,7 +5,7 @@ Made by `pnpm data`; a test fails if this list and the data differ. Sizes are of
 
 | | Pictures | SVG | Gzipped |
 | --- | --- | --- | --- |
-| Every flag | 473 (521 codes; 48 share another's picture) | 9141.3 KB | 3173.9 KB |
+| Every flag | 473 (522 codes; 49 share another's picture) | 9141.3 KB | 3173.9 KB |
 | The same drawings as their sources have them | 473 | 15984.7 KB | |
 | The median flag | | 756 B | |
 | The countries alone | 235 | 2119.6 KB | 725.0 KB |
