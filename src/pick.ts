@@ -7,6 +7,17 @@ import type { FlagSource } from "./bind-core";
 import type { FlagOptions } from "./load.js";
 import { checkFrameOptions, frame, mustBeString } from "./svg";
 
+/**
+ * The table `pickFlags` takes: a key and a function that imports that flag's module. The keys are `/load`'s: a code (`JP`, `JP-13`), a code and a variant (`AF--de-facto`), a drawing made for a frame (`CA 1:1`).
+ *
+ * @example
+ * ```ts
+ * import type { FlagLoaders } from "@johnmorrisdotca/hata/react-picked";
+ *
+ * const loaders: FlagLoaders = { JP: () => import("@johnmorrisdotca/hata/flags/jp") };
+ * console.log(Object.keys(loaders)); // ["JP"]
+ * ```
+ */
 type FlagLoaders = Readonly<Record<string, () => Promise<{ svg: string }>>>;
 
 const pickSource = (loaders: FlagLoaders, names?: FlagSource["names"]): FlagSource => ({

@@ -8,6 +8,17 @@ import type { BoundFlag, FlagProps } from "./bind-core";
 // React 19's `use` suspends on a promise, which is what lets a server stream wait for a flag and a client hydrate without a mismatch; React 18 has none, and loads in an effect.
 const use = (React as unknown as { use?: <T>(promise: Promise<T>) => T }).use;
 
+/**
+ * What the React `Flag` takes: the props of `<hata-flag>` (`FlagProps`) and any other prop of a `<span>`.
+ *
+ * @example
+ * ```ts
+ * import type { ReactFlagProps } from "@johnmorrisdotca/hata/react-picked";
+ *
+ * const props: ReactFlagProps = { code: "JP", size: "medium", className: "flag" };
+ * console.log(props.code);
+ * ```
+ */
 type ReactFlagProps = FlagProps & Omit<React.HTMLAttributes<HTMLSpanElement>, keyof FlagProps | "role" | "dangerouslySetInnerHTML" | "children">;
 
 const createReactFlag = (binding: { cachedFlag: (props: FlagProps) => BoundFlag | null | undefined; resolveFlag: (props: FlagProps) => Promise<BoundFlag | null> }) => {
