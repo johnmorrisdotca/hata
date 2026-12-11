@@ -7,6 +7,7 @@ import "./dist/element-define.js";
 import { aspectOf, FLAG_CODES, flagUrl, toDataUri } from "./dist/index.js";
 import { toMarkdown, toSql } from "./downloads.js";
 import { flag } from "./dist/load.js";
+import { flagCode } from "./dist/names.js";
 import { LEFT_OUT, manifest, MANIFEST, variantOn } from "./dist/manifest.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
 import { FLAG_OPTIONS, HATA_PRODUCT } from "./embed-hata.js";
@@ -29,6 +30,8 @@ const GROUPS = ["country", ...new Set(FLAG_CODES.filter((code) => code.length > 
 // The quiz's modes: a set with at least four flags of its own to ask about, and Europe's regions together, since the
 // United Kingdom, France and Austria each have fewer than four flags no other place flies.
 const EUROPE = ["gb", "de", "fr", "ch", "at", "es", "it", "nl", "pt"];
+// How the quiz asks: a flag for its name among four, a name for its flag among four, a flag for its typed name, or as many flags as can be named in a minute.
+const KINDS = ["flag", "name", "typed", "timed"];
 const MODES = ["country", "jp", "ca", "us", "au", "br", "es", "it", "nl", "et", "de", "ch", "europe", "historical"];
 const fileOf = (code) => `dist/svg/${code.toLowerCase()}.svg`;
 const KB = (bytes) => (bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`);
@@ -67,6 +70,7 @@ const state = {
   shape: ["flag", "4:3", "1:1", "round"].includes(asked.get("shape")) ? asked.get("shape") : "flag",
   fit: ["auto", "whole", "crop"].includes(asked.get("fit")) ? asked.get("fit") : "auto",
   mode: MODES.includes(asked.get("mode")) ? asked.get("mode") : "country",
+  kind: KINDS.includes(asked.get("kind")) ? asked.get("kind") : "flag",
   seed: /^[\w-]{1,32}$/.test(asked.get("seed") ?? "") ? asked.get("seed") : null,
 };
 /** The frames are going: after Play, or while the pointer is over the flags. */
@@ -82,6 +86,7 @@ const remember = () => {
   put("play", state.playing ? "1" : "", "");
   put("fit", state.fit, "auto");
   put("mode", state.tab === "quiz" ? state.mode : null, null);
+  put("kind", state.tab === "quiz" ? state.kind : null, "flag");
   put("seed", state.tab === "quiz" ? state.seed : null, null);
   const search = query.toString();
   history.replaceState(history.state, "", `${location.pathname}${search ? `?${search}` : ""}${location.hash}`);
@@ -576,7 +581,8 @@ $("detail").addEventListener("click", (event) => {
 // ----- The quiz ------------------------------------------------------------------------------------------------
 
 const QUESTIONS = 10;
-const quiz = { questions: [], at: 0, score: 0, streak: 0, answered: false };
+const ROUND_SECONDS = 60;
+const quiz = { questions: [], at: 0, score: 0, streak: 0, answered: false, endsAt: 0, over: false, timer: 0 };
 
 // Each mode asks only flags no other place shares, so every question has one right answer.
 const shared = new Set(MANIFEST.filter((record) => record.sameAs !== null).flatMap((record) => [record.code, record.sameAs]));
@@ -614,7 +620,7 @@ const today = () => {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 };
-const bestKey = () => `hata.quiz.best.${state.mode}`;
+const bestKey = () => (state.kind === "flag" ? `hata.quiz.best.${state.mode}` : `hata.quiz.best.${state.kind}.${state.mode}`);
 const readBest = () => {
   try {
     return Number(localStorage.getItem(bestKey()) ?? 0) || 0;
@@ -622,41 +628,109 @@ const readBest = () => {
     return 0;
   }
 };
+const keepBest = (value) => {
+  if (value <= readBest()) return;
+  try {
+    localStorage.setItem(bestKey(), String(value));
+  } catch (_error) {
+    // Not remembered on this device; the run still counts here.
+  }
+};
+
+// A typed answer is a name, never a code: a bare code of up to three letters, or a subdivision's, is not accepted.
+const namedBy = (text, code) => {
+  const typed = text.trim();
+  if (typed === "" || /^[A-Za-z0-9-]{1,3}$/.test(typed) || /^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$/.test(typed)) return false;
+  return flagCode(typed) === code;
+};
+
+const secondsLeft = () => Math.max(0, Math.ceil((quiz.endsAt - Date.now()) / 1000));
 
 function startGame(seed) {
+  window.clearInterval(quiz.timer);
   state.seed = seed;
   const random = generator(hash(`${state.mode}|${seed}`));
   const pool = poolOf(state.mode);
   quiz.questions = shuffle(pool, random)
-    .slice(0, QUESTIONS)
+    .slice(0, state.kind === "timed" ? pool.length : QUESTIONS)
     .map((answer) => ({ answer, options: shuffle([answer, ...shuffle(pool.filter((code) => code !== answer), random).slice(0, 3)], random), picked: null }));
   quiz.at = 0;
   quiz.score = 0;
   quiz.streak = 0;
   quiz.answered = false;
+  quiz.over = false;
   $("shared").textContent = "";
+  if (state.kind === "timed") {
+    quiz.endsAt = Date.now() + ROUND_SECONDS * 1000;
+    quiz.timer = window.setInterval(tick, 250);
+  }
+  $("verdict").textContent = "";
   drawQuestion();
   remember();
 }
 
+function tick() {
+  if (state.kind !== "timed" || quiz.over) return window.clearInterval(quiz.timer);
+  if (secondsLeft() === 0) return endRound();
+  $("progress").textContent = say("timer_left", { s: secondsLeft() });
+}
+
+function endRound() {
+  window.clearInterval(quiz.timer);
+  quiz.over = true;
+  keepBest(quiz.score);
+  drawQuestion();
+}
+
 function drawQuestion() {
+  const kind = state.kind;
   const question = quiz.questions[quiz.at];
+  const timed = kind === "timed";
   $("seed").textContent = state.seed;
   $("mode").value = state.mode;
+  for (const button of $("kind").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === kind));
+  $("best-label").textContent = say(timed ? "best_round" : "best");
   $("score").textContent = String(quiz.score);
   $("streak").textContent = String(quiz.streak);
   $("best").textContent = String(readBest());
-  $("progress").textContent = say("progress", { n: quiz.at + 1, total: quiz.questions.length });
+  $("progress").textContent = timed ? say("timer_left", { s: secondsLeft() }) : say("progress", { n: quiz.at + 1, total: quiz.questions.length });
+  const finished = timed && quiz.over;
+  $("question").closest(".question").hidden = kind === "name" || finished;
+  $("prompt").hidden = kind !== "name" || finished;
+  $("typed").hidden = kind !== "typed" || finished;
+  $("choices").hidden = kind === "typed" || finished;
+  $("choices").classList.toggle("flags", kind === "name");
+  if (finished) {
+    $("verdict").textContent = say("timed_done", { score: quiz.score, asked: quiz.at + (question?.picked === null ? 0 : 1) });
+    $("next").hidden = false;
+    $("next").textContent = say("again");
+    return;
+  }
   $("question").src = fileOf(question.answer);
   $("question").alt = say("question");
   $("question").dataset.code = question.answer;
+  $("prompt").textContent = say("prompt_name", { name: nameOf(question.answer) });
+  $("prompt").lang = language.lang;
+  $("prompt").dataset.code = question.answer;
+  const answered = question.picked !== null;
+  if (kind === "typed") {
+    const input = $("typed-input");
+    input.disabled = answered;
+    $("typed-check").disabled = answered;
+    if (!answered) input.value = "";
+  }
   $("choices").replaceChildren(
     ...question.options.map((code, at) => {
-      const button = Object.assign(document.createElement("button"), { type: "button", className: "fam-button choice", textContent: nameOf(code) });
+      const button = Object.assign(document.createElement("button"), { type: "button", className: "fam-button choice" });
+      if (kind === "name") {
+        const picture = Object.assign(document.createElement("img"), { src: fileOf(code), alt: "" });
+        button.append(picture);
+        button.setAttribute("aria-label", answered ? nameOf(code) : say("flag_number", { n: at + 1 }));
+      } else button.textContent = nameOf(code);
       button.lang = language.lang;
       button.dataset.code = code;
       button.setAttribute("data-testid", `choice-${at}`);
-      if (question.picked !== null) {
+      if (answered) {
         button.disabled = true;
         if (code === question.answer) button.dataset.state = "right";
         else if (code === question.picked) button.dataset.state = "wrong";
@@ -666,37 +740,66 @@ function drawQuestion() {
     }),
   );
   const last = quiz.at === quiz.questions.length - 1;
-  if (question.picked === null) $("verdict").textContent = "";
-  else if (last) $("verdict").textContent = say("done", { score: quiz.score, total: quiz.questions.length });
+  if (!answered) {
+    if (!timed) $("verdict").textContent = "";
+  } else if (last && !timed) $("verdict").textContent = say("done", { score: quiz.score, total: quiz.questions.length });
   else $("verdict").textContent = question.picked === question.answer ? say("right", { name: nameOf(question.answer) }) : say("wrong", { name: nameOf(question.answer) });
-  $("next").hidden = question.picked === null;
+  $("next").hidden = !answered || timed;
   $("next").textContent = last ? say("again") : say("next");
+  if (kind === "typed" && !answered && document.activeElement !== $("typed-input") && state.tab === "quiz") $("typed-input").focus({ preventScroll: true });
 }
 
 function answer(code) {
   const question = quiz.questions[quiz.at];
-  if (question.picked !== null) return;
+  if (question.picked !== null || quiz.over) return;
   question.picked = code;
-  if (code === question.answer) {
+  const right = code === question.answer;
+  if (right) {
     quiz.score += 1;
     quiz.streak += 1;
-    if (quiz.streak > readBest()) {
-      try {
-        localStorage.setItem(bestKey(), String(quiz.streak));
-      } catch (_error) {
-        // Not remembered on this device; the run still counts here.
-      }
-    }
+    if (state.kind !== "timed") keepBest(quiz.streak);
   } else quiz.streak = 0;
+  if (state.kind === "timed") {
+    const verdict = right ? say("right", { name: nameOf(question.answer) }) : say("wrong", { name: nameOf(question.answer) });
+    if (quiz.at === quiz.questions.length - 1) return endRound();
+    quiz.at += 1;
+    drawQuestion();
+    $("verdict").textContent = verdict;
+    return;
+  }
   drawQuestion();
   $("next").focus();
 }
 
 $("next").addEventListener("click", () => {
-  if (quiz.at === quiz.questions.length - 1) startGame(state.seed);
+  if (quiz.over || quiz.at === quiz.questions.length - 1) startGame(state.seed);
   else {
     quiz.at += 1;
     drawQuestion();
+  }
+});
+$("typed").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = quiz.questions[quiz.at];
+  if (question.picked !== null || $("typed-input").value.trim() === "") return;
+  const typed = $("typed-input").value;
+  // A right name is the answer; a wrong one is recorded as a pick that is none of the four, so the verdict says what it was.
+  answer(namedBy(typed, question.answer) ? question.answer : "");
+});
+for (const button of $("kind").querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    if (state.kind === button.dataset.value) return;
+    state.kind = button.dataset.value;
+    startGame(state.seed ?? newSeed());
+  });
+}
+// Keyboard play: 1 to 4 pick the choices, and Enter goes on when a button has the focus elsewhere.
+document.addEventListener("keydown", (event) => {
+  if (state.tab !== "quiz" || event.ctrlKey || event.metaKey || event.altKey || !/^[1-4]$/.test(event.key) || ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
+  const button = $("choices").querySelectorAll("button")[Number(event.key) - 1];
+  if (button && !button.disabled && !$("choices").hidden) {
+    event.preventDefault();
+    button.click();
   }
 });
 $("mode").addEventListener("change", () => {
@@ -706,7 +809,7 @@ $("mode").addEventListener("change", () => {
 $("new-game").addEventListener("click", () => startGame(newSeed()));
 $("daily").addEventListener("click", () => startGame(today()));
 $("share").addEventListener("click", async () => {
-  const query = new URLSearchParams({ tab: "quiz", mode: state.mode, seed: state.seed, lang: language.lang });
+  const query = new URLSearchParams({ tab: "quiz", mode: state.mode, ...(state.kind === "flag" ? {} : { kind: state.kind }), seed: state.seed, lang: language.lang });
   const url = `${location.origin}${location.pathname}?${query}`;
   try {
     await navigator.clipboard.writeText(url);

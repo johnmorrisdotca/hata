@@ -141,7 +141,20 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `download_png` | PNG | PNG |
 | `download_json` | Record (JSON) | レコード（JSON） |
 | `tile` | {name}, {code} | {name}（{code}） |
-| `quiz_blurb` | Ten flags, four names each. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ten. | 旗を見て、4つの選択肢から名前を選ぶ10問のクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ10問に挑戦できます。 |
+| `quiz_blurb` | Ten flags a game, or as many as you can name in sixty seconds. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ones. | 1ゲーム10問、または60秒でどれだけ答えられるかに挑戦するクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ問題に挑戦できます。 |
+| `kind` | How to play | 遊び方 |
+| `kind_flag` | Flag to name | 旗から名前 |
+| `kind_name` | Name to flag | 名前から旗 |
+| `kind_typed` | Type the name | 名前を入力 |
+| `kind_timed` | 60 seconds | 60秒 |
+| `prompt_name` | Which flag is {name}? | {name}の旗はどれ？ |
+| `flag_number` | Flag {n} | {n} 問目 |
+| `typed_label` | Name this place | この旗はどこ？ |
+| `typed_placeholder` | Type a name | 名前を入力 |
+| `check` | Check | 答える |
+| `timer_left` | {s} s left | 残り {s} 秒 |
+| `best_round` | best round | 最高得点 |
+| `timed_done` | Time is up: {score} right out of {asked}. Play again with the same flags, start a new game, or share the link. | 時間切れです。{asked} 問中 {score} 問正解でした。同じ旗でもう一度遊んだり、新しいゲームを始めたり、リンクを共有したりできます。 |
 | `mode` | Ask about | 出題範囲 |
 | `mode_country` | Countries | 国 |
 | `mode_jp` | Prefectures | 都道府県 |

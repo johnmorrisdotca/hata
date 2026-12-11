@@ -19,6 +19,9 @@ All notable changes to this project are written here. The format follows
 - **Pakistan's and Ethiopia's regions** (MODULES-1415). 2 of Pakistan's 7 provinces and territories and 11 of Ethiopia's 13 regions and chartered cities, keyed by ISO 3166-2 (`PK-SD`, `ET-OR`). Two Pakistani drawings are CC BY-SA, Azad Kashmir is held back until the rule for contested places is set, and Dire Dawa's file cannot be read by the optimiser; each is in `docs/left-out.md` with its reason. The gallery has a set for each, and the quiz has an Ethiopian regions mode.
 - パキスタンの7つの州・地域のうち2と、エチオピアの13の州・特別市のうち11の旗を、ISO 3166-2のコード（`PK-SD`、`ET-OR`）で引けるようにしました。パキスタンの2件の図はCC BY-SAのため同梱していません。アザド・カシミールは、領有が争われている地域の扱いが決まるまで保留しています。ディレ・ダワの図は、最適化ツールで読み込めないため同梱していません。理由はどれも `docs/left-out.md` に載せています。ギャラリーにそれぞれのセットがあり、クイズにはエチオピアの州のモードがあります。
 
+- **The demo's quiz asks four ways** (MODULES-1424). Flag to name (as before), name to flag (four flags to pick from), type the name (any spelling the names table knows, in English or Japanese, never a code), and a sixty-second round that goes on at once after each answer and keeps the best score on the device. The kind is in the link (`kind=name`, `typed`, `timed`), the questions come from the same seed in the same order, and the keys 1 to 4 pick a choice. Not done yet: look-alike distractors, colours, fragments, odd one out, name them all, capitals and continents.
+- デモのクイズが4つの遊び方になりました。旗から名前（これまでどおり）、名前から旗（4つの旗から選ぶ）、名前の入力（名前表にある表記なら英語でも日本語でも可、コードは不可）、そして答えるとすぐ次に進む60秒のラウンド（最高得点をこの端末に保存）です。遊び方はリンクに入り（`kind=name`、`typed`、`timed`）、同じシードなら同じ順で同じ問題が出ます。1〜4のキーで選択肢を選べます。まだできないこと：似た旗を選択肢に混ぜる、色当て、旗の一部だけの出題、仲間はずれ探し、全部答える、首都と大陸の出題（MODULES-1424）。
+
 ### Documentation
 
 - The flag audit compares eight small emblems with official illustrations and records the Commons alternatives reviewed (MODULES-1606).

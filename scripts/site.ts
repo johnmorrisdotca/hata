@@ -98,16 +98,23 @@ const quiz = `<section class="fam-panels" id="quiz-panel" role="tabpanel" aria-l
         <div class="fam-panel">
           <p class="blurb" data-say="quiz_blurb"></p>
           ${row(["Pick what to be asked: the world's countries, or the regions of Japan, Canada, the United States, Australia, Brazil, Spain, Italy, the Netherlands, Ethiopia, Germany or Switzerland, Europe's regions together (the United Kingdom's, Germany's, France's, Switzerland's, Austria's, Spain's, Italy's, the Netherlands' and Portugal's), or the former countries.", "出題範囲を選びます。世界の国、日本・カナダ・アメリカ・オーストラリア・ブラジル・スペイン・イタリア・オランダ・エチオピア・ドイツ・スイスの地域、ヨーロッパの地域（イギリス・ドイツ・フランス・スイス・オーストリア・スペイン・イタリア・オランダ・ポルトガル）をまとめて、または旧国から選べます。"], `<label class="fam-label" for="mode" data-say="mode"></label><select id="mode" class="fam-field" data-testid="mode"></select>`)}
-          ${row(["The same game, word for word, comes from the same seed: share the link and a friend gets your ten flags in your order.", "同じシードからは同じ問題が出ます。リンクを共有すると、友だちにも同じ10問が同じ順で出ます。"], `<span class="fam-label" data-say="seed"></span><code class="fam-code" id="seed" data-testid="seed"></code><button type="button" class="fam-button" id="new-game" data-testid="new-game" data-say="new_game"></button><button type="button" class="fam-button" id="daily" data-testid="daily" data-say="daily"></button><button type="button" class="fam-button" id="share" data-testid="share" data-say="share"></button>`)}
+          ${row(["The same game, word for word, comes from the same seed: share the link and a friend gets your flags in your order.", "同じシードからは同じ問題が出ます。リンクを共有すると、友だちにも同じ問題が同じ順で出ます。"], `<span class="fam-label" data-say="seed"></span><code class="fam-code" id="seed" data-testid="seed"></code><button type="button" class="fam-button" id="new-game" data-testid="new-game" data-say="new_game"></button><button type="button" class="fam-button" id="daily" data-testid="daily" data-say="daily"></button><button type="button" class="fam-button" id="share" data-testid="share" data-say="share"></button>`)}
+          ${row(["How the quiz asks: name the flag from four names, pick the flag for a name from four flags, type the name, or name as many flags as you can in sixty seconds.", "遊び方を選びます。旗を見て4つの名前から選ぶ、名前を見て4つの旗から選ぶ、名前を入力する、60秒でできるだけ多く答える、の4つがあります。"], `<span class="fam-label" data-say="kind"></span><div class="fam-seg" role="group" id="kind" data-testid="kind" data-say-label="kind"><button type="button" data-value="flag" data-say="kind_flag"></button><button type="button" data-value="name" data-say="kind_name"></button><button type="button" data-value="typed" data-say="kind_typed"></button><button type="button" data-value="timed" data-say="kind_timed"></button></div>`)}
           <div class="scores" data-testid="scores">
             <div class="fam-card"><b id="score" data-testid="score">0</b><span data-say="score"></span></div>
             <div class="fam-card"><b id="streak" data-testid="streak">0</b><span data-say="streak"></span></div>
-            <div class="fam-card"><b id="best" data-testid="best">0</b><span data-say="best"></span></div>
+            <div class="fam-card"><b id="best" data-testid="best">0</b><span id="best-label" data-say="best"></span></div>
           </div>
           <div class="fam-felt stage" data-testid="stage">
             <p class="fam-hint" id="progress" data-testid="progress"></p>
             <div class="question"><img id="question" data-testid="question" alt="" /></div>
+            <p class="prompt" id="prompt" data-testid="prompt" hidden></p>
             <div class="choices" id="choices" data-testid="choices" role="group" data-say-label="choices"></div>
+            <form class="typed" id="typed" data-testid="typed" hidden>
+              <label class="fam-hint" for="typed-input" data-say="typed_label"></label>
+              <input id="typed-input" class="fam-field" data-testid="typed-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-say-placeholder="typed_placeholder" />
+              <button type="submit" class="fam-button" id="typed-check" data-testid="typed-check" data-say="check"></button>
+            </form>
             <p class="fam-hint" id="verdict" data-testid="verdict" aria-live="polite"></p>
             <div class="fam-actions next"><button type="button" class="fam-button" id="next" data-testid="next" data-primary="true" data-say="next" hidden></button></div>
           </div>
