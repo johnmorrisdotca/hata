@@ -28,6 +28,11 @@ All notable changes to this project are written here. The format follows
 - Hata's build scripts and test helpers use TypeScript, checked by `pnpm check`.
 - Hata のビルドスクリプトとテスト用ヘルパーを TypeScript に移行し、`pnpm check` で型を検査します。
 
+### Fixed
+
+- The React 18 binding keeps its hooks in order as flags load. Custom flag registrations with an already-aborted signal return before reading records.
+- React 18 のバインディングは旗の読み込み中もフックの順序を保ちます。すでに中止されたカスタム旗の登録は、レコードを読み込む前に終了します。
+
 ## [1.34.0] - 2026-12-06
 
 ### Added

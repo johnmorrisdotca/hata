@@ -6,8 +6,8 @@
       "gzip": 4204
     },
     "./load": {
-      "minified": 16463873,
-      "gzip": 5054006
+      "minified": 16463817,
+      "gzip": 5053977
     },
     "./manifest": {
       "minified": 1598846,
@@ -78,32 +78,32 @@
       "gzip": 24988
     },
     "./custom": {
-      "minified": 16556,
-      "gzip": 6865
+      "minified": 16500,
+      "gzip": 6827
     },
     "./element": {
-      "minified": 16631128,
-      "gzip": 5103121
+      "minified": 16631072,
+      "gzip": 5103092
     },
     "./element/define": {
-      "minified": 16631081,
-      "gzip": 5103113
+      "minified": 16631025,
+      "gzip": 5103082
     },
     "./bind": {
-      "minified": 16554075,
-      "gzip": 5081455
+      "minified": 16554019,
+      "gzip": 5081426
     },
     "./react": {
-      "minified": 16585319,
-      "gzip": 5091069
+      "minified": 16585419,
+      "gzip": 5091030
     },
     "./vue": {
-      "minified": 16599791,
-      "gzip": 5099035
+      "minified": 16599735,
+      "gzip": 5099007
     },
     "./react-native": {
-      "minified": 16584391,
-      "gzip": 5090586
+      "minified": 16584491,
+      "gzip": 5090621
     },
     "./flags/ad.1x1": {
       "minified": 28262,

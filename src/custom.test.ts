@@ -96,6 +96,39 @@ describe("registering a set", () => {
     expect((await register([record(GOOD, "b")], "twice")).added).toEqual(["custom:b"]);
   });
 
+  it("returns an aborted registration without reading an already aborted source and lets the id be retried", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    let reads = 0;
+    const set = { ...source([], "cancelled"), records: () => { reads += 1; return [record(GOOD)]; } };
+    expect(await registerFlags(set, { signal: controller.signal })).toMatchObject({ status: "aborted", added: [] });
+    expect(reads).toBe(0);
+    expect((await register([record(GOOD)], "cancelled")).added).toEqual(["custom:one"]);
+  });
+
+  it("does not publish a source that resolves after cancellation", async () => {
+    const controller = new AbortController();
+    let complete!: (records: CustomFlagRecord[]) => void;
+    const pending = new Promise<CustomFlagRecord[]>((resolve) => { complete = resolve; });
+    const set = { ...source([], "slow"), records: (signal: AbortSignal) => {
+      expect(signal).toBe(controller.signal);
+      return pending;
+    } };
+    const started = registerFlags(set, { signal: controller.signal });
+    controller.abort();
+    complete([record(GOOD)]);
+    expect(await started).toMatchObject({ status: "aborted", added: [] });
+    expect(customFlag("custom:one")).toBeNull();
+    expect((await register([record(GOOD)], "slow")).added).toEqual(["custom:one"]);
+  });
+
+  it("validates the source's date and licence before reading and reports a malformed result", async () => {
+    const set = source([]);
+    await expect(registerFlags({ ...set, info: { ...set.info, retrieved: "2026-02-29" } })).rejects.toThrow(/retrieved must be a real day/);
+    await expect(registerFlags({ ...set, info: { ...set.info, licence: { ...set.info.licence, url: "/terms" } } })).rejects.toThrow(/licence has no link/);
+    expect(await registerFlags({ ...set, records: () => undefined as never })).toMatchObject({ status: "failed", reason: "records() did not return a list", added: [] });
+  });
+
   it("leaves a flag id already held by another set with the first, and says so", async () => {
     await register([record(GOOD, "same")], "first");
     const second = await register([record(wrap('<path d="M0 0h1v1H0z"/>'), "same"), record(GOOD, "other")], "second");
