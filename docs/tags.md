@@ -17,9 +17,9 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
-| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 73 | 0 | 73 | 0 | 0 |
-| `stripes-horizontal` | Bands across the flag, one above another. | 180 | 0 | 59 | 30 | 91 |
-| `stripes-vertical` | Bands down the flag, side by side. | 65 | 0 | 14 | 7 | 44 |
+| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 75 | 0 | 75 | 0 | 0 |
+| `stripes-horizontal` | Bands across the flag, one above another. | 186 | 0 | 61 | 30 | 95 |
+| `stripes-vertical` | Bands down the flag, side by side. | 66 | 0 | 14 | 7 | 45 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
 | `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
@@ -30,7 +30,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `sun` | A sun, as a disc or with rays. | 36 | 0 | 0 | 21 | 15 |
 | `circle` | A disc or a ring that is a shape of the flag itself. | 32 | 0 | 0 | 20 | 12 |
 | `triangle` | A triangle, most often at the hoist. | 31 | 0 | 0 | 25 | 6 |
-| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 109 | 0 | 0 | 52 | 57 |
+| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 110 | 0 | 0 | 52 | 58 |
 | `coat-of-arms` | A coat of arms. | 66 | 0 | 0 | 48 | 18 |
 | `animal` | An animal or a bird, real or of legend. | 54 | 0 | 0 | 23 | 31 |
 | `plant` | A tree, a leaf, a flower or another plant. | 49 | 0 | 0 | 23 | 26 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-85 of the 569 pictures have no tag yet.
+91 of the 582 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -457,6 +457,20 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `JP-45` | Miyazaki | `text` (wikidata: Q10950393 depicts text (Q234460)) |
 | `JP-46` | Kagoshima | `crescent` (unreviewed: Commons category "Flags with crescent-like design elements"); `map` (wikidata: Q8980339 depicts map (Q4006)) |
 | `JP-47` | Okinawa | `circle` (wikidata: Q8980059 depicts roundel (Q1265761)); `text` (wikidata: Q8980059 depicts text (Q234460)) |
+| `NL-BQ1` | Bonaire |  |
+| `NL-DR` | Drenthe | `stripes-horizontal` (unreviewed: the same five bands at the hoist and at the fly) |
+| `NL-FL` | Flevoland |  |
+| `NL-FR` | Friesland |  |
+| `NL-GE` | Gelderland | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
+| `NL-GR` | Groningen |  |
+| `NL-LI` | Limburg | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
+| `NL-NB` | North Brabant |  |
+| `NL-NH` | North Holland | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
+| `NL-OV` | Overijssel | `stripes-horizontal` (unreviewed: the same five bands at the hoist and at the fly) |
+| `NL-UT` | Utrecht |  |
+| `NL-ZE` | Zeeland | `stripes-horizontal` (unreviewed: the same seven bands at the hoist and at the fly) |
+| `NL-ZH` | South Holland |  |
+| `PT-20` | Azores | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `US-AK` | Alaska | `stars` (wikidata: Q156564 depicts Polaris (Q12980), a kind of star (Q523)) |
 | `US-AL` | Alabama | `cross` (unreviewed: a band across and a band down, each the same at both edges); `saltire` (wikidata: Q497997 depicts saltire (Q201960)) |
 | `US-AR` | Arkansas |  |
@@ -602,7 +616,6 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `GB-NIR--ulster-banner` | Northern Ireland: The Ulster Banner | `cross` (unreviewed: a band across and a band down, each the same at both edges); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `AQ--bartram` | Antarctica: Graham Bartram's proposal |  |
 | `AQ--true-south` | Antarctica: True South | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly) |
-| `BQ--bonaire` | Caribbean Netherlands: Bonaire's flag |  |
 | `EH--sadr` | Western Sahara: The Sahrawi Arab Democratic Republic's flag |  |
 | `SY--assad-era` | Syria: The red, white and black flag | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
 | `GP--local` | Guadeloupe: Guadeloupe's local flag | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly) |

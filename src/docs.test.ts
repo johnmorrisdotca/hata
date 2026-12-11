@@ -62,7 +62,7 @@ describe("the README", () => {
     expect(readme).toContain(`${count("JP-")} of Japan's 47 prefectures`);
     expect(readme).toContain(`${count("CA-")} of Canada's 13 provinces and territories`);
     expect(readme).toContain(`${count("US-")} of the United States' 57`);
-    for (const [prefix, words] of [["AU-", "of Australia's 8"], ["GB-", "of the United Kingdom's 4"], ["DE-", "of Germany's 16"], ["FR-", "of France's 26"], ["CH-", "of Switzerland's 26"], ["AT-", "of Austria's 9"], ["BR-", "of Brazil's 27"], ["ES-", "of Spain's 19"], ["IT-", "of Italy's 20"]]) expect(readme).toContain(`${count(prefix)} ${words}`);
+    for (const [prefix, words] of [["AU-", "of Australia's 8"], ["GB-", "of the United Kingdom's 4"], ["DE-", "of Germany's 16"], ["FR-", "of France's 26"], ["CH-", "of Switzerland's 26"], ["AT-", "of Austria's 9"], ["BR-", "of Brazil's 27"], ["ES-", "of Spain's 19"], ["IT-", "of Italy's 20"], ["NL-", "of the Netherlands' 18"], ["PT-", "of Portugal's 20"]]) expect(readme).toContain(`${count(prefix)} ${words}`);
     expect(readme).toContain(`${manifest.LEFT_OUT.length} codes`);
   });
 

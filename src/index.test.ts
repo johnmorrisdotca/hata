@@ -15,7 +15,7 @@ describe("FLAG_CODES", () => {
     for (const code of Object.keys(RESERVED)) expect(FLAG_CODES).toContain(code);
     const regions = FLAG_CODES.filter((code) => code.includes("-"));
     expect(FLAG_CODES.slice(countries.length, countries.length + regions.length)).toEqual(regions);
-    for (const code of regions) expect(code).toMatch(/^(JP|CA|US|AU|GB|DE|FR|CH|AT|BR|ES|IT)-[A-Z0-9]{1,3}$/);
+    for (const code of regions) expect(code).toMatch(/^(JP|CA|US|AU|GB|DE|FR|CH|AT|BR|ES|IT|NL|PT)-[A-Z0-9]{1,3}$/);
     const former = FLAG_CODES.slice(countries.length + regions.length);
     expect(former.length).toBeGreaterThan(8);
     for (const code of former) expect(code).toMatch(/^[A-Z]{3,4}$/);

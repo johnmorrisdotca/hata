@@ -5,8 +5,8 @@ Made by `pnpm data`; a test fails if this list and the data differ. Sizes are of
 
 | | Pictures | SVG | Gzipped |
 | --- | --- | --- | --- |
-| Every flag | 500 (549 codes; 49 share another's picture) | 9793.8 KB | 3353.8 KB |
-| The same drawings as their sources have them | 500 | 17269.0 KB | |
+| Every flag | 514 (566 codes; 52 share another's picture) | 9977.7 KB | 3425.0 KB |
+| The same drawings as their sources have them | 514 | 17680.0 KB | |
 | The median flag | | 842 B | |
 | The countries alone | 235 | 2119.6 KB | 725.0 KB |
 | Drawings made for a frame (flag-icons' 4:3 and square, `/flags/<code>.4x3`, `.1x1`) | 435 | 2923.9 KB | 970.5 KB |
@@ -64,6 +64,7 @@ and listed here so a new one is noticed (the size test holds this list).
 | `HT` | Haiti | 75.4 KB | 11.1 KB | 172.6 KB |
 | `SM` | San Marino | 74.2 KB | 28.0 KB | 129.7 KB |
 | `BR-RN` | Rio Grande do Norte | 72.4 KB | 12.2 KB | 109.7 KB |
+| `NL-LI` | Limburg | 71.9 KB | 29.8 KB | 164.6 KB |
 | `ES-RI` | La Rioja | 71.9 KB | 15.7 KB | 141.1 KB |
 | `BR-RS` | Rio Grande do Sul | 71.7 KB | 25.3 KB | 203.3 KB |
 | `US-MA` | Massachusetts | 65.4 KB | 21.9 KB | 125.0 KB |
@@ -77,6 +78,7 @@ and listed here so a new one is noticed (the size test holds this list).
 | `BR-RJ` | Rio de Janeiro | 56.7 KB | 21.5 KB | 343.5 KB |
 | `US-OK` | Oklahoma | 56.7 KB | 20.1 KB | 96.0 KB |
 | `OM` | Oman | 51.7 KB | 19.9 KB | 106.9 KB |
+| `NL-ZE` | Zeeland | 49.7 KB | 18.7 KB | 125.3 KB |
 | `BR-SC` | Santa Catarina | 47.9 KB | 17.1 KB | 77.1 KB |
 | `CA-MB` | Manitoba | 45.6 KB | 12.4 KB | 70.0 KB |
 | `US-NV` | Nevada | 45.5 KB | 17.4 KB | 128.6 KB |

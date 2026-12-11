@@ -16,7 +16,7 @@ description: Hataの旗が提供される形式のすべてと、その大きさ
 | 枠のためのモジュール | 4:3または正方形の枠のために作った図 | `@johnmorrisdotca/hata/flags/<code>.4x3`と`.1x1` | [枠用図版の合計](../../sizes.md) |
 | 実行時にコードで | ページの動作中に選ぶ旗 | `/load`の`flag(code)`。その旗自身のファイルを1つ読み込みます | コードから旗を引く部分は25 KB、そのあとに旗 |
 | データURI | `data:image/svg+xml`のアドレスにしたSVG。base64より小さい | `toDataUri(svg)`、`flagDataUri(code)` | SVGより少し大きい |
-| 要素 | `<hata-flag code="JP-13" shape="round" size="48">` | `@johnmorrisdotca/hata/element/define` | 中核は13 KB（gzipで4.5 kB）で、旗は入っていません |
+| 要素 | `<hata-flag code="JP-13" shape="round" size="48">` | `@johnmorrisdotca/hata/element/define` | 中核は13 KB（gzipで4.7 KB）で、旗は入っていません |
 | フレームワークのコンポーネント | React・Vue・Svelte・React Native向けの型付きの`Flag` | `@johnmorrisdotca/hata/react`、`/vue`、`/svelte`、`/react-native` | 旗自身のモジュール |
 | iframe | 1つの旗を描くページ | [埋め込みページ](embed-in-an-iframe.md) | 1ページと1つの旗 |
 | 保存したファイル | SVG、選んだ大きさのPNG、旗の情報のJSON | デモの詳細パネル。求めたときにブラウザーで作られます（[ガイド](gallery-and-downloads.md)） | 求めに応じて作ります。PNGのファイルは同梱していません |

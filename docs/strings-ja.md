@@ -10,7 +10,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `pageApi` | API | API（英語） |
 | `pageDocs` | Docs | ドキュメント |
 | `historicLink` | Historic flags: every country with all of its flags, in date order | 歴代の旗：すべての国の旗を年代順に |
-| `pitch` | Flags as SVG for every country, and the regions of Japan, Canada, the United States, Australia, the United Kingdom, Germany, France, Switzerland, Austria, Brazil, Spain and Italy, at their true proportions, keyed by ISO 3166 code. Tap a flag for where it comes from, its licence, the code to embed it and downloads; or play the quiz. | 世界の国々と、日本・カナダ・アメリカ・オーストラリア・イギリス・ドイツ・フランス・スイス・オーストリア・ブラジル・スペイン・イタリアの地域の旗を、本来の縦横比のSVGで収録し、ISO 3166のコードで引けるようにしたパッケージです。旗をタップすると、出典、ライセンス、埋め込み用のコード、ダウンロードが表示されます。クイズもあります。 |
+| `pitch` | Flags as SVG for every country, and the regions of Japan, Canada, the United States, Australia, the United Kingdom, Germany, France, Switzerland, Austria, Brazil, Spain, Italy, the Netherlands and Portugal, at their true proportions, keyed by ISO 3166 code. Tap a flag for where it comes from, its licence, the code to embed it and downloads; or play the quiz. | 世界の国々と、日本・カナダ・アメリカ・オーストラリア・イギリス・ドイツ・フランス・スイス・オーストリア・ブラジル・スペイン・イタリア・オランダ・ポルトガルの地域の旗を、本来の縦横比のSVGで収録し、ISO 3166のコードで引けるようにしたパッケージです。旗をタップすると、出典、ライセンス、埋め込み用のコード、ダウンロードが表示されます。クイズもあります。 |
 | `name` | Hata (旗) is Japanese for “flag”. | Hataは、国や地域のしるしとして掲げる「旗（はた）」のことです。 |
 | `nameLink` | About the name | 名前について（英語） |
 | `foot` | Every flag is drawn from the package's own files in your browser. Nothing leaves this page. | 旗はすべて、パッケージ自身のファイルを使って、お使いのブラウザ上で表示しています。このページの外にデータが送られることはありません。 |
@@ -36,6 +36,8 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `set_br` | Brazil | ブラジル |
 | `set_es` | Spain | スペイン |
 | `set_it` | Italy | イタリア |
+| `set_nl` | Netherlands | オランダ |
+| `set_pt` | Portugal | ポルトガル |
 | `set_reserved` | Reserved codes | ISO予約コード |
 | `set_historical` | Former countries | 旧国 |
 | `region` | Continent | 大陸 |
@@ -147,6 +149,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `mode_br` | Brazil's states | ブラジルの州 |
 | `mode_es` | Spain's autonomous communities | スペインの自治州 |
 | `mode_it` | Italy's regions | イタリアの州 |
+| `mode_nl` | Dutch provinces | オランダの州 |
 | `mode_de` | Germany's states | ドイツの州 |
 | `mode_ch` | Swiss cantons | スイスの州 |
 | `mode_europe` | Europe's regions | ヨーロッパの地域 |

@@ -8,8 +8,8 @@ import { HISTORIC } from "./historic-flags.ts";
 // a country is added only whole: every first-level code Kuni gives it has a flag here or a reason in NO_FLAG (or one
 // the build writes itself, such as a licence that is not free). Japan, Canada and the United States came in 1.0.0;
 // Australia, the United Kingdom, Germany and France in 1.1.0, with Switzerland, Austria and Brazil; Spain and Italy
-// after them, each community and region with a flag or a reason. Mexico and India wait (docs/decisions.md says why).
-const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT"] as const;
+// after them, each community and region with a flag or a reason, then the Netherlands and Portugal. Mexico and India wait (docs/decisions.md says why).
+const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT", "NL", "PT"] as const;
 
 // Subdivision codes that are the same place as a country code: France's overseas regions and collectivities, which
 // ISO 3166 lists both as countries and as French subdivisions. The subdivision takes whatever the country's code
@@ -141,13 +141,32 @@ const REVIEWED: Readonly<Record<string, string>> = {
   YT: "design: France's flag ships (NAMED); Commons' local flag, with its lettering, is the `local` variant, and flag-icons draws France's.",
 };
 const SAME_DESIGN = "same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one";
-for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78"]) {
+for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78", "NL-FR"]) {
   (REVIEWED as Record<string, string>)[code] = SAME_DESIGN;
 }
 
 // Codes with no flag in this version, and why. The coverage test holds every code of Kuni to either a flag or a
 // line here (or a line the build writes itself, such as a licence that is not free).
+const PORTUGAL_DISTRICT = "Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none.";
 const NO_FLAG: Readonly<Record<string, string>> = {
+  "PT-01": PORTUGAL_DISTRICT,
+  "PT-02": PORTUGAL_DISTRICT,
+  "PT-03": PORTUGAL_DISTRICT,
+  "PT-04": PORTUGAL_DISTRICT,
+  "PT-05": PORTUGAL_DISTRICT,
+  "PT-06": PORTUGAL_DISTRICT,
+  "PT-07": PORTUGAL_DISTRICT,
+  "PT-08": PORTUGAL_DISTRICT,
+  "PT-09": PORTUGAL_DISTRICT,
+  "PT-10": PORTUGAL_DISTRICT,
+  "PT-11": PORTUGAL_DISTRICT,
+  "PT-12": PORTUGAL_DISTRICT,
+  "PT-13": PORTUGAL_DISTRICT,
+  "PT-14": PORTUGAL_DISTRICT,
+  "PT-15": PORTUGAL_DISTRICT,
+  "PT-16": PORTUGAL_DISTRICT,
+  "PT-17": PORTUGAL_DISTRICT,
+  "PT-18": PORTUGAL_DISTRICT,
   "GB-NIR":
     "Northern Ireland has had no official flag of its own since 1973: the Union Flag is the only flag its government flies. The Ulster Banner (the former Government of Northern Ireland's, 1953 to 1972) and St Patrick's Saltire are flown by some and not by others, and Wikidata gives neither. It has no default flag here; the Union Flag and the Ulster Banner are its variants, asked for by name (`flag(\"GB-NIR\", { variant: \"union-flag\" })`, docs/decisions.md).",
   // France's regions: only those with a flag of their own in public use. Most regional councils use a logo, and the

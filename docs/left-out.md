@@ -1,7 +1,7 @@
 # The codes with no flag in this version, and why
 
-Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (524: the
-250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
+Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (562: the
+250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT, NL, PT), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
 The decisions behind the reasons are in [decisions.md](decisions.md).
 
 | Code | Place | Why | Commons file |
@@ -33,6 +33,27 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `IT-88` | Sardinia | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sardinia, Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia,_Italy.svg) |
 | `JP-34` | Hiroshima | Commons gives its licence as not stated, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Hiroshima Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hiroshima_Prefecture.svg) |
 | `JP-37` | Kagawa | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) |
+| `NL-BQ2` | Saba | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) |
+| `NL-BQ3` | Sint Eustatius | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) |
+| `PT-01` | Aveiro | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-02` | Beja | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-03` | Braga | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-04` | Bragança | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-05` | Castelo Branco | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-06` | Coimbra | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-07` | Évora | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-08` | Faro | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-09` | Guarda | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-10` | Leiria | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-11` | Lisbon | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-12` | Portalegre | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-13` | Porto | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-14` | Santarém | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-15` | Setúbal | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-16` | Viana do Castelo | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-17` | Vila Real | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-18` | Viseu | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
+| `PT-30` | Madeira | Commons gives its licence as CC BY-SA 1.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Madeira.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg) |
 | `AIN` | Individual Neutral Athletes | The neutral athletes at Paris 2024 competed under the Olympic flag, the IOC's mark, so there is no flag to ship. A site draws a badge with the code. |  |
 | `ANZ` | Australasia | The combined team of Australia and New Zealand at the Games of 1908 and 1912 had no flag of its own, and the Australian and New Zealand flags of the time are not one picture, so there is none to ship. A site draws a badge with the code. |  |
 | `BQAQ` | British Antarctic Territory | The territory (created 1962, code BQ until 1979, and still a territory) used the Falkland Islands' flag until a Blue Ensign with its coat of arms was introduced on 1969-05-30 as a government ensign. The only drawing on Commons is the flag granted on 1998-04-21, and no source read says the ensign of 1969 is the same drawing, so none is shipped. |  |
@@ -77,3 +98,6 @@ package to share alike), or naming a public-domain drawing of the same flag on C
 | `IT-88` | Sardinia | [Flag of Sardinia, Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia,_Italy.svg) | CC BY-SA 3.0 | no |
 | `JP-34` | Hiroshima | [Flag of Hiroshima Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hiroshima_Prefecture.svg) | not stated | no |
 | `JP-37` | Kagawa | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) | CC BY-SA 3.0 | no |
+| `NL-BQ2` | Saba | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) | CC BY-SA 3.0 | no |
+| `NL-BQ3` | Sint Eustatius | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) | CC BY-SA 4.0 | no |
+| `PT-30` | Madeira | [Flag of Madeira.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg) | CC BY-SA 1.0 | no |

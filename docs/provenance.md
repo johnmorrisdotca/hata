@@ -6,7 +6,7 @@ Commons file's is the one Commons states on its page, linked here, and a flag se
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 549 flags: commons 549. How the choice is
+Which drawing won, of 566 flags: commons 566. How the choice is
 made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 247 of 250
@@ -568,6 +568,33 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | `IT-77` | Basilicata (バジリカータ州) | [Flag of Basilicata.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Basilicata.svg) | public domain | F l a n k e r | 3.4 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 3444 bytes): circle-flags draws it round, a framing. |
 | `IT-78` | Calabria (カラブリア州) | [Flag of Calabria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Calabria.svg) | public domain | F l a n k e r / Coat of Arms taken from Image:Coat of arms of Calabria.svg | 38.8 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 39723 bytes): circle-flags draws it round, a framing. |
 | `IT-82` | Sicily (シチリア州) | [Flag of Sicily (revised).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sicily_(revised).svg) | public domain | Angelo Romano | 15.9 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 16270 bytes): circle-flags draws it round, a framing. |
+
+## The Netherlands' provinces and Caribbean territories: 16 of 18
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `NL-AW` | Aruba (アルバ) | [Flag of Aruba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Aruba.svg), as AW | public domain | Original: Whitney Smith Vector: Wester | 411 B | Commons, the only drawing of it (3:2, 396 bytes). |
+| `NL-BQ1` | Bonaire (ボネール島) | [Flag of Bonaire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bonaire.svg) | public domain | Mike Rohsopht | 425 B | Commons, the only drawing of it (3:2, 406 bytes). |
+| `NL-CW` | Curaçao (キュラソー) | [Flag of Curaçao.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cura%C3%A7ao.svg), as CW | public domain | Original: Unknown Vector: David Benbennick | 251 B | Commons, the only drawing of it (3:2, 236 bytes). |
+| `NL-DR` | Drenthe (ドレンテ州) | [Flag of Drenthe.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Drenthe.svg) | public domain | GeeKaa | 1.8 KB | Commons, the only drawing of it (3:2, 1779 bytes). |
+| `NL-FL` | Flevoland (フレヴォラント州) | [Flag of Flevoland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Flevoland.svg) | public domain | Public domainPublic domainfalsefalse This work has been released into the public domain by its author, GeeKaa. This applies worldwide. In some countries this may not be legally possible; if so: GeeKaa grants anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law. | 1.5 KB | Commons, the only drawing of it (3:2, 1468 bytes). |
+| `NL-FR` | Friesland (フリースラント州) | [Frisian flag.svg](https://commons.wikimedia.org/wiki/File:Frisian_flag.svg) | public domain | P.H. Wagemakers and Joh. Koopmans | 1.9 KB | Commons, the only drawing at its true proportions and in its full design (1.44:1, 1927 bytes): circle-flags draws it round, a framing. |
+| `NL-GE` | Gelderland (ヘルダーラント州) | [Flag of Gelderland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Gelderland.svg) | public domain | Public domainPublic domainfalsefalse This work has been released into the public domain by its author, GeeKaa. This applies worldwide. In some countries this may not be legally possible; if so: GeeKaa grants anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law. | 178 B | Commons, the only drawing of it (3:2, 160 bytes). |
+| `NL-GR` | Groningen (フローニンゲン州) | [Flag of Groningen.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Groningen.svg) | public domain | Jeltz | 330 B | Commons, the only drawing of it (3:2, 312 bytes). |
+| `NL-LI` | Limburg (リンブルフ州) | [Flag of Limburg (Netherlands).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Limburg_(Netherlands).svg) | public domain | Louis Maris, SVG by User:GeeKaa , and SVG revision bij User:D'Arch | 71.9 KB | Commons, the only drawing of it (3:2, 73648 bytes). |
+| `NL-NB` | North Brabant (北ブラバント州) | [North Brabant-Flag.svg](https://commons.wikimedia.org/wiki/File:North_Brabant-Flag.svg) | public domain | GeeKaa | 195 B | Commons, the only drawing of it (3:2, 177 bytes). |
+| `NL-NH` | North Holland (北ホラント州) | [Flag of North Holland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Holland.svg) | public domain | GeeKaa | 212 B | Commons, the only drawing of it (3:2, 194 bytes). |
+| `NL-OV` | Overijssel (オーファーアイセル州) | [Flag of Overijssel.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Overijssel.svg) | public domain | Public domainPublic domainfalsefalse This work has been released into the public domain by its author, GeeKaa. This applies worldwide. In some countries this may not be legally possible; if so: GeeKaa grants anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law. | 284 B | Commons, the only drawing of it (3:2, 266 bytes). |
+| `NL-SX` | Sint Maarten (シント・マールテン) | [Flag of Sint Maarten.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Maarten.svg), as SX | public domain | User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc. | 19.4 KB | Commons, the only drawing of it (3:2, 19884 bytes). |
+| `NL-UT` | Utrecht (ユトレヒト州) | [Utrecht (province)-Flag.svg](https://commons.wikimedia.org/wiki/File:Utrecht_(province)-Flag.svg) | public domain | GeeKaa | 258 B | Commons, the only drawing of it (3:2, 240 bytes). |
+| `NL-ZE` | Zeeland (ゼーラント州) | [Flag of Zeeland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zeeland.svg) | public domain | T.A.J.W. Schorer | 49.7 KB | Commons, the only drawing of it (3:2, 50919 bytes). |
+| `NL-ZH` | South Holland (南ホラント州) | [Flag of Zuid-Holland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zuid-Holland.svg) | public domain | Public domainPublic domainfalsefalse This work has been released into the public domain by its author, GeeKaa. This applies worldwide. In some countries this may not be legally possible; if so: GeeKaa grants anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law. | 32.1 KB | Commons, the only drawing of it (3:2, 32811 bytes). |
+
+## Portugal's districts and autonomous regions: 1 of 20
+
+| Code | Place | Drawing | Licence | Author | Size | Why this drawing |
+| --- | --- | --- | --- | --- | --- | --- |
+| `PT-20` | Azores (アゾレス諸島) | [Flag of the Azores.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg) | public domain | Tonyjeff | 23.1 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 23664 bytes): circle-flags draws it round, a framing. |
 
 ## Places with a code ISO 3166-1 reserves: 2 of 2
 

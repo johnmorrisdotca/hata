@@ -29,7 +29,7 @@ describe("coverage against Kuni", () => {
   });
 
   it("has every country's whole first level accounted for, and names no code Kuni does not know", () => {
-    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20 };
+    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20, NL: 18, PT: 20 };
     expect(Object.keys(expected)).toEqual([...SUBDIVISION_COUNTRIES]);
     for (const [country, count] of Object.entries(expected)) expect(subdivisionsOf(country), country).toHaveLength(count);
     for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) expect([...kuniCodes, ...historicalCodes], code).toContain(code);
@@ -73,7 +73,7 @@ describe("the manifest", () => {
     expect(oman.licence.name).toContain("John, 2026-11-17");
     expect(oman.page).toBe("https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg");
     expect(LEFT_OUT.map((one) => one.code)).not.toContain("OM");
-    expect(LEFT_OUT.filter((one) => one.kind === "licence").map((one) => one.code)).toEqual(["CC", "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CE", "ES-ML", "ES-PV", "IT-34", "IT-45", "IT-52", "IT-75", "IT-88", "JP-34", "JP-37"]);
+    expect(LEFT_OUT.filter((one) => one.kind === "licence").map((one) => one.code)).toEqual(["CC", "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CE", "ES-ML", "ES-PV", "IT-34", "IT-45", "IT-52", "IT-75", "IT-88", "JP-34", "JP-37", "NL-BQ2", "NL-BQ3", "PT-30"]);
   });
   it("credits in NOTICE.md every Commons drawing under CC BY, and every flag set a drawing came from, with its licence", () => {
     const notice = readFileSync("NOTICE.md", "utf8");
