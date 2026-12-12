@@ -2072,6 +2072,10 @@
       "types": "./dist/flags/jp-33.d.ts",
       "default": "./dist/flags/jp-33.js"
     },
+    "./flags/jp-34": {
+      "types": "./dist/flags/jp-34.d.ts",
+      "default": "./dist/flags/jp-34.js"
+    },
     "./flags/jp-35": {
       "types": "./dist/flags/jp-35.d.ts",
       "default": "./dist/flags/jp-35.js"
@@ -2079,6 +2083,10 @@
     "./flags/jp-36": {
       "types": "./dist/flags/jp-36.d.ts",
       "default": "./dist/flags/jp-36.js"
+    },
+    "./flags/jp-37": {
+      "types": "./dist/flags/jp-37.d.ts",
+      "default": "./dist/flags/jp-37.js"
     },
     "./flags/jp-38": {
       "types": "./dist/flags/jp-38.d.ts",

@@ -40,8 +40,8 @@ test("narrows to a country's regions, or the countries of one continent", async 
   await open(page, "?lang=en");
   const total = FLAG_CODES.length;
   await page.locator(at("set")).selectOption("jp");
-  await expect(shown(page)).toHaveCount(45);
-  await expect(page.locator(at("count"))).toHaveText(`45 of ${total} flags`);
+  await expect(shown(page)).toHaveCount(47);
+  await expect(page.locator(at("count"))).toHaveText(`47 of ${total} flags`);
   await expect(page.locator(at("region"))).toBeHidden();
   for (const [set, count, one] of [["ca", 13, "CA-ON"], ["us", 57, "US-TX"], ["au", 8, "AU-NSW"], ["gb", 3, "GB-SCT"], ["de", 16, "DE-BY"], ["fr", 17, "FR-20R"], ["ch", 26, "CH-ZH"], ["at", 9, "AT-9"], ["br", 27, "BR-SP"], ["es", 12, "ES-CT"], ["it", 15, "IT-21"], ["nl", 16, "NL-FR"], ["pt", 1, "PT-20"], ["pk", 2, "PK-SD"], ["et", 11, "ET-OR"], ["historical", 52, "SUHH"]] as const) {
     await page.locator(at("set")).selectOption(set);
@@ -120,7 +120,7 @@ test("saves the list of the flags shown, and the whole manifest", async ({ page 
   const [list] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list"), testInfo)]);
   expect(list.suggestedFilename()).toBe("hata-flags.txt");
   const lines = readFileSync(await list.path(), "utf8").trim().split("\n");
-  expect(lines).toHaveLength(46);
+  expect(lines).toHaveLength(1 + 47);
   expect(lines.find((line) => line.startsWith("JP-13\t"))).toContain("Tokyo\t東京都\tcommons\tPublic domain");
   const [json] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-manifest"), testInfo)]);
   const manifest = JSON.parse(readFileSync(await json.path(), "utf8")) as { flags: FlagRecord[]; leftOut: LeftOutRecord[] };
@@ -133,14 +133,14 @@ test("saves the list of the flags shown as a Markdown table and as SQL that load
   const [md] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list-md"), testInfo)]);
   expect(md.suggestedFilename()).toBe("hata-flags.md");
   const table = readFileSync(await md.path(), "utf8").trim().split("\n");
-  expect(table).toHaveLength(2 + 45);
+  expect(table).toHaveLength(2 + 47);
   expect(table[0]).toBe("| code | english | japanese | source | licence | file |");
   expect(table.find((line) => line.startsWith("| JP-13 |"))).toContain("| Tokyo | 東京都 | commons | Public domain |");
   const [sql] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list-sql"), testInfo)]);
   expect(sql.suggestedFilename()).toBe("hata-flags.sql");
   const database = new DatabaseSync(":memory:");
   database.exec(readFileSync(await sql.path(), "utf8"));
-  expect(database.prepare('SELECT COUNT(*) AS n FROM "flags"').get()!.n).toBe(45);
+  expect(database.prepare('SELECT COUNT(*) AS n FROM "flags"').get()!.n).toBe(47);
   expect(database.prepare('SELECT "japanese" AS name FROM "flags" WHERE "code" = ?').get("JP-13")!.name).toBe("東京都");
   database.close();
 });

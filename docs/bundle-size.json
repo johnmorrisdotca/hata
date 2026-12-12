@@ -2,20 +2,20 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 9179,
-      "gzip": 4253
+      "minified": 9195,
+      "gzip": 4343
     },
     "./load": {
-      "minified": 16625159,
-      "gzip": 5091554
+      "minified": 16628492,
+      "gzip": 5064680
     },
     "./manifest": {
-      "minified": 1621896,
-      "gzip": 222314
+      "minified": 1624188,
+      "gzip": 222165
     },
     "./names": {
-      "minified": 89913,
-      "gzip": 27190
+      "minified": 90004,
+      "gzip": 27466
     },
     "./names/fr": {
       "minified": 4482,
@@ -74,40 +74,40 @@
       "gzip": 164177
     },
     "./search": {
-      "minified": 83157,
-      "gzip": 25403
+      "minified": 83293,
+      "gzip": 25351
     },
     "./custom": {
       "minified": 16500,
       "gzip": 6827
     },
     "./element": {
-      "minified": 16793278,
-      "gzip": 5140973
+      "minified": 16796702,
+      "gzip": 5114566
     },
     "./element/define": {
-      "minified": 16793231,
-      "gzip": 5140948
+      "minified": 16796655,
+      "gzip": 5114518
     },
     "./bind": {
-      "minified": 16716451,
-      "gzip": 5120663
+      "minified": 16719875,
+      "gzip": 5093134
     },
     "./react": {
-      "minified": 16747952,
-      "gzip": 5131026
+      "minified": 16751374,
+      "gzip": 5103814
     },
     "./react-picked": {
       "minified": 38596,
       "gzip": 13604
     },
     "./vue": {
-      "minified": 16762176,
-      "gzip": 5138082
+      "minified": 16765603,
+      "gzip": 5111004
     },
     "./react-native": {
-      "minified": 16748319,
-      "gzip": 5133033
+      "minified": 16751743,
+      "gzip": 5104380
     },
     "./flags/ad.1x1": {
       "minified": 28262,
@@ -1977,6 +1977,10 @@
       "minified": 618,
       "gzip": 399
     },
+    "./flags/jp-34": {
+      "minified": 340,
+      "gzip": 258
+    },
     "./flags/jp-35": {
       "minified": 322,
       "gzip": 243
@@ -1984,6 +1988,10 @@
     "./flags/jp-36": {
       "minified": 371,
       "gzip": 282
+    },
+    "./flags/jp-37": {
+      "minified": 491,
+      "gzip": 313
     },
     "./flags/jp-38": {
       "minified": 663,
