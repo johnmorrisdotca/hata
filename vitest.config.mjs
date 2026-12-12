@@ -27,7 +27,7 @@ export default defineConfig({
       },
       // The shared size check bundles all 910 public entries, including 904 separate flag drawing resources.
       // Keep the native tests' deadlines unchanged while allowing this larger documentation inventory to finish.
-      { test: { name: "documentation", include: ["src/docs-site.test.js"], testTimeout: 15000 } },
+      { test: { name: "documentation", include: ["src/docs-site.test.js"], testTimeout: process.argv.includes("--coverage") ? 60_000 : 15_000 } },
     ],
   },
 });
