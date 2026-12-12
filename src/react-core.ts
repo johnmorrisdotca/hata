@@ -25,8 +25,16 @@ const createReactFlag = (binding: { cachedFlag: (props: FlagProps) => BoundFlag 
   // biome-ignore lint/correctness/noComponentHookFactories: The factory runs once per entry at module level, so each hook and component keeps one identity.
   const useFlagWithSuspense = (props: FlagProps): BoundFlag | null => {
     const hit = binding.cachedFlag(props);
-
-    return hit === undefined ? (use as <T>(promise: Promise<T>) => T)(binding.resolveFlag(props)) : hit;
+    const promise = binding.resolveFlag(props);
+    // React 19 warns when a render that suspended on `use()` does not call it again once it finishes. A promise marked fulfilled gives its value at once without suspending, so a server render of preloaded flags stays synchronous.
+    if (hit === undefined) return (use as <T>(promise: Promise<T>) => T)(promise);
+    Object.assign(promise, { status: "fulfilled", value: hit });
+    try {
+      return (use as <T>(promise: Promise<T>) => T)(promise);
+    } catch {
+      // A hook called outside a render (the native flag as a plain function) has no React to call `use()` in, and the flag is already loaded.
+      return hit;
+    }
   };
 
   // biome-ignore lint/correctness/noComponentHookFactories: The factory runs once per entry at module level, so each hook and component keeps one identity.
