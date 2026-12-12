@@ -12,7 +12,8 @@ test("marks a disputed flag on its card, and no other", async ({ page }) => {
   await expect(page.locator(at("tile-AF"))).toBeVisible();
   await expect(page.locator(at("disputed-AF"))).toHaveText("disputed");
   await expect(page.locator(at("disputed-JP"))).toHaveCount(0);
-  await expect(page.locator(".badge")).toHaveCount(1);
+  await expect(page.locator(at("disputed-PK-JK"))).toHaveText("disputed");
+  await expect(page.locator(".badge")).toHaveCount(2);
   expect(errors).toEqual([]);
 });
 
