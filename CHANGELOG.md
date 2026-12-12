@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Azad Kashmir** (`PK-JK`): its government's flag, public domain on Commons, with `disputed` set on the place (MODULES-2086). A region whose territory is contested shows the flag used by the government its ISO 3166-2 code belongs to; the package takes no side on the claim (`docs/decisions.md`).
+- **アザド・カシミール**（`PK-JK`）の旗を追加しました。コモンズでパブリックドメインの図で、場所には `disputed`（領有が争われている）が付きます（MODULES-2086）。領有が争われている地域には、ISO 3166-2のコードが属する政府が使っている旗を表示します。領有の主張には、どちらの側にも立ちません（`docs/decisions.md`）。
+
+### Fixed
+
+- React 19 in development no longer warns that `use()` was called in an earlier render and not when the flag finished loading: the React `Flag` and `useFlag` of `/react` and `/react-picked` call `use()` on every render.
+- React 19 の開発モードで、旗の読み込みが終わったときに「前の描画で `use()` を呼んだのに今回は呼ばれていない」という警告が出ていたのを直しました。`/react` と `/react-picked` の `Flag` と `useFlag` は、描画のたびに `use()` を呼びます。
+
 ## [1.35.0] - 2026-12-12
 
 ### Added

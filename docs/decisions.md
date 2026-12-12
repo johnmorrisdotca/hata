@@ -101,10 +101,10 @@ licence check, the same comparison with the flag sets and the same pixel proof a
 - **Portugal** (MODULES-1415): 1 of 20. The Azores' flag (`PT-20`) is public domain. Madeira's (`PT-30`) is CC BY-SA 1.0 and is left
   out. The 18 districts are administrative divisions of the State with no official flag, and Wikidata names none: each is listed
   in `docs/left-out.md` with that reason.
-- **Pakistan** (MODULES-1415): 2 of 7, Balochistan and Sindh. Khyber Pakhtunkhwa's and Punjab's drawings are CC BY-SA and are left out;
-  Gilgit-Baltistan and Islamabad have no flag on Wikidata. **Azad Kashmir (`PK-JK`) is held back**: it is administered by Pakistan and
-  claimed by India, and the rule for such places (Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet) is for John to set. Until he does, no
-  flag is shipped for any place whose territory is contested.
+- **Pakistan** (MODULES-1415): 3 of 7, Azad Kashmir, Balochistan and Sindh. Khyber Pakhtunkhwa's and Punjab's drawings are CC BY-SA and are left out;
+  Gilgit-Baltistan and Islamabad have no flag on Wikidata. **Azad Kashmir (`PK-JK`)** is administered by Pakistan and claimed by India; it ships by the
+  rule for contested territory (Disputed and alternative flags, below), with `disputed` set on the place. Its drawing, "Flag of Azad Kashmir.svg", is
+  public domain on Commons (PD-self; author Himasaram, own work, from the 1975 State Flag Ordinance), checked as every flag's is.
 - **Ethiopia** (MODULES-1415): 11 of 13. Dire Dawa's Commons file declares more XML entities than the optimiser reads, so it is held back
   rather than redrawn; the Southern Nations region ended in 2023 and has no current Wikidata item.
 
@@ -117,8 +117,8 @@ licence check, the same comparison with the flag sets and the same pixel proof a
   (MODULES-1415).
 - **Indonesia**: Kuni's first level is the seven island groups; the provinces with flags (`ID-JB`, `ID-JT`) are its second level, which Hata
   does not carry (MODULES-1415).
-- **Russia**: its 83 subjects include places whose status is contested (Crimea, Sevastopol, Donetsk, Luhansk and others), and the rule for
-  them is for John to set (MODULES-1415).
+- **Russia**: its 83 subjects include places whose status is contested (Crimea, Sevastopol, Donetsk, Luhansk and others); the rule for them is
+  set (Disputed and alternative flags), and the subjects come in with MODULES-1415.
 
 ## Authors Commons does not name
 
@@ -288,6 +288,13 @@ has one, never a flag chosen for being the one most flown.
   not the region's official symbol, which is a logo. It is the one place whose status is stated for a flag that is also its
   default, so that a user who needs to know whether a flag is official can ask (`variantsOf("FR-BRE")`); see Brittany above for the
   drawing and its licence.
+
+- **A place whose territory is contested** (John, 2026-12-12; MODULES-2086): a first-level region claimed by two states shows the flag used by the
+  government its ISO 3166-2 code belongs to, with `disputed` set on the place. The package takes no side on the claim and says plainly which
+  government's flag it is. It does not ship the flag of an entity that only one claimant declared (for the Russian-declared entities in Ukraine, that
+  means none of their flags): the code's own government's flag is the one drawn. First place: `PK-JK` (Azad Kashmir), Pakistan's administered
+  region, drawn with its own government's flag. The Ukrainian places this rule covers (Crimea `UA-43`, Sevastopol `UA-40`, and the Donetsk, Luhansk,
+  Zaporizhzhia and Kherson oblasts, which draw the Ukrainian oblast flags) come in with MODULES-1415.
 
 **Considered and not offered**, each because no old flag is in common use today or the flag is not a place's flag:
 **Libya's** 1977 to 2011 green flag (no flag used by more than a few); **Myanmar's** 1974 to 2010 flag, which came in with 1.7.0 as Burma's (`BUMM`, below); **Mississippi's, Utah's
