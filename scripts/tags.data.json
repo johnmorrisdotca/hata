@@ -413,6 +413,7 @@
   "PH": {"across":null,"down":null,"edgesAcross":null,"edgesDown":null,"text":false},
   "PK": {"across":null,"down":null,"edgesAcross":null,"edgesDown":[["#ffffff",0.25],["#01411c",0.75]],"text":false},
   "PK-BA": {"across":null,"down":null,"edgesAcross":[["#004226",0.9975]],"edgesDown":[["#004226",0.9983]],"text":false},
+  "PK-JK": {"across":null,"down":null,"edgesAcross":null,"edgesDown":null,"text":false},
   "PK-SD": {"across":null,"down":null,"edgesAcross":[["#004226",1]],"edgesDown":[["#004226",1]],"text":false},
   "PL": {"across":[["#ffffff",0.5],["#dc143c",0.5]],"down":null,"edgesAcross":[["#ffffff",0.5],["#dc143c",0.5]],"edgesDown":null,"text":false},
   "PM--local": {"across":null,"down":null,"edgesAcross":null,"edgesDown":null,"text":false},

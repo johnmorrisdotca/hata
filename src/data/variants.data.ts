@@ -138,6 +138,7 @@ const VARIANT_LOADERS: Readonly<Record<string, Loader>> = {
   "PF--france": () => import("../flags/pf--france.js"),
   "PH--royal-blue": () => import("../flags/ph.js"),
   "PK--crescent-star": () => import("../flags/pk.js"),
+  "PK-JK--azad-kashmir": () => import("../flags/pk-jk.js"),
   "PL--white-and-red": () => import("../flags/pl.js"),
   "PM--france": () => import("../flags/pm.js"),
   "PM--local": () => import("../flags/pm--local.js"),

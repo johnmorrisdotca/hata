@@ -39,7 +39,6 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `NL-BQ3` | Sint Eustatius | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) |
 | `PK-GB` | Gilgit-Baltistan | Wikidata gives no current flag image (P41) for this place |  |
 | `PK-IS` | Islamabad | Wikidata gives no current flag image (P41) for this place |  |
-| `PK-JK` | Azad Kashmir | Azad Jammu and Kashmir is administered by Pakistan and claimed by India. Wikidata names a flag for it, but the rule for a place whose territory is contested is for the maintainer to set (MODULES-1415: Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet), so it is held back until then. |  |
 | `PK-KP` | Khyber Pakhtunkhwa | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Khyber Pakhtunkhwa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Khyber_Pakhtunkhwa.svg) |
 | `PK-PB` | Punjab | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Punjab.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Punjab.svg) |
 | `PT-01` | Aveiro | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |

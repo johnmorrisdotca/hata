@@ -6,7 +6,7 @@ Commons file's is the one Commons states on its page, linked here, and a flag se
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 579 flags: commons 579. How the choice is
+Which drawing won, of 580 flags: commons 580. How the choice is
 made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 247 of 250
@@ -596,11 +596,12 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | --- | --- | --- | --- | --- | --- | --- |
 | `PT-20` | Azores (アゾレス諸島) | [Flag of the Azores.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg) | public domain | Tonyjeff | 23.1 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 23664 bytes): circle-flags draws it round, a framing. |
 
-## Pakistan's provinces and territories: 2 of 7
+## Pakistan's provinces and territories: 3 of 7
 
 | Code | Place | Drawing | Licence | Author | Size | Why this drawing |
 | --- | --- | --- | --- | --- | --- | --- |
 | `PK-BA` | Balochistan (バローチスターン州) | [Flag of Balochistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Balochistan.svg) | CC0 | Baba66 | 20.0 KB | Commons, the only drawing of it (3:2, 20411 bytes). |
+| `PK-JK` | Azad Kashmir (アザド・カシミール) | [Flag of Azad Kashmir.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Azad_Kashmir.svg) | public domain | Himasaram | 516 B | Commons, the only drawing at its true proportions and in its full design (3:2, 498 bytes): circle-flags draws it round, a framing. |
 | `PK-SD` | Sindh (シンド州) | [Flag of Sindh.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sindh.svg) | CC0 | User:Baba66 | 47.0 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 48145 bytes): circle-flags draws it round, a framing. |
 
 ## Ethiopia's regions and chartered cities: 11 of 13

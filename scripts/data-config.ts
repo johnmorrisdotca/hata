@@ -141,7 +141,7 @@ const REVIEWED: Readonly<Record<string, string>> = {
   YT: "design: France's flag ships (NAMED); Commons' local flag, with its lettering, is the `local` variant, and flag-icons draws France's.",
 };
 const SAME_DESIGN = "same design: the sets draw it simplified, in other shades, or laid out again at their shape; Commons' drawing is the full one";
-for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78", "NL-FR", "PK-SD"]) {
+for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET", "GS", "GY", "IO", "JM", "KI", "KN", "KY", "LK", "LT", "MP", "MU", "MY", "MZ", "NP", "PK", "PN", "SB", "SZ", "TM", "UM", "US", "US-DC", "US-MS", "US-SC", "US-UM", "US-VI", "US-WY", "UY", "VI", "ZW", "IT-57", "IT-62", "IT-65", "IT-78", "NL-FR", "PK-JK", "PK-SD"]) {
   (REVIEWED as Record<string, string>)[code] = SAME_DESIGN;
 }
 
@@ -151,8 +151,6 @@ const PORTUGAL_DISTRICT = "Portugal's districts are administrative divisions of 
 const NO_FLAG: Readonly<Record<string, string>> = {
   "ET-DD":
     "Dire Dawa has a flag on Commons (Flag of Dire Dawa, Ethiopia.svg), but the file declares more XML entities than the optimiser reads (its limit guards against an entity-expansion attack), so it cannot be shipped as it is, and nothing is redrawn. Held back until Commons has a cleaner drawing of the same flag.",
-  "PK-JK":
-    "Azad Jammu and Kashmir is administered by Pakistan and claimed by India. Wikidata names a flag for it, but the rule for a place whose territory is contested is for the maintainer to set (MODULES-1415: Crimea, Donetsk, Luhansk, Kashmir, Xinjiang, Tibet), so it is held back until then.",
   "PT-01": PORTUGAL_DISTRICT,
   "PT-02": PORTUGAL_DISTRICT,
   "PT-03": PORTUGAL_DISTRICT,
@@ -800,6 +798,24 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
         why: "The black and white flag of Brittany with its ermine canton, designed in 1923 and flown across the region by its people and its towns. It is the flag in real use, but not the region's official symbol: the Région Bretagne's official symbol is a logo.",
         whyJa: "ブルターニュの黒と白の旗で、左上にアーミン（オコジョの毛皮）の模様があります。1923年にデザインされ、地域の人々や町が掲げています。実際によく使われている旗ですが、地域の公式なシンボルではありません。ブルターニュ地域圏の公式なシンボルは、ロゴです。",
         source: "https://en.wikipedia.org/wiki/Flag_of_Brittany",
+        file: null,
+      },
+    ],
+  },
+  "PK-JK": {
+    disputed: true,
+    default: "azad-kashmir",
+    variants: [
+      {
+        id: "azad-kashmir",
+        name: "Azad Kashmir's flag",
+        nameJa: "アザド・カシミールの旗",
+        status: "official",
+        from: "1975",
+        until: null,
+        why: "The flag of the Azad Jammu and Kashmir government, set by its State Flag Ordinance of 1975. The territory is administered by Pakistan and claimed by India, and the flag is the one used by the government its ISO 3166-2 code belongs to; the package takes no side on the claim.",
+        whyJa: "アザド・ジャンムー・カシミール政府の旗で、1975年の州旗条例で定められました。この地域はパキスタンが支配し、インドが領有を主張しています。この旗は、ISO 3166-2のコードの地域の政府が使っています。領有の主張には、どちらの側にも立ちません。",
+        source: "https://en.wikipedia.org/wiki/Flag_of_Azad_Kashmir",
         file: null,
       },
     ],

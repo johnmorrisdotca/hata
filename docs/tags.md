@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-97 of the 595 pictures have no tag yet.
+98 of the 596 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -482,6 +482,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `NL-ZE` | Zeeland | `stripes-horizontal` (unreviewed: the same seven bands at the hoist and at the fly) |
 | `NL-ZH` | South Holland |  |
 | `PK-BA` | Balochistan |  |
+| `PK-JK` | Azad Kashmir |  |
 | `PK-SD` | Sindh |  |
 | `PT-20` | Azores | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `US-AK` | Alaska | `stars` (wikidata: Q156564 depicts Polaris (Q12980), a kind of star (Q523)) |

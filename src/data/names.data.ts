@@ -470,6 +470,7 @@ const NAMES: Readonly<Record<string, readonly [en: string, ja: string, aspect: n
   "NL-ZE": ["Zeeland", "ゼーラント州", 1.502],
   "NL-ZH": ["South Holland", "南ホラント州", 1.5015],
   "PK-BA": ["Balochistan", "バローチスターン州", 1.5],
+  "PK-JK": ["Azad Kashmir", "アザド・カシミール", 1.5],
   "PK-SD": ["Sindh", "シンド州", 1.5],
   "PT-20": ["Azores", "アゾレス諸島", 1.5],
   "US-AK": ["Alaska", "アラスカ州", 1.416],
