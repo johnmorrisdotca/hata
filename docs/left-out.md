@@ -33,8 +33,6 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `IT-52` | Tuscany | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Tuscany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tuscany.svg) |
 | `IT-75` | Apulia | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Apulia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Apulia.svg) |
 | `IT-88` | Sardinia | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sardinia, Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia,_Italy.svg) |
-| `JP-34` | Hiroshima | Commons gives its licence as not stated, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Hiroshima Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hiroshima_Prefecture.svg) |
-| `JP-37` | Kagawa | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) |
 | `NL-BQ2` | Saba | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) |
 | `NL-BQ3` | Sint Eustatius | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) |
 | `PK-GB` | Gilgit-Baltistan | Wikidata gives no current flag image (P41) for this place |  |
@@ -103,8 +101,6 @@ package to share alike), or naming a public-domain drawing of the same flag on C
 | `IT-52` | Tuscany | [Flag of Tuscany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tuscany.svg) | CC BY-SA 3.0 | no |
 | `IT-75` | Apulia | [Flag of Apulia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Apulia.svg) | CC BY-SA 3.0 | no |
 | `IT-88` | Sardinia | [Flag of Sardinia, Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia,_Italy.svg) | CC BY-SA 3.0 | no |
-| `JP-34` | Hiroshima | [Flag of Hiroshima Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hiroshima_Prefecture.svg) | not stated | no |
-| `JP-37` | Kagawa | [Flag of Kagawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg) | CC BY-SA 3.0 | no |
 | `NL-BQ2` | Saba | [Flag of Saba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saba.svg) | CC BY-SA 3.0 | no |
 | `NL-BQ3` | Sint Eustatius | [Flag of Sint Eustatius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Eustatius.svg) | CC BY-SA 4.0 | no |
 | `PK-KP` | Khyber Pakhtunkhwa | [Flag of Khyber Pakhtunkhwa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Khyber_Pakhtunkhwa.svg) | CC BY-SA 3.0 | no |

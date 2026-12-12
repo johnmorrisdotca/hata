@@ -37,6 +37,7 @@ import { openComparer } from "./comparer.ts";
 import { optimiseFlag } from "./optimise.ts";
 import { setCandidates } from "./candidates.ts";
 import { places } from "./places.ts";
+import { PREFECTURE_FLAGS } from "./prefecture-flags.ts";
 import { selectPlace } from "./select.ts";
 import { classify } from "./licence.ts";
 import { ACCEPTED, NO_FLAG } from "./data-config.ts";
@@ -108,7 +109,7 @@ const ratioWords = (aspect: number) => {
 
 for (const place of places()) {
   if (asked.length > 0 && !asked.includes(place.code)) continue;
-  if (NO_FLAG[place.code] !== undefined) {
+  if (NO_FLAG[place.code] !== undefined || PREFECTURE_FLAGS[place.code] !== undefined) {
     delete kept[place.code];
     continue;
   }

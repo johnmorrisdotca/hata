@@ -1,16 +1,15 @@
 # Notice: the flags' sources and licences
 
-The code of this package is under the MIT licence (see [LICENSE](LICENSE)). The flags are not this package's own
-work: each is a drawing on [Wikimedia Commons](https://commons.wikimedia.org/), under the licence Commons states
-on that file's page, which travels with it. Each flag's manifest entry (`@johnmorrisdotca/hata/manifest`, and
-`manifest.json`) records its Commons file, its page, its author as Commons gives it, its licence, the licence
-templates on its page, the day its current version was uploaded and the day it was fetched.
+The code of this package is under the MIT licence (see [LICENSE](LICENSE)). Each flag's manifest entry
+(`@johnmorrisdotca/hata/manifest` and `manifest.json`) records its source, author and licence. Wikimedia Commons
+entries also record the licence templates and dates from the file's page.
 [docs/provenance.md](docs/provenance.md) lists them all.
 
 | What | Made from | Terms |
 | --- | --- | --- |
 | Which Commons file is each place's flag | Wikidata, the flag image (P41) of each country (P297) and subdivision (P300), the snapshot `data-sources/wikidata-2026-10-09.json` | CC0 |
-| The flags themselves | Wikimedia Commons, one file a flag, kept in `data-sources/commons/` and recorded with their metadata in `data-sources/commons-2026-11-17.json` | Each file's own: public domain, CC0 or CC BY, below |
+| The Commons drawings | Wikimedia Commons, with the files kept in `data-sources/commons/` and their metadata in `data-sources/commons-2026-11-17.json` | Each file's own: public domain, CC0 or CC BY, with accepted terms as listed below |
+| The Hiroshima and Kagawa drawings | Official prefectural construction figures, drawn in `scripts/prefecture-flags.ts` | CC0 1.0 |
 | The dates of the earlier flags of present-day countries (`scripts/historic-flags.ts`) | Facts read on 2026-11-17 from the page each variant names as its `source` (a government, parliament, archive or law text, a vexillological reference, or Wikipedia, as its `sourceKind` says); nothing is copied from them | Facts; each page is under its own terms |
 | The Commons files of the former states with no Wikidata item (`scripts/former-flags.ts`: the Ottoman Empire, Prussia, the Kingdom of Hawaii and the rest), and the dates of their flags | Named by hand and added to the Commons snapshot on 2026-11-24 (each file's own licence, as above); the dates read on 2026-11-24 from the page each variant names as its `source`; nothing is copied from them | Facts; each page is under its own terms |
 | The Commons file of the Canary Islands (`RESERVED` in `scripts/data-config.ts`), and the flag law it follows | Wikimedia Commons, `Flag of the Canary Islands (simple).svg`, public domain; the flag as the Statute of Autonomy of the Canary Islands (Organic Law 10/1982) describes it: white, blue and yellow vertical stripes. Clipperton Island's code has France's flag, as `FR-CP` has | Public domain |
@@ -19,11 +18,9 @@ templates on its page, the day its current version was uploaded and the day it w
 
 ## Which licences are shipped
 
-Only flags whose file Commons states to be in the **public domain**, under **CC0**, or under **CC BY** (which
-asks only that the author be credited) are in the package. A flag whose file is under CC BY-SA, the GFDL, or a
-licence Commons does not state in a form the build reads, is left out and listed with its reason in
-[docs/left-out.md](docs/left-out.md); bringing one in is the maintainer's decision, recorded in
-`scripts/data-config.ts`.
+The build accepts Commons files in the **public domain**, under **CC0**, or under **CC BY**, along with the
+maintainer's explicit exceptions in `scripts/data-config.ts`. Flag sets carry MIT. The original prefecture
+drawings are dedicated under CC0. [docs/left-out.md](docs/left-out.md) gives the reasons for missing flags.
 
 Public domain on Commons is most often a government's own work (PD-USGov, PD-Japan-organization and their
 like), a design too simple to be copyrighted (PD-ineligible, PD-shape, PD-textlogo), or a national law that
@@ -38,7 +35,15 @@ of the copyright status."* The licence of a file says what may be done with the 
 may still restrict how its flag, its arms or a seal may be used (on goods, in advertising, in a way that
 suggests official approval, or with disrespect). The manifest's `restrictions` field carries Commons' notes
 (`insignia`, `trademarked`, `communist` and others) for each flag. This package cannot grant any right a
-country's law withholds; check before using a flag commercially.
+country's law withholds; check before using a flag commercially. Kagawa publishes [conditions on the use
+of its prefectural emblem](https://www.pref.kagawa.lg.jp/kocho/shokai/kensho.html).
+
+## Original prefecture drawings
+
+<!-- original-drawings:start -->
+- `JP-34` Hiroshima (広島県) · John Morris · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [Hiroshima Prefectural Notice No. 572 (1968-07-16), 広島県県章および県旗の制定](https://web.archive.org/web/20110719225247id_/http://www.pref.hiroshima.lg.jp/soumu/bunsyo/kenhouki/reiki_honbun/r2000023001.html)
+- `JP-37` Kagawa (香川県) · John Morris · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [Kagawa Prefectural Public Notice No. 295 (1977-10-01), 県章及び県旗](https://web.archive.org/web/20141016051302id_/http://www.pref.kagawa.jp/somugakuji/hoki/d1w_reiki/35290235029500000000/35290235029500000000/35290235029500000000_j.html)
+<!-- original-drawings:end -->
 
 ## Credit, where a licence asks for it
 

@@ -25,10 +25,9 @@ description: How a flag's drawing is chosen and checked, what each set of flags 
    pixels of its source at 960 pixels wide.
 
 The package ships public-domain, CC0, CC BY and MIT drawings, with separate accepted terms for Oman and Mississippi. [The provenance list](../provenance.md)
-lists every flag with its file, licence, author and why; [the left-out list](../left-out.md) the 35 codes with
-no flag; [the decisions](../decisions.md) the judgement calls, including the three flags left out for their
-licence, which of France's regions have a flag, Germany's and Austria's civil flags, and the places where the
-sources disagree on the design, each with a recommendation, and [the variant list](../variants.md) every place's other flags in real use.
+lists each flag's source, licence and author. Hiroshima and Kagawa use original CC0 drawings from the
+prefectures' specifications. See [the left-out list](../left-out.md) for missing flags, [the decisions](../decisions.md)
+for how flags were chosen, and [the variant list](../variants.md) for other flags in use.
 
 ## Sizes
 
@@ -50,9 +49,9 @@ listed in [the sizes list](../sizes.md). A page pays only for the flags it impor
 | Limit | Value | Where |
 | --- | --- | --- |
 | Countries | 247 of the 250 Kuni knows | `FLAG_CODES` |
-| Subdivisions | the first level of Japan (45 of 47), Canada (13 of 13), the United States (57 of 57), Australia (8 of 8), the United Kingdom (3 of 4), Germany (16 of 16), France (17 of 26), Switzerland (26 of 26), Austria (9 of 9), Brazil (27 of 27), Spain (12 of 19), Italy (15 of 20), the Netherlands (16 of 18) Portugal (1 of 20), Pakistan (2 of 7) and Ethiopia (11 of 13) | `FLAG_CODES` |
+| Subdivisions | the first level of Japan (47 of 47), Canada (13 of 13), the United States (57 of 57), Australia (8 of 8), the United Kingdom (3 of 4), Germany (16 of 16), France (17 of 26), Switzerland (26 of 26), Austria (9 of 9), Brazil (27 of 27), Spain (12 of 19), Italy (15 of 20), the Netherlands (16 of 18) Portugal (1 of 20), Pakistan (2 of 7) and Ethiopia (11 of 13) | `FLAG_CODES` |
 | Former countries | 52 flags, 19 more codes with a reason | `FLAG_CODES`, `LEFT_OUT`, [the former countries list](../historical.md) |
-| Codes with no flag | 35 codes, each with its reason | `LEFT_OUT`, [the left-out list](../left-out.md) |
+| Codes with no flag | 72 codes, each with its reason | `LEFT_OUT`, [the left-out list](../left-out.md) |
 | Licences | public domain, CC0, CC BY, MIT and two accepted exceptions | `manifest(code).licence` |
 | Largest flag | 372 KB (Virginia); 59 over the 40 KB budget | [the sizes list](../sizes.md) |
 
@@ -63,19 +62,19 @@ Not here: other countries' regions (the reasons are in [the decisions](../decisi
 ```ts no-check
 interface FlagRecord {
   code: string;                   // "JP-13"
-  source: "commons" | "flag-icons" | "country-flag-icons";
-  file: string;                   // "Flag of Tokyo Metropolis.svg", or the set's path: "3x2/YE.svg"
-  page: string;                   // the Commons page, or the set's file on jsDelivr
-  version: string | null;         // the set's version; null for Commons
-  wikidata: string;               // "Q1490": the item whose flag image (P41) names the file
+  source: "commons" | "flag-icons" | "country-flag-icons" | "drawn";
+  file: string;                   // Commons file, flag set path, or prefectural notice citation
+  page: string;                   // Commons page, versioned flag set file, or official notice
+  version: string | null;         // version when the drawing came from a flag set
+  wikidata: string;               // the place's Wikidata item, for example "Q1490"
   licence: { kind: LicenceKind; name: string; url: string | null };
-  author: string | null;          // as Commons gives it, or the set's copyright line
+  author: string | null;          // drawing's author or the flag set's copyright line
   credit: string | null;
   attributionRequired: boolean;
   restrictions: string[];         // ["insignia"]: limits apart from copyright, as Commons notes them
   templates: string[];            // the licence templates on the Commons page: ["PD-Japan-organization", …]
   uploaded: string | null;        // when Commons' current version was uploaded
-  fetched: string;                // when the package read Wikidata and Commons
+  fetched: string;                // when the package read the source
   reference: { file: string; page: string; licence: string } | null;  // Commons' file, where a set's drawing won
   why: string;                    // why this drawing, in a sentence or two
   sameAs: string | null;          // "FR" for Guadeloupe: the flag whose picture this is

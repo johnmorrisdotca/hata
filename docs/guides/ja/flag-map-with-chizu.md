@@ -33,4 +33,4 @@ const hataCode = (code) => `JP-${code.padStart(2, "0")}`;
 mountChizu(document.querySelector("#map"), { map: JAPAN, onHover: (code) => show(code === null ? null : hataCode(code)) });
 ```
 
-地域の色は `colors: { JP: "#b5483d" }` のように、コードとCSSの色の組で指定します。Hata に旗のない地域（日本では広島と香川）は、薄い色のままにしておくとよいでしょう。デモの「地図」タブはこれをすべて行っています。ソースは `demo/demo.js` の「The map」の節です。Hataはchizuに依存しません。chizuを `devDependencies` に入れているのはデモだけです。
+地域の色は `colors: { JP: "#b5483d" }` のように、コードとCSSの色の組で指定します。Hata に旗のない地域は、薄い色のままにしておくとよいでしょう。デモの「地図」タブはこれをすべて行っています。ソースは `demo/demo.js` の「The map」の節です。Hataはchizuに依存しません。chizuを `devDependencies` に入れているのはデモだけです。

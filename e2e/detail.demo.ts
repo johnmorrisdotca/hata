@@ -48,6 +48,23 @@ test("speaks the page's language, and the other language's name under the title"
   await expect(page.locator(at("facts"))).toContainText("縦横比");
 });
 
+test("shows the original prefecture drawings and links their official notices", async ({ page }, testInfo) => {
+  await open(page, "?lang=ja&set=jp");
+  for (const [code, title, notice] of [
+    ["JP-34", "広島県", "No. 572 (1968-07-16)"],
+    ["JP-37", "香川県", "No. 295 (1977-10-01)"],
+  ] as const) {
+    await tap(page, at(`tile-${code}`), testInfo);
+    await expect(page.locator(at("detail-title"))).toHaveText(title);
+    const facts = page.locator(at("facts"));
+    await expect(facts).toContainText("公式仕様に基づく独自作図");
+    await expect(facts).toContainText("CC0 1.0");
+    const source = facts.getByRole("link", { name: notice });
+    await expect(source).toHaveAttribute("href", /^https:\/\/web\.archive\.org\//);
+    await tap(page, at("close"), testInfo);
+  }
+});
+
 test("copies the import, the lookup, an <img> tag and the SVG", async ({ page, browserName }, testInfo) => {
   if (browserName === "chromium") await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "?lang=en&set=us");

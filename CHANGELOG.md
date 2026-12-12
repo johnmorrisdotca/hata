@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Hiroshima (`JP-34`) and Kagawa (`JP-37`) complete the set of 47 Japanese prefecture flags. Both SVGs are CC0 drawings made from the official construction figures (MODULES-1609).
+- 広島県（`JP-34`）と香川県（`JP-37`）の県旗を追加し、47都道府県の旗がそろいました。両県の公式割出図に基づいて作図したSVGはCC0です（MODULES-1609）。
+
 ## [1.35.0] - 2026-12-12
 
 ### Added

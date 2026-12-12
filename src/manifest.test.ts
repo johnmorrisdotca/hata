@@ -10,6 +10,7 @@ import { HISTORICAL, RESERVED, SUBDIVISION_COUNTRIES, VARIANT_ALIASES } from "..
 import { FLAG_CODES } from "./index";
 import { flag } from "./load";
 import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED } from "./manifest";
+import { flagAspect, flagName } from "./names";
 
 // Every code the package answers for: each country, and the first level of each country whose subdivisions it has.
 const kuniCodes = [...COUNTRY_CODES, ...SUBDIVISION_COUNTRIES.flatMap((country) => (subdivisions(country) ?? []).filter((one) => one.level === 1).map((one) => one.code))];
@@ -34,6 +35,10 @@ describe("coverage against Kuni", () => {
     for (const [country, count] of Object.entries(expected)) expect(subdivisionsOf(country), country).toHaveLength(count);
     for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) expect([...kuniCodes, ...historicalCodes], code).toContain(code);
   });
+
+  it("ships all 47 Japanese prefecture flags", () => {
+    expect(FLAG_CODES.filter((code) => code.startsWith("JP-"))).toEqual(subdivisionsOf("JP").sort());
+  });
 });
 
 describe("the manifest", () => {
@@ -41,7 +46,7 @@ describe("the manifest", () => {
     expect(MANIFEST.map((one) => one.code)).toEqual([...FLAG_CODES]);
   });
 
-  it("ships only public domain, CC0 and CC BY from Commons (and what the maintainer accepted), and MIT from the flag sets", () => {
+  it("holds each drawing to the licence of its source", () => {
     for (const one of MANIFEST) {
       if (one.source === "commons") {
         expect(["public-domain", "cc0", "cc-by", "accepted"], one.code).toContain(one.licence.kind);
@@ -50,6 +55,10 @@ describe("the manifest", () => {
         expect(one.page, one.code).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
         expect(one.reference, one.code).toBeNull();
         expect(one.uploaded, one.code).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      } else if (one.source === "drawn") {
+        expect(one.licence.kind, one.code).toBe("cc0");
+        expect(one.author, one.code).toBe("John Morris");
+        expect(one.reference, one.code).toBeNull();
       } else {
         expect(one.licence.kind, one.code).toBe("mit");
         expect(one.version, one.code).toMatch(/^\d+\.\d+\.\d+$/);
@@ -63,6 +72,20 @@ describe("the manifest", () => {
     }
   });
 
+  it.each([
+    ["JP-34", "Hiroshima", "広島県", "No. 572 (1968-07-16)", "r2000023001.html"],
+    ["JP-37", "Kagawa", "香川県", "No. 295 (1977-10-01)", "35290235029500000000_j.html"],
+  ])("loads %s with its names, proportions and official source", async (code, en, ja, citation, page) => {
+    const record = manifest(code);
+    expect(record).toMatchObject({ source: "drawn", licence: { kind: "cc0" }, restrictions: ["insignia"], attributionRequired: false });
+    expect(record?.file).toContain(citation);
+    expect(record?.page.endsWith(page)).toBe(true);
+    expect(flagAspect(code)).toBe(3 / 2);
+    expect(flagName(code, "en")).toBe(en);
+    expect(flagName(code, "ja")).toBe(ja);
+    expect(await flag(code)).toContain(`data-hata="${code.toLowerCase()}"`);
+    expect(leftOut(code)).toBeNull();
+  });
 
   it("accepts a licence for two files only, Mississippi's and Oman's, each with its decision and reason in the licence's name", () => {
     const accepted = MANIFEST.filter((one) => one.licence.kind === "accepted");
@@ -73,12 +96,13 @@ describe("the manifest", () => {
     expect(oman.licence.name).toContain("John, 2026-11-17");
     expect(oman.page).toBe("https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg");
     expect(LEFT_OUT.map((one) => one.code)).not.toContain("OM");
-    expect(LEFT_OUT.filter((one) => one.kind === "licence").map((one) => one.code)).toEqual(["CC", "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CE", "ES-ML", "ES-PV", "IT-34", "IT-45", "IT-52", "IT-75", "IT-88", "JP-34", "JP-37", "NL-BQ2", "NL-BQ3", "PK-KP", "PK-PB", "PT-30"]);
+    expect(LEFT_OUT.filter((one) => one.kind === "licence").map((one) => one.code)).toEqual(["CC", "ES-AN", "ES-AR", "ES-AS", "ES-CB", "ES-CE", "ES-ML", "ES-PV", "IT-34", "IT-45", "IT-52", "IT-75", "IT-88", "NL-BQ2", "NL-BQ3", "PK-KP", "PK-PB", "PT-30"]);
   });
   it("credits in NOTICE.md every Commons drawing under CC BY, and every flag set a drawing came from, with its licence", () => {
     const notice = readFileSync("NOTICE.md", "utf8");
     for (const one of MANIFEST.filter((record) => record.licence.kind === "cc-by" && record.sameAs === null)) expect(notice, one.code).toContain(one.file);
-    for (const source of new Set(MANIFEST.filter((record) => record.source !== "commons").map((record) => record.source))) {
+    for (const one of MANIFEST.filter((record) => record.source === "drawn")) expect(notice, one.code).toContain(one.page);
+    for (const source of new Set(MANIFEST.filter((record) => record.source === "flag-icons" || record.source === "country-flag-icons").map((record) => record.source))) {
       expect(notice).toContain(`### ${source}`);
       expect(notice).toContain("Permission is hereby granted, free of charge");
     }

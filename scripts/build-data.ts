@@ -7,8 +7,8 @@
 // For every code Kuni knows (each country, and the first level of the countries in SUBDIVISION_COUNTRIES), and every former
 // country of HISTORICAL (scripts/data-config.ts):
 //
-//   1. the Commons file Wikidata names as its flag (scripts/select.ts), or the reason there is none, checked
-//      against the SHA-256 the Commons snapshot recorded: the reference drawing, at the flag's true proportions;
+//   1. an original drawing from a prefectural notice (scripts/prefecture-flags.ts), or the Commons file Wikidata
+//      names as its flag (scripts/select.ts), checked against the SHA-256 the Commons snapshot recorded;
 //   2. the drawing chosen to ship, from scripts/choices.data.json (written by `pnpm data:choose`, which compares
 //      Commons' drawing with flag-icons', country-flag-icons' and circle-flags' in a browser): Commons', or a
 //      set's where it is the same flag at the same proportions and smaller, or free where Commons' is not;
@@ -36,6 +36,7 @@ import { optimiseFlag } from "./optimise.ts";
 import type { Optimised } from "./optimise.ts";
 import { places as allPlaces } from "./places.ts";
 import type { Group, Place } from "./places.ts";
+import { PREFECTURE_FLAGS } from "./prefecture-flags.ts";
 import { selectPlace } from "./select.ts";
 import type { WikidataSnapshot } from "./select.ts";
 import { coloursDataFile, coloursOfPicture } from "./colour-data.ts";
@@ -82,16 +83,17 @@ type ShippedLicence = { kind: "public-domain" | "cc0" | "cc-by" | "mit" | "accep
 
 interface Drawing {
   key: string; // "commons:Flag of Japan.svg", "country-flag-icons:3x2/YE.svg"
-  source: Exclude<SourceName, "circle-flags">;
+  source: Exclude<SourceName, "circle-flags"> | "drawn";
   file: string;
   page: string;
-  version: string | null; // A set's version; null for Commons
+  version: string | null; // The version of a flag set
   licence: ShippedLicence;
   author: string | null;
   credit: string | null;
   attributionRequired: boolean;
   templates: string[];
   uploaded: string | null;
+  read?: string;
   bytes: number; // As the source has it
   text: string;
 }
@@ -99,8 +101,7 @@ interface Drawing {
 interface Shipped {
   place: Place;
   drawing: Drawing;
-  reference: CommonsFile; // The Commons file Wikidata names: the reference for the design and its proportions
-  referenceLicence: Licence;
+  reference: { file: CommonsFile; licence: Licence } | null; // The Commons reference, where one was used
   item: string | null;
   optimised: Optimised;
   owner: string; // The code whose module carries the picture: its own, or the one it shares a drawing with
@@ -220,12 +221,39 @@ const drawingOf = (place: Place, choice: Choice, reference: CommonsFile, referen
 // 3. Each place's flag, or why it has none.
 const shipped: Shipped[] = [];
 const leftOut: LeftOut[] = [];
-const chosen: { place: Place; drawing: Drawing; reference: CommonsFile; referenceLicence: Licence; item: string | null; choice: Choice; named?: string }[] = [];
+const chosen: { place: Place; drawing: Drawing; reference: Shipped["reference"]; item: string | null; choice: Omit<Choice, "source" | "file">; named?: string }[] = [];
 for (const place of places) {
   const selection = selectPlace(place.code, wikidata);
   const handWritten = NO_FLAG[place.code];
   if (handWritten !== undefined) {
     leftOut.push({ place, kind: "no-flag", reason: handWritten });
+    continue;
+  }
+  const prefecture = PREFECTURE_FLAGS[place.code];
+  if (prefecture !== undefined) {
+    const svg = prefecture.draw();
+    chosen.push({
+      place,
+      item: selection.item,
+      reference: null,
+      choice: { why: "Original CC0 drawing constructed from the dimensions and arcs in the official prefectural notice.", compared: {} },
+      drawing: {
+        key: `drawn:${place.code}`,
+        source: "drawn",
+        file: prefecture.citation,
+        page: prefecture.url,
+        version: null,
+        licence: { kind: "cc0", name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
+        author: "John Morris",
+        credit: prefecture.citation,
+        attributionRequired: false,
+        templates: [],
+        uploaded: null,
+        read: prefecture.read,
+        bytes: Buffer.byteLength(svg),
+        text: svg,
+      },
+    });
     continue;
   }
   if (selection.file === null) {
@@ -245,7 +273,7 @@ for (const place of places) {
     leftOut.push({ place, kind: "licence", reason: `Commons gives its licence as ${referenceLicence.name}, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions`, file: reference, licence: referenceLicence });
     continue;
   }
-  chosen.push({ place, drawing: drawingOf(place, choice, reference, referenceLicence), reference, referenceLicence, item: selection.item, choice, ...(selection.rule === "named" ? { named: selection.why } : {}) });
+  chosen.push({ place, drawing: drawingOf(place, choice, reference, referenceLicence), reference: { file: reference, licence: referenceLicence }, item: selection.item, choice, ...(selection.rule === "named" ? { named: selection.why } : {}) });
 }
 
 // Which place a shared drawing belongs to: a country whose English name is in the file's name, else the first
@@ -260,7 +288,7 @@ for (const [key, list] of users) {
 }
 
 const optimisedByKey = new Map<string, Optimised>();
-for (const { place, drawing, reference, referenceLicence, item, choice, named } of chosen) {
+for (const { place, drawing, reference, item, choice, named } of chosen) {
   const owner = ownerByKey.get(drawing.key)!;
   let optimised = optimisedByKey.get(drawing.key);
   if (optimised === undefined) {
@@ -272,11 +300,12 @@ for (const { place, drawing, reference, referenceLicence, item, choice, named } 
   }
   const bytes = Buffer.byteLength(optimised.svg);
   if (bytes > CEILING_BYTES) throw new Error(`${place.code}: ${KB(bytes)} after optimising, over the ceiling of ${KB(CEILING_BYTES)}`);
-  shipped.push({ place, drawing, reference, referenceLicence, item, optimised, owner, gzip: gzipSync(optimised.svg, { level: 9 }).length, why: `${named === undefined ? choice.why : `Named by hand: ${named} ${choice.why}`}${OFFICIAL_RATIOS[owner] === undefined ? "" : ` Shipped at its official ratio, ${OFFICIAL_RATIOS[owner].ratio.join(":")}. ${OFFICIAL_RATIOS[owner].why} Source: ${OFFICIAL_RATIOS[owner].source}.`}`, compared: choice.compared, designDiffers: choice.designDiffers ?? [] });
+  shipped.push({ place, drawing, reference, item, optimised, owner, gzip: gzipSync(optimised.svg, { level: 9 }).length, why: `${named === undefined ? choice.why : `Named by hand: ${named} ${choice.why}`}${OFFICIAL_RATIOS[owner] === undefined ? "" : ` Shipped at its official ratio, ${OFFICIAL_RATIOS[owner].ratio.join(":")}. ${OFFICIAL_RATIOS[owner].why} Source: ${OFFICIAL_RATIOS[owner].source}.`}`, compared: choice.compared, designDiffers: choice.designDiffers ?? [] });
 }
 shipped.sort(byCode);
 
 const owners = shipped.filter((one) => one.owner === one.place.code);
+const shippedRestrictions = (one: Shipped): string[] => one.reference === null ? ["insignia"] : restrictionsOf(one.reference.file.metadata);
 
 // How each picture is framed at 4:3, square and round (scripts/framing.ts, `pnpm data:framing`), and the
 // hand-adapted drawings that ship for the frames that use one.
@@ -459,7 +488,7 @@ for (const [code, set] of Object.entries(VARIANTS)) {
     if (spec.file === null) {
       const one = place!;
       const measured = FRAMINGS_FILE[one.owner]!;
-      records.push({ ...base, module: moduleName(code), frames: { "4:3": measured["4:3"].fit, "1:1": measured["1:1"].fit, round: measured.round.fit }, drawing: { source: one.drawing.source, file: one.drawing.file, page: one.drawing.page, licence: one.drawing.licence, author: one.drawing.author, credit: one.drawing.credit, attributionRequired: one.drawing.attributionRequired, restrictions: restrictionsOf(one.reference.metadata), uploaded: one.drawing.uploaded, width: one.optimised.width, height: one.optimised.height, bytes: size(one) } });
+      records.push({ ...base, module: moduleName(code), frames: { "4:3": measured["4:3"].fit, "1:1": measured["1:1"].fit, round: measured.round.fit }, drawing: { source: one.drawing.source, file: one.drawing.file, page: one.drawing.page, licence: one.drawing.licence, author: one.drawing.author, credit: one.drawing.credit, attributionRequired: one.drawing.attributionRequired, restrictions: shippedRestrictions(one), uploaded: one.drawing.uploaded, width: one.optimised.width, height: one.optimised.height, bytes: size(one) } });
       continue;
     }
     const file = commonsByFile.get(spec.file);
@@ -507,7 +536,11 @@ const ratio = (width: number, height: number): string => {
   return near ? near[1] : `${value.toFixed(3)}:1`;
 };
 const licenceWords = (licence: ShippedLicence): string => (licence.kind === "public-domain" ? "public domain" : licence.name);
-const sourceWords = (drawing: Drawing): string => (drawing.source === "commons" ? `Wikimedia Commons, "${drawing.file}"` : `${drawing.source} ${drawing.version}, ${drawing.file}`);
+const sourceWords = (drawing: Drawing): string => {
+  if (drawing.source === "drawn") return drawing.file;
+  if (drawing.source === "commons") return `Wikimedia Commons, "${drawing.file}"`;
+  return `${drawing.source} ${drawing.version}, ${drawing.file}`;
+};
 
 const docOf = (one: Shipped): string => {
   const { place, optimised } = one;
@@ -800,7 +833,7 @@ writeDocumentedFile(join(DATA_DIR, "colours.data.ts"), coloursDataFile(HEADER, p
 // /search's table (src/data/tags.data.ts) and for docs/tags.md. Wikidata's word is taken only for the drawing
 // Wikidata itself names; a drawing named by hand here (NAMED, CHOSEN) may be another flag than its item describes.
 const pictureAbout = new Map<string, { item: string | null; file: string; name: string }>([
-  ...owners.map((one) => [one.place.code, { item: one.drawing.source !== "commons" || one.drawing.file === one.reference.file ? one.item : null, file: one.drawing.source === "commons" ? one.drawing.file : one.reference.file, name: one.place.en }] as const),
+  ...owners.map((one) => [one.place.code, { item: one.drawing.source !== "commons" || one.drawing.file === one.reference?.file.file ? one.item : null, file: one.reference?.file.file ?? "", name: one.place.en }] as const),
   ...variantModules.filter((one) => one.optimised !== null).map((one) => [one.spec.replace(" ", "--"), { item: null, file: one.drawing.file, name: `${places.find((place) => place.code === one.spec.split(" ")[0])?.en ?? one.spec.split(" ")[0]}: ${one.name}` }] as const),
 ]);
 const pictureTags = new Map<string, TagRecord[]>();
@@ -892,11 +925,11 @@ const row = (one: Shipped): string => {
     author: drawing.author,
     credit: drawing.credit,
     attributionRequired: drawing.attributionRequired,
-    restrictions: restrictionsOf(reference.metadata),
+    restrictions: shippedRestrictions(one),
     templates: drawing.templates,
     uploaded: drawing.uploaded,
-    fetched: (drawing.source === "commons" ? commonsByFile.get(drawing.file)?.fetched : undefined) ?? commons.read,
-    reference: drawing.source === "commons" ? null : { file: reference.file, page: reference.page, licence: one.referenceLicence.name },
+    fetched: drawing.read ?? (drawing.source === "commons" ? commonsByFile.get(drawing.file)?.fetched : undefined) ?? commons.read,
+    reference: drawing.source === "commons" || reference === null ? null : { file: reference.file.file, page: reference.file.page, licence: reference.licence.name },
     why: one.why,
     sameAs: one.owner === one.place.code ? null : one.owner,
     width: one.optimised.width,
@@ -998,9 +1031,9 @@ const tally = (list: Shipped[], key: (one: Shipped) => string): Record<string, n
 
 const provenance = `# Every flag: where it comes from, its licence, and why that drawing
 
-Made by \`pnpm data\` from the Wikidata snapshot of ${wikidata.read}, the Commons snapshot of ${commons.read} and the choices
-\`pnpm data:choose\` made; a test fails if this list and the data differ. Each drawing's licence is its own: a
-Commons file's is the one Commons states on its page, linked here, and a flag set's is the set's MIT licence.
+Made by \`pnpm data\` from the Wikidata snapshot of ${wikidata.read}, the Commons snapshot of ${commons.read}, the choices
+\`pnpm data:choose\` made and the original drawings in \`scripts/prefecture-flags.ts\`. Each Commons file carries the licence
+stated on its page. Drawings from flag sets carry the set's MIT licence. The original prefecture drawings are CC0.
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
@@ -1372,11 +1405,11 @@ const between = (text: string, name: string, body: string): string => {
 };
 const credited = owners.filter((one) => one.drawing.source === "commons" && (one.drawing.licence.kind === "cc-by" || one.drawing.licence.kind === "accepted" || one.drawing.attributionRequired));
 const creditOf = (one: Shipped): string => {
-  const metadata = one.reference.metadata;
+  const metadata = one.reference!.file.metadata;
   const by = [metadata.Attribution ? `attributed as "${metadata.Attribution}"` : null, metadata.Artist ? `author as Commons gives it: ${metadata.Artist}` : null].filter(Boolean).join("; ");
   return `- \`${one.place.code}\` ${one.place.en}: "${one.drawing.file}", ${by || "no author named on Commons"}; ${one.drawing.licence.name}${one.drawing.licence.url ? ` (${one.drawing.licence.url})` : ""}; ${one.drawing.page}`;
 };
-const setsUsed = [...new Set([...owners.filter((one) => one.drawing.source !== "commons").map((one) => one.drawing.source), ...(adapted.length > 0 ? ["flag-icons"] : [])])].sort();
+const setsUsed = [...new Set([...owners.filter((one) => one.drawing.source === "flag-icons" || one.drawing.source === "country-flag-icons").map((one) => one.drawing.source), ...(adapted.length > 0 ? ["flag-icons"] : [])])].sort();
 const setsBody =
   setsUsed.length === 0
     ? "No drawing in this version is taken from a flag set."
@@ -1393,7 +1426,9 @@ const variantCredits = [...variantSets]
   .flatMap(([code, set]) => set.variants.filter((variant) => !variant.default && (variant.drawing.licence.kind === "cc-by" || variant.drawing.licence.kind === "accepted" || variant.drawing.attributionRequired)).map((variant) => ({ code, variant })))
   .filter(({ variant }) => !credited.some((one) => one.drawing.file === variant.drawing.file))
   .map(({ code, variant }) => `- \`${code}--${variant.id}\` ${places.find((place) => place.code === code)!.en}, ${variant.name}: "${variant.drawing.file}", ${variant.drawing.author ? `author as Commons gives it: ${variant.drawing.author}` : "no author named on Commons"}; ${variant.drawing.licence.name}${variant.drawing.licence.url ? ` (${variant.drawing.licence.url})` : ""}; ${variant.drawing.page}`);
-writeDocumentedFile(join(ROOT, "NOTICE.md"), between(between(notice, "attributions", [...credited.map(creditOf), ...variantCredits].length === 0 ? "No Commons drawing in this version is under a licence that asks for credit." : [...credited.map(creditOf), ...variantCredits].join("\n")), "sets", setsBody));
+const originalCredits = owners.filter((one) => one.drawing.source === "drawn").map(({ place, drawing }) => `- \`${place.code}\` ${place.en} (${place.ja}) · ${drawing.author} · [${drawing.licence.name}](${drawing.licence.url}) · ${linkTo(drawing.file, drawing.page)}`).join("\n");
+const noticeWithCredits = between(notice, "attributions", [...credited.map(creditOf), ...variantCredits].length === 0 ? "No Commons drawing in this version is under a licence that asks for credit." : [...credited.map(creditOf), ...variantCredits].join("\n"));
+writeDocumentedFile(join(ROOT, "NOTICE.md"), between(between(noticeWithCredits, "sets", setsBody), "original-drawings", originalCredits));
 
 // 6. What happened.
 console.log(`variants: ${listedSets.map(([code, set]) => `${code} ${set.variants.length}`).join(", ")}${variantsLeftOut.length > 0 ? `; left out: ${variantsLeftOut.map((one) => `${one.code} ${one.id} (${one.reason})`).join(", ")}` : ""}`);

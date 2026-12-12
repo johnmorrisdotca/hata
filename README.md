@@ -38,7 +38,7 @@ At their true proportions, with the source, author and licence of every flag. On
 </tr>
 </table>
 
-Hata is the flag set a site that already knows its countries and regions by ISO code (from [Kuni](https://github.com/johnmorrisdotca/kuni), say) can show beside them: 579 flags, each drawn at its own proportions (a law's ratio where a page that was read states one, otherwise as its source draws it), as an SVG that scales to any size, with its source, author and licence. It works in [the demo](https://johnmorrisdotca.github.io/hata/) with nothing to install. [Why Hata, and what is in it](./docs/guides/what-is-in-hata.md).
+Hata is the flag set a site that already knows its countries and regions by ISO code (from [Kuni](https://github.com/johnmorrisdotca/kuni), say) can show beside them: 581 flags, each drawn at its own proportions (a law's ratio where a page that was read states one, otherwise as its source draws it), as an SVG that scales to any size, with its source, author and licence. It works in [the demo](https://johnmorrisdotca.github.io/hata/) with nothing to install. [Why Hata, and what is in it](./docs/guides/what-is-in-hata.md).
 
 ## In 30 seconds
 
@@ -144,13 +144,13 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 
 ### What's in it
 
-- **579 flags**: 247 of the 250 countries Kuni knows, two places ISO 3166-1 reserves a code for (the Canary Islands and Clipperton Island), 45 of Japan's 47 prefectures,
+- **581 flags**: 247 of the 250 countries Kuni knows, two places ISO 3166-1 reserves a code for (the Canary Islands and Clipperton Island), 47 of Japan's 47 prefectures,
   13 of Canada's 13 provinces and territories, 57 of the United States' 57 states, district and outlying areas,
   8 of Australia's 8 states and territories, 3 of the United Kingdom's 4 countries, 16 of Germany's 16 states,
   17 of France's 26 regions and overseas collectivities, 26 of Switzerland's 26 cantons, 9 of Austria's 9 states,
   27 of Brazil's 27 states and Federal District, 12 of Spain's 19 autonomous communities and cities, 15 of Italy's 20 regions, 16 of the Netherlands' 18 provinces and Caribbean territories, 1 of Portugal's 20 districts and autonomous regions, 2 of Pakistan's 7 provinces and territories, 11 of Ethiopia's 13 regions and chartered cities and 52 former countries that a medal table or a record book
   still names (the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia, Austria-Hungary, the Ottoman Empire, Prussia, the Kingdom of Hawaii
-  and 44 more, every ISO 3166-3 code that has a flag among them: [former countries](./docs/guides/former-countries.md)). The 74 codes with no flag are listed with their reasons.
+  and 44 more, every ISO 3166-3 code that has a flag among them: [former countries](./docs/guides/former-countries.md)). The 72 codes with no flag are listed with their reasons.
 - **Disputed and alternative flags**, side by side, each with a status, dates and a source; Hata takes no side ([disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md)).
 - **True proportions, and frames that keep the flag**: 4:3, square and round, whole or cropped where a crop keeps every colour ([frames](./docs/guides/frames-whole-and-cropped.md)).
 - **Embed it anywhere**: `<hata-flag>`, an iframe page, and a builder that writes the code ([the element, the iframe and the builder](./docs/guides/embed-element-and-builder.md)).
@@ -419,7 +419,7 @@ shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a sh
 
 ## Limits
 
-247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 74 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
+247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 72 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
 
 ## Accessibility
 
@@ -455,11 +455,10 @@ English as their sources give them. The demo speaks English and Japanese, with t
 Not here yet; each is welcome as an [issue](https://github.com/johnmorrisdotca/hata/issues):
 
 - More countries' regions, a whole country at a time: Spain and Italy once their drawings are free, Mexico and India for states with an official flag.
-- The three flags left out for their licence ([decisions](./docs/decisions.md)).
 - A simplified drawing of the heaviest seals, beside the full one.
 - Dated earlier flags for the countries not yet researched ([docs/decisions.md](./docs/decisions.md#historic-flags-of-present-day-countries)).
 
-Not planned: redrawn flags, anything share-alike or GPL, and Angular or Solid components (the element works there).
+Not planned: share-alike or GPL drawings, or Angular or Solid components. Angular and Solid apps can use the custom element.
 
 ## Architecture
 
@@ -470,7 +469,8 @@ The root keeps codes and pure SVG helpers separate from lazy loading, names, pro
 | What | From | Licence |
 | --- | --- | --- |
 | Which file is each place's flag | Wikidata, a snapshot of 2026-10-09 | CC0 |
-| The default flags | Wikimedia Commons, with the file, author and terms in the [provenance list](./docs/provenance.md) | as stated on each file's page, including the accepted terms for Oman and Mississippi |
+| Most default flags | Wikimedia Commons, with the file, author and terms in the [provenance list](./docs/provenance.md) | as stated on each file's page, including the accepted terms for Oman and Mississippi |
+| Hiroshima and Kagawa | Drawn from the official prefectural specifications | CC0 1.0 |
 | The drawings made for a frame | flag-icons 7.5.0 | MIT |
 | The other drawings compared | country-flag-icons 1.6.20 and circle-flags 2.8.3 | MIT |
 | The places' names, in the docs, the demo, `/names` and `<hata-flag>` | Kuni 1.1.0 (Unicode CLDR and Wikidata) | MIT, Unicode-3.0, CC0 |
@@ -619,4 +619,4 @@ See [CHANGELOG.md](./CHANGELOG.md). The first version is 1.0.0.
 
 ## Licence
 
-MIT, © John Morris. The default flags come from Wikimedia Commons under each drawing's own terms. The drawings made for frames are from flag-icons (MIT). [NOTICE.md](./NOTICE.md), which ships with the package, gives the credits and notices.
+MIT, © John Morris. Most default flags come from Wikimedia Commons under each drawing's own terms. The Hiroshima and Kagawa drawings are CC0. The drawings made for frames are from flag-icons (MIT). [NOTICE.md](./NOTICE.md), which ships with the package, gives the credits and notices.

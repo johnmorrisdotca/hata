@@ -132,10 +132,12 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `fact_dates` | Dates | 日付 |
 | `fact_dates_value` | uploaded {uploaded}, fetched {fetched} | アップロード {uploaded}、取得 {fetched} |
 | `fact_dates_set` | {source} {version}, read {fetched} | {source} {version}、{fetched} に取得 |
+| `fact_dates_drawn` | specification read {fetched} | 仕様確認日 {fetched} |
 | `fact_shared` | Shares its picture with | 同じ図版を使う地域 |
 | `fact_notes` | Note | 備考 |
 | `none` | none | なし |
 | `source_commons` | Wikimedia Commons | ウィキメディア・コモンズ |
+| `source_drawn` | Original drawing from the official specification | 公式仕様に基づく独自作図 |
 | `source_set` | {source}, an MIT flag set | {source}（MITライセンスの旗のセット） |
 | `copy_title` | Use it | 使い方 |
 | `copy_import` | Import the module | モジュールを読み込む |

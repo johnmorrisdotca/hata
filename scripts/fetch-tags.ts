@@ -114,7 +114,7 @@ for (const part of chunks(named, 50)) {
 }
 
 // 4. The categories of each file a flag or a variant is drawn from.
-const files = [...new Set(RECORDS.flatMap((record) => [record.source === "commons" ? record.file : record.reference!.file, ...record.variants.map((variant) => variant.drawing.file)]))].sort();
+const files = [...new Set(RECORDS.flatMap((record) => [record.source === "commons" ? record.file : record.reference?.file, ...record.variants.filter((variant) => variant.drawing.source === "commons").map((variant) => variant.drawing.file)]).filter((file) => file !== undefined))].sort();
 const categories: Record<string, string[]> = {};
 for (const part of chunks(files, 50)) {
   let more: Record<string, string> | undefined = {};
