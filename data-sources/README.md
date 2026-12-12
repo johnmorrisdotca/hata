@@ -1,7 +1,7 @@
 # The inputs
 
-Everything `pnpm data` (`scripts/build-data.ts`) reads that is not an npm package is kept here, so that the
-build never touches the network and makes the same flags from the same files every time. `sources.json` lists
+The snapshots `pnpm data` (`scripts/build-data.ts`) reads are kept here, so that the build never touches the
+network and makes the same flags from the same files every time. `sources.json` lists
 each snapshot with the address it came from, the day it was read and its SHA-256; the build refuses a file whose
 bytes are not the recorded ones.
 
