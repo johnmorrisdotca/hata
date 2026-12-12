@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-12
+
 ### Added
 
 - **Azad Kashmir** (`PK-JK`): its government's flag, public domain on Commons, with `disputed` set on the place (MODULES-2086). A region whose territory is contested shows the flag used by the government its ISO 3166-2 code belongs to; the package takes no side on the claim (`docs/decisions.md`).
