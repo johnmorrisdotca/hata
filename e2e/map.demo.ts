@@ -43,8 +43,8 @@ test("shows a country's first level where chizu draws the same one, with a flag 
   await expect(page.locator(at("map-name"))).toHaveText("Tokyo");
   await expect(page.locator(at("map-flag"))).toHaveAttribute("src", "dist/svg/jp-13.svg");
   await page.locator(region("34")).focus();
-  await expect(page.locator(at("map-name"))).toHaveText("No flag here for this place.");
-  await expect(page.locator(at("map-flag"))).toBeHidden();
+  await expect(page.locator(at("map-name"))).toHaveText("Hiroshima");
+  await expect(page.locator(at("map-flag"))).toHaveAttribute("src", "dist/svg/jp-34.svg");
   await page.locator(region("13")).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(at("detail-title"))).toHaveText("Tokyo");
@@ -52,6 +52,9 @@ test("shows a country's first level where chizu draws the same one, with a flag 
   await page.locator(`${at("map-regions")} button[data-value="world"]`).click();
   await expect(page).not.toHaveURL(/map=/);
   await expect(page.locator(region("JP"))).toBeVisible();
+  await page.locator(region("EH")).focus();
+  await expect(page.locator(at("map-name"))).toHaveText("No flag here for this place.");
+  await expect(page.locator(at("map-flag"))).toBeHidden();
 });
 
 test("keeps the choices in the link, and names the controls in Japanese", async ({ page }) => {
