@@ -30,7 +30,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `sun` | A sun, as a disc or with rays. | 36 | 0 | 0 | 21 | 15 |
 | `circle` | A disc or a ring that is a shape of the flag itself. | 32 | 0 | 0 | 20 | 12 |
 | `triangle` | A triangle, most often at the hoist. | 31 | 0 | 0 | 25 | 6 |
-| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 111 | 0 | 0 | 52 | 59 |
+| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 113 | 2 | 0 | 52 | 59 |
 | `coat-of-arms` | A coat of arms. | 66 | 0 | 0 | 48 | 18 |
 | `animal` | An animal or a bird, real or of legend. | 54 | 0 | 0 | 23 | 31 |
 | `plant` | A tree, a leaf, a flower or another plant. | 49 | 0 | 0 | 23 | 26 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-98 of the 596 pictures have no tag yet.
+98 of the 598 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -456,8 +456,10 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `JP-31` | Tottori | `text` (wikidata: Q10259860 depicts text (Q234460)) |
 | `JP-32` | Shimane | `text` (wikidata: Q10255463 depicts text (Q234460)) |
 | `JP-33` | Okayama | `text` (wikidata: Q11472270 depicts text (Q234460)) |
+| `JP-34` | Hiroshima | `emblem` (reviewed: a person looked at the flag (TAG_REVIEWS)) |
 | `JP-35` | Yamaguchi | `text` (wikidata: Q11044739 depicts text (Q234460)) |
 | `JP-36` | Tokushima | `text` (wikidata: Q11071629 depicts text (Q234460)) |
+| `JP-37` | Kagawa | `emblem` (reviewed: a person looked at the flag (TAG_REVIEWS)) |
 | `JP-38` | Ehime | `stripes-horizontal` (wikidata: Q11493576 depicts fess (Q1088484)); `plant` (wikidata: Q11493576 depicts flower (Q506)) |
 | `JP-39` | Kōchi | `text` (wikidata: Q11672428 depicts text (Q234460)) |
 | `JP-40` | Fukuoka | `plant` (wikidata: Q11592479 depicts flower (Q506)); `text` (wikidata: Q11592479 depicts text (Q234460)) |

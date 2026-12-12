@@ -33,4 +33,4 @@ const hataCode = (code) => `JP-${code.padStart(2, "0")}`;
 mountChizu(document.querySelector("#map"), { map: JAPAN, onHover: (code) => show(code === null ? null : hataCode(code)) });
 ```
 
-Colour the regions with `colors: { JP: "#b5483d" }`, a code and a CSS colour each; a region Hata has no flag for (Hiroshima and Kagawa, in Japan's case) is a place to leave faded. The demo's Map tab does all of this: its source is the section "The map" of `demo/demo.js`. Hata has no dependency on chizu; the demo takes it as a development dependency.
+Colour the regions with `colors: { JP: "#b5483d" }`, a code and a CSS colour each; a region Hata has no flag for can be left faded. The demo's Map tab does all of this: its source is the section "The map" of `demo/demo.js`. Hata has no dependency on chizu; the demo takes it as a development dependency.

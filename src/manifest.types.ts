@@ -19,9 +19,7 @@ import type { Framing, FramingCrop } from "./manifest-framing.types";
 type LicenceKind = "public-domain" | "cc0" | "cc-by" | "accepted" | "mit";
 
 /**
- * Where a drawing comes from: Wikimedia Commons (the file Wikidata names as the place's flag), or one of the MIT
- * flag sets, chosen where it draws the same flag at its true proportions and is smaller, or is free where
- * Commons' file is not.
+ * Where a drawing comes from: Wikimedia Commons, an MIT flag set, or Hata's original drawing from a prefectural notice.
  *
  * @example
  * ```ts
@@ -31,7 +29,7 @@ type LicenceKind = "public-domain" | "cc0" | "cc-by" | "accepted" | "mit";
  * console.log(MANIFEST.filter((one) => fromSets.includes(one.source)).map((one) => one.code)); // ["YE"]
  * ```
  */
-type FlagSource = "commons" | "flag-icons" | "country-flag-icons";
+type FlagSource = "commons" | "flag-icons" | "country-flag-icons" | "drawn";
 
 /**
  * Where one flag's drawing comes from, under what licence, and why that drawing was chosen.
@@ -47,33 +45,33 @@ type FlagSource = "commons" | "flag-icons" | "country-flag-icons";
 interface FlagRecord {
   /** The code, as Kuni writes it: "JP", "JP-13", "CA-ON", "US-TX". */
   code: string;
-  /** Where the drawing comes from: `commons`, `flag-icons` or `country-flag-icons`. */
+  /** Where the drawing comes from: `commons`, `flag-icons`, `country-flag-icons` or `drawn` for Hata's own drawing. */
   source: FlagSource;
-  /** The file: its name on Commons without "File:", or its path in the flag set ("3x2/YE.svg"). */
+  /** The Commons file name, the path in a flag set, or the citation of the notice the drawing follows. */
   file: string;
-  /** Where to see it: the file's page on Commons, with its licence and history, or the set's file on jsDelivr at its version. */
+  /** The Commons file page, the set's versioned file on jsDelivr, or the official notice. */
   page: string;
-  /** The flag set's version the drawing is from; null for Commons. */
+  /** The flag set version, when the drawing came from a set. */
   version: string | null;
-  /** The Wikidata item whose flag image (P41) names the file: "Q17"; the empty string for a former state that has no item here, whose Commons file is named by hand (HISTORICAL in scripts/data-config.ts). */
+  /** The place's Wikidata item ("Q17"), or the empty string when the place has no item recorded here. */
   wikidata: string;
   /** The licence: its kind, its name ("Public domain", "CC BY 4.0", "MIT") and its address where it has one. */
   licence: { kind: LicenceKind; name: string; url: string | null };
-  /** The author: as Commons' Artist field gives it, in plain text, or the set's copyright line; where Commons' field is empty, the author the file's description page names, or "Unknown author" where it names none (docs/decisions.md). Every shipped flag has one; null is kept for a record that has none. */
+  /** The drawing's author, the flag set's copyright line, or "Unknown author" when Commons names nobody. */
   author: string | null;
-  /** The credit line Commons gives, in plain text; null where there is none. */
+  /** The plain-text credit from the drawing's source, or the citation of the notice for an original drawing. */
   credit: string | null;
   /** True where the licence asks for credit (Commons says so, or the set's MIT notice must travel with it). */
   attributionRequired: boolean;
-  /** Restrictions Commons notes on the flag apart from copyright, as it spells them: "insignia", "trademarked". */
+  /** Restrictions on the flag apart from copyright, such as "insignia" or "trademarked". */
   restrictions: string[];
-  /** The licence and restriction templates on the Commons file's page, without "Template:"; empty for a set's drawing. */
+  /** The licence and restriction templates on a Commons file's page, without "Template:". */
   templates: string[];
-  /** The day the Commons file's current version was uploaded, YYYY-MM-DD; null for a set's drawing. */
+  /** The day the Commons file's current version was uploaded, YYYY-MM-DD. */
   uploaded: string | null;
-  /** The day Wikidata and Commons were read for this package, YYYY-MM-DD. */
+  /** The day the source was read, YYYY-MM-DD. */
   fetched: string;
-  /** Where the drawing is a set's: the Commons file Wikidata names, which it was compared with, and that file's licence. Null for Commons. */
+  /** For a flag set's drawing, the Commons file it was compared with and that file's licence. */
   reference: { file: string; page: string; licence: string } | null;
   /** Why this drawing was chosen over the others, in a sentence or two. */
   why: string;

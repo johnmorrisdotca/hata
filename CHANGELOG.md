@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - **Azad Kashmir** (`PK-JK`): its government's flag, public domain on Commons, with `disputed` set on the place (MODULES-2086). A region whose territory is contested shows the flag used by the government its ISO 3166-2 code belongs to; the package takes no side on the claim (`docs/decisions.md`).
 - **アザド・カシミール**（`PK-JK`）の旗を追加しました。コモンズでパブリックドメインの図で、場所には `disputed`（領有が争われている）が付きます（MODULES-2086）。領有が争われている地域には、ISO 3166-2のコードが属する政府が使っている旗を表示します。領有の主張には、どちらの側にも立ちません（`docs/decisions.md`）。
+- Hiroshima (`JP-34`) and Kagawa (`JP-37`) complete the set of 47 Japanese prefecture flags. Both SVGs are CC0 drawings made from the official construction figures (MODULES-1609).
+- 広島県（`JP-34`）と香川県（`JP-37`）の県旗を追加し、47都道府県の旗がそろいました。両県の公式割出図に基づいて作図したSVGはCC0です（MODULES-1609）。
 
 ### Fixed
 

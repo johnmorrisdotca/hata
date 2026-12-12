@@ -392,7 +392,8 @@ async function showDetail(code, variantId, date = "") {
     fact(facts, say("fact_code"), code);
     fact(facts, say("fact_ratio"), ratioOf(record));
     fact(facts, say("fact_size"), say("fact_size_value", { bytes: KB(record.bytes), gzip: KB(record.gzip) }));
-    fact(facts, say("fact_source"), record.source === "commons" ? say("source_commons") : say("source_set", { source: record.source }));
+    if (record.source === "drawn") fact(facts, say("fact_source"), say("source_drawn"));
+    else fact(facts, say("fact_source"), record.source === "commons" ? say("source_commons") : say("source_set", { source: record.source }));
     fact(facts, say("fact_why"), record.why, { lang: "en" });
     fact(facts, say("fact_file"), record.file, { href: record.page, lang: "en" });
     fact(facts, say("fact_author"), record.author ?? say("none"), { lang: "en" });
@@ -401,7 +402,8 @@ async function showDetail(code, variantId, date = "") {
     fact(facts, say("fact_restrictions"), record.restrictions.length > 0 ? record.restrictions.join(", ") : say("none"), { lang: "en" });
     if (record.sameAs) fact(facts, say("fact_shared"), `${record.sameAs} ${nameOf(record.sameAs)}`);
     for (const note of record.notes) fact(facts, say("fact_notes"), note, { lang: "en" });
-    fact(facts, say("fact_dates"), record.uploaded ? say("fact_dates_value", { uploaded: record.uploaded, fetched: record.fetched }) : say("fact_dates_set", { source: record.source, version: record.version, fetched: record.fetched }));
+    if (record.source === "drawn") fact(facts, say("fact_dates"), say("fact_dates_drawn", { fetched: record.fetched }));
+    else fact(facts, say("fact_dates"), record.uploaded ? say("fact_dates_value", { uploaded: record.uploaded, fetched: record.fetched }) : say("fact_dates_set", { source: record.source, version: record.version, fetched: record.fetched }));
   }
   $("copied").textContent = "";
   const dialog = $("detail");

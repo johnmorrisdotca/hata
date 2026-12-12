@@ -117,8 +117,9 @@ Every file under `src/flags/` and `src/data/`, and `docs/provenance.md`, `docs/l
   `SUBDIVISION_COUNTRIES`.
 - **A country's regions come in whole**: every first-level code Kuni gives it has a flag or a reason, or the
   country waits (`docs/decisions.md`).
-- **Nothing is redrawn**, and nothing from anywhere but Commons and the MIT flag sets is used. A drawing ships
-  only under public domain, CC0, CC BY or MIT.
+- **Use Commons and the MIT flag sets.** The two original prefecture drawings follow the official notices under
+  the maintainer's decision in [docs/decisions.md](docs/decisions.md). A drawing ships under public domain, CC0,
+  CC BY or MIT, with explicit decisions in `ACCEPTED`.
 - **A changed flag is compared before it ships**: `pnpm data:choose <code>`, `pnpm data`, `pnpm data:framing
   <code>`, `pnpm data:colours <code>` and `pnpm data:tags <code>`, `pnpm data` again, then `pnpm data:compare <code>`. A place newly listed in `docs/compared.md` needs a line in `REVIEWED`, written after
   looking at `pnpm data:sheet`; the tests fail until it has one.

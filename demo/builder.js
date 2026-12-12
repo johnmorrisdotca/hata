@@ -102,7 +102,10 @@ const builder = familyEmbedBuilder({ id: "hata", packageName: "@johnmorrisdotca/
     if (!drawing) return "";
     const by = drawing.author;
     const licence = drawing.licence.url ? { text: drawing.licence.name, href: drawing.licence.url } : drawing.licence.name;
-    const from = { text: drawing.source === "commons" ? "Wikimedia Commons" : drawing.source, href: drawing.page };
+    let source = drawing.source;
+    if (drawing.source === "commons") source = "Wikimedia Commons";
+    if (drawing.source === "drawn") source = lang === "ja" ? "公式仕様" : "Official specification";
+    const from = { text: source, href: drawing.page };
     return lang === "ja" ? [`旗の図：${by ? `${by}、` : ""}`, licence, "（", from, "）"] : [`Flag drawing: ${by ? `${by}, ` : ""}`, licence, " (", from, ")"];
   },
   unit: (option) => option.id === "width" ? "px" : "",

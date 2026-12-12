@@ -1,12 +1,12 @@
 # Every flag: where it comes from, its licence, and why that drawing
 
-Made by `pnpm data` from the Wikidata snapshot of 2026-10-09, the Commons snapshot of 2026-11-17 and the choices
-`pnpm data:choose` made; a test fails if this list and the data differ. Each drawing's licence is its own: a
-Commons file's is the one Commons states on its page, linked here, and a flag set's is the set's MIT licence.
+Made by `pnpm data` from the Wikidata snapshot of 2026-10-09, the Commons snapshot of 2026-11-17, the choices
+`pnpm data:choose` made and the original drawings in `scripts/prefecture-flags.ts`. Each Commons file carries the licence
+stated on its page. Drawings from flag sets carry the set's MIT licence. The original prefecture drawings are CC0.
 Authors are as Commons gives them; where its Artist field is empty, the author the file's description page names, or "Unknown author" where it names none (decisions.md, "Authors Commons does not name"). Commons notes on most flags that the use of an insignia may be restricted by
 law, apart from copyright; see NOTICE.md.
 
-Which drawing won, of 580 flags: commons 580. How the choice is
+Which drawing won, of 582 flags: commons 580, drawn 2. How the choice is
 made is in `scripts/choose.ts`; the reason for each flag is in its row.
 
 ## Countries: 247 of 250
@@ -261,7 +261,7 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | `ZM` | Zambia (ザンビア) | [Flag of Zambia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg) | public domain | Gabriel Ellison | 5.1 KB | Commons, the only drawing at its true proportions and in its full design (3:2, 5183 bytes): flag-icons 4:3 is not the true 3:2; flag-icons 1:1 is not the true 3:2; country-flag-icons 3:2 differs from it in 84.4% of pixels; country-flag-icons 1:1 is not the true 3:2; circle-flags draws it round, a framing. |
 | `ZW` | Zimbabwe (ジンバブエ) | [Flag of Zimbabwe.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg) | public domain | See File history below for details. | 1.7 KB | Commons, the only drawing at its true proportions and in its full design (2:1, 1762 bytes): flag-icons 4:3 is not the true 2:1; flag-icons 1:1 is not the true 2:1; country-flag-icons 3:2 is not the true 2:1; country-flag-icons 1:1 is not the true 2:1; circle-flags draws it round, a framing. |
 
-## Japan's prefectures: 45 of 47
+## Japan's prefectures: 47 of 47
 
 | Code | Place | Drawing | Licence | Author | Size | Why this drawing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -298,8 +298,10 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | `JP-31` | Tottori (鳥取県) | [Flag of Tottori Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tottori_Prefecture.svg) | public domain | Guilherme Paula, Mike Rohsopht Insignia This image shows a flag, a coat of arms, a seal or some other official insignia. The use of such symbols is restricted in many countries. These restrictions are independent of the copyright status. Public domainPublic domainfalsefalse This work is ineligible for copyright and therefore in the public domain because it consists entirely of information that is common property and contains no original authorship. | 338 B | Commons, the only drawing of it (3:2, 320 bytes). |
 | `JP-32` | Shimane (島根県) | [Flag of Shimane Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Shimane_Prefecture.svg) | public domain | Guilherme Paula, Mike Rohsopht Insignia This image shows a flag, a coat of arms, a seal or some other official insignia. The use of such symbols is restricted in many countries. These restrictions are independent of the copyright status. Public domainPublic domainfalsefalse This work is ineligible for copyright and therefore in the public domain because it consists entirely of information that is common property and contains no original authorship. | 368 B | Commons, the only drawing of it (3:2, 350 bytes). |
 | `JP-33` | Okayama (岡山県) | [Flag of Okayama Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Okayama_Prefecture.svg) | public domain | Kzaral | 570 B | Commons, the only drawing of it (3:2, 552 bytes). |
+| `JP-34` | Hiroshima (広島県) | drawn: [Hiroshima Prefectural Notice No. 572 (1968-07-16), 広島県県章および県旗の制定](https://web.archive.org/web/20110719225247id_/http://www.pref.hiroshima.lg.jp/soumu/bunsyo/kenhouki/reiki_honbun/r2000023001.html) | CC0 1.0 | John Morris | 291 B | Original CC0 drawing constructed from the dimensions and arcs in the official prefectural notice. |
 | `JP-35` | Yamaguchi (山口県) | [Flag of Yamaguchi Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yamaguchi_Prefecture.svg) | public domain | Alex Tora, Mike Rohsopht | 274 B | Commons, the only drawing of it (3:2, 256 bytes). |
 | `JP-36` | Tokushima (徳島県) | [Flag of Tokushima Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tokushima_Prefecture.svg) | public domain | Guilherme Paula, Mike Rohsopht Insignia This image shows a flag, a coat of arms, a seal or some other official insignia. The use of such symbols is restricted in many countries. These restrictions are independent of the copyright status. Public domainPublic domainfalsefalse This work is ineligible for copyright and therefore in the public domain because it consists entirely of information that is common property and contains no original authorship. | 323 B | Commons, the only drawing of it (1.43:1, 305 bytes). |
+| `JP-37` | Kagawa (香川県) | drawn: [Kagawa Prefectural Public Notice No. 295 (1977-10-01), 県章及び県旗](https://web.archive.org/web/20141016051302id_/http://www.pref.kagawa.jp/somugakuji/hoki/d1w_reiki/35290235029500000000/35290235029500000000/35290235029500000000_j.html) | CC0 1.0 | John Morris | 443 B | Original CC0 drawing constructed from the dimensions and arcs in the official prefectural notice. |
 | `JP-38` | Ehime (愛媛県) | [Flag of Ehime Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ehime_Prefecture.svg) | public domain | en:User:Nameneko | 615 B | Commons, the only drawing of it (3:2, 597 bytes). |
 | `JP-39` | Kōchi (高知県) | [Flag of Kochi Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kochi_Prefecture.svg) | public domain | Kochi prefecture administration Vectorized by Mike Rohsopht | 315 B | Commons, the only drawing of it (3:2, 297 bytes). |
 | `JP-40` | Fukuoka (福岡県) | [Flag of Fukuoka Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Fukuoka_Prefecture.svg) | public domain | Guilherme Paula, Mike Rohsopht | 616 B | Commons, the only drawing of it (1.43:1, 598 bytes). |

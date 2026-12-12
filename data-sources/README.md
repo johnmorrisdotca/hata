@@ -23,6 +23,10 @@ checked separately on 2026-12-05 (UTC). / コモンズのスナップショッ�
 The flag sets the build also reads (flag-icons, country-flag-icons and circle-flags) are npm packages, pinned
 to exact versions in `package.json` and checked by the lockfile's integrity hashes; they are not copied here.
 
+The Hiroshima and Kagawa notices are cited in [scripts/prefecture-flags.ts](../scripts/prefecture-flags.ts),
+which constructs the original CC0 drawings from their dimensions. / 広島県と香川県の告示・公告は
+[scripts/prefecture-flags.ts](../scripts/prefecture-flags.ts) に記載しています。そこに示した寸法からCC0の図版を作成します。
+
 ## What the files under `commons/` are
 
 They are the drawings on Wikimedia Commons, kept so the build can run with no network and a later change on

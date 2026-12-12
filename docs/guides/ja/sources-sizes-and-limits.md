@@ -24,9 +24,9 @@ description: 旗の絵の選び方と検査、各集まりの重さ、収録し�
    絵の外部を参照しうるものの拒否。そして `pnpm data:compare` が、すべての旗が幅960ピクセルで元の絵と0.1%以内のピクセルで描かれることを証明します。
 
 パブリックドメイン、CC0、CC BY、MITの図版を収録しています。オマーンとミシシッピ州の図版は、それぞれ別の条件で収録しています。[来歴の一覧](../../provenance.md)には、
-すべての旗のファイル、ライセンス、作者、理由があります。[旗のないコードの一覧](../../left-out.md)には、旗のない74のコードがあります。[判断の記録](../../decisions.md)には判断の分かれる点があり、
-ライセンスのために除いた3つの旗、フランスのどの地域に旗があるか、ドイツとオーストリアの民間旗、
-資料によってデザインが違う場合とそれぞれの推奨を含みます。[別の旗の一覧](../../variants.md)には、各地域の実際に使われているほかの旗があります。
+すべての旗の出典、ライセンス、作者があります。広島県旗と香川県旗には、県の公式仕様に基づいて作成したCC0の図版を使っています。
+未収録の旗は[旗のないコードの一覧](../../left-out.md)、収録する旗を選んだ経緯は[判断の記録](../../decisions.md)、
+各地域で実際に使われているほかの旗は[別の旗の一覧](../../variants.md)を参照してください。
 
 ## 大きさ
 
@@ -49,9 +49,9 @@ flag-icons 7.6.0は2026-11-27に読んだ。変更履歴には「Fix color bleed
 | 限界 | 値 | 場所 |
 | --- | --- | --- |
 | 国 | Kuniに含まれる250か国のうち247 | `FLAG_CODES` |
-| 地域 | 日本（47のうち45）、カナダ（13のうち13）、アメリカ（57のうち57）、オーストラリア（8のうち8）、イギリス（4のうち3）、ドイツ（16のうち16）、フランス（26のうち17）、スイス（26のうち26）、オーストリア（9のうち9）、ブラジル（27のうち27）、スペイン（19のうち12）、イタリア（20のうち15）、オランダ（18のうち16）、ポルトガル（20のうち1）、パキスタン（7のうち3）、エチオピア（13のうち11）の第1レベルの行政区画 | `FLAG_CODES` |
+| 地域 | 日本（47のうち47）、カナダ（13のうち13）、アメリカ（57のうち57）、オーストラリア（8のうち8）、イギリス（4のうち3）、ドイツ（16のうち16）、フランス（26のうち17）、スイス（26のうち26）、オーストリア（9のうち9）、ブラジル（27のうち27）、スペイン（19のうち12）、イタリア（20のうち15）、オランダ（18のうち16）、ポルトガル（20のうち1）、パキスタン（7のうち3）、エチオピア（13のうち11）の第1レベルの行政区画 | `FLAG_CODES` |
 | かつての国 | 旗52、理由つきのコードがさらに19 | `FLAG_CODES`、`LEFT_OUT`、[かつての国の一覧](../../historical.md) |
-| 旗のないコード | 74のコード、それぞれに理由 | `LEFT_OUT`、[旗のないコードの一覧](../../left-out.md) |
+| 旗のないコード | 72のコード、それぞれに理由 | `LEFT_OUT`、[旗のないコードの一覧](../../left-out.md) |
 | ライセンス | パブリックドメイン、CC0、CC BY、MIT、および承認済みの例外2件 | `manifest(code).licence` |
 | 最大の旗 | 372 KB（バージニア）、40 KBの目安を超えるものが59 | [大きさの一覧](../../sizes.md) |
 
@@ -62,19 +62,19 @@ flag-icons 7.6.0は2026-11-27に読んだ。変更履歴には「Fix color bleed
 ```ts no-check
 interface FlagRecord {
   code: string;                   // "JP-13"
-  source: "commons" | "flag-icons" | "country-flag-icons";
-  file: string;                   // "Flag of Tokyo Metropolis.svg", or the set's path: "3x2/YE.svg"
-  page: string;                   // the Commons page, or the set's file on jsDelivr
-  version: string | null;         // the set's version; null for Commons
-  wikidata: string;               // "Q1490": the item whose flag image (P41) names the file
+  source: "commons" | "flag-icons" | "country-flag-icons" | "drawn";
+  file: string;                   // Commons file, flag set path, or prefectural notice citation
+  page: string;                   // Commons page, versioned flag set file, or official notice
+  version: string | null;         // version when the drawing came from a flag set
+  wikidata: string;               // the place's Wikidata item, for example "Q1490"
   licence: { kind: LicenceKind; name: string; url: string | null };
-  author: string | null;          // as Commons gives it, or the set's copyright line
+  author: string | null;          // drawing's author or the flag set's copyright line
   credit: string | null;
   attributionRequired: boolean;
   restrictions: string[];         // ["insignia"]: limits apart from copyright, as Commons notes them
   templates: string[];            // the licence templates on the Commons page: ["PD-Japan-organization", …]
   uploaded: string | null;        // when Commons' current version was uploaded
-  fetched: string;                // when the package read Wikidata and Commons
+  fetched: string;                // when the package read the source
   reference: { file: string; page: string; licence: string } | null;  // Commons' file, where a set's drawing won
   why: string;                    // why this drawing, in a sentence or two
   sameAs: string | null;          // "FR" for Guadeloupe: the flag whose picture this is

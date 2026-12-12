@@ -17,8 +17,8 @@ somebody does, and each is one line in `scripts/data-config.ts`.
    of pixels differ at 480 pixels wide, no colour channel off by more than 32), and is at least 10% smaller, or is
    free where Commons' file is not. `scripts/choose.ts` applies these rules in Chromium and writes its reasons
    into each flag's manifest entry.
-4. **Nothing is redrawn.** The shipped SVG is the chosen drawing optimised, and `pnpm data:compare` proves every one
-   draws within 0.1% of pixels of its source at 960 pixels wide.
+4. **The build optimises the selected SVG.** `pnpm data:compare` checks each flag against its source drawing at
+   960 pixels wide, including the independently constructed Hiroshima and Kagawa flags below.
 
 On 2026-10-09 that gave 462 drawings from Commons and one from country-flag-icons. No set drawing was both the
 same flag and 10% smaller: Commons' simple flags already optimise to a couple of hundred bytes, and where a set's
@@ -139,7 +139,28 @@ empty the same way and are filled the same way.
 - **A stale entry is removed.** A test fails when Commons gives a file an `Artist` of its own, so the record then follows
   Commons.
 
-## For the maintainer: three flags left out for their licence
+## Hiroshima and Kagawa prefecture flags
+
+John Morris approved original CC0 drawings for Hiroshima (`JP-34`) and Kagawa (`JP-37`) on 2026-12-12
+(MODULES-1609). The build takes their arcs and dimensions from `scripts/prefecture-flags.ts`. Both flags are
+3:2, with a white emblem three fifths of the flag's height.
+
+- **Hiroshima.** The outer circle has diameter 100 and is centred on the flag. Its three cuts follow the figure's
+  centres: O2 is 20 above O1, O3 is 28 from O1 at 60°, and O4 is 12 from O3 toward the bottom of the outer circle,
+  with the lower arc's radius 42. The figure's labels are a scan too small to read digit by digit, so the 12 (not 13)
+  was settled on 2026-12-12 by measuring the figure and the notice's emblem drawing: both fit 12 better than 13.
+  [広島県県章および県旗の制定, Hiroshima Prefectural Notice No. 572, 1968-07-16](https://web.archive.org/web/20110719225247id_/http://www.pref.hiroshima.lg.jp/soumu/bunsyo/kenhouki/reiki_honbun/r2000023001.html).
+- **Kagawa.** The outer arch uses the labelled 12.5-unit radius on the 10-by-10 grid. The other edges follow
+  concentric arcs through the grid at radii 10.5, 9.5 and 7.5. The centre of the emblem is 1/50 of the flag's
+  height above the centre of the flag. [県章及び県旗, Kagawa Prefectural Public Notice No. 295, 1977-10-01](https://web.archive.org/web/20141016051302id_/http://www.pref.kagawa.jp/somugakuji/hoki/d1w_reiki/35290235029500000000/35290235029500000000/35290235029500000000_j.html).
+  [Kagawa's current construction sheet](https://www.pref.kagawa.lg.jp/documents/5296/w3c7nh150813162717_f02.pdf).
+
+The field colours are sRGB approximations of the notices' Munsell values. Hiroshima's 4R 4/11 gives `#ad3643`
+and Kagawa's 2.5G 3.1/8.6 gives `#005a2d`. The conversion interpolates the CIE 1931 chromaticities, computes
+luminance from Munsell value, adapts Illuminant C to D65 using Bradford adaptation, and clips Kagawa's red
+channel to zero because the specified green exceeds the sRGB gamut. [RIT Munsell Renotation Data](https://www.rit.edu/science/munsell-color-science-lab-educational-resources).
+
+## For the maintainer: Cocos (Keeling) Islands
 
 Each is on Commons under a licence that is not public domain, CC0 or CC BY, and no MIT set draws it at its true
 proportions. Bringing one in is a line in `ACCEPTED` in `scripts/data-config.ts`, with the decision in words.
@@ -147,9 +168,7 @@ Brittany's joined them in 1.1.0 and left them on 2026-10-10, Manitoba's left the
 
 | Code | Place | What Commons states | Recommendation |
 | --- | --- | --- | --- |
-| `JP-34` | Hiroshima | No licence template at all: the page carries only `{{Insignia}}` | **Fix at the source**: the drawing is a 1966 prefectural emblem, like the 44 others that Commons marks PD-Japan-organization or PD-ineligible. A licence template added on Commons brings it in with the next `pnpm data:commons`. Still out on 2026-10-09: Commons carries no licence tag for it. |
 | `CC` | Cocos (Keeling) Islands | CC BY-SA 4.0 | **Leave out** (John, 2026-10-09). |
-| `JP-37` | Kagawa | CC BY-SA 3.0 and GFDL, with the note "If you will use this file, you must get Kagawa Prefecture approval" | **Leave out** (John, 2026-10-09). |
 
 **Brittany** came in on 2026-10-10 (John: "Brittany. Why would I not want it?"). It was left out on 2026-10-09 because the
 drawing Wikidata names for `FR-BRE`, "Flag of Brittany.svg", is CC BY-SA 4.0 on Commons, and no flag set draws the Gwenn-ha-du

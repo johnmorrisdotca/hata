@@ -1,4 +1,4 @@
-// Draws every shipped flag beside the drawing it was made from (Commons' file, or a flag set's), in Chromium, and compares them pixel by
+// Draws every shipped flag beside its source drawing in Chromium and compares them pixel by
 // pixel: the proof that optimising changed how the flags are written and not what they look like. The drawings made
 // for a frame (flag-icons' 4:3 and square ones, /flags/<code>.4x3 and .1x1) are compared with their files the same way.
 //
@@ -15,6 +15,7 @@ import process from "node:process";
 import type { CommonsSnapshot } from "./build-data.ts";
 import type { Manifest } from "./sources.ts";
 import { openComparer } from "./comparer.ts";
+import { PREFECTURE_FLAGS } from "./prefecture-flags.ts";
 
 export const WIDTH = 960;
 export const LIMIT = 0.001;
@@ -38,7 +39,14 @@ if (process.argv[1] === import.meta.filename) {
   let worst = { code: "", share: 0 };
   for (const record of records) {
     const shipped = JSON.parse(/const svg: string = (".*");/.exec(readFileSync(join(ROOT, "src", "flags", `${record.code.toLowerCase()}.ts`), "utf8"))![1]) as string;
-    const source = record.source === "commons" ? raw(record.file) : readFileSync(join(ROOT, "node_modules", record.source, record.file), "utf8");
+    let source: string;
+    if (record.source === "drawn") {
+      const prefecture = PREFECTURE_FLAGS[record.code];
+      if (prefecture === undefined) throw new Error(`${record.code}: no original prefecture drawing`);
+      source = prefecture.draw();
+    } else {
+      source = record.source === "commons" ? raw(record.file) : readFileSync(join(ROOT, "node_modules", record.source, record.file), "utf8");
+    }
     const share = await comparer.difference(source, shipped, WIDTH, Math.round((WIDTH * record.height) / record.width));
     if (share > worst.share) worst = { code: record.code, share };
     if (share > LIMIT) failures.push(`${record.code} ${record.file}: ${(share * 100).toFixed(3)}% of pixels differ`);

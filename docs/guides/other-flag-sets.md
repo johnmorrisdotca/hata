@@ -13,7 +13,7 @@ The sets: [flag-icons](https://github.com/lipis/flag-icons), [country-flag-icons
 
 | Set | What its README says it contains | Shapes |
 | --- | --- | --- |
-| hata | 580 flags: 247 of the 250 countries, the first-level regions of sixteen countries, 52 former countries and the dated earlier flags of some present-day ones | each flag at its own proportions, and 4:3, square and round frames that never stretch it |
+| hata | 582 flags: 247 of the 250 countries, the first-level regions of sixteen countries, 52 former countries and the dated earlier flags of some present-day ones | each flag at its own proportions, and 4:3, square and round frames that never stretch it |
 | flag-icons | "A curated collection of all country flags in SVG, plus the CSS" | 4:3, and a squared version (`fis`) |
 | country-flag-icons | every ISO 3166-1 country, plus `EU`, `IC`, `AC`, `TA`, `XK`, `XA`, `XO`, `XC`, `BQ-BO`, `BQ-SA`, `BQ-SE`, `GB-ENG`, `GB-NIR`, `GB-SCT`, `GB-WLS` and `ES-CT` | 3:2 |
 | circle-flags | "A collection of circular SVG country flags"; the README also names regional files such as `es-ib` (the Balearic Islands) and `aq-true_south` | round |
@@ -80,7 +80,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | More kinds of quiz question, and a matching game | | not built yet | MODULES-1424, MODULES-1419 |
 | A map to choose a flag from | | the demo's Map tab, and a [recipe with Chizu](flag-map-with-chizu.md) | MODULES-1430 |
 
-Not planned: redrawn flags, anything share-alike or GPL, and Angular or Solid components (the element works there).
+Not planned: share-alike or GPL drawings, or Angular or Solid components. Angular and Solid apps can use the custom element.
 
 ## Which to choose
 
