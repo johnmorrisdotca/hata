@@ -94,11 +94,11 @@
       "gzip": 5120663
     },
     "./react": {
-      "minified": 16747952,
+      "minified": 16748036,
       "gzip": 5131026
     },
     "./react-picked": {
-      "minified": 38596,
+      "minified": 38680,
       "gzip": 13604
     },
     "./vue": {
@@ -106,7 +106,7 @@
       "gzip": 5138082
     },
     "./react-native": {
-      "minified": 16748319,
+      "minified": 16748402,
       "gzip": 5133033
     },
     "./flags/ad.1x1": {
