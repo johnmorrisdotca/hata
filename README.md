@@ -174,6 +174,8 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
   <br>**どこにでも埋め込めます**：`<hata-flag>`、iframe 用のページ、コードを書き出すビルダーがあります（[要素、iframe、ビルダー](./docs/guides/embed-element-and-builder.md)）。
 - **Provenance for every flag**, small where it matters, safe to inline, typed, with no dependencies, no network and no DOM.
   <br>**すべての旗に出所の記録**。容量が気になる所では小さく、そのままページに入れても安全で、型が付き、依存パッケージもネットワークも DOM も要りません。
+- **Find flags by kind**: `findFlags` searches by name, motif, colour and kind, with tags in eleven languages ([example](./docs/guides/common-tasks.md)). It comes from `@johnmorrisdotca/hata/search`, which is 315 KB minified, 81.4 KB gzipped.
+  <br>**種類から旗を探せます**：`findFlags` は名前、図柄、色、種類で検索し、タグは11言語にあります（[使用例](./docs/guides/common-tasks.md)）。`@johnmorrisdotca/hata/search` から読み込みます。大きさはミニファイ後で315 KB、gzip で81.4 KB です。
 
 Every point in full: [what is in Hata](./docs/guides/what-is-in-hata.md); how a drawing is chosen and what each set weighs: [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md).
 

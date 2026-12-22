@@ -6,10 +6,19 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-22
+
 ### Added
 
 - Browse flags by motif or kind in eleven languages with `findFlags`, `TAGS` and tag counts. The galleries now find Nordic crosses, diagonal stripes and maritime signal flags by kind (MODULES-2198).
 - `findFlags`、`TAGS`、タグごとの件数を追加しました。旗の模様や種類で11言語から探せます。ギャラリーでも北欧十字、斜めのしま、船の信号旗などを種類で探せます（MODULES-2198）。
+
+### Changed
+
+- `@johnmorrisdotca/hata/search` is larger, because it now carries the tag words and the names it searches: 315 KB minified, 81.4 KB gzipped (it was 83 KB, 25.4 KB gzipped). Importing `coloursOf`, `tagsOf` or `flagsWith` from it loads the same file.
+- `@johnmorrisdotca/hata/search` は、検索に使うタグの言葉と名前を含むようになり、大きくなりました。ミニファイ後で315 KB、gzip で81.4 KB です（以前は83 KB、gzip で25.4 KB）。`coloursOf`、`tagsOf`、`flagsWith` を読み込む場合も同じファイルを読みます。
+- The README is in English and Japanese, and its long tables and examples are in guides.
+- README を英語と日本語にし、長い表と例はガイドに移しました。
 
 ## [1.36.0] - 2026-12-12
 

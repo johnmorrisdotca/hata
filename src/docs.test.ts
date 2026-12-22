@@ -25,16 +25,6 @@ const readme = readFileSync("README.md", "utf8");
 const entryGuide = readFileSync("docs/guides/entry-points.md", "utf8");
 const documented = readme + entryGuide + readFileSync("docs/guides/flag-resources.md", "utf8");
 
-// A README section's text, from its heading to the next heading of the same level.
-const section = (heading: string, level = "##") => {
-  // A heading may carry its Japanese after a slash.
-  const found = new RegExp(`\n${level} ${heading}(?: / [^\n]+)?\n`).exec(readme);
-  const from = found ? found.index : -1;
-  if (from < 0) throw new Error(`no "${level} ${heading}" in the README`);
-  const next = readme.indexOf(`\n${level} `, from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
-};
-
 describe("the README", () => {
   it("names every entry package.json exports", () => {
     const exported = Object.keys(pkg.exports).filter((key) => key !== "." && key !== "./package.json").map((key) => `${pkg.name}/${key.slice(2).replace("*", "<code>")}`.replace("/svg/<code>", "/svg/<code>.svg"));
