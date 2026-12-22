@@ -26,21 +26,23 @@ At their true proportions, with the source, author and licence of every flag. On
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the header with its language chooser, the Docs and API reference links, five cloth patches and the Help switch, then the Flags and Quiz tabs. The Flags tab has a search box, a menu of which flags to show (All, the countries, or one of ten countries' regions), a continent menu, the shapes Own, 4:3, 1:1 and Round, the line 465 of 465 flags with List (TXT), List (Markdown), List (SQL) and Manifest (JSON) buttons, and the first rows of flags: Andorra, the United Arab Emirates, Afghanistan, Antigua and Barbuda, Anguilla and Albania, each with its name and code." width="520">
 </picture>
-<br><em>The gallery on a desk: every flag at its own proportions, found by name or code.</em>
+<br><em>The gallery on a desk: every flag at its own proportions, found by name or code.</em><br><em>パソコンのギャラリー。すべての旗を本来の縦横比で表示し、名前やコードで探せます。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/quiz-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/quiz-phone-light.webp" alt="The quiz on a phone, in Japanese: the scores 正解, 連続正解 and 最高連続正解, then question 1 of 10 on a green felt, Mie prefecture's green flag, and four prefecture names. 山梨県 was picked and is red, the right answer 三重県 is green, and the line under them says 残念！これは三重県の旗です。 above the 次の旗 button." width="150">
 </picture>
-<br><em>The quiz on a phone, in Japanese, after a wrong answer.</em>
+<br><em>The quiz on a phone, in Japanese, after a wrong answer.</em><br><em>スマートフォンのクイズ（日本語）。答えを間違えたところです。</em>
 </td>
 </tr>
 </table>
 
 Hata is the flag set a site that already knows its countries and regions by ISO code (from [Kuni](https://github.com/johnmorrisdotca/kuni), say) can show beside them: 582 flags, each drawn at its own proportions (a law's ratio where a page that was read states one, otherwise as its source draws it), as an SVG that scales to any size, with its source, author and licence. It works in [the demo](https://johnmorrisdotca.github.io/hata/) with nothing to install. [Why Hata, and what is in it](./docs/guides/what-is-in-hata.md).
 
-## In 30 seconds
+Hata は、国や地域を ISO コードですでに扱っているサイト（たとえば [Kuni](https://github.com/johnmorrisdotca/kuni) を使うサイト）が、そのすぐ横に表示できる旗のセットです。582の旗はどれも本来の縦横比（法律の比率を示すページを確認できた場合はその比率、それ以外は元の図のとおり）で描いた SVG で、どんな大きさにも拡大でき、出典、作者、ライセンスが付いています。[デモ](https://johnmorrisdotca.github.io/hata/)なら何もインストールせずに使えます。[Hata がある理由と中身](./docs/guides/what-is-in-hata.md)もご覧ください。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/hata
@@ -63,86 +65,98 @@ await flag("XX");                                      // null: not a code with 
 
 Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 
-## Who it is for
+スコープ付きの名前でインストールしてください。npm のスコープなしの `hata` は別の人のパッケージです。
+
+## Who it is for / こんな方に
 
 - **Forms and profiles** that show where somebody is from.
+  <br>出身地を表示する**フォームやプロフィール**。
 - **Sites rendered on a server**, which need a flag as a string, with no network and no DOM.
+  <br>ネットワークも DOM もなしで旗を文字列として使いたい、**サーバーで描画するサイト**。
 - **Japanese-language sites** that need the 47 prefectures' flags, and Canadian, American, Australian, British,
   German, French, Swiss, Austrian, Brazilian, Spanish, Italian, Dutch, Portuguese, Pakistani and Ethiopian ones that need their regions' flags, keyed the same way as their
   countries.
+  <br>47都道府県の旗が必要な**日本語のサイト**。カナダ、アメリカ、オーストラリア、イギリス、ドイツ、フランス、スイス、オーストリア、ブラジル、スペイン、イタリア、オランダ、ポルトガル、パキスタン、エチオピアの地域の旗が必要なサイトにも向きます。国と同じようにコードで引けます。
 - **Any page at all**, with one script tag and a `<hata-flag>`, or an iframe.
+  <br>スクリプトタグ1つと `<hata-flag>`、または iframe で使う**あらゆるページ**。
 - **Maps, quizzes and games**, with flags as square tiles or round markers, never stretched.
+  <br>旗を正方形のタイルや丸い目印にする**地図、クイズ、ゲーム**。引き伸ばすことはありません。
 - **Anybody who has to say where a picture came from**: every flag has its source, author and licence in the manifest.
+  <br>**画像の出どころを示す必要がある方。**すべての旗の出典、作者、ライセンスがマニフェストにあります。
 
-## The best of it
+## The best of it / 主な魅力
 
 - **Round and square frames that never stretch a flag.** `frame()` and `flag(code, { shape })` put a flag in a 4:3, square or round frame, cropped only where a crop keeps every colour, and drawn again for the shape where flag-icons has done so ([frames](./docs/guides/frames-whole-and-cropped.md)).
+  <br>**旗を引き伸ばさない丸と正方形の枠。**`frame()` と `flag(code, { shape })` は旗を 4:3、正方形、丸の枠に入れます。切り抜くのはすべての色が残る場合だけで、flag-icons が形に合わせて描き直したものはそれを使います（[枠](./docs/guides/frames-whole-and-cropped.md)）。
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/frames-live-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/frames-live-desk-light.webp" alt="Eight flags (Japan, Canada, the United States, Switzerland, Nepal, Brazil, Tokyo and Bavaria) moving through the four frames in turn: first at their own proportions, then every one in a 4:3 frame, a square one and a round one, with the name of the frame above them and each flag's code below." width="760">
 </picture>
-<br><em>Flags through the frames: their own proportions, 4:3, square and round, never stretched.</em>
+<br><em>Flags through the frames: their own proportions, 4:3, square and round, never stretched.</em><br><em>旗を枠に入れた様子：本来の比率、4:3、正方形、丸。引き伸ばしません。</em>
 </p>
 
 - **Every province and territory of Canada**, and the regions of nine other countries: 13 of 13 here, keyed by ISO 3166-2 (`CA-BC`, `CA-ON`).
+  <br>**カナダのすべての州と準州**、ほかに9か国の地域。カナダは13のうち13を収録し、ISO 3166-2（`CA-BC`、`CA-ON`）で引けます。
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/provinces-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/provinces-desk-light.webp" alt="The ten provinces and three territories of Canada as round flags with their names, in two rows, a red ring passing over one after another from British Columbia in the west to Nunavut in the north." width="760">
 </picture>
-<br><em>Canada's thirteen, in round frames, each loaded by its code.</em>
+<br><em>Canada's thirteen, in round frames, each loaded by its code.</em><br><em>カナダの13の州と準州を丸い枠で。それぞれコードで読み込みます。</em>
 </p>
 
 - **Former countries that a medal table still names**: the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia and seven more, with their years ([disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md#former-countries)).
+  <br>**メダル表に今も名前が残る、かつての国**：ソ連、東西ドイツ、チェコスロバキア、ユーゴスラビアほか7か国を、存在した年とともに収録しています（[争いのある旗、かつての旗、歴史上の旗](./docs/guides/places-with-more-than-one-flag.md#former-countries)）。
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/former-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/former-desk-light.webp" alt="The flags of the twelve former countries one after another, each beside its name, the years it existed and its code: the Netherlands Antilles, Bohemia, Burma, Czechoslovakia, Serbia and Montenegro, East Germany and the rest, with a row of twelve dots marking the place in the list." width="760">
 </picture>
-<br><em>Twelve countries that no longer exist, each under a code no present-day country uses.</em>
+<br><em>Twelve countries that no longer exist, each under a code no present-day country uses.</em><br><em>今はない12の国。それぞれ、今の国が使っていないコードを持ちます。</em>
 </p>
 
 - **`<hata-flag>`, one tag in any page**: change `code`, `shape` or `size` and the flag follows, with no framework and no bundler ([the element](./docs/guides/embed-element-and-builder.md)).
+  <br>**どのページでもタグ1つの `<hata-flag>`。**`code`、`shape`、`size` を変えると旗も変わります。フレームワークもバンドラーも要りません（[要素](./docs/guides/embed-element-and-builder.md)）。
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/element-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/element-desk-light.webp" alt="The hata-flag element's attributes in a code box beside the flag the element draws: Japan at its own proportions, then British Columbia, Bavaria, Texas and the Soviet Union, with the attribute that changed in red, and the flag turning round, square or 4:3 as the shape changes." width="760">
 </picture>
-<br><em>The same tag with a different code and shape.</em>
+<br><em>The same tag with a different code and shape.</em><br><em>同じタグで、コードと形を変えた例です。</em>
 </p>
 
-## Features
+## Features / 特長
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/hero-phone-light.webp" alt="The flag gallery on a phone in Japanese, with the language chooser, Docs link, tabs and controls at the top of the page." width="390">
 </picture>
-<br><em>The gallery header and filters on a phone, in Japanese.</em>
+<br><em>The gallery header and filters on a phone, in Japanese.</em><br><em>スマートフォンのギャラリー上部と絞り込み（日本語）。</em>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/detail-desk-dark.webp">
   <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/detail-desk-light.webp" alt="Tokyo’s flag in the detail panel, with its full drawing, whole and cropped frames, and stored source facts." width="960">
 </picture>
-<br><em>Tokyo’s detail panel keeps the drawing, frames and source together.</em>
+<br><em>Tokyo’s detail panel keeps the drawing, frames and source together.</em><br><em>東京都の詳細パネル。図、枠、出典がまとまっています。</em>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/frames-desk-dark.webp">
   <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/frames-desk-light.webp" alt="Tokyo’s whole and cropped flags in square, 4:3 and round frames, preserving the native framing decisions." width="960">
 </picture>
-<br><em>Compare whole and cropped views at each supported frame shape.</em>
+<br><em>Compare whole and cropped views at each supported frame shape.</em><br><em>枠の形ごとに、全体表示と切り抜きを比べられます。</em>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/provenance-desk-dark.webp">
   <img src="https://raw.githubusercontent.com/johnmorrisdotca/hata/main/docs/images/provenance-desk-light.webp" alt="Tokyo’s drawing metadata with its source, licence, author and proportions in the gallery’s native detail panel." width="960">
 </picture>
-<br><em>Read the stored source, author, licence and drawing proportions.</em>
+<br><em>Read the stored source, author, licence and drawing proportions.</em><br><em>記録された出典、作者、ライセンス、図の比率を確認できます。</em>
 
-### What's in it
+### What's in it / 内容
 
 - **582 flags**: 247 of the 250 countries Kuni knows, two places ISO 3166-1 reserves a code for (the Canary Islands and Clipperton Island), 47 of Japan's 47 prefectures,
   13 of Canada's 13 provinces and territories, 57 of the United States' 57 states, district and outlying areas,
@@ -151,18 +165,27 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
   27 of Brazil's 27 states and Federal District, 12 of Spain's 19 autonomous communities and cities, 15 of Italy's 20 regions, 16 of the Netherlands' 18 provinces and Caribbean territories, 1 of Portugal's 20 districts and autonomous regions, 3 of Pakistan's 7 provinces and territories, 11 of Ethiopia's 13 regions and chartered cities and 52 former countries that a medal table or a record book
   still names (the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia, Austria-Hungary, the Ottoman Empire, Prussia, the Kingdom of Hawaii
   and 44 more, every ISO 3166-3 code that has a flag among them: [former countries](./docs/guides/former-countries.md)). The 71 codes with no flag are listed with their reasons.
+  <br>**582の旗**：Kuni にある250か国のうち247か国、ISO 3166-1 がコードを確保している2つの地域（カナリア諸島とクリッパートン島）、日本の都道府県47/47、カナダの州と準州13/13、アメリカの州・地区・海外領域57/57、オーストラリアの州と準州8/8、イギリスの構成国3/4、ドイツの州16/16、フランスの地域と海外自治体17/26、スイスのカントン26/26、オーストリアの州9/9、ブラジルの州と連邦直轄区27/27、スペインの自治州と自治都市12/19、イタリアの州15/20、オランダの州とカリブ海の領域16/18、ポルトガルの県と自治地域1/20、パキスタンの州と地域3/7、エチオピアの州と特別市11/13、そしてメダル表や記録集に今も名前がある、かつての国52です（ソ連、東西ドイツ、チェコスロバキア、ユーゴスラビア、オーストリア＝ハンガリー、オスマン帝国、プロイセン、ハワイ王国ほか44。ISO 3166-3 のコードのうち旗があるものすべてです：[かつての国](./docs/guides/former-countries.md)）。旗のない71のコードは理由とともに一覧にしています。
 - **Disputed and alternative flags**, side by side, each with a status, dates and a source; Hata takes no side ([disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md)).
+  <br>**争いのある旗や別の旗**を並べて収録し、それぞれに状態、日付、出典があります。Hata はどの立場も取りません（[争いのある旗、かつての旗、歴史上の旗](./docs/guides/places-with-more-than-one-flag.md)）。
 - **True proportions, and frames that keep the flag**: 4:3, square and round, whole or cropped where a crop keeps every colour ([frames](./docs/guides/frames-whole-and-cropped.md)).
+  <br>**本来の縦横比と、旗を損なわない枠**：4:3、正方形、丸で、全体を表示するか、すべての色が残る場合は切り抜きます（[枠](./docs/guides/frames-whole-and-cropped.md)）。
 - **Embed it anywhere**: `<hata-flag>`, an iframe page, and a builder that writes the code ([the element, the iframe and the builder](./docs/guides/embed-element-and-builder.md)).
+  <br>**どこにでも埋め込めます**：`<hata-flag>`、iframe 用のページ、コードを書き出すビルダーがあります（[要素、iframe、ビルダー](./docs/guides/embed-element-and-builder.md)）。
 - **Provenance for every flag**, small where it matters, safe to inline, typed, with no dependencies, no network and no DOM.
+  <br>**すべての旗に出所の記録。**大事な所では小さく、そのままページに入れても安全で、型が付き、依存パッケージもネットワークも DOM も要りません。
 
 Every point in full: [what is in Hata](./docs/guides/what-is-in-hata.md); how a drawing is chosen and what each set weighs: [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md).
 
-## Use it in your project
+詳しくは [Hata に入っているもの](./docs/guides/what-is-in-hata.md)を、図の選び方と各セットの大きさは[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md)をご覧ください。
+
+## Use it in your project / プロジェクトで使う
 
 The [flag builder](https://johnmorrisdotca.github.io/hata/builder.html) previews each choice and writes code for custom elements, images, iframes, framework components and website code blocks. Its link preserves the setup. See [embedding flags](./docs/embeds.md) for sizes, validated iframe parameters and event messages.
 
-### Install
+[旗ビルダー](https://johnmorrisdotca.github.io/hata/builder.html)は選んだ内容をその場で表示し、カスタム要素、画像、iframe、フレームワークのコンポーネント、サイトのコードブロック用のコードを書き出します。リンクを開くと同じ設定になります。大きさ、確認される iframe のパラメーター、イベントのメッセージは[旗の埋め込み](./docs/embeds.md)をご覧ください。
+
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/hata
@@ -173,7 +196,9 @@ npm install @johnmorrisdotca/hata
 It ships ES modules with types; nothing has a side effect but `/element/define`, which registers `<hata-flag>`.
 Node 24 can also `require()` it.
 
-### Install under another name
+型付きの ES モジュールとして配布します。副作用があるのは `<hata-flag>` を登録する `/element/define` だけです。Node 24 では `require()` も使えます。
+
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install flags@npm:@johnmorrisdotca/hata
@@ -186,168 +211,33 @@ console.log(flagCode("jp-13"));
 
 The alias changes only the import name in your project.
 
-### The entry points
+別名で変わるのは、プロジェクト内の読み込み名だけです。
 
-| Entry | What it carries | Size |
-| --- | --- | --- |
-| `@johnmorrisdotca/hata` | The codes, `flagCode`, `flagUrl`, `frame`, `aspectOf`, `toDataUri`; no flag | 13 KB, 4.7 KB gzipped |
-| `@johnmorrisdotca/hata/flags/<code>` | One flag's SVG string (`/flags/jp`, `/flags/jp-13`, `/flags/ca-on`, `/flags/de-by`, and a former country's, `/flags/suhh`, lower case); `/flags/<code>.1x1` and `.4x3`, flag-icons' drawing made for that frame, where there is one | median 755 bytes; 176 bytes for Japan |
-| `@johnmorrisdotca/hata/load` | `flag(code, { shape, fit, variant, date, role })`, one dynamic import per flag | 26 KB, 5.7 KB gzipped, then the flag's own file (and a 3.6 KB gzipped table when a frame is asked for, and a 0.5 KB one when a variant is) |
-| `@johnmorrisdotca/hata/names` | Names in English and Japanese, aspect ratios, code and name lookup, and flag emoji | 85 KB, 26 KB gzipped |
-| `@johnmorrisdotca/hata/names/fr` | `flagName(code)`: the country's name in French, from Kuni's Unicode CLDR names. The same entry for `@johnmorrisdotca/hata/names/es`, `@johnmorrisdotca/hata/names/de`, `@johnmorrisdotca/hata/names/zh-Hans`, `@johnmorrisdotca/hata/names/zh-Hant`, `@johnmorrisdotca/hata/names/ko`, `@johnmorrisdotca/hata/names/pt`, `@johnmorrisdotca/hata/names/ar` and `@johnmorrisdotca/hata/names/ru`. A page pays for the one language it imports. A place Kuni does not name in that language is null | that language's country names only |
-| `@johnmorrisdotca/hata/signals` | The International Code of Signals' 40 ship signal flags (`ics:`) and 18 of the US Navy's special pennants (`usn:`), with their meanings in English and Japanese | 91 KB, 8.6 KB gzipped, the records only; a drawing is its own file, loaded when asked for |
-| `@johnmorrisdotca/hata/signals/<code>` | One drawing's SVG string (`/signals/a`), the module the entry loads for `ics:a`; the restricted ones only by name | median 324 B, at most 500 B |
-| `@johnmorrisdotca/hata/samurai` | A hundred and thirty-five battle banners of Sengoku and early Edo daimyo (nobori, hata, uma-jirushi), by `samurai:` id: nine reconstructed from words, a hundred and twenty-six drawn from the handscroll 御馬印 (National Diet Library), each saying what is documented and what is reconstruction | 128 KB, 21 KB gzipped, the records only; a drawing is its own file, loaded when asked for |
-| `@johnmorrisdotca/hata/samurai/<code>` | One drawing's SVG string (`/samurai/ii-igeta`), the module the entry loads for `samurai:ii-igeta`; the restricted ones only by name | median 388 B, at most 4.8 KB |
-| `@johnmorrisdotca/hata/medieval` | 42 medieval banners (six drawn for this package, 36 Wikimedia Commons drawings in the public domain or CC0), by `med:` id, each with its dates, source, file and licence | 83 KB, 12 KB gzipped, the records only; a drawing is its own file, loaded when asked for |
-| `@johnmorrisdotca/hata/medieval/<code>` | One drawing's SVG string (`/medieval/red-cross`), the module the entry loads for `med:red-cross`; the restricted ones only by name | median 1.6 KB, at most 110 KB |
-| `@johnmorrisdotca/hata/military` | 60 naval ensigns, jacks and war flags of more than thirty navies (Japan's Rising Sun Flag only here, as two ensigns), by `mil:` id, with dates, sources, licences and authors; the Confederate battle flags withheld by default | 99 KB, 11 KB gzipped, the records only; a drawing is its own file, loaded when asked for |
-| `@johnmorrisdotca/hata/military/<code>` | One drawing's SVG string (`/military/gb-white-ensign`), the module the entry loads for `mil:gb-white-ensign`; the restricted ones only by name | median 1.5 KB, at most 134 KB |
-| `@johnmorrisdotca/hata/organisations` | Organisations' flags (the European Union's and six taken from Commons), by `org:` id | 7.4 KB, 2.5 KB gzipped: the records and the European Union\'s drawing; the others are their own files, loaded when asked for |
-| `@johnmorrisdotca/hata/organisations/<code>` | One drawing's SVG string (`/organisations/eu`), the module the entry loads for `org:eu`; the restricted ones only by name | median 885 B, at most 40 KB |
-| `@johnmorrisdotca/hata/search` | Each flag’s colours and tags, and search by name, motif, colour and kind | 315 KB, 81 KB gzipped |
-| `@johnmorrisdotca/hata/custom` | Flags the page registers (`custom:<slug>`) | 11 KB |
-| `@johnmorrisdotca/hata/element` | `<hata-flag>`: `defineFlag`, `FLAG_ELEMENT_NAME`, `FLAG_ELEMENT_ATTRIBUTES` | 8 KB, 2.8 KB gzipped, then /load and /names |
-| `@johnmorrisdotca/hata/element/define` | Registers `<hata-flag>` when imported (`dist/element-define.js` on a CDN) | a line, then /element |
-| `@johnmorrisdotca/hata/manifest` | Every flag's source, licence, author and why it was chosen, how each frame is made, the flags in real use besides and the earlier flags of a country (`variantsOf`, `variantOn`), and the codes with no flag | 1,185 KB, 151 KB gzipped |
-| `@johnmorrisdotca/hata/svg/<code>.svg` | Every flag as a file, for an `&lt;img&gt;`, a CSS `url()` or a CDN; `<code>.1x1.svg` and `.4x3.svg` too | the same as the module's string |
-| `@johnmorrisdotca/hata/manifest.json` | The manifest as JSON | 848 KB |
+### Guides / ガイド
 
-### 1. One flag
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Entry points and exports / エントリーとエクスポート](docs/guides/entry-points.md) | Every import, what it carries, its size and its exports.<br>すべての読み込み先、内容、大きさ、エクスポートです。 |
+| [Common tasks / よく使う方法](docs/guides/common-tasks.md) | One flag, a flag by code, frames, embedding, former flags, images, sources, names and search.<br>旗1つ、コードでの読み込み、枠、埋め込み、かつての旗、画像、出どころ、名前、検索の例です。 |
+| [Data and licences / データとライセンス](docs/guides/data-and-licences.md) | Where each part of the data comes from, and its licence.<br>データの各部分の出どころとライセンスです。 |
 
-```ts
-import japan from "@johnmorrisdotca/hata/flags/jp";
-import { svg as tokyo } from "@johnmorrisdotca/hata/flags/jp-13";
-import bavaria from "@johnmorrisdotca/hata/flags/de-by";
-
-element.innerHTML = japan;
-```
-
-Each flag's types carry a doc comment naming the place, its proportions, its size and its source, so an editor
-shows which flag an import is.
-
-### 2. Any flag by its code
-
-```ts
-import { flag, flagDataUri } from "@johnmorrisdotca/hata/load";
-
-const svg = await flag(form.country);              // "JP", "jp", "JP-13", "ca_on": any case
-image.src = (await flagDataUri("US-TX")) ?? "";    // ready for an image element
-```
-
-A code with no flag here, a malformed one, or anything that is not a code gives `null`, never a near miss. Only an
-argument that is not a string throws.
-
-### 3. Frames that never stretch, and never misrepresent
-
-```ts
-import { frame } from "@johnmorrisdotca/hata";
-import canada from "@johnmorrisdotca/hata/flags/ca";
-import { flag } from "@johnmorrisdotca/hata/load";
-
-await flag("CA", { shape: "1:1" });                // flag-icons' square of Canada, drawn for the shape
-frame(canada, { shape: "round", label: "Canada" }); // the whole flag on a neutral disc, with role="img" and a title
-await flag("US", { shape: "1:1", fit: "crop" });   // the canton and a slice of the stripes, not the middle stripes
-```
-
-Every flag is offered whole and cropped, at 4:3, square and round, and a crop is kept only where it shows the flag fairly. [Whole and cropped, and how each frame is measured](./docs/guides/frames-whole-and-cropped.md).
-
-### 4. Embed it anywhere
-
-One script tag and an element, for any page:
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/element-define.js"></script>
-<p>Where I live: <hata-flag code="CA-BC"></hata-flag> British Columbia</p>
-<hata-flag code="JP-13" shape="round" size="48" border shadow></hata-flag>
-```
-
-`code`, `shape`, `size`, `variant`, `date`, `fit`, `label`, `lang`, `theme`, `border`, `shadow` and `loading` are attributes and properties. The table of them, the iframe for a site that allows no scripts, the framework notes and the **Embed this flag** builder are in [the element, the iframe and the builder](./docs/guides/embed-element-and-builder.md).
-
-### Disputed, former and historic flags
-
-A place with more than one flag in real use has them all, each with a status, and Hata takes no side. 52 former countries have flags under codes no present-day country uses, and 48 present-day countries have dated flag entries.
-
-```ts
-import { flag } from "@johnmorrisdotca/hata/load";
-
-await flag("AF", { variant: "de-facto" });             // the Taliban's flag; flag("AF") is the Republic's tricolour
-await flag("URS");                                     // the Soviet Union (also "SU", "SUHH")
-await flag("CA", { date: "1962-09-29", role: "in-use" }); // the Red Ensign, flown that day
-```
-
-[Disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md) has the variants, the codes, the dates and the reasons.
-
-### 5. An `&lt;img&gt;`, from the CDN or your own folder
-
-```ts
-import { flagUrl, toDataUri } from "@johnmorrisdotca/hata";
-
-flagUrl("JP-13");                       // "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/svg/jp-13.svg"
-flagUrl("US-TX", { base: "/flags" });   // "/flags/us-tx.svg", for a copy of dist/svg/ in your own site
-toDataUri(svg);                         // "data:image/svg+xml,…", smaller than base64
-```
-
-### 6. Where a flag comes from
-
-```ts
-import { leftOut, manifest } from "@johnmorrisdotca/hata/manifest";
-
-manifest("JP-13");   // { source: "commons", file: "Flag of Tokyo Metropolis.svg", licence: { kind: "public-domain", … }, author, why, … }
-manifest("YE")?.why; // why the Commons drawing ships
-manifest("CA")?.framings["1:1"]; // { method: "adapted", fit: "contain", source: "flag-icons", coverLoses: ["red 65% to 29%"], … }
-leftOut("EH");       // { kind: "no-flag", reason: "Western Sahara has no flag of its own on Wikidata …" }
-```
-
-### 7. Names, for a caption or a screen reader
-
-```ts
-import { flagAspect, flagName } from "@johnmorrisdotca/hata/names";
-
-flagName("DE-BY");        // "Bavaria"
-flagName("DE-BY", "ja");  // "バイエルン自由州"
-flagAspect("CH");         // 1: Switzerland's flag is square
-```
-
-### 8. Find flags by kind
-
-Search the flag gallery for **diagonal stripes** or **Nordic cross**, or the
-signal gallery for **signal flags**. The same tag labels, readings and search
-words are available to `findFlags` in all eleven package languages.
-
-```ts
-import { facets, findFlags, TAGS } from "@johnmorrisdotca/hata/search";
-
-const crosses = findFlags("Nordic cross", { set: "geographic" });
-const signals = findFlags("signal flags");
-const striped = findFlags("", { tag: ["stripes-horizontal", "stripes-diagonal"] });
-const count = facets("signal flags").tags["maritime-signal"];
-console.log(crosses.map((flag) => flag.id), signals.length, striped.length, count);
-console.log(TAGS.find((tag) => tag.id === "nordic-cross")?.ja);
-```
-
-Use `tagIds` on manifest records, named variants and the drawing set's info
-records to display the tag labels. `organisationTagIds(id)` gives the same list
-for organisation flags. Tag IDs include parents, so a diagonal stripe also
-counts as a stripe. Pass `variants: true` to browse additional dated or named
-designs. Use `flagsWith` when every requested colour and motif must match,
-and `tagsOf` to see the source of each motif tag.
-
-### In a page, with no bundler
-
-[Read the complete original HTML image recipe](./docs/guides/loading-flags.md#original-html-image-recipes).
-
-## Every way to use it
+## Every way to use it / いろいろな使い方
 
 The [demo](https://johnmorrisdotca.github.io/hata/), the [docs](https://johnmorrisdotca.github.io/hata/docs/) (English and Japanese) and the [embed page](https://johnmorrisdotca.github.io/hata/embed.html). Each way below is a tested file in [`examples/`](./examples) (`pnpm test:usage`).
 
+[デモ](https://johnmorrisdotca.github.io/hata/)、[ドキュメント](https://johnmorrisdotca.github.io/hata/docs/)（英語と日本語）、[埋め込みページ](https://johnmorrisdotca.github.io/hata/embed.html)があります。次の使い方はどれも [`examples/`](./examples) にあり、テストしています（`pnpm test:usage`）。
+
 Guides: [script tag](./docs/guides/html-and-cdn.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte, Angular](./docs/guides/frameworks.md), [iframe](./docs/guides/embed-in-an-iframe.md), [TypeScript and Node](./docs/guides/typescript-and-node.md), [the element and the builder](./docs/guides/embed-element-and-builder.md), [frames](./docs/guides/frames-whole-and-cropped.md), [disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md).
+
+ガイド：[スクリプトタグ](./docs/guides/html-and-cdn.md)、[Vite と webpack](./docs/guides/bundlers.md)、[React、Vue、Svelte、Angular](./docs/guides/frameworks.md)、[iframe](./docs/guides/embed-in-an-iframe.md)、[TypeScript と Node](./docs/guides/typescript-and-node.md)、[要素とビルダー](./docs/guides/embed-element-and-builder.md)、[枠](./docs/guides/frames-whole-and-cropped.md)、[争いのある旗、かつての旗、歴史上の旗](./docs/guides/places-with-more-than-one-flag.md)。
 
 About the set: [what is in Hata](./docs/guides/what-is-in-hata.md), [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md), [formats, sizes and licences](./docs/guides/formats-and-licences.md), [Hata and the other flag sets](./docs/guides/other-flag-sets.md) and [moving to Hata from another set](./docs/guides/moving-to-hata.md).
 
-## Examples
+セットについて：[Hata に入っているもの](./docs/guides/what-is-in-hata.md)、[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md)、[形式、大きさ、ライセンス](./docs/guides/formats-and-licences.md)、[Hata とほかの旗のセット](./docs/guides/other-flag-sets.md)、[ほかのセットから Hata への移行](./docs/guides/moving-to-hata.md)。
 
-### A country select with flags, from Kuni
+## Examples / 使用例
+
+### A country select with flags, from Kuni / Kuni を使った国の選択リスト
 
 ```ts
 import { countries } from "@johnmorrisdotca/kuni";
@@ -357,12 +247,14 @@ const options = countries({ order: "ja" }).map((one) => ({ value: one.alpha2, la
 // flag is null for the few places with no flag here: draw the name alone
 ```
 
-### Square tiles and round markers, in CSS
+### Square tiles and round markers, in CSS / CSS で作る正方形のタイルと丸い目印
 
 A flag's SVG file in an `&lt;img&gt;` behaves like any picture, so CSS frames it without stretching it too. Use
 `manifest(code).framings` to frame it as the package does: the `.1x1.svg` or `.4x3.svg` file where the method is
 `adapted`, `object-fit: contain` where the fit is `contain`, and `cover` otherwise, with `object-position: left` (or
 `right`) where the fit is `crop` and `crop.at` says so.
+
+旗の SVG ファイルは `&lt;img&gt;` でふつうの画像と同じように扱えるので、CSS の枠でも引き伸ばさずに表示できます。パッケージと同じ枠にするには `manifest(code).framings` を使います。方法が `adapted` なら `.1x1.svg` か `.4x3.svg`、fit が `contain` なら `object-fit: contain`、それ以外は `cover` にします。fit が `crop` で `crop.at` が指定する場合は `object-position: left`（または `right`）にします。
 
 ```css
 .tile img { width: 48px; height: 36px; object-fit: cover; }                       /* 4:3 */
@@ -370,7 +262,7 @@ A flag's SVG file in an `&lt;img&gt;` behaves like any picture, so CSS frames it
 .marker img.whole { object-fit: contain; background: #e6e6e6; }                   /* where a crop would lose a colour */
 ```
 
-### A credits page
+### A credits page / 出典の一覧ページ
 
 ```ts
 import { MANIFEST } from "@johnmorrisdotca/hata/manifest";
@@ -379,10 +271,12 @@ const credits = MANIFEST.filter((one) => one.sameAs === null && one.attributionR
   .map((one) => `${one.code}: ${one.file}, ${one.author}, ${one.licence.name}`);
 ```
 
-### React, Vue and Svelte components
+### React, Vue and Svelte components / React、Vue、Svelte のコンポーネント
 
 Typed components draw the SVG inline, so the flag is in a server render and a static build. They take the element's props (`code`, `shape`, `size`, `label`, `date`, `variant` and the rest).
 React, Vue and Svelte are optional peer dependencies: nothing new is installed for anyone who does not import one.
+
+型付きのコンポーネントが SVG を直接描くので、サーバー描画や静的ビルドにも旗が入ります。要素と同じ指定（`code`、`shape`、`size`、`label`、`date`、`variant` など）を受け取ります。React、Vue、Svelte は任意の peer dependency なので、読み込まない人に何かが追加でインストールされることはありません。
 
 ```jsx
 import { Flag, preloadFlags } from "@johnmorrisdotca/hata/react"; // /vue, /svelte and /react-native work the same way
@@ -402,72 +296,60 @@ export const Japan = () => <Flag code="JP" label="Japan" />;
 
 [The frameworks guide](./docs/guides/frameworks.md) has server rendering, hydration, and the element for any other framework.
 
+サーバー描画、ハイドレーション、ほかのフレームワークで要素を使う方法は[フレームワークのガイド](./docs/guides/frameworks.md)にあります。
+
 ## API
 
 Read the [complete API reference](https://johnmorrisdotca.github.io/hata/docs/index.html), including typed imports, parameters, missing results and checked examples. The [drawing catalogue](./docs/guides/flag-resources.md) names all fixed modules; existing wildcard imports remain available.
 
+型付きのインポート、引数、見つからない場合の結果、確認済みの例は [API リファレンス全体](https://johnmorrisdotca.github.io/hata/docs/index.html)をご覧ください。固定のモジュールはすべて[図の一覧](./docs/guides/flag-resources.md)にあります。これまでのワイルドカードのインポートもそのまま使えます。
+
 The [API reference](https://johnmorrisdotca.github.io/hata/api.html) lists every export of every entry point with its signature, its parameters, what it returns and an example. It is made from the source by `pnpm site`, so it cannot fall behind the code, and `pnpm check` fails if an export has no summary, no example, or a parameter it does not describe.
 
-| Entry | Exports |
-| --- | --- |
-| `@johnmorrisdotca/hata` | `FLAG_CODES`, `FLAG_ALIASES`, `isFlagCode`, `flagCode`, `flagUrl`, `aspectOf`, `frame`, `toDataUri`, `VERSION`, and the types `FlagCode`, `FlagUrlOptions`, `FrameOptions`, `Shape` and `Fit` |
-| `@johnmorrisdotca/hata/flags/<code>` | the flag's SVG string as the default export and as `svg` |
-| `@johnmorrisdotca/hata/load` | `flag`, `flagDataUri`, `flagOn` and the types `FlagOptions`, `FrameOptions` and `LoadedFlagOn` |
-| `@johnmorrisdotca/hata/names` | `flagName`, `flagAspect`, `flagCode` (also alpha-3, numeric, IOC, FIFA, a name, an emoji), `flagEmoji`, and the type `NameLanguage` |
-| `@johnmorrisdotca/hata/names/fr` | `flagName`, and the same on `@johnmorrisdotca/hata/names/es`, `@johnmorrisdotca/hata/names/de`, `@johnmorrisdotca/hata/names/zh-Hans`, `@johnmorrisdotca/hata/names/zh-Hant`, `@johnmorrisdotca/hata/names/ko`, `@johnmorrisdotca/hata/names/pt`, `@johnmorrisdotca/hata/names/ar` and `@johnmorrisdotca/hata/names/ru` |
-| `@johnmorrisdotca/hata/signals` | `SIGNAL_IDS`, `isSignalId`, `signalId`, `signalFlag`, `signalName`, `signalMeaning`, `signalAspect`, `signalInfo`, `signalsFor`, types `SignalId`, `SignalInfo` |
-| `@johnmorrisdotca/hata/samurai` | `SAMURAI_IDS`, `isSamuraiId`, `samuraiId`, `samuraiFlag`, `samuraiName`, `samuraiAbout`, `samuraiAspect`, `samuraiInfo`, `samuraiIn`, types `SamuraiId`, `SamuraiInfo` |
-| `@johnmorrisdotca/hata/medieval` | `MEDIEVAL_IDS`, `isMedievalId`, `medievalId`, `medievalFlag`, `medievalName`, `medievalAbout`, `medievalAspect`, `medievalInfo`, `medievalIn`, types `MedievalId`, `MedievalInfo` |
-| `@johnmorrisdotca/hata/military` | `MILITARY_IDS`, `MILITARY_RESTRICTED_IDS`, `isMilitaryId`, `militaryId`, `militaryFlag`, `militaryName`, `militaryAbout`, `militaryAspect`, `militaryInfo`, `militaryIn`, types `MilitaryId`, `MilitaryInfo`, `MilitaryRestriction` |
-| `@johnmorrisdotca/hata/organisations` | `ORGANISATION_IDS`, `isOrganisationId`, `organisationId`, `organisationFlag`, `organisationName`, `organisationAspect`, `loadOrganisationFlag`, `organisationSource`, `organisationTagIds`, `organisationTerms`, type `OrganisationId` |
-| `@johnmorrisdotca/hata/search` | `COLOUR_NAMES`, `coloursOf`, `FLAG_TAGS`, `TAG_SOURCES`, `tagsOf`, `flagsWith`, `TAGS`, `findFlags`, `facets`, and their types |
-| `@johnmorrisdotca/hata/custom` | `registerFlags`, `removeFlags`, `enableFlags`, `customFlag`, `customName`, `customAspect`, `customId`, `isCustomId`, `listCustomFlags`, `customGroups`, `searchCustomFlags`, `customCreditLine`, `CUSTOM_GROUP`, `MAX_CUSTOM_FLAGS` |
-| `@johnmorrisdotca/hata/element` | `defineFlag`, `FLAG_ELEMENT_NAME`, `FLAG_ELEMENT_ATTRIBUTES`, and the types `HataFlagElement` and `FlagElementEventDetail` |
-| `@johnmorrisdotca/hata/element/define` | `defineFlag`, after registering `<hata-flag>` |
-| `@johnmorrisdotca/hata/react` | `Flag`, `preloadFlags`, `useFlag`: a component that draws the flag's SVG inline |
-| `@johnmorrisdotca/hata/react-picked` | `pickFlags(loaders)`: the same component for the flags a page names, so a server build carries only those |
-| `@johnmorrisdotca/hata/vue` | `Flag` and `preloadFlags` |
-| `@johnmorrisdotca/hata/svelte` | the default export, `Flag` (a `.svelte` file) |
-| `@johnmorrisdotca/hata/react-native` | `createFlag(SvgXml)` and `preloadFlags`, over react-native-svg |
-| `@johnmorrisdotca/hata/bind` | `resolveFlag`, `preloadFlags`, `cachedFlag`, `boxStyle`, `inlineSvg`, `styleText`, and the types `FlagProps` and `BoundFlag` |
-| `@johnmorrisdotca/hata/manifest` | `MANIFEST`, `LEFT_OUT`, `RESTRICTED`, `TAGS`, `manifest`, `leftOut`, `variantsOf`, `variantOn`, `flagOn`, and the types `FlagRecord`, `Framing`, `FramingCrop`, `LeftOutRecord`, `LicenceKind`, `FlagSource`, `Variant`, `FlagRole`, `RoleNote`, `Restricted`, `RestrictedVariant`, `DatedVariant`, `OtherFlag`, `NoFlag`, `FlagOnDay`, `VariantOptions`, `FlagColour` and `ColourName` |
+[API リファレンス](https://johnmorrisdotca.github.io/hata/api.html)には、全エントリーの全エクスポートが、シグネチャ、引数、戻り値、例とともに載っています。`pnpm site` がソースから作るのでコードと食い違うことはなく、要約や例がないエクスポート、説明のない引数があると `pnpm check` が失敗します。
+
+The table of every entry and its exports is in [entry points and exports](docs/guides/entry-points.md).
+
+すべてのエントリーとエクスポートの表は[エントリーとエクスポート](docs/guides/entry-points.md)にあります。
 
 A flag's record, field by field, is in [sources, sizes, limits and the flag record](./docs/guides/sources-sizes-and-limits.md#a-flags-record). Every function is pure and every record it hands out is frozen.
 
-## Theming
+旗の記録の各項目は[出典、大きさ、制限と旗の記録](./docs/guides/sources-sizes-and-limits.md#a-flags-record)にあります。関数はすべて純粋で、返される記録は書き換えできないようになっています。
+
+## Theming / 見た目の設定
 
 A flag is its government's colours, so there is nothing to theme in it. What a page chooses is the frame: its
 shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a shadow for a white flag on a white page
 (`<hata-flag border shadow theme="dark">`, and its three CSS custom properties), and its size. The demo is the worked example:
 [`demo/demo.js`](./demo/demo.js) and [`demo/hata.css`](./demo/hata.css).
 
-## Limits
+旗の色は各政府が定めたものなので、旗の中には変える所がありません。ページで選ぶのは枠です。形（`flag(code, { shape })`、`frame()`、CSS の `object-fit`）、白いページ上の白い旗のための縁や影（`<hata-flag border shadow theme="dark">` と3つの CSS カスタムプロパティ）、大きさを選びます。実例はデモの [`demo/demo.js`](./demo/demo.js) と [`demo/hata.css`](./demo/hata.css) です。
+
+## Limits / 制限
 
 247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 71 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
 
-## Accessibility
+Kuni にある250か国のうち247か国、16か国の第1階層の地域、かつての国52、理由はあるが旗のないコード71（`LEFT_OUT`）。図はパブリックドメイン、CC0、CC BY、MIT と、ライセンス上の例外2つです。最大の旗は372 KB（バージニア州）で、40 KB の目安を超える旗は59あります。ほかの国の地域、イギリスのカウンティ、都市、軍艦旗や軍旗の完全な収集、ラスター画像の旗ファイルは含みません。デモでは PNG を保存できます。旗のライセンスは図に対するものです。国の旗や紋章の使用は、法律で制限される場合があります。詳しくは [NOTICE.md](./NOTICE.md) をご覧ください。表は[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md#limits)にあります。
+
+## Accessibility / アクセシビリティ
 
 A flag is a picture, so what Hata can do is make it easy to name.
 
-- **A label on request.** `frame(svg, { label })` and `flag(code, { label })` give the SVG `role="img"`, an
-  `aria-label` and a `<title>`; an `&lt;img&gt;` takes the place's name as its `alt`.
-- **Named by default in the element.** `<hata-flag>` is `role="img"` with the place's name from Kuni as its
-  `aria-label`, in English or Japanese by the page's language, or in French, Spanish, German, Simplified or Traditional Chinese, Korean, Portuguese, Arabic or Russian when the page asks for that language (a place with no name in it keeps the English one), unless `label` says otherwise; a code with no flag
-  leaves no unnamed picture behind.
-- **A frame that does not mislead.** A square or round flag never drops the colours that make it the flag.
-- **Never the only label.** The demo always writes the name beside a flag, in the page's language.
-- **In the demo**, every control is at least 44 pixels square, the fields do not zoom on a phone, the detail
-  panel is a modal dialog that Escape closes, and the page fits a phone at 390 pixels with no sideways scroll.
-- **Not yet.** The demo's colours have not been measured against WCAG contrast ratios, and its Japanese has not
-  been read by a native reader (see [Languages](#languages)).
+旗は画像なので、Hata にできるのは名前を付けやすくすることです。
 
-## Browser and runtime support
+What a page can rely on, and what is not done yet, is listed in the [accessibility guide](docs/guides/accessibility.md).
+
+ページで使えることと、まだできていないことは、[アクセシビリティのガイド](docs/guides/accessibility.md)にまとめています。
+
+## Browser and runtime support / 対応ブラウザーと実行環境
 
 The package is strings and plain functions, so it runs anywhere JavaScript does: any current browser and Node. The
 SVG files work in every browser that shows SVG. Building it needs Node 24 or later; CI tests on Linux, macOS and Windows,
 and the demo is played in Chromium at a phone's width and a desk's, and in WebKit at a phone's.
 
-## Languages
+パッケージは文字列と普通の関数なので、JavaScript が動く所ならどこでも動きます。最新のブラウザーと Node です。SVG ファイルは SVG を表示できるすべてのブラウザーで使えます。ビルドには Node 24 以降が必要です。CI は Linux、macOS、Windows で確認し、デモは Chromium のスマートフォン幅とパソコン幅、WebKit のスマートフォン幅で操作しています。
+
+## Languages / 言語
 
 Codes and SVG are the same in every language. The demo speaks English and Japanese, with the places' names from Kuni.
 Catalogue tags are available in English, Japanese, French, Spanish, German, Simplified Chinese, Traditional Chinese,
@@ -475,47 +357,58 @@ Korean, Portuguese, Arabic and Russian. The manifest's reasons are in English as
 **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md) for fixing one.
 
-## Roadmap
+コードと SVG はどの言語でも同じです。デモは英語と日本語で、地域名は Kuni のものです。一覧のタグは英語、日本語、フランス語、スペイン語、ドイツ語、簡体字中国語、繁体字中国語、韓国語、ポルトガル語、アラビア語、ロシア語にあります。マニフェストの理由は、出典のとおり英語です。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**デモの文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md)もあります。
+
+## Roadmap / 今後の予定
 
 Not here yet; each is welcome as an [issue](https://github.com/johnmorrisdotca/hata/issues):
 
+次の内容はまだありません。どれも [issue](https://github.com/johnmorrisdotca/hata/issues) で歓迎します。
+
 - More countries' regions, a whole country at a time: Spain and Italy once their drawings are free, Mexico and India for states with an official flag.
+  <br>ほかの国の地域を、国ごとにまとめて追加します。スペインとイタリアは自由に使える図ができ次第、メキシコとインドは公式の旗がある州です。
 - A simplified drawing of the heaviest seals, beside the full one.
+  <br>特に重い紋章の簡略版を、完全版と並べて用意します。
 - Dated earlier flags for the countries not yet researched ([docs/decisions.md](./docs/decisions.md#historic-flags-of-present-day-countries)).
+  <br>まだ調べていない国の、日付の付いた以前の旗（[docs/decisions.md](./docs/decisions.md#historic-flags-of-present-day-countries)）。
 
 Not planned: share-alike or GPL drawings, or Angular or Solid components. Angular and Solid apps can use the custom element.
 
-## Architecture
+予定していないもの：share-alike や GPL の図、Angular や Solid のコンポーネント。Angular と Solid のアプリではカスタム要素を使えます。
+
+## Architecture / 構成
 
 The root keeps codes and pure SVG helpers separate from lazy loading, names, provenance and the optional element. The [complete original source tree and generation boundaries](./docs/guides/architecture.md) are preserved in the architecture guide.
 
-## Data and licences
+中心部は、コードと純粋な SVG の補助関数を、遅延読み込み、名前、出所の記録、任意の要素から分けています。[元のソース構成の全体と生成物の境界](./docs/guides/architecture.md)は構成ガイドにあります。
 
-| What | From | Licence |
-| --- | --- | --- |
-| Which file is each place's flag | Wikidata, a snapshot of 2026-10-09 | CC0 |
-| Most default flags | Wikimedia Commons, with the file, author and terms in the [provenance list](./docs/provenance.md) | as stated on each file's page, including the accepted terms for Oman and Mississippi |
-| Hiroshima and Kagawa | Drawn from the official prefectural specifications | CC0 1.0 |
-| The drawings made for a frame | flag-icons 7.5.0 | MIT |
-| The other drawings compared | country-flag-icons 1.6.20 and circle-flags 2.8.3 | MIT |
-| The places' names, in the docs, the demo, `/names` and `<hata-flag>` | Kuni 1.1.0 (Unicode CLDR and Wikidata) | MIT, Unicode-3.0, CC0 |
-| The alpha-3, numeric and IOC lookup, and the flag emoji, in `/names` | Kuni 1.18.0 | MIT |
-| The FIFA association codes in `/names` | [FIFA Member Associations](https://inside.fifa.com/associations) | Code facts |
-| The pipeline, the frames, the lookups and the demo | written for this package | MIT |
+## Data and licences / データとライセンス
+
+Each part of the data, where it comes from and its licence are listed in [data and licences](docs/guides/data-and-licences.md).
+
+データの各部分の出どころとライセンスは[データとライセンス](docs/guides/data-and-licences.md)にまとめています。
 
 flag-icons 7.6.0 was compared on 2026-11-27 for the twelve codes whose files differ and that hata ships. Commons still won each one, so the frame drawings stay these 7.5.0 files. [The sizes guide](./docs/guides/sources-sizes-and-limits.md) names the files.
+
+2026-11-27に、ファイルが異なり Hata が収録する12のコードについて flag-icons 7.6.0 と比べました。どれも Commons の図のほうがよかったため、枠用の図は 7.5.0 のファイルのままです。ファイル名は[大きさのガイド](./docs/guides/sources-sizes-and-limits.md)にあります。
 
 How a drawing is chosen and checked, and what each set weighs: [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md). [NOTICE.md](./NOTICE.md) carries the credit CC BY asks for, country-flag-icons' and flag-icons' MIT notices, and the note on
 insignia, and ships with the package. [data-sources/README.md](./data-sources/README.md) says where every input
 came from and how to refresh it.
 
-## The name
+図の選び方と確かめ方、各セットの大きさは[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md)にあります。CC BY が求めるクレジット、country-flag-icons と flag-icons の MIT の表示、紋章についての注記は [NOTICE.md](./NOTICE.md) にあり、パッケージに同梱します。入力データの出どころと更新方法は [data-sources/README.md](./data-sources/README.md) にあります。
+
+<a name="the-name"></a>
+
+## The name / 名前について
 
 *Hata* (旗) is Japanese for "flag": a banner on a pole, as in 国旗 (*kokki*, a national flag), 旗揚げ (*hata-age*,
 raising a flag, and so founding something) and 旗印 (*hatajirushi*, the emblem on a samurai's banner, and so a
 cause). ([Wiktionary: 旗](https://en.wiktionary.org/wiki/旗), which gives "flag, banner".)
 
-## Where it comes from, and where it is used
+*Hata*（旗）は日本語で、竿に掲げる布のことです。国旗（*こっき*）、旗揚げ（*はたあげ*、旗を掲げることから、何かを始めること）、旗印（*はたじるし*、武士の旗の紋から、掲げる目標）といった言葉があります（[Wiktionary の「旗」](https://en.wiktionary.org/wiki/旗)は "flag, banner" としています）。
+
+## Where it comes from, and where it is used / 作られた背景と使われている場所
 
 Hata was written for [Kuni](https://github.com/johnmorrisdotca/kuni), which showed each country's flag as an
 emoji: a picture that cannot be sized, looks different on every system, and is two letters on Windows. A survey of
@@ -523,13 +416,18 @@ the flag sets on npm found none with Japan's prefectures, none with all of Canad
 none keyed by ISO 3166-2 codes; every one of them draws from Wikimedia Commons, so Hata goes there too, and says
 which file each flag is.
 
-### Used by
+Hata は [Kuni](https://github.com/johnmorrisdotca/kuni) のために作りました。Kuni は各国の旗を絵文字で表示していましたが、絵文字は大きさを変えられず、環境ごとに見た目が違い、Windows では2文字になります。npm の旗のセットを調べたところ、日本の都道府県があるもの、カナダの州と準州がすべてあるもの、ISO 3166-2 のコードで引けるものはありませんでした。どれも Wikimedia Commons から図を取っているので、Hata も Commons を使い、各旗がどのファイルかを示しています。
+
+### Used by / 利用例
 
 - **[REST in Pieces](https://github.com/spxis/rest-in-pieces)**, a fake-data REST service, gives every country and region a `flag` link to Hata's SVG and draws `/flags/{code}.svg` (with Hata's shapes, crops and variants) when Hata is installed beside it.
+  <br>テストデータを返す REST サービス **[REST in Pieces](https://github.com/spxis/rest-in-pieces)** は、すべての国と地域に Hata の SVG への `flag` リンクを付けます。Hata を一緒にインストールすると、`/flags/{code}.svg` を（Hata の形、切り抜き、別の旗を含めて）描きます。
 
 Using Hata in something? Open an *Add my project* issue and we will add you.
 
-### The family
+Hata を使っていれば、*Add my project* の issue を開いてください。追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Hata is one of forty-three packages, each made for the same site, each at
@@ -612,7 +510,7 @@ Hata is one of forty-three packages, each made for the same site, each at
 **This package is Hata.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 Biome lints against the shared Kazoku UI configuration. Vitest enforces V8 floors for line, branch, function and statement coverage. Playwright checks the demo and docs in Chromium and WebKit, compares screenshots in the Linux CI image, and scans the main views with axe.
 
@@ -634,14 +532,20 @@ pnpm data:choose          # compare the drawings of every flag and choose what s
 pnpm docs:make            # rewrite docs/strings-ja.md after changing a word of the demo
 ```
 
-## Contributing
+## Contributing / 参加する
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md); the commands are under [Development](#development), and the rules for the flags are in its own section. Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security concern is for the [security policy](./SECURITY.md), not a public issue.
+See [CONTRIBUTING.md](./CONTRIBUTING.md); the commands are under [Development](#development--開発), and the rules for the flags are in its own section. Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security concern is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)に、旗の決まりは専用の節にあります。[行動規範](./CODE_OF_CONDUCT.md)を守ってください。セキュリティの心配は、公開の issue ではなく[セキュリティ方針](./SECURITY.md)に従って連絡してください。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The first version is 1.0.0.
 
-## Licence
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最初のバージョンは1.0.0です。
+
+## Licence / ライセンス
 
 MIT, © John Morris. Most default flags come from Wikimedia Commons under each drawing's own terms. The Hiroshima and Kagawa drawings are CC0. The drawings made for frames are from flag-icons (MIT). [NOTICE.md](./NOTICE.md), which ships with the package, gives the credits and notices.
+
+MIT ライセンス、© John Morris。ほとんどの初期の旗は Wikimedia Commons のもので、各図の条件に従います。広島と香川の図は CC0、枠用の図は flag-icons（MIT）です。クレジットと表示は、パッケージに同梱する [NOTICE.md](./NOTICE.md) にあります。
