@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { WORDS } from "../demo/words.js";
 import { RESERVED, REVIEWED } from "../scripts/data-config.ts";
+import { stringsJa } from "../scripts/strings-ja.ts";
 import * as main from "./index.ts";
 import * as element from "./element.ts";
 import * as load from "./load.ts";
@@ -138,20 +139,7 @@ describe("the demo's words", () => {
   });
 
   it("keep docs/strings-ja.md as the demo's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text: string) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const lines = [
-      "# Hata's demo words, in English and Japanese",
-      "",
-      "Made from `demo/words.js` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
-      "",
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-    ];
-    for (const key of Object.keys(WORDS.en) as (keyof typeof WORDS.en)[]) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
-    const made = `${lines.join("\n")}\n`;
+    const made = stringsJa();
     if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
     expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
   });

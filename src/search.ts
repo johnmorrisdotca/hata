@@ -5,7 +5,7 @@
 
 import { FLAG_ALIASES } from "./data/aliases.data";
 import { COLOUR_NAMES as NAMES, COLOURS } from "./data/colours.data";
-import { TAG_NAMES, TAG_SOURCES as SOURCES, TAGS } from "./data/tags.data";
+import { TAG_NAMES, TAG_SOURCES as SOURCES, TAGS as MOTIFS } from "./data/tags.data";
 import type { ColourName, FlagColour, FlagTag, TagName, TagSource } from "./manifest.types";
 import { mustBeString } from "./svg";
 
@@ -44,7 +44,7 @@ const coloursAt = (key: string): readonly FlagColour[] => {
 const NO_TAGS: readonly FlagTag[] = Object.freeze([]);
 const readTags = new Map<string, readonly FlagTag[]>();
 const tagsAt = (key: string): readonly FlagTag[] => {
-  const found = TAGS[key];
+  const found = MOTIFS[key];
   if (found === undefined) return NO_TAGS;
   if (typeof found === "string") return tagsAt(found);
   let made = readTags.get(key);
@@ -193,3 +193,8 @@ const flagsWith = (query: { colours?: readonly ColourName[]; only?: boolean; tag
 
 export { COLOUR_NAMES, coloursOf, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf };
 export type { ColourName, FlagColour, FlagTag, TagName, TagSource };
+
+export { TAGS } from "./data/catalogue-tags.data";
+export type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";
+export { facets, findFlags } from "./find-flags";
+export type { FlagMatch, FlagSearchOptions, FlagSet } from "./find-flags";

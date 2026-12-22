@@ -22,6 +22,8 @@ src/
 ├── medieval.ts         the "/medieval" entry: medieval banners by their "med:" id
 ├── drawn.ts            what the sets drawn for this package share (not an entry): ids, names, descriptions, sources, aspect ratios
 ├── sets/               the drawn sets' records (signals, samurai, military, medieval), made by scripts/draw-*.ts (pnpm draw, draw:samurai, draw:military, draw:medieval)
+├── find-flags.ts       text search over the flag catalogue and its tags
+├── flag-tag-ids.ts     tag IDs shared by the manifest, set records, and search
 ├── search.ts           the "/search" entry: each flag's colours and tags, and the flags that have the ones asked for
 ├── organisations.data.ts   the organisations' records (id, names, drawing, terms): the one place to add a flag
 ├── organisations.commons.data.ts   the six taken from Commons, made by scripts/draw-organisations.ts (pnpm draw:organisations)

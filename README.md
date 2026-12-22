@@ -205,7 +205,7 @@ The alias changes only the import name in your project.
 | `@johnmorrisdotca/hata/military/<code>` | One drawing's SVG string (`/military/gb-white-ensign`), the module the entry loads for `mil:gb-white-ensign`; the restricted ones only by name | median 1.5 KB, at most 134 KB |
 | `@johnmorrisdotca/hata/organisations` | Organisations' flags (the European Union's and six taken from Commons), by `org:` id | 7.4 KB, 2.5 KB gzipped: the records and the European Union\'s drawing; the others are their own files, loaded when asked for |
 | `@johnmorrisdotca/hata/organisations/<code>` | One drawing's SVG string (`/organisations/eu`), the module the entry loads for `org:eu`; the restricted ones only by name | median 885 B, at most 40 KB |
-| `@johnmorrisdotca/hata/search` | Each flag's colours (`coloursOf`) and tags (`tagsOf`), and the flags that have them (`flagsWith`) | 67 KB, 21 KB gzipped |
+| `@johnmorrisdotca/hata/search` | Flag search by name, motif, colour and kind | Search metadata |
 | `@johnmorrisdotca/hata/custom` | Flags the page registers (`custom:<slug>`) | 11 KB |
 | `@johnmorrisdotca/hata/element` | `<hata-flag>`: `defineFlag`, `FLAG_ELEMENT_NAME`, `FLAG_ELEMENT_ATTRIBUTES` | 8 KB, 2.8 KB gzipped, then /load and /names |
 | `@johnmorrisdotca/hata/element/define` | Registers `<hata-flag>` when imported (`dist/element-define.js` on a CDN) | a line, then /element |
@@ -309,6 +309,30 @@ flagName("DE-BY", "ja");  // "バイエルン自由州"
 flagAspect("CH");         // 1: Switzerland's flag is square
 ```
 
+### 8. Find flags by kind
+
+Search the flag gallery for **diagonal stripes** or **Nordic cross**, or the
+signal gallery for **signal flags**. The same tag labels, readings and search
+words are available to `findFlags` in all eleven package languages.
+
+```ts
+import { facets, findFlags, TAGS } from "@johnmorrisdotca/hata/search";
+
+const crosses = findFlags("Nordic cross", { set: "geographic" });
+const signals = findFlags("signal flags");
+const striped = findFlags("", { tag: ["stripes-horizontal", "stripes-diagonal"] });
+const count = facets("signal flags").tags["maritime-signal"];
+console.log(crosses.map((flag) => flag.id), signals.length, striped.length, count);
+console.log(TAGS.find((tag) => tag.id === "nordic-cross")?.ja);
+```
+
+Use `tagIds` on manifest records, named variants and the drawing set's info
+records to display the tag labels. `organisationTagIds(id)` gives the same list
+for organisation flags. Tag IDs include parents, so a diagonal stripe also
+counts as a stripe. Pass `variants: true` to browse additional dated or named
+designs. Use `flagsWith` when every requested colour and motif must match,
+and `tagsOf` to see the source of each motif tag.
+
 ### In a page, with no bundler
 
 [Read the complete original HTML image recipe](./docs/guides/loading-flags.md#original-html-image-recipes).
@@ -395,8 +419,8 @@ The [API reference](https://johnmorrisdotca.github.io/hata/api.html) lists every
 | `@johnmorrisdotca/hata/samurai` | `SAMURAI_IDS`, `isSamuraiId`, `samuraiId`, `samuraiFlag`, `samuraiName`, `samuraiAbout`, `samuraiAspect`, `samuraiInfo`, `samuraiIn`, types `SamuraiId`, `SamuraiInfo` |
 | `@johnmorrisdotca/hata/medieval` | `MEDIEVAL_IDS`, `isMedievalId`, `medievalId`, `medievalFlag`, `medievalName`, `medievalAbout`, `medievalAspect`, `medievalInfo`, `medievalIn`, types `MedievalId`, `MedievalInfo` |
 | `@johnmorrisdotca/hata/military` | `MILITARY_IDS`, `MILITARY_RESTRICTED_IDS`, `isMilitaryId`, `militaryId`, `militaryFlag`, `militaryName`, `militaryAbout`, `militaryAspect`, `militaryInfo`, `militaryIn`, types `MilitaryId`, `MilitaryInfo`, `MilitaryRestriction` |
-| `@johnmorrisdotca/hata/organisations` | `ORGANISATION_IDS`, `isOrganisationId`, `organisationId`, `organisationFlag`, `organisationName`, `organisationAspect`, `loadOrganisationFlag`, `organisationSource`, `organisationTerms`, type `OrganisationId` |
-| `@johnmorrisdotca/hata/search` | `COLOUR_NAMES`, `coloursOf`, `FLAG_TAGS`, `TAG_SOURCES`, `tagsOf`, `flagsWith`, and their types |
+| `@johnmorrisdotca/hata/organisations` | `ORGANISATION_IDS`, `isOrganisationId`, `organisationId`, `organisationFlag`, `organisationName`, `organisationAspect`, `loadOrganisationFlag`, `organisationSource`, `organisationTagIds`, `organisationTerms`, type `OrganisationId` |
+| `@johnmorrisdotca/hata/search` | `COLOUR_NAMES`, `coloursOf`, `FLAG_TAGS`, `TAG_SOURCES`, `tagsOf`, `flagsWith`, `TAGS`, `findFlags`, `facets`, and their types |
 | `@johnmorrisdotca/hata/custom` | `registerFlags`, `removeFlags`, `enableFlags`, `customFlag`, `customName`, `customAspect`, `customId`, `isCustomId`, `listCustomFlags`, `customGroups`, `searchCustomFlags`, `customCreditLine`, `CUSTOM_GROUP`, `MAX_CUSTOM_FLAGS` |
 | `@johnmorrisdotca/hata/element` | `defineFlag`, `FLAG_ELEMENT_NAME`, `FLAG_ELEMENT_ATTRIBUTES`, and the types `HataFlagElement` and `FlagElementEventDetail` |
 | `@johnmorrisdotca/hata/element/define` | `defineFlag`, after registering `<hata-flag>` |
@@ -406,7 +430,7 @@ The [API reference](https://johnmorrisdotca.github.io/hata/api.html) lists every
 | `@johnmorrisdotca/hata/svelte` | the default export, `Flag` (a `.svelte` file) |
 | `@johnmorrisdotca/hata/react-native` | `createFlag(SvgXml)` and `preloadFlags`, over react-native-svg |
 | `@johnmorrisdotca/hata/bind` | `resolveFlag`, `preloadFlags`, `cachedFlag`, `boxStyle`, `inlineSvg`, `styleText`, and the types `FlagProps` and `BoundFlag` |
-| `@johnmorrisdotca/hata/manifest` | `MANIFEST`, `LEFT_OUT`, `RESTRICTED`, `manifest`, `leftOut`, `variantsOf`, `variantOn`, `flagOn`, and the types `FlagRecord`, `Framing`, `FramingCrop`, `LeftOutRecord`, `LicenceKind`, `FlagSource`, `Variant`, `FlagRole`, `RoleNote`, `Restricted`, `RestrictedVariant`, `DatedVariant`, `OtherFlag`, `NoFlag`, `FlagOnDay`, `VariantOptions`, `FlagColour` and `ColourName` |
+| `@johnmorrisdotca/hata/manifest` | `MANIFEST`, `LEFT_OUT`, `RESTRICTED`, `TAGS`, `manifest`, `leftOut`, `variantsOf`, `variantOn`, `flagOn`, and the types `FlagRecord`, `Framing`, `FramingCrop`, `LeftOutRecord`, `LicenceKind`, `FlagSource`, `Variant`, `FlagRole`, `RoleNote`, `Restricted`, `RestrictedVariant`, `DatedVariant`, `OtherFlag`, `NoFlag`, `FlagOnDay`, `VariantOptions`, `FlagColour` and `ColourName` |
 
 A flag's record, field by field, is in [sources, sizes, limits and the flag record](./docs/guides/sources-sizes-and-limits.md#a-flags-record). Every function is pure and every record it hands out is frozen.
 
@@ -445,8 +469,9 @@ and the demo is played in Chromium at a phone's width and a desk's, and in WebKi
 
 ## Languages
 
-The package itself has no words: its codes and SVG are the same in every language, and the manifest's reasons are in
-English as their sources give them. The demo speaks English and Japanese, with the places' names from Kuni.
+Codes and SVG are the same in every language. The demo speaks English and Japanese, with the places' names from Kuni.
+Catalogue tags are available in English, Japanese, French, Spanish, German, Simplified Chinese, Traditional Chinese,
+Korean, Portuguese, Arabic and Russian. The manifest's reasons are in English as their sources give them.
 **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md) for fixing one.
 

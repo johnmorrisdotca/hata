@@ -1,6 +1,8 @@
 // A page for one of the sets drawn for this package (ship signal flags, samurai banners ...): the set's data is written when the site
 // is built (<name>-data.js: its config and its records), so the page lists exactly what the package holds. The kinds are chips, the
 // flags a grid, and the flag chosen has its name, meaning, status, dates, source and note beside it: nothing folds open.
+import { findFlags } from "./dist/search.js";
+
 const $ = (id) => document.getElementById(id);
 const name = document.querySelector('meta[name="hata-set"]').getAttribute("content");
 const { CONFIG, ITEMS } = await import(`./${name}-data.js`);
@@ -140,8 +142,11 @@ function hoist() {
 }
 
 function shown() {
-  const query = norm($("search").value.trim());
-  const rows = ITEMS.filter((one) => (group === "" || one.group === group) && (query === "" || [one.id, one.name.en, one.name.ja, one.about.en, one.about.ja].some((text) => norm(text).includes(query))));
+  const text = $("search").value.trim();
+  const query = norm(text);
+  const ids = new Map(findFlags(text, { set: name === "signals" ? "maritime-signal" : name }).map((one, index) => [one.id, index]));
+  const rows = ITEMS.filter((one) => (group === "" || one.group === group) && (ids.has(one.id) || [one.id, one.name.en, one.name.ja, one.about.en, one.about.ja].some((field) => norm(field).includes(query))));
+  rows.sort((a, b) => (ids.get(a.id) ?? Infinity) - (ids.get(b.id) ?? Infinity));
   chips();
   $("grid").replaceChildren(...rows.map(tile));
   $("empty").hidden = rows.length > 0;

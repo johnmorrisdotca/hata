@@ -9,7 +9,7 @@ import { drawnSet } from "./drawn";
 import type { DrawnInfo } from "./drawn";
 import { SAMURAI, SAMURAI_LOADERS } from "./sets/samurai.data";
 
-const set = drawnSet("samurai", SAMURAI, SAMURAI_LOADERS);
+const set = drawnSet("samurai", SAMURAI, SAMURAI_LOADERS, "samurai");
 
 /**
  * The id of a banner, written exactly as this package writes it: `samurai:` and a lower-case slug. No country or region code contains a

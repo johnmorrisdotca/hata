@@ -10,6 +10,7 @@ import { SIGNALS } from "../src/sets/signals.data.ts";
 import type { Variant } from "../src/manifest.types.ts";
 import { TAG_LANGUAGES, TAGS } from "./catalogue-tags.ts";
 import type { FlagTagId } from "./catalogue-tags.ts";
+import { stringsJa } from "./strings-ja.ts";
 
 const byId = new Map<string, (typeof TAGS)[number]>(TAGS.map((tag) => [tag.id, tag]));
 const ids = (assigned: readonly string[]): FlagTagId[] => {
@@ -70,15 +71,20 @@ for (const { code, variant } of RESTRICTED_ROWS) {
 const setKinds = {
   organisation: ids(["organisation"]),
   "maritime-signal": ids(["maritime-signal"]),
+  "maritime-signal:tactical": ids(["maritime-signal", "military"]),
   samurai: ids(["samurai"]),
   military: ids(["military"]),
+  "military:historical": ids(["military", "historical"]),
   medieval: ids(["medieval"]),
   "medieval:cross": ids(["medieval", "cross"]),
+  "med:scotland-saltire": ids(["medieval", "saltire"]),
+  "med:burgundy-saltire": ids(["medieval", "saltire"]),
   "org:eu": ids(["organisation", "stars"]), // The record specifies twelve stars arranged in a ring.
-  "org:oic": ids(["organisation", "crescent"]), // The set record's source describes a crescent.
+  "org:oic": ids(["organisation", "historical", "crescent"]), // The dated drawing shows a crescent around its central motif.
 };
-const setRows = (kind: FlagTagId, rows: readonly { id: string; group?: string; name: { en: string; ja: string }; restricted?: unknown }[]) =>
-  rows.filter((row) => row.restricted === undefined).map(({ id, group, name }) => [id, kind, group ?? "", name.en, name.ja] as const);
+const setRows = (kind: FlagTagId, rows: readonly { id: string; group?: string; name: { en: string; ja: string }; restricted?: unknown; dates?: { until: string | null } | null }[]) =>
+  rows.filter((row) => row.restricted === undefined).map(({ id, group, name, dates }) =>
+    [id, kind, kind === "military" && dates?.until ? "historical" : group ?? "", name.en, name.ja] as const);
 const sets = [
   ...setRows("organisation", ORGANISATIONS),
   ...setRows("maritime-signal", SIGNALS),
@@ -91,8 +97,38 @@ const header = "// Made by scripts/build-catalogue-tags.ts. Do not edit by hand.
 const write = (name: string, body: string) => writeFileSync(new URL(`../src/data/${name}.ts`, import.meta.url), header + body);
 const lines = (rows: readonly unknown[]) => rows.map((row) => `  ${JSON.stringify(row)},`).join("\n");
 const entries = (rows: Record<string, FlagTagId[]>) => Object.entries(rows).map(([id, tags]) => `  ${JSON.stringify(id)}: ${JSON.stringify(tags)},`).join("\n");
-write("catalogue-tags.data", `export type FlagTagId = ${TAGS.map(({ id }) => JSON.stringify(id)).join(" | ")};
+write("catalogue-tags.data", `/**
+ * A stable catalogue tag ID.
+ *
+ * @example
+ * \`\`\`ts
+ * import type { FlagTagId } from "@johnmorrisdotca/hata/search";
+ * const tag: FlagTagId = "nordic-cross";
+ * console.log(tag);
+ * \`\`\`
+ */
+export type FlagTagId = ${TAGS.map(({ id }) => JSON.stringify(id)).join(" | ")};
+/**
+ * One of the languages used on a catalogue tag.
+ *
+ * @example
+ * \`\`\`ts
+ * import { TAGS, type FlagTagLanguage } from "@johnmorrisdotca/hata/search";
+ * const language: FlagTagLanguage = "fr";
+ * console.log(TAGS[0]?.[language]);
+ * \`\`\`
+ */
 export type FlagTagLanguage = ${TAG_LANGUAGES.map((language) => JSON.stringify(language)).join(" | ")};
+/**
+ * A catalogue tag with localized labels, search words, a Japanese reading and an optional parent.
+ *
+ * @example
+ * \`\`\`ts
+ * import { TAGS, type FlagTagDefinition } from "@johnmorrisdotca/hata/manifest";
+ * const tag: FlagTagDefinition | undefined = TAGS.find((one) => one.id === "saltire");
+ * console.log(tag?.parent); // "cross"
+ * \`\`\`
+ */
 export type FlagTagDefinition = Readonly<Record<FlagTagLanguage, string> & {
   id: FlagTagId;
   reading: string;
@@ -104,6 +140,15 @@ const definitions: readonly FlagTagDefinition[] = [
 ${lines(TAGS)}
 ];
 
+/**
+ * The flag catalogue's localized tag vocabulary, frozen.
+ *
+ * @example
+ * \`\`\`ts
+ * import { TAGS } from "@johnmorrisdotca/hata/manifest";
+ * console.log(TAGS.find((tag) => tag.id === "nordic-cross")?.en); // "Nordic cross"
+ * \`\`\`
+ */
 export const TAGS = Object.freeze(definitions.map((tag) => {
   for (const words of Object.values(tag.search)) Object.freeze(words);
   Object.freeze(tag.search);
@@ -120,14 +165,15 @@ export const SET_TAG_IDS: Readonly<Partial<Record<string, readonly FlagTagId[]>>
 ${entries(setKinds)}
 };
 `);
-write("catalogue-search.data", `import type { FlagTagId } from "./catalogue-tags.data";
+write("catalogue-search.data", `export const SHARED_FLAGS = ${JSON.stringify(RECORDS.filter((record) => record.sameAs !== null).map((record) => record.code))};
 
 export const VARIANT_ROWS: readonly (readonly [id: string, en: string, ja: string, isDefault: boolean])[] = [
 ${lines(variants)}
 ];
 
-export const SET_ROWS: readonly (readonly [id: string, kind: FlagTagId, group: string, en: string, ja: string])[] = [
+export const SET_ROWS: readonly (readonly [id: string, kind: ${[...new Set(sets.map((row) => row[1]))].map((kind) => JSON.stringify(kind)).join(" | ")}, group: string, en: string, ja: string])[] = [
 ${lines(sets)}
 ];
 `);
+writeFileSync(new URL("../docs/strings-ja.md", import.meta.url), stringsJa());
 console.log(`Catalogue tags: ${TAGS.length} definitions, ${RECORDS.length} defaults, ${variants.length} listed variants, ${sets.length} set flags`);

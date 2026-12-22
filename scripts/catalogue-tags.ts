@@ -80,7 +80,7 @@ const TAGS = [
     ["crescent moon|crescents", "月の形", "croissant de lune", "creciente lunar", "Mondsichel", "月牙", "月牙", "초승달 모양", "lua crescente", "هلال القمر", "лунный серп"]),
   tag("sun", "たいよう",
     ["Sun", "太陽", "Soleil", "Sol", "Sonne", "太阳", "太陽", "태양", "Sol", "شمس", "Солнце"],
-    ["suns|sun disc|sun disk", "日の丸", "disque solaire", "disco solar", "Sonnenscheibe", "日轮", "日輪", "해", "disco solar", "قرص الشمس", "солнечный диск"]),
+    ["suns|sun disc|sun disk", "太陽の印", "disque solaire", "disco solar", "Sonnenscheibe", "日轮", "日輪", "해", "disco solar", "قرص الشمس", "солнечный диск"]),
   tag("circle", "まる",
     ["Circle", "丸", "Cercle", "Círculo", "Kreis", "圆形", "圓形", "원", "Círculo", "دائرة", "Круг"],
     ["circles|disc|disk|roundel", "円|まるい形", "disque", "disco", "Scheibe", "圆盘", "圓盤", "원형", "disco", "قرص", "диск"]),

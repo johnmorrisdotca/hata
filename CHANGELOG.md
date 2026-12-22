@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Browse flags by motif or kind in eleven languages with `findFlags`, `TAGS` and tag counts. The galleries now find Nordic crosses, diagonal stripes and maritime signal flags by kind (MODULES-2198).
+- `findFlags`、`TAGS`、タグごとの件数を追加しました。旗の模様や種類で11言語から探せます。ギャラリーでも北欧十字、斜めのしま、船の信号旗などを種類で探せます（MODULES-2198）。
+
 ## [1.36.0] - 2026-12-12
 
 ### Added
