@@ -95,7 +95,7 @@ const TAGS = [
     ["coats of arms|heraldry", "西洋の紋章", "blason", "blasón", "Heraldik", "盾徽", "盾徽", "방패 문장", "brasão", "شعارات النبالة", "гербы"], "emblem"),
   tag("animal", "どうぶつ",
     ["Animal", "動物", "Animal", "Animal", "Tier", "动物", "動物", "동물", "Animal", "حيوان", "Животное"],
-    ["animals|bird|birds", "生き物|いきもの", "animaux", "animales", "Tiere", "禽兽", "禽獸", "짐승", "animais", "حيوانات", "животные"]),
+    ["animals", "生き物|いきもの", "animaux", "animales", "Tiere", "禽兽", "禽獸", "짐승", "animais", "حيوانات", "животные"]),
   tag("plant", "しょくぶつ",
     ["Plant", "植物", "Plante", "Planta", "Pflanze", "植物", "植物", "식물", "Planta", "نبات", "Растение"],
     ["plants|flora", "草木|くさき", "plantes", "plantas", "Pflanzen", "花草树木", "花草樹木", "초목", "plantas", "نباتات", "растения"]),
