@@ -112,13 +112,16 @@ const searchRows = (): readonly SearchRow[] => {
  * ```
  */
 const findFlags = (text = "", options: FlagSearchOptions = {}): FlagMatch[] => {
-  const words = fold(mustBeString(text, "text")).split(" ").filter(Boolean);
+  const query = mustBeString(text, "text").trim().normalize("NFKC");
+  const explicitId = /^(?:[\w-]+--[\w-]+|(?:ics|usn|mil|med|samurai|org):[\w-]+)$/i.test(query);
+  const words = fold(query).split(" ").filter(Boolean);
   const wanted = words.join("");
   const exactTags = new Set([...tagTerms].filter(([, terms]) => terms.has(wanted)).map(([id]) => id));
   const asked = typeof options.tag === "string" ? [options.tag] : options.tag ?? [];
   const found: { match: FlagMatch; rank: number }[] = [];
   for (const { match, fields, variant } of searchRows()) {
     if (variant && options.variants !== true) continue;
+    if (explicitId && fields[0] !== wanted) continue;
     if (options.set !== undefined && options.set !== match.set) continue;
     if (asked.length > 0 && !asked.some((id) => match.tagIds.includes(id))) continue;
 
