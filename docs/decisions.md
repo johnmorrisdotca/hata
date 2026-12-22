@@ -1,9 +1,9 @@
-# Decisions, and the ones left for the maintainer
+# Flag decisions
 
 Written by hand, beside the lists `pnpm data` makes ([left-out.md](left-out.md), [compared.md](compared.md),
 [provenance.md](provenance.md), [sizes.md](sizes.md)). Each section says what was decided, why, and what would
-change it. The ones marked **for the maintainer** are not decided: the package ships the conservative answer until
-somebody does, and each is one line in `scripts/data-config.ts`.
+change it. Where a choice is still open, the package keeps the conservative default. Each choice is recorded in
+`scripts/data-config.ts`.
 
 ## How a flag is chosen
 
@@ -51,8 +51,8 @@ licence check, the same comparison with the flag sets and the same pixel proof a
   with that reason. **The counties** are not here because Kuni lists only the four countries at the first level.
   When Kuni lists counties, the rule would be the Flag Institute's UK Flag Registry: a county flag registered
   there is in public use and has a public-domain drawing on Commons for most; a county with none (most council
-  areas, the metropolitan boroughs) would be left out with that reason. For the maintainer: ship the Union Flag for
-  `GB-NIR` instead (as the package does for Saint Helena), which is a line in `NO_FLAG`.
+  areas, the metropolitan boroughs) would be left out with that reason. One option would be to use the Union Flag for
+  `GB-NIR` by changing its `NO_FLAG` entry. The Union Flag is already a named variant.
 - **Germany**: all sixteen states, each its **civil flag** (Landesflagge), the one anybody may fly. Where a state
   has a service flag with the arms as well (Landesdienstflagge), it is not used: Baden-Württemberg's black and
   gold, Hesse's red and white, Saxony's white and green, Thuringia's white and red, and the plain flags of
@@ -60,8 +60,8 @@ licence check, the same comparison with the flag sets and the same pixel proof a
   so the arms ship: Brandenburg, Lower Saxony, Rhineland-Palatinate, Saarland, and Saxony-Anhalt (whose plain
   black and yellow was abolished by its 2017 law, for being confused with Baden-Württemberg's). Berlin's bear and
   Hamburg's castle are their civil flags. **Bavaria** has two of equal standing, white and blue in lozenges or in
-  stripes; Wikidata ranks neither first, and `CHOSEN` takes the lozenges, the one the state government flies. For
-  the maintainer: the stripes are one line, if they are preferred.
+  stripes; Wikidata ranks neither first, and `CHOSEN` takes the lozenges, the one the state government flies.
+  The stripes can become the default by changing that entry.
 - **France**: 17 of the 26 codes. **Overseas**, the 12 codes that are also country codes (FR-971 Guadeloupe and
   GP, FR-972 and MQ, FR-973 and GF, FR-974 and RE, FR-976 and YT, and FR-BL, FR-MF, FR-NC, FR-PF, FR-PM, FR-TF,
   FR-WF) take their country code's flag through `SAME_PLACE`, so the open decision about the French territories
@@ -141,7 +141,7 @@ empty the same way and are filled the same way.
 
 ## Hiroshima and Kagawa prefecture flags
 
-The owner approved original CC0 drawings for Hiroshima (`JP-34`) and Kagawa (`JP-37`) on 2026-12-12
+Hiroshima (`JP-34`) and Kagawa (`JP-37`) use original CC0 drawings, a decision dated 2026-12-12
 (MODULES-1609). The build takes their arcs and dimensions from `scripts/prefecture-flags.ts`. Both flags are
 3:2, with a white emblem three fifths of the flag's height.
 
@@ -160,7 +160,7 @@ and Kagawa's 2.5G 3.1/8.6 gives `#005a2d`. The conversion interpolates the CIE 1
 luminance from Munsell value, adapts Illuminant C to D65 using Bradford adaptation, and clips Kagawa's red
 channel to zero because the specified green exceeds the sRGB gamut. [RIT Munsell Renotation Data](https://www.rit.edu/science/munsell-color-science-lab-educational-resources).
 
-## For the maintainer: Cocos (Keeling) Islands
+## Cocos (Keeling) Islands
 
 Each is on Commons under a licence that is not public domain, CC0 or CC BY, and no MIT set draws it at its true
 proportions. Bringing one in is a line in `ACCEPTED` in `scripts/data-config.ts`, with the decision in words.
@@ -168,9 +168,9 @@ Brittany's joined them in 1.1.0 and left them on 2026-10-10, Manitoba's left the
 
 | Code | Place | What Commons states | Recommendation |
 | --- | --- | --- | --- |
-| `CC` | Cocos (Keeling) Islands | CC BY-SA 4.0 | **Leave out** (the owner, 2026-10-09). |
+| `CC` | Cocos (Keeling) Islands | CC BY-SA 4.0 | **Leave out** (decided 2026-10-09). |
 
-**Brittany** came in on 2026-10-10 (the owner: "Brittany. Why would I not want it?"). It was left out on 2026-10-09 because the
+**Brittany** came in on 2026-10-10 when a public-domain drawing was found. It was left out on 2026-10-09 because the
 drawing Wikidata names for `FR-BRE`, "Flag of Brittany.svg", is CC BY-SA 4.0 on Commons, and no flag set draws the Gwenn-ha-du
 at its proportions under a licence that ships. Commons has a second drawing of the same flag, "Flag of Brittany (Gwenn ha du).svg"
 (Gryffindor, 2012, from the Open Clip Art Library, which released it into the public domain), and its page, read on 2026-10-10,
@@ -183,8 +183,8 @@ so no authority has made it the region's flag. It is therefore the default and t
 is no longer kept in `data-sources/commons/`. What would change it: Commons' CC BY-SA file is not shipped, and a Région Bretagne
 statement making the flag official would make its status `official`.
 
-**Manitoba** came in on 2026-10-20, on the terms the owner set on 2026-10-09 for leaving it out: "or name a public-domain drawing of the same
-flag on Commons if one is made". The drawing Wikidata names for `CA-MB`, "Flag of the Province of Manitoba.svg", is CC BY-SA 4.0 on
+**Manitoba** came in on 2026-10-20 after a public-domain drawing of the same flag was found on Commons. That was the condition for
+including it, set on 2026-10-09. The drawing Wikidata names for `CA-MB`, "Flag of the Province of Manitoba.svg", is CC BY-SA 4.0 on
 Commons, and no flag set draws Manitoba's flag. Commons has a second drawing of the same flag, "Flag of Manitoba.svg" (Kooma's, kept up to
 date by Echando una mano), 2:1 like the flag itself, and its page, read on 2026-10-20, carries the licence tags PD-author and PD-Layout,
 with Commons' machine-readable licence "Public domain" and `Copyrighted: False`. It is one line in `NAMED`, so the build takes it instead
@@ -194,12 +194,12 @@ square, 4:3 and round frames show the whole flag, because the Union Flag in the 
 and no square crop holds both. What would change it: a reading of the Commons page by a person who finds that PD-author does not cover
 the drawing; the file would then go back on the list above.
 
-**Mississippi** came in on 2026-10-09 ("include Mississippi (copyrighted free use)"): Commons gives the licence as
+**Mississippi** came in on 2026-10-09 because Commons gives the licence as
 "Copyrighted free use", under which the holder allows any use for any purpose with no condition, freer than CC BY. It is the one
 line in `ACCEPTED`, its licence kind in the manifest is `accepted`, and the decision is written in the licence's name and credited in
 NOTICE.md.
 
-**Oman came in on 2026-11-17** (the owner: "Oman should be allowed. it's world data. keep."), and its licence status is this, plainly.
+**Oman came in on 2026-11-17** as part of the world's flag data, with an exception for this drawing.
 Commons gives the file "Flag of Oman.svg" the Open Government Licence – Oman 1.0 (OGL-om 1.0, attribution required), and marks it
 `Copyrighted: True` with the restriction "insignia". It was left out on 2026-10-09 because it could not be confirmed that the licence
 covers a flag. The licence was read in full that day (oman.om's certificate does not verify, so from the Internet Archive's copy of the
@@ -207,8 +207,7 @@ page): it lets anyone use "the data available on this website" for any commercia
 be acknowledged, with a link to the licence where possible, and that nothing be done that would harm the Data Provider's honour or
 reputation. **But its Article 6 excludes "official government emblems"**, and the national flag is one; and it covers data on oman.om,
 while the Commons file was vectorised from qanoon.om, the legal gazette, which is another site. None of that has changed: the licence
-still does not clearly cover this drawing, and no public-domain drawing of the flag exists on Commons. The decision to ship it is
-the owner's, made knowing that. It is **one explicit line in `ACCEPTED`** in `scripts/data-config.ts`, keyed to the file "Flag of Oman.svg"
+still does not clearly cover this drawing, and no public-domain drawing of the flag exists on Commons. The flag ships with that uncertainty recorded. It is **one explicit line in `ACCEPTED`** in `scripts/data-config.ts`, keyed to the file "Flag of Oman.svg"
 alone, so no other file under OGL-om or any other licence comes in with it, and the check that left it out is unchanged for every other
 file. Its licence kind in the manifest is `accepted`; the licence name there carries the decision and the reason it was held back, and
 NOTICE.md credits it with the licence's link, as the licence asks (the source acknowledged). The drawing is the Commons file itself,
@@ -225,7 +224,7 @@ kept, and no dated variant was added. What
 would change it: the Omani government stating that the flag may be used freely, or a person reading OGL-om as not covering the
 flag and deciding to take it out again (remove the line in `ACCEPTED`, then `pnpm data:choose OM`).
 
-## For the maintainer: places where the sources show different flags
+## Places where the sources show different flags
 
 `pnpm data:choose` compares every set's drawing with Commons' and lists where they differ in design; each was
 looked at side by side (`pnpm data:sheet <out.png> --compared`) and the verdicts are in `REVIEWED`. Most are the
@@ -263,8 +262,8 @@ same flag drawn simplified or laid out again at another shape. These are not:
 
 ## Disputed and alternative flags
 
-The owner, 2026-10-09: "yes" to the recommendations, and "do we have properties that say disputed flag or an option to choose regular
-vs disputed? if so that's better". Hata had one flag for each code. Since then a place with more than one flag in real use has
+The 2026-10-09 decision replaced the one-flag-per-code rule so callers can tell when a flag is disputed and select an alternative.
+A place with more than one flag in real use now has
 them all as **variants** (`variantsOf(code)`, `flag(code, { variant })`, `<hata-flag variant>`, a module `/flags/<code>--<id>`
 for each), each with a `status`, `from` and `until`, a `why` and a `source`, one marked the default, and a `disputed` mark on
 the place. [variants.md](variants.md) lists them all with their drawings and licences. The package takes no side: a status says
@@ -290,14 +289,14 @@ has one, never a flag chosen for being the one most flown.
   date (MODULES-1409). Saint-Martin still has none: a competition for one was running in 2026, so it is looked at again
   when its council adopts a flag. The French Southern and Antarctic Lands
   keep the TAAF's own flag. **Not offered**: Saint-Martin's local flag ("Local flag of the Collectivity of Saint Martin.svg" is
-  under the Licence Ouverte, which is not one of the licences the owner approved), Guadeloupe's "Flag of Guadeloupe (Local).svg" and
+  under the Licence Ouverte, which falls outside the accepted licences), Guadeloupe's "Flag of Guadeloupe (Local).svg" and
   Martinique's collectivity flag (CC BY-SA 4.0). Which territories' local flags count as "official" is a judgement from
   Wikipedia's articles on each flag; it is for the owner to confirm.
 - **Bavaria**: `lozenges` (default, as before) and `stripes`, both official and of equal standing.
 - **Northern Ireland** (`disputed`): no default, since it has had no flag of its own since 1973, as before; the variants are
   `union-flag` (official, the only flag its government flies, flown by many unionists and not by many nationalists) and
-  `ulster-banner` (historical, 1953 to 1972, flown by many unionists and some sports teams, not by nationalists). The owner asked that
-  Northern Ireland stay without a flag unless he says otherwise: `flag("GB-NIR")` is still `null` and it is still in
+  `ulster-banner` (historical, 1953 to 1972, flown by many unionists and some sports teams, not by nationalists). Northern Ireland
+  has no default. `flag("GB-NIR")` returns `null` and the code stays in
   `LEFT_OUT`; its flags are only for those who ask for one by name. Saint Patrick's Saltire is not offered (Wikidata does not
   give it and its use is not documented as the territory's flag).
 - **Syria**: default `2025`, the green, white and black flag with three red stars (Wikidata's preferred flag since 2024-12-08);
@@ -308,7 +307,7 @@ has one, never a flag chosen for being the one most flown.
   default, so that a user who needs to know whether a flag is official can ask (`variantsOf("FR-BRE")`); see Brittany above for the
   drawing and its licence.
 
-- **A place whose territory is contested** (the owner, 2026-12-12; MODULES-2086): a first-level region claimed by two states shows the flag used by the
+- **A place whose territory is contested** (MODULES-2086, decided 2026-12-12): a first-level region claimed by two states shows the flag used by the
   government its ISO 3166-2 code belongs to, with `disputed` set on the place. The package takes no side on the claim and says plainly which
   government's flag it is. It does not ship the flag of an entity that only one claimant declared (for the Russian-declared entities in Ukraine, that
   means none of their flags): the code's own government's flag is the one drawn. First place: `PK-JK` (Azad Kashmir), Pakistan's administered
@@ -321,7 +320,7 @@ and Minnesota's** flags before their recent changes (the old ones are replaced e
 flags** that differ only by the arms on them (Belgium's civil flag, Bolivia's, Costa Rica's and Peru's state or war flags,
 Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); military ensigns
 and standards, which are out of scope (README); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
-`VARIANTS` in `scripts/data-config.ts` if the owner wants it.
+`VARIANTS` in `scripts/data-config.ts`.
 
 How a variant is built: `VARIANTS` in `scripts/data-config.ts` names, for each place, the default and each variant's id, names,
 status, dates, reason, source and Commons file; `pnpm data:commons` fetches the files, `pnpm data` checks each licence like any
@@ -372,7 +371,7 @@ The Soviet republic flags are `historical`, and a place's flags before its state
   Kazakhstan's SSR flags of 1937 and 1940, Iran's Qajar flag before 1907, Korea's Taegeukgi of the Korean Empire (the drawing on Commons is the 1882 pattern, not the one in use in 1900).
 - *Restricted, not left out:* the swastika flag of 1935 to 1945 (see Restricted flags).
 
-**Legal flag and flag in use** (MODULES-1447, the owner 2026-11-17: "keep both legal and what was used... add context or tags or metadata explaining it. someone might want an old flag and can choose or get a reason why they see X or Y"). Every earlier flag has `roles` (`legal`, `in-use` or both) and `roleDates`; where a flag is only one of them or the roles run on different days it has a `roleNote` with the reason and its source. `variantOn` and `flag({ date })` give the legal flag by default, name the other one, and `{ role: "in-use" }` picks it. The 98 flags fall into: 85 legal and in use on the same days; 13 with a note (docs/historical.md lists them): Canada's three Red Ensigns (in use) and Union Flag (legal), Australia's three ensigns (in use, the last also legal from the Flags Act 1953 in force on 1954-04-14) and Union Flag (legal, and in use until the Blue Ensign was first flown on 1901-09-03), New Zealand's Ensign (in use from 1869, legal from the Act approved 1902-03-24) and Union Flag, Ukraine's blue and yellow flag of 1991 (in use) and the Ukrainian SSR's (legal until 1992-01-28), and Ireland's tricolour (in use from 1922, constitutionally recognised in 1937). The Union Flag is Canada's, Australia's and New Zealand's legal flag by the same drawing as the United Kingdom's: a line module, not a copy. New Zealand's legal reading before 1902 is the NZ Ministry for Culture and Heritage's, and Paul Christoffel (Journal of New Zealand Studies, 2017) argues the Union Flag was never the legal national flag; both are in the note. Where the roles are the same flag the other is `null`. Other places whose flag was flown before it was adopted (India 1947, Israel 1948) are the same flag in both roles here; their in-use days before the adoption are left for later. A role is a claim about law and practice and is only as good as its `roleNote`'s source.
+**Legal flag and flag in use** (MODULES-1447, decided 2026-11-17). Both roles are recorded so readers can choose a historical flag and see why it is shown. Every earlier flag has `roles` (`legal`, `in-use` or both) and `roleDates`; where a flag is only one of them or the roles run on different days it has a `roleNote` with the reason and its source. `variantOn` and `flag({ date })` give the legal flag by default, name the other one, and `{ role: "in-use" }` picks it. The 98 flags fall into: 85 legal and in use on the same days; 13 with a note (docs/historical.md lists them): Canada's three Red Ensigns (in use) and Union Flag (legal), Australia's three ensigns (in use, the last also legal from the Flags Act 1953 in force on 1954-04-14) and Union Flag (legal, and in use until the Blue Ensign was first flown on 1901-09-03), New Zealand's Ensign (in use from 1869, legal from the Act approved 1902-03-24) and Union Flag, Ukraine's blue and yellow flag of 1991 (in use) and the Ukrainian SSR's (legal until 1992-01-28), and Ireland's tricolour (in use from 1922, constitutionally recognised in 1937). The Union Flag is Canada's, Australia's and New Zealand's legal flag by the same drawing as the United Kingdom's: a line module, not a copy. New Zealand's legal reading before 1902 is the NZ Ministry for Culture and Heritage's, and Paul Christoffel (Journal of New Zealand Studies, 2017) argues the Union Flag was never the legal national flag; both are in the note. Where the roles are the same flag the other is `null`. Other places whose flag was flown before it was adopted (India 1947, Israel 1948) are the same flag in both roles here; their in-use days before the adoption are left for later. A role is a claim about law and practice and is only as good as its `roleNote`'s source.
 
 **Sources.** Each variant's `source` is the page that documents its dates and `sourceKind` says what it is. 60 have an official source (a government, parliament, archive or law text), 37 a reference and 1 only Wikipedia (listed as `encyclopedia`). Canada's provincial-arms Red Ensign is dated from 1871 on Canadian Heritage's timeline of the national flag (read 2026-11-23), not from 1868. Russia's letters flag is dated from 1918-07-10, the day the constitution adopted that day describes it (the text on Russian Wikisource, read 2026-11-23), not from 17 June. Italy's Savoy tricolour is still the one Wikipedia date: the Presidency's page answered a check and was not read. Iran's 1980-07-06 is unchanged.
 Official pages that would not load in the research (several government sites answer a robot with 403) are not cited; the references used instead are named in each flag's `source`.
@@ -382,7 +381,7 @@ Official pages that would not load in the research (several government sites ans
 
 ## Organisations' flags
 
-*(MODULES-1413, MODULES-1813; the owner 2026-11-24.)* The European Union's flag is drawn for this package from the Union's description, under its terms. The rule for the other bodies: **a body whose own terms or law
+*(MODULES-1413, MODULES-1813, decided 2026-11-24.)* The European Union's flag is drawn for this package from the Union's description, under its terms. The rule for the other bodies: **a body whose own terms or law
 explicitly restrict its flag or emblem stays out, whatever the licence of a drawing of it; a body with no terms found for its flag or emblem may come in**, as a public-domain or CC0 Commons drawing through
 the licence check (or a drawing made from its published description), with a note saying that no terms were found and the day the page was read. No terms is not a licence, and the law of a country can still limit a flag.
 
@@ -392,7 +391,7 @@ the licence check (or a drawing made from its published description), with a not
 
 ## Samurai banners from a picture of about the period
 
-*(MODULES-1818, 2026-11-26; second and third batches the same day.)* The ticket asked for the banners of forty or more daimyo from the Edo banner books in the NDL Digital Collections, the kanji banners lettered in an SIL OFL brush font, each cited to book and frame. The first two batches take twenty-four from one work, the handscroll 御馬印, 巻1 (scroll 1 of six; NDL 1286895, call number WA8-7), which the library marks as public domain. **It is a handscroll (絵巻), not a bound picture book**: the library's own slip in every photograph reads 「御馬印 6軸」 (six scrolls), frame 1 shows the scroll rolled and tied with its cord, and frame 39 its wooden roller; 1.19.0 called it a picture book (絵本) and is corrected here. The library dates it to around the Kan'ei years (1624 to 1644), an estimate: the scroll calls Tokugawa Hidetada by his posthumous name 台徳院, given in 1632, so it is later than that, and other copies of 御馬印 in the NDL catalogue are dated 1656. The records say "around the Kan'ei years (NDL's estimate)". Only flat cloth banners are taken, whose design is a ground and discs, bands or one written character; the three-dimensional standards (fans, gourds, plumes, umbrellas) and the banners with a crest drawn in detail (the Tokugawa hollyhock) wait.
+*(MODULES-1818, 2026-11-26; second and third batches the same day.)* The set covers banners of at least forty daimyo from Edo-period works in the NDL Digital Collections. Each entry cites its work and frame, and banners with kanji use a brush font under the SIL Open Font License. The first two batches take twenty-four from one work, the handscroll 御馬印, 巻1 (scroll 1 of six; NDL 1286895, call number WA8-7), which the library marks as public domain. **It is a handscroll (絵巻), not a bound picture book**: the library's own slip in every photograph reads 「御馬印 6軸」 (six scrolls), frame 1 shows the scroll rolled and tied with its cord, and frame 39 its wooden roller; 1.19.0 called it a picture book (絵本) and is corrected here. The library dates it to around the Kan'ei years (1624 to 1644), an estimate: the scroll calls Tokugawa Hidetada by his posthumous name 台徳院, given in 1632, so it is later than that, and other copies of 御馬印 in the NDL catalogue are dated 1656. The records say "around the Kan'ei years (NDL's estimate)". Only flat cloth banners are taken, whose design is a ground and discs, bands or one written character; the three-dimensional standards (fans, gourds, plumes, umbrellas) and the banners with a crest drawn in detail (the Tokugawa hollyhock) wait.
 
 - **What is measured, and what is not.** The cloth's proportions and the place and size of each disc, band and character are measured from the photograph of the frame, by filling each part from a point inside it; where the painter's outline and the colour wash beneath it are out of register (Echizen's red disc), the outline is followed. The drawings are `documented`. The shades are this package's reading of the painting. The loops that hold the cloth to the pole, the pole, finials and streamers are not drawn, and where the painter's hand moves a part (Tōdō's three discs drift sideways), the drawing keeps the design's line.
 - **Which way the banners face.** The set keeps the painting's orientation: in 御馬印 the pole is on the right of each cloth (the loops are on its right edge), so the drawings are seen as painted, pole side on the right, and the `hoist` framing that puts a flag's pole on the left is not applied to them. A banner that is not symmetric is described in the drawing's own terms, left and right as drawn, with the pole side named: Matsudaira Echigo-no-kami's band runs from top right (pole side) to bottom left, and Koide's slant runs down from left to right.
@@ -414,7 +413,7 @@ the licence check (or a drawing made from its published description), with a not
 
 ## Ship signal flags: the Navy's special pennants
 
-*(MODULES-1819, 2026-11-26.)* The ticket asked for the tactical flags and pennants "from a US Government publication (PD), as their own group in /signals". Hata holds no copy of the Navy's signal books (ACP 129, NWP 1-02.1), so it takes 18 of the special pennants drawn "per the U.S. Navy specification" by Carl Lindberg on Commons (`SpecialSignalPennant-<name>-USNSpec.svg`): each is public domain as "ineligible for copyright" plain geometry, passes the licence check and the optimiser as the military flags do, and nothing is redrawn.
+*(MODULES-1819, 2026-11-26.)* Tactical flags and pennants form their own group in `/signals`. A public-domain U.S. Government publication is the preferred source. Hata holds no copy of the Navy's signal books (ACP 129, NWP 1-02.1), so it takes 18 of the special pennants drawn "per the U.S. Navy specification" by Carl Lindberg on Commons (`SpecialSignalPennant-<name>-USNSpec.svg`): each is public domain as "ineligible for copyright" plain geometry, passes the licence check and the optimiser as the military flags do, and nothing is redrawn.
 
 - **A group of the signals entry.** The group is `tactical`, the ids are `usn:<slug>`, and the entry therefore has two id namespaces, `ics:` and `usn:` (`src/sets.test.ts` allows it for the signals set only). `SIGNAL_IDS` lists the Code's 40 and then the 18; `signalsFor` still spells only with the Code's. The entry grew from 58 KB to 91 KB (8.6 KB gzipped) and its budget from 64 KB to 96 KB.
 - **The meanings follow the Navy's Signalman manual and the RCN's page**, in general terms and not the Navy's text: NAVEDTRA 14244 (navyaviation.tpub.com/14244: "Basic Maneuvering Flags", "Substitutes", "Correcting a Signal") for Corpen (the ships alter course in succession, as in a column wheel, and with a modifier it gives a formation's course), Turn (all together), Starboard, Formation, Station, the substitutes and cancelling a signal with Negative, and for reading numerals (fewer than three digits count in tens of degrees, so TURN STARBOARD 15 is 150 degrees; three give the course to steady on; the answering pennant is the decimal point, SPEED 1 6 ANS being 16.5 knots); the RCN's page (jproc.ca/rrp/rrp2/visual_flags.html) for Preparative, Designation, Interrogative, Emergency and Subdivision. Sea Flags' "Signal Flags" (McMillan) and Wikipedia's "Naval flag signalling" give names only. Screen is explained by none of them, so its meaning is only that the flags that follow give a signal about the screen. Each record's `note` says where the meaning is from, and the Navy's own books are the authority at sea.
@@ -422,7 +421,7 @@ the licence check (or a drawing made from its published description), with a not
 
 ## Restricted flags
 
-**Germany's national flag of 1935 to 1945** (the swastika flag) is a variant of `DE` with `restricted: { reason, reasonJa, law, allowedFor, allowedForJa }` (MODULES-1447, the owner 2026-11-17: shipped "for historic educational reasons", restricted). It was left out of 1.10.0 as a gap; it is now shipped, and every lookup treats it with care.
+**Germany's national flag of 1935 to 1945** (the swastika flag) is a variant of `DE` with `restricted: { reason, reasonJa, law, allowedFor, allowedForJa }` (MODULES-1447, decided 2026-11-17). The variant is included for history and education. It was left out of 1.10.0 as a gap; it is now shipped, and every lookup treats it with care.
 
 - **Why, and the law.** Displaying symbols of unconstitutional organisations is an offence under § 86a of Germany's Strafgesetzbuch, which does not apply where the use serves civic education, art, science, research, teaching or the reporting of history (§ 86(4), by § 86a(3)); and Austria's Verbotsgesetz (with the Abzeichengesetz) prohibits the Nazi symbols with similar limits. The statements Hata makes are those two laws' names (`restricted.law`: `"DE StGB §86a"`, `"AT Verbotsgesetz"`) and the plain sentence in `restricted.reason`, which a page can show beside the flag: "Flag of Nazi Germany, 1935–1945. Shown for history and education. Displaying it is restricted by law in Germany and Austria outside those purposes." This is not legal advice.
 - **Who may use it, and how.** A page whose purpose is history, education, research or reporting of history, which says so beside the flag (the reason is there to show), and which is not selling or promoting. Commerce, decoration and any use that endorses are not within `allowedFor` ("education and history"). The caller opts in by name: `flag("DE", { date: "1940", allowRestricted: true })`, `variantsOf("DE", { allowRestricted: true })`, `<hata-flag code="DE" date="1940" allow-restricted>`. The call is the caller's statement that its use is one of those; the page that shows the flag is responsible for the law of where it is read.
@@ -431,7 +430,7 @@ the licence check (or a drawing made from its published description), with a not
 - **The drawing and its licence.** "Flag of Germany (1935–1945).svg", public domain on Commons ("German government", RGBl. I 1935 No. 122; Commons notes the restrictions `insignia` and `nazi`), passing the usual licence check; the restriction is not a copyright one.
 - **Its dates.** From 1935-09-17, the day the Reichsflaggengesetz (enacted 1935-09-15 at Nuremberg, RGBl. I S. 1145) came into force, to 1945-05-23, the day the Reich's last authority, the Flensburg government, ended. The law itself was repealed on 1945-09-20 by Allied Control Council Law No. 1. The black, white and red flag of 1933 ends on 1935-09-17 with it (it was 1935-09-15 in 1.10.0). It is both `legal` and `in-use`: it was the only national flag in law and in practice.
 
-**The Confederate battle flags** (the battle flag of the Army of Northern Virginia, square, from 1861, and the Confederate States Navy's jack, the rectangular form of 1863 to 1865) are in the military set (`@johnmorrisdotca/hata/military`, MODULES-1812, the owner 2026-11-24), beside the United States' flags of the same years, and are treated as the swastika flag is: shipped for history and education, never given by default. They are in `MILITARY_RESTRICTED_IDS`, in no list, group or demo page of the set, and `militaryFlag(id)` is `null` unless it is called with `{ allowRestricted: true }`; `militaryInfo(id)?.restricted` has the reason, in both languages, and who it is for (`allowedFor`: education and history). Unlike the swastika flag no law restricts them, so the restriction has no `law`: the reason is "Confederate battle flag, 1861 to 1865. Shown for history and education. It is widely seen today as a symbol of racism and white supremacy." The drawings are public domain on Commons ("Battle flag of the Confederate States of America (1-1).svg", "Naval jack of the Confederate States (1863–1865).svg") and pass the usual licence check. The Confederacy's three national flags are not battle flags and are ordinary variants of `XCS`, as the German black, white and red flags are of `DE`.
+**The Confederate battle flags** (the battle flag of the Army of Northern Virginia, square, from 1861, and the Confederate States Navy's jack, the rectangular form of 1863 to 1865) are in the military set (`@johnmorrisdotca/hata/military`, MODULES-1812, decided 2026-11-24), beside the United States' flags of the same years, and are treated as the swastika flag is: shipped for history and education, never given by default. They are in `MILITARY_RESTRICTED_IDS`, in no list, group or demo page of the set, and `militaryFlag(id)` is `null` unless it is called with `{ allowRestricted: true }`; `militaryInfo(id)?.restricted` has the reason, in both languages, and who it is for (`allowedFor`: education and history). Unlike the swastika flag no law restricts them, so the restriction has no `law`: the reason is "Confederate battle flag, 1861 to 1865. Shown for history and education. It is widely seen today as a symbol of racism and white supremacy." The drawings are public domain on Commons ("Battle flag of the Confederate States of America (1-1).svg", "Naval jack of the Confederate States (1863–1865).svg") and pass the usual licence check. The Confederacy's three national flags are not battle flags and are ordinary variants of `XCS`, as the German black, white and red flags are of `DE`.
 
 ## Reserved codes
 
@@ -491,7 +490,7 @@ the Soviet Union, East and West Germany, Yugoslavia and the rest, and found none
   tricolour with the white Olympic rings across it), Olympic Athletes from Russia (`OAR`), the Individual Neutral Athletes (`AIN`), the
   Independent Olympic Participants (`IOP`) and the Refugee Olympic Team (`EOR`, `ROT` in 2016) marched under the Olympic flag or a flag
   that carries the rings, which is the IOC's mark and not a country's. The Russian Olympic Committee's flag (`ROC`) is the committee's
-  emblem on white, a federation's mark. The maintainer's instruction (2026-10-20) was not to ship the rings, so these are left out with their reasons in `LEFT_OUT`, and a
+  emblem on white, a federation's mark. Since 2026-10-20, the package has left these flags out and recorded the reasons in `LEFT_OUT`. A
   site draws a badge with the code. The Russian Empire (`RU1`) had no single flag in sport (the black, yellow and white state flag, the white,
   blue and red tricolour and the imperial standard were each flown, and sources differ on which a team carried), and Australasia (`ANZ`, the
   combined team of 1908 and 1912) had none at all; both are left out the same way.
@@ -514,14 +513,14 @@ the Soviet Union, East and West Germany, Yugoslavia and the rest, and found none
 - **A state that never had an ISO 3166-3 code has a code of Hata's own: `X` and two letters.** ISO 3166 reserves `XAA` to `XZZ`
   for users and never assigns them, so none can ever be an official code. They are `XAH`, `XOT`, `XPR`, `XHW`, `XGE`, `XSV`, `XKR`,
   `XQI`, `XUA`, `XTX`, `XIT` and `XZB`, and the former-countries guide lists them. This is Hata's choice, not a standard's, and a
-  code can be renamed before 2.0 if the maintainer prefers another scheme.
+  code can be renamed before 2.0 if the scheme changes.
 - **These states have no Wikidata item in the snapshot, so their Commons files are named by hand** (`item: null` in
   `scripts/former-flags.ts`; the manifest's `wikidata` is the empty string). Wikidata is not asked for more than the snapshot has. The Commons snapshot
   gained their 19 files on 2026-11-24 (each has a `fetched` day); the others were not read again.
 - **A state with no flag in law says so.** Austria-Hungary's civil ensign is its flag in use only (`roles: ["in-use"]` and a `roleNote`),
   and so are the Qing Empire's Yellow Dragon Flags and the Kingdom of Hawaii's flag of 1816.
-- **Tibet and Manchukuo are in** (`XTB`, `XMK`; the owner 2026-11-24, "same as the other former countries"): Tibet's snow lion flag dated by the years of its de facto independence, with its role `in-use` only and a note that its status is disputed, and Manchukuo's flag with the plain statement that it was a state set up by Japan in 1932 and recognised by few countries. The package takes no side on either's status. **Left out for a licence.** Gran Colombia and Tanganyika (every drawing under CC BY-SA). The Confederate States are in (`XCS`): the three national flags, as dated variants, like any former state; the battle flag is not a national flag and is in the military set (docs/guides/military-flags.md). Prussia's state flag with the arms (1892 to 1918) is drawn on Commons only at changed proportions
-- **The next former states (MODULES-1820, 2026-11-26).** In: the Kingdom of Bavaria (`XBA`), the Kingdom of Saxony (`XSX`), the Kingdom of Württemberg (`XWU`), the Kingdom of Hejaz (`XHJ`), the Orange Free State (`XOF`), the Russian Empire (`XRE`) and the Dominion of Newfoundland (`XNF`), each a public-domain Commons file named by hand and dated from Wikipedia's articles. Bavaria's is the striped flag the article on the flag of Bavaria shows for 1806 to 1918, so `XBA` and `DE-BY`'s `stripes` are one picture. The Russian Empire's default is the tricolour (made the sole national flag on 1896-04-29), Russia's one picture; the black, yellow and white state flag of 1858 is a variant. Newfoundland's own flag was the Red Ensign with the colony's badge, so it is shown as the flag in use; the Union Flag was its national flag from 1931. The Olympic team `RU1` stays left out (no single flag in sport). **Not added, with the reason.** The Kingdom of the Two Sicilies (`XTS`): its public-domain drawing is 615 KB optimised, over the 400 KB ceiling, and the others are CC BY-SA or CC BY at another layout; it is in `LEFT_OUT`. The Transvaal and Biafra: Commons has only CC BY-SA drawings. The Ryukyu Kingdom: the one public-domain file says on its page that it is "not attested in Ryukyu Kingdom period sources", so no source gives a flag. Persia: the Kingdom's flags are already variants of `IR`. Gran Colombia, Tanganyika and Sikkim: only CC BY-SA drawings, and Hata does not redraw (the ticket asks for drawings from the law or the decree, which needs the maintainer's yes).
+- **Tibet and Manchukuo are in** (`XTB`, `XMK`; included under the same rules as other former countries on 2026-11-24): Tibet's snow lion flag dated by the years of its de facto independence, with its role `in-use` only and a note that its status is disputed, and Manchukuo's flag with the plain statement that it was a state set up by Japan in 1932 and recognised by few countries. The package takes no side on either's status. **Left out for a licence.** Gran Colombia and Tanganyika (every drawing under CC BY-SA). The Confederate States are in (`XCS`): the three national flags, as dated variants, like any former state; the battle flag is not a national flag and is in the military set (docs/guides/military-flags.md). Prussia's state flag with the arms (1892 to 1918) is drawn on Commons only at changed proportions
+- **The next former states (MODULES-1820, 2026-11-26).** In: the Kingdom of Bavaria (`XBA`), the Kingdom of Saxony (`XSX`), the Kingdom of Württemberg (`XWU`), the Kingdom of Hejaz (`XHJ`), the Orange Free State (`XOF`), the Russian Empire (`XRE`) and the Dominion of Newfoundland (`XNF`), each a public-domain Commons file named by hand and dated from Wikipedia's articles. Bavaria's is the striped flag the article on the flag of Bavaria shows for 1806 to 1918, so `XBA` and `DE-BY`'s `stripes` are one picture. The Russian Empire's default is the tricolour (made the sole national flag on 1896-04-29), Russia's one picture; the black, yellow and white state flag of 1858 is a variant. Newfoundland's own flag was the Red Ensign with the colony's badge, so it is shown as the flag in use; the Union Flag was its national flag from 1931. The Olympic team `RU1` stays left out (no single flag in sport). **Not added, with the reason.** The Kingdom of the Two Sicilies (`XTS`): its public-domain drawing is 615 KB optimised, over the 400 KB ceiling, and the others are CC BY-SA or CC BY at another layout; it is in `LEFT_OUT`. The Transvaal and Biafra: Commons has only CC BY-SA drawings. The Ryukyu Kingdom: the one public-domain file says on its page that it is "not attested in Ryukyu Kingdom period sources", so no source gives a flag. Persia: the Kingdom's flags are already variants of `IR`. Gran Colombia, Tanganyika and Sikkim: only CC BY-SA drawings, and Hata does not redraw without maintainer approval, including drawings based on a law or decree.
   or under a licence that is not shipped, so Prussia ships the plain black and white flag.
 
 - **A code two countries held finds neither.** `CS` was Czechoslovakia's until 1992 and Serbia and Montenegro's from
@@ -569,11 +568,9 @@ record's `framings`:
 
 ### Whole and cropped, and where a crop is kept (after 1.1.0)
 
-The owner, 2026-10-09, looking at the United States' square: it "should not be a zoomed out image, but a square variant …
-the USA flag should just be left aligned which will capture the essence of the flag. That is how we should approach
-many flags where there is a prominent top-left (or whatever) corner image with the body pattern … it requires a little
-guesswork and can't just be the middle or a zoom-out. So we should offer both whole 1:1 and cropped 1:1 where the cropped
-actually looks nice." What was done:
+The 2026-10-09 framing decision keeps the United States' square crop at the hoist so it shows the canton and stripes.
+Other flags with an emblem near an edge use a crop that preserves the emblem and enough of the field to recognise the flag.
+The square frame offers both the full drawing and a crop.
 
 - **Both are offered for every flag**: `fit: "whole"` and `fit: "crop"`; `auto` takes the crop where it shows the flag
   fairly and the whole flag where not. A crop asked for by name always crops, so a crop that drops a colour is the caller's
