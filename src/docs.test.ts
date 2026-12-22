@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { WORDS } from "../demo/words.js";
 import { RESERVED, REVIEWED } from "../scripts/data-config.ts";
+import { stringsJa } from "../scripts/strings-ja.ts";
 import * as main from "./index.ts";
 import * as element from "./element.ts";
 import * as load from "./load.ts";
@@ -21,15 +22,8 @@ import * as custom from "./custom.ts";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
-const documented = readme + readFileSync("docs/guides/flag-resources.md", "utf8");
-
-// A README section's text, from its heading to the next heading of the same level.
-const section = (heading: string, level = "##") => {
-  const from = readme.indexOf(`\n${level} ${heading}\n`);
-  if (from < 0) throw new Error(`no "${level} ${heading}" in the README`);
-  const next = readme.indexOf(`\n${level} `, from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
-};
+const entryGuide = readFileSync("docs/guides/entry-points.md", "utf8");
+const documented = readme + entryGuide + readFileSync("docs/guides/flag-resources.md", "utf8");
 
 describe("the README", () => {
   it("names every entry package.json exports", () => {
@@ -37,8 +31,8 @@ describe("the README", () => {
     for (const entry of exported) expect(documented, entry).toContain(`\`${entry}\``);
   });
 
-  it("names in its API table every runtime export of every entry", () => {
-    const table = section("API");
+  it("names in the entry guide's export table every runtime export of every entry", () => {
+    const table = entryGuide.slice(entryGuide.indexOf("\n## Exports of each entry"));
     const rowOf = (entry: string) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
     for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/load`, load], [`${pkg.name}/manifest`, manifest], [`${pkg.name}/names`, names], [`${pkg.name}/organisations`, organisations], [`${pkg.name}/signals`, signals], [`${pkg.name}/samurai`, samurai], [`${pkg.name}/military`, military], [`${pkg.name}/medieval`, medieval], [`${pkg.name}/search`, search], [`${pkg.name}/custom`, custom], [`${pkg.name}/element`, element]]) {
       const row = rowOf(entry);
@@ -138,20 +132,7 @@ describe("the demo's words", () => {
   });
 
   it("keep docs/strings-ja.md as the demo's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text: string) => String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const lines = [
-      "# Hata's demo words, in English and Japanese",
-      "",
-      "Made from `demo/words.js` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
-      "",
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-    ];
-    for (const key of Object.keys(WORDS.en) as (keyof typeof WORDS.en)[]) lines.push(`| \`${key}\` | ${cell(WORDS.en[key])} | ${cell(WORDS.ja[key] ?? "")} |`);
-    const made = `${lines.join("\n")}\n`;
+    const made = stringsJa();
     if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
     expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
   });

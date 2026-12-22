@@ -1,6 +1,6 @@
-# Hata's demo words, in English and Japanese
+# Hata's demo words and catalogue tags, in English and Japanese
 
-Made from `demo/words.js` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `demo/words.js` and `scripts/catalogue-tags.ts` by `pnpm docs:make` or `pnpm data`.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.
@@ -199,3 +199,39 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `done` | You named {score} of {total}. Play the same ten again, start a new game, or share the link. | {total} 問中 {score} 問正解でした。同じ10問にもう一度挑戦したり、新しいゲームを始めたり、リンクを共有したりできます。 |
 | `shared` | Link copied: {url} | リンクをコピーしました：{url} |
 | `share_failed` | The link to share: {url} | 共有用のリンク：{url} |
+
+## Catalogue tags
+
+| Tag | English | Japanese and reading | Japanese search words |
+| --- | --- | --- | --- |
+| `national` | National flag | 国旗 (こっき) | 国の旗, kokki |
+| `regional` | Regional flag | 地域の旗 (ちいきのはた) | 州の旗, 県の旗 |
+| `historical` | Historical flag | 歴史の旗 (れきしのはた) | 昔の旗, むかしのはた |
+| `organisation` | Organisation flag | 団体の旗 (だんたいのはた) | 組織の旗 |
+| `maritime-signal` | Maritime signal flag | 船の信号旗 (ふねのしんごうき) | 信号旗, しんごうき, shingouki |
+| `samurai` | Samurai banner | 侍の旗 (さむらいのはた) | 武将の旗, ぶしょうのはた |
+| `military` | Military flag | 軍の旗 (ぐんのはた) | 軍旗, ぐんき |
+| `medieval` | Medieval flag | 中世の旗 (ちゅうせいのはた) | 中世ののぼり |
+| `plain` | Plain flag | 模様のない旗 (もようのないはた) | 飾りのない旗 |
+| `stripes` | Stripes | しま模様 (しまもよう) | 縞, しま |
+| `stripes-horizontal` | Horizontal stripes | 横じま (よこじま) | 横縞 |
+| `stripes-vertical` | Vertical stripes | 縦じま (たてじま) | 縦縞 |
+| `stripes-diagonal` | Diagonal stripes | 斜めのしま (ななめのしま) | 斜めじま |
+| `cross` | Cross | 十字 (じゅうじ) | 十字形 |
+| `nordic-cross` | Nordic cross | 北欧十字 (ほくおうじゅうじ) | 北欧の十字, hokuou juuji |
+| `saltire` | Saltire | X形の十字 (えっくすがたのじゅうじ) | 斜め十字 |
+| `canton` | Canton | 竿側の上の四角 (さおがわのうえのしかく) | カントン |
+| `stars` | Stars | 星 (ほし) | 星の模様, ほしのもよう |
+| `crescent` | Crescent | 三日月 (みかづき) | 月の形 |
+| `sun` | Sun | 太陽 (たいよう) | 太陽の印 |
+| `circle` | Circle | 丸 (まる) | 円, まるい形 |
+| `triangle` | Triangle | 三角 (さんかく) | 三角形, さんかくけい |
+| `emblem` | Emblem | しるし (しるし) | シンボル, 紋章付き |
+| `coat-of-arms` | Coat of arms | 紋章 (もんしょう) | 西洋の紋章 |
+| `animal` | Animal | 動物 (どうぶつ) | 生き物, いきもの |
+| `plant` | Plant | 植物 (しょくぶつ) | 草木, くさき |
+| `building` | Building | 建物 (たてもの) | 建造物 |
+| `weapon` | Weapon | 武器 (ぶき) | 武具, ぶぐ |
+| `crown` | Crown | 王冠 (おうかん) | 王さまの冠 |
+| `map` | Map | 地図 (ちず) | 土地の形 |
+| `text` | Text | 文字 (もじ) | 字, じ |

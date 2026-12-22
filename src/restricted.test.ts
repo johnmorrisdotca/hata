@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { FLAG_CODES } from "./index";
 import { flag, flagOn as loadFlagOn } from "./load";
-import { flagOn, LEFT_OUT, MANIFEST, RESTRICTED, variantOn, variantsOf } from "./manifest";
+import { flagOn, LEFT_OUT, MANIFEST, RESTRICTED, TAGS, variantOn, variantsOf } from "./manifest";
 
 const built = (): void => {
   if (!existsSync("dist/manifest.json")) throw new Error("dist/manifest.json is not built: run pnpm build first (pnpm check does)");
@@ -90,6 +90,15 @@ describe("it is left out of every list, picker, quiz, pack and listing", () => {
     const json = JSON.parse(readFileSync("dist/manifest.json", "utf8")) as { flags: { variants: { id: string }[] }[]; leftOut: { variants: { id: string }[] }[]; restricted: { code: string; variant: { id: string } }[] };
     expect(JSON.stringify([json.flags, json.leftOut])).not.toContain("swastika-1935");
     expect(json.restricted.map((one) => `${one.code} ${one.variant.id}`)).toEqual(["DE swastika-1935"]);
+  });
+
+  it("ships the same catalogue tags in JSON and the manifest entry", () => {
+    built();
+    const json = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
+    expect(json.tags).toEqual(TAGS);
+    expect(json.flags).toEqual(MANIFEST);
+    expect(json.leftOut).toEqual(LEFT_OUT);
+    expect(json.restricted).toEqual(RESTRICTED);
   });
 
   it("is in none of the demo's lists: the gallery and quiz draw from the codes, the detail panel's switch from variantsOf, a download from the manifest", () => {

@@ -42,6 +42,10 @@ for (const { config, records } of SETS) {
     await page.locator(`${at("chip")}[data-kind=""]`).click();
     await page.locator(at("search")).fill(records[0].name.en);
     await expect(page.locator(at("tile")).first()).toHaveAttribute("data-id", records[0].id);
+    if (config.name === "signals") {
+      await page.locator(at("search")).fill("signal flags");
+      await expect(page.locator(at("tile"))).toHaveCount(records.length);
+    }
     await page.locator(at("search")).fill("zzzzqqqq");
     await expect(page.locator(at("empty"))).toBeVisible();
     expect(errors).toEqual([]);

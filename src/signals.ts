@@ -11,7 +11,7 @@ import type { DrawnInfo } from "./drawn";
 import { SIGNALS, SIGNALS_LOADERS } from "./sets/signals.data";
 import { mustBeString } from "./svg";
 
-const set = drawnSet("ics", SIGNALS, SIGNALS_LOADERS);
+const set = drawnSet("ics", SIGNALS, SIGNALS_LOADERS, "maritime-signal");
 
 /**
  * What the package knows of one flag of the Code: its id, group, both names, meaning, status, note, source and aspect ratio.

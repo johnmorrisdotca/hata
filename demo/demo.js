@@ -8,6 +8,7 @@ import { aspectOf, FLAG_CODES, flagUrl, toDataUri } from "./dist/index.js";
 import { toMarkdown, toSql } from "./downloads.js";
 import { flag } from "./dist/load.js";
 import { flagCode } from "./dist/names.js";
+import { findFlags } from "./dist/search.js";
 import { LEFT_OUT, manifest, MANIFEST, variantOn } from "./dist/manifest.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
 import { FLAG_OPTIONS, HATA_PRODUCT } from "./embed-hata.js";
@@ -208,16 +209,32 @@ function fillRegion() {
   select.value = state.region;
 }
 
+let galleryQuery;
+let galleryOrder = FLAG_CODES;
+let galleryMatches = new Set(FLAG_CODES);
 function drawGallery() {
   const wanted = fold(state.query);
+  if (galleryQuery !== state.query) {
+    galleryQuery = state.query;
+    const ranked = findFlags(state.query, { set: "geographic" }).map((flag) => flag.id);
+    galleryMatches = new Set(ranked);
+    // Retain site-only short names and readings in the gallery's name search.
+    for (const code of FLAG_CODES) if (searchText.get(code).includes(wanted)) galleryMatches.add(code);
+    galleryOrder = [...galleryMatches, ...FLAG_CODES.filter((code) => !galleryMatches.has(code))];
+    const grid = $("grid");
+    for (const [index, code] of galleryOrder.entries()) {
+      const item = tiles.get(code).item;
+      if (grid.children[index] !== item) grid.insertBefore(item, grid.children[index]);
+    }
+  }
   let shown = 0;
-  for (const code of FLAG_CODES) {
+  for (const code of galleryOrder) {
     const tile = tiles.get(code);
     tile.name.textContent = nameOf(code);
     tile.name.lang = language.lang;
     if (tile.badge !== null) tile.badge.textContent = say("disputed");
     const group = groupOf(code);
-    const visible = (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region)) && (wanted === "" || searchText.get(code).includes(wanted));
+    const visible = (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region)) && galleryMatches.has(code);
     tile.item.hidden = !visible;
     if (visible) {
       shown += 1;

@@ -9,7 +9,7 @@ import type { DrawnInfo } from "./drawn";
 import { MEDIEVAL, MEDIEVAL_LOADERS } from "./sets/medieval.data";
 import type { MedievalRecordId } from "./sets/medieval.data";
 
-const set = drawnSet("med", MEDIEVAL, MEDIEVAL_LOADERS);
+const set = drawnSet("med", MEDIEVAL, MEDIEVAL_LOADERS, "medieval");
 
 /**
  * The id of a medieval banner, written exactly as this package writes it: `med:` and a lower-case slug ("med:red-cross"). No country or region

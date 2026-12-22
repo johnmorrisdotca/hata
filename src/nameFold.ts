@@ -27,4 +27,4 @@ const fold = (text: string): string =>
 /** The key a name lookup compares: the fold with its spaces taken out, so "Viet Nam" and "Vietnam" meet. */
 const foldKey = (text: string): string => fold(text).replace(/ /g, "");
 
-export { foldKey };
+export { fold, foldKey };

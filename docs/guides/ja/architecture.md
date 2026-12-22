@@ -22,6 +22,8 @@ src/
 ├── medieval.ts         /medieval。中世の旗
 ├── drawn.ts            各旗セットで共通の情報。ID、名前、説明、出典、縦横比
 ├── sets/               各旗セットのデータ。scripts/draw-*.ts で生成
+├── find-flags.ts       旗の一覧を名前やタグで検索
+├── flag-tag-ids.ts     マニフェスト、旗セット、検索で共通のタグID
 ├── search.ts           /search。旗の色とタグによる検索
 ├── organisations.data.ts   国際機関の旗の名前、図版、利用条件
 ├── organisations.commons.data.ts   コモンズ由来の図版。pnpm draw:organisations で生成

@@ -10,14 +10,14 @@
       "gzip": 188,
       "chunks": {
         "count": 1146,
-        "minified": 16573241,
-        "gzip": 5361438,
-        "largestGzip": 222101
+        "minified": 16638807,
+        "gzip": 5373369,
+        "largestGzip": 234032
       }
     },
     "./manifest": {
-      "minified": 1627104,
-      "gzip": 222813
+      "minified": 1692672,
+      "gzip": 234739
     },
     "./names": {
       "minified": 90090,
@@ -60,8 +60,8 @@
       "gzip": 2953
     },
     "./organisations": {
-      "minified": 5688,
-      "gzip": 2204,
+      "minified": 6413,
+      "gzip": 2432,
       "chunks": {
         "count": 8,
         "minified": 51504,
@@ -74,9 +74,9 @@
       "gzip": 254,
       "chunks": {
         "count": 58,
-        "minified": 128587,
-        "gzip": 22730,
-        "largestGzip": 10100
+        "minified": 129305,
+        "gzip": 23005,
+        "largestGzip": 10375
       }
     },
     "./samurai": {
@@ -84,9 +84,9 @@
       "gzip": 224,
       "chunks": {
         "count": 135,
-        "minified": 224897,
-        "gzip": 64183,
-        "largestGzip": 23329
+        "minified": 225607,
+        "gzip": 64457,
+        "largestGzip": 23603
       }
     },
     "./military": {
@@ -94,8 +94,8 @@
       "gzip": 449,
       "chunks": {
         "count": 60,
-        "minified": 1496716,
-        "gzip": 431960,
+        "minified": 1497427,
+        "gzip": 432227,
         "largestGzip": 56318
       }
     },
@@ -104,14 +104,14 @@
       "gzip": 211,
       "chunks": {
         "count": 42,
-        "minified": 510990,
-        "gzip": 168111,
+        "minified": 511701,
+        "gzip": 168361,
         "largestGzip": 46430
       }
     },
     "./search": {
-      "minified": 83433,
-      "gzip": 25397
+      "minified": 315026,
+      "gzip": 81409
     },
     "./custom": {
       "minified": 16500,
@@ -122,9 +122,9 @@
       "gzip": 2338,
       "chunks": {
         "count": 1159,
-        "minified": 16768109,
-        "gzip": 5441130,
-        "largestGzip": 222117
+        "minified": 16833680,
+        "gzip": 5453064,
+        "largestGzip": 234051
       }
     },
     "./element/define": {
@@ -132,9 +132,9 @@
       "gzip": 2338,
       "chunks": {
         "count": 1159,
-        "minified": 16768061,
-        "gzip": 5441109,
-        "largestGzip": 222117
+        "minified": 16833632,
+        "gzip": 5453042,
+        "largestGzip": 234051
       }
     },
     "./bind": {
@@ -142,9 +142,9 @@
       "gzip": 188,
       "chunks": {
         "count": 1148,
-        "minified": 16664564,
-        "gzip": 5389711,
-        "largestGzip": 222110
+        "minified": 16730130,
+        "gzip": 5401642,
+        "largestGzip": 234041
       }
     },
     "./react": {
@@ -152,9 +152,9 @@
       "gzip": 215,
       "chunks": {
         "count": 1149,
-        "minified": 16726837,
-        "gzip": 5429409,
-        "largestGzip": 222118
+        "minified": 16792403,
+        "gzip": 5441341,
+        "largestGzip": 234051
       }
     },
     "./react-picked": {
@@ -166,9 +166,9 @@
       "gzip": 188,
       "chunks": {
         "count": 1148,
-        "minified": 16709332,
-        "gzip": 5406972,
-        "largestGzip": 222110
+        "minified": 16774898,
+        "gzip": 5418903,
+        "largestGzip": 234041
       }
     },
     "./react-native": {
@@ -176,9 +176,9 @@
       "gzip": 215,
       "chunks": {
         "count": 1149,
-        "minified": 16727200,
-        "gzip": 5429515,
-        "largestGzip": 222118
+        "minified": 16792766,
+        "gzip": 5441448,
+        "largestGzip": 234051
       }
     },
     "./flags/ad.1x1": {

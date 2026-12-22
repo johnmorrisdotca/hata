@@ -3,7 +3,10 @@
 // page, a licence check in a build, or the demo's detail panel. The same data is in manifest.json.
 
 import { LEFT_OUT as LEFT_OUT_ROWS, RECORDS, RESTRICTED_ROWS } from "./data/manifest.data";
-import type { ColourName, FlagColour, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant } from "./manifest.types";
+import type { ColourName, FlagColour, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
+import { TAGS } from "./data/catalogue-tags.data";
+import type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";
+import { geographicTagIds } from "./flag-tag-ids";
 import { FLAG_ALIASES } from "./data/aliases.data";
 import { dayAfter, dayOf } from "./dates";
 import { mustBeString } from "./svg";
@@ -18,6 +21,51 @@ const deepFreeze = <T>(value: T): T => {
 };
 
 /**
+ * One of a place's flags, with its dates, drawing source and catalogue tag IDs.
+ *
+ * @example
+ * ```ts
+ * import { variantsOf } from "@johnmorrisdotca/hata/manifest";
+ * console.log(variantsOf("CA")[0]?.tagIds);
+ * ```
+ */
+type Variant = VariantData & { readonly tagIds: readonly FlagTagId[] };
+/**
+ * A default flag's provenance, motif evidence and catalogue tag IDs.
+ *
+ * @example
+ * ```ts
+ * import { manifest } from "@johnmorrisdotca/hata/manifest";
+ * console.log(manifest("DK")?.tagIds);
+ * ```
+ */
+type FlagRecord = Omit<FlagRecordData, "variants"> & { readonly tagIds: readonly FlagTagId[]; variants: Variant[] };
+/**
+ * Why a code has no default flag, and any named variants it has.
+ *
+ * @example
+ * ```ts
+ * import { leftOut } from "@johnmorrisdotca/hata/manifest";
+ * console.log(leftOut("GB-NIR")?.variants[0]?.tagIds);
+ * ```
+ */
+type LeftOutRecord = Omit<LeftOutRecordData, "variants"> & { variants: Variant[] };
+/**
+ * The place and variant of a restricted flag, kept apart from public flag lists.
+ *
+ * @example
+ * ```ts
+ * import { RESTRICTED } from "@johnmorrisdotca/hata/manifest";
+ * console.log(RESTRICTED[0]?.variant.tagIds);
+ * ```
+ */
+type RestrictedVariant = Omit<RestrictedVariantData, "variant"> & { variant: Variant };
+
+const taggedVariant = (code: string, variant: VariantData): Variant => ({
+  ...variant, tagIds: geographicTagIds(`${code}--${variant.id}`),
+});
+
+/**
  * Every flag's record, in the order of `FLAG_CODES`: its source, file, page, licence, author, restrictions, size,
  * aspect ratio, and why that drawing was chosen. Frozen.
  *
@@ -28,7 +76,9 @@ const deepFreeze = <T>(value: T): T => {
  * console.log(MANIFEST.filter((one) => one.licence.kind === "cc-by").map((one) => one.code)); // the flags whose authors must be credited
  * ```
  */
-const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS);
+const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS.map((one) => ({
+  ...one, tagIds: geographicTagIds(one.code), variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
+})));
 
 /**
  * Every code Kuni knows that has no flag in this version, with the reason: no source names one, or the only
@@ -41,7 +91,9 @@ const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS);
  * console.log(LEFT_OUT.map((one) => `${one.code}: ${one.kind}`)); // ["AQ: no-flag", "BQ: no-flag", "CC: licence", …]
  * ```
  */
-const LEFT_OUT: readonly LeftOutRecord[] = deepFreeze(LEFT_OUT_ROWS);
+const LEFT_OUT: readonly LeftOutRecord[] = deepFreeze(LEFT_OUT_ROWS.map((one) => ({
+  ...one, variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
+})));
 
 const BY_CODE: ReadonlyMap<string, FlagRecord> = new Map(MANIFEST.map((one) => [one.code, one]));
 const LEFT_BY_CODE: ReadonlyMap<string, LeftOutRecord> = new Map(LEFT_OUT.map((one) => [one.code, one]));
@@ -100,7 +152,7 @@ const leftOut = (code: string): LeftOutRecord | null => LEFT_BY_CODE.get(normal(
  * console.log(RESTRICTED[0]?.variant.restricted?.allowedFor);            // "education and history"
  * ```
  */
-const RESTRICTED: readonly RestrictedVariant[] = deepFreeze(RESTRICTED_ROWS);
+const RESTRICTED: readonly RestrictedVariant[] = deepFreeze(RESTRICTED_ROWS.map(({ code, variant }) => ({ code, variant: taggedVariant(code, variant) })));
 
 /**
  * What `variantsOf`, `variantOn` and `flagOn` take: `allowRestricted`, to include the flags the law restricts (`RESTRICTED`); `role`, which flag of the day to give.
@@ -383,5 +435,5 @@ const flagOn = (code: string, date: string | Date, options?: VariantOptions): Fl
   return { date: day, role, variant: null, none: { kind: "gap", reason: "The package has no flag for this day: the flag of that time is not shipped (docs/decisions.md says which)." } };
 };
 
-export { flagOn, LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, variantOn, variantsOf };
-export type { ColourName, DatedVariant, FlagColour, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
+export { flagOn, LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, TAGS, variantOn, variantsOf };
+export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };

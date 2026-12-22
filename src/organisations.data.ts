@@ -9,7 +9,7 @@
 // A drawing's ids and classes begin with `org-<slug>-`, so two flags in one page cannot collide.
 
 import type { DrawnLoader } from "./drawn";
-import { ORGANISATIONS_FROM_COMMONS, ORGANISATIONS_FROM_COMMONS_LOADERS } from "./organisations.commons.data";
+import { ORGANISATIONS_FROM_COMMONS, ORGANISATIONS_FROM_COMMONS_LOADERS } from "./organisations.commons.data.ts";
 
 interface OrganisationRecord {
   /** `org:` and a lower-case slug (letters, digits and hyphens). */
