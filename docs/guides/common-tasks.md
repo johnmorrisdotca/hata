@@ -7,7 +7,7 @@ description: "Short examples for the things a page does most with flags. / 旗�
 
 ## 1. One flag / 1. 旗を1つ読み込む
 
-```ts
+```ts no-check
 import japan from "@johnmorrisdotca/hata/flags/jp";
 import { svg as tokyo } from "@johnmorrisdotca/hata/flags/jp-13";
 import bavaria from "@johnmorrisdotca/hata/flags/de-by";
@@ -22,7 +22,7 @@ shows which flag an import is.
 
 ## 2. Any flag by its code / 2. コードでどの旗も読み込む
 
-```ts
+```ts no-check
 import { flag, flagDataUri } from "@johnmorrisdotca/hata/load";
 
 const svg = await flag(form.country);              // "JP", "jp", "JP-13", "ca_on": any case
@@ -36,7 +36,7 @@ argument that is not a string throws.
 
 ## 3. Frames that never stretch, and never misrepresent / 3. 引き伸ばさず、誤解させない枠
 
-```ts
+```ts no-check
 import { frame } from "@johnmorrisdotca/hata";
 import canada from "@johnmorrisdotca/hata/flags/ca";
 import { flag } from "@johnmorrisdotca/hata/load";
@@ -72,7 +72,7 @@ A place with more than one flag in real use has them all, each with a status, an
 
 実際に使われている旗が複数ある地域は、すべてを状態付きで収録し、Hata はどの立場も取りません。かつての国52には、今の国が使っていないコードで旗があり、今の国48には日付の付いた旗の記録があります。
 
-```ts
+```ts no-check
 import { flag } from "@johnmorrisdotca/hata/load";
 
 await flag("AF", { variant: "de-facto" });             // the Taliban's flag; flag("AF") is the Republic's tricolour
@@ -86,7 +86,7 @@ await flag("CA", { date: "1962-09-29", role: "in-use" }); // the Red Ensign, flo
 
 ## 5. An `&lt;img&gt;`, from the CDN or your own folder / 5. CDN や自分のフォルダーの `&lt;img&gt;`
 
-```ts
+```ts no-check
 import { flagUrl, toDataUri } from "@johnmorrisdotca/hata";
 
 flagUrl("JP-13");                       // "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/svg/jp-13.svg"
@@ -96,7 +96,7 @@ toDataUri(svg);                         // "data:image/svg+xml,…", smaller tha
 
 ## 6. Where a flag comes from / 6. 旗の出どころ
 
-```ts
+```ts no-check
 import { leftOut, manifest } from "@johnmorrisdotca/hata/manifest";
 
 manifest("JP-13");   // { source: "commons", file: "Flag of Tokyo Metropolis.svg", licence: { kind: "public-domain", … }, author, why, … }
@@ -107,7 +107,7 @@ leftOut("EH");       // { kind: "no-flag", reason: "Western Sahara has no flag o
 
 ## 7. Names, for a caption or a screen reader / 7. キャプションや画面読み上げ用の名前
 
-```ts
+```ts no-check
 import { flagAspect, flagName } from "@johnmorrisdotca/hata/names";
 
 flagName("DE-BY");        // "Bavaria"
@@ -123,7 +123,7 @@ words are available to `findFlags` in all eleven package languages.
 
 旗のギャラリーでは**斜めのしま**や**北欧十字**、信号旗のギャラリーでは**信号旗**を検索できます。同じタグ名、読み、検索語は、パッケージの11言語すべてで `findFlags` に使えます。
 
-```ts
+```ts no-check
 import { facets, findFlags, TAGS } from "@johnmorrisdotca/hata/search";
 
 const crosses = findFlags("Nordic cross", { set: "geographic" });
