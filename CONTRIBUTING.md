@@ -94,6 +94,7 @@ pnpm data:choose      # compare every flag's drawings and choose what ships (Chr
 pnpm data:framing     # measure each flag's 4:3, square and round frames (Chromium); then pnpm data
 pnpm data:colours     # measure each flag's colours as hex shares (Chromium); then pnpm data
 pnpm data:tags        # measure each flag's bands, for its tags (Chromium); then pnpm data
+pnpm data:catalogue-tags # rebuild search tags and their review table from the existing flag data
 pnpm data:tags:fetch  # ask Wikidata and Commons what is on each flag, for its tags (network); then pnpm data
 pnpm data:sheet <out.png> <codes…> | --compared   # the drawings side by side, for a person to look at
 pnpm data:wikidata    # take a new Wikidata snapshot (network)

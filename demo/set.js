@@ -146,7 +146,7 @@ function shown() {
   const query = norm(text);
   const ids = new Map(findFlags(text, { set: name === "signals" ? "maritime-signal" : name }).map((one, index) => [one.id, index]));
   const rows = ITEMS.filter((one) => (group === "" || one.group === group) && (ids.has(one.id) || [one.id, one.name.en, one.name.ja, one.about.en, one.about.ja].some((field) => norm(field).includes(query))));
-  rows.sort((a, b) => (ids.get(a.id) ?? Infinity) - (ids.get(b.id) ?? Infinity));
+  rows.sort((a, b) => (ids.get(a.id) ?? ITEMS.length) - (ids.get(b.id) ?? ITEMS.length));
   chips();
   $("grid").replaceChildren(...rows.map(tile));
   $("empty").hidden = rows.length > 0;

@@ -3,7 +3,7 @@ import { FLAG_ALIASES } from "./data/aliases.data";
 import { SET_ROWS, SHARED_FLAGS, VARIANT_ROWS } from "./data/catalogue-search.data";
 import { TAGS } from "./data/catalogue-tags.data";
 import type { FlagTagId } from "./data/catalogue-tags.data";
-import { COLOURS } from "./data/colours.data";
+import { FLAG_CODES } from "./data/codes.data";
 import { CODE_LOOKUP, NAME_LOOKUP } from "./data/lookups.data";
 import { NAMES } from "./data/names.data";
 import { geographicTagIds, setTagIds } from "./flag-tag-ids";
@@ -88,7 +88,7 @@ const searchRows = (): readonly SearchRow[] => {
     variant,
   });
   index = [
-    ...Object.keys(COLOURS).filter((code) => !code.includes("--")).map((code) => row(code, "geographic", geographicTagIds(code), namesOf(code))),
+    ...FLAG_CODES.map((code) => row(code, "geographic", geographicTagIds(code), namesOf(code))),
     ...SET_ROWS.map(([id, set, group, en, ja]) => row(id, set, setTagIds(id, set, group), [en, ja])),
     ...VARIANT_ROWS.filter(([, , , isDefault]) => !isDefault).map(([id, en, ja]) =>
       row(id, "geographic", geographicTagIds(id), [en, ja, ...namesOf(id.split("--")[0]!)], true)),

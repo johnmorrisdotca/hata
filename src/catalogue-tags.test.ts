@@ -60,6 +60,9 @@ describe("flag catalogue tags", () => {
       }
     }
     expect(seen).toEqual(new Set(definitions.keys()));
+    const tagsById = new Map(rows);
+    for (const flag of findFlags("", { variants: true })) expect(flag.tagIds, flag.id).toEqual(tagsById.get(flag.id));
+    for (const id of MILITARY_RESTRICTED_IDS) expect(findFlags(id).map((flag) => flag.id)).not.toContain(id);
     expect(manifest("DK")?.tags.map(({ tag, source }) => ({ tag, source }))).toEqual(tagsOf("DK"));
     expect(manifest("AX")?.tagIds).toContain("regional");
     expect(manifest("DK")?.tagIds).toContain("national");
