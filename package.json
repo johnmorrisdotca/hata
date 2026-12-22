@@ -8,7 +8,6 @@
     "svg",
     "country-flags",
     "iso-3166",
-    "iso-3166-1",
     "iso-3166-2",
     "prefectures",
     "japan",
@@ -21,7 +20,6 @@
     "scotland",
     "wales",
     "germany",
-    "bundeslaender",
     "france",
     "regions",
     "switzerland",
@@ -41,10 +39,10 @@
     "typescript",
     "zero-dependencies",
     "tree-shakeable",
-    "esm",
-    "browser",
-    "node",
-    "itsutsu"
+    "itsutsu",
+    "旗",
+    "国旗",
+    "都道府県旗"
   ],
   "homepage": "https://johnmorrisdotca.github.io/hata/",
   "repository": {
