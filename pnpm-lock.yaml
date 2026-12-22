@@ -27,11 +27,11 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/chizu':
-        specifier: ^2.3.0
-        version: 2.3.0(@johnmorrisdotca/kuni@1.22.0)
+        specifier: ^2.4.0
+        version: 2.4.0(@johnmorrisdotca/kuni@1.22.0)
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.9.0
-        version: 1.9.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^1.10.0
+        version: 1.10.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
       '@johnmorrisdotca/kuni':
         specifier: 1.22.0
         version: 1.22.0
@@ -572,8 +572,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@johnmorrisdotca/chizu@2.3.0':
-    resolution: {integrity: sha512-PGNCYIlAwC4dOcY/eX8fYYOLJPVAnlbld9hYPrhLK6+5HBlrrVPlDWaka9SN14H5T6Qit2mOSzznsWXakxpVnQ==}
+  '@johnmorrisdotca/chizu@2.4.0':
+    resolution: {integrity: sha512-x0j/w9nuLHUHsEVavo2jho+Z6gmDxwIk7yffWdkALZq9LmKxg2ywN9+1VTwXp7KOTt65mnStSkyI1dgrXrtEVA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@johnmorrisdotca/kuni': '>=1.6.0'
@@ -581,8 +581,8 @@ packages:
       '@johnmorrisdotca/kuni':
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0':
-    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
+  '@johnmorrisdotca/kazoku-ui@1.10.0':
+    resolution: {integrity: sha512-vPezTQfaE17PTzcv4m96e+2ENqJlGiCFbtthG/PwpSWZIyNLJrUBR75GSA2dSIEcaf/c+JaNZeLe5j9t2sY1wA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -2323,11 +2323,11 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@johnmorrisdotca/chizu@2.3.0(@johnmorrisdotca/kuni@1.22.0)':
+  '@johnmorrisdotca/chizu@2.4.0(@johnmorrisdotca/kuni@1.22.0)':
     optionalDependencies:
       '@johnmorrisdotca/kuni': 1.22.0
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.10.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.1
