@@ -1445,3 +1445,6 @@ const toMeasure = [...unmeasuredFlags, ...unmeasured.map((one) => one.key)];
 if (toMeasure.length === 0 && uncoloured.length > 0) throw new Error(`${uncoloured.join(", ")} have no line in scripts/colours.data.json, so they are written with no colours: run pnpm data:colours ${uncoloured.join(" ")}, then pnpm data again`);
 if (toMeasure.length === 0 && untagged.length > 0) throw new Error(`${untagged.join(", ")} have no line in scripts/tags.data.json, so they are written with no tags: run pnpm data:tags ${untagged.join(" ")}, then pnpm data again`);
 if (toMeasure.length > 0) throw new Error(`${toMeasure.join(", ")} have no line in scripts/framings.data.json, so everything is written as cropped from the centre: run pnpm data:framing ${toMeasure.join(" ")}, then pnpm data again`);
+
+// Build browsing tags after the provenance and motif tables are current.
+await import("./build-catalogue-tags.ts");

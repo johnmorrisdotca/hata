@@ -3929,6 +3929,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm build && node scripts/check-docs.ts && pnpm test:coverage && node scripts/check-package.ts",
     "prepublishOnly": "pnpm check",
     "data": "node scripts/build-data.ts",
+    "data:catalogue-tags": "node scripts/build-catalogue-tags.ts",
     "data:image": "sh scripts/data-image.sh",
     "draw": "node scripts/draw-signals.ts",
     "draw:samurai": "node scripts/draw-samurai.ts",
