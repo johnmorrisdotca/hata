@@ -1,4 +1,4 @@
-// Original flag drawings by John Morris, dedicated under CC0 1.0.
+// Original flag drawings by the package's author, dedicated under CC0 1.0.
 // The coordinates come from the notices' dimensioned construction figures.
 
 type Point = readonly [number, number];

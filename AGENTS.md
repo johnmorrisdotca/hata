@@ -65,4 +65,4 @@ Country and region flags as SVG, keyed by ISO 3166 code, with the source, author
 - Drawings come from Wikimedia Commons or an MIT flag set. Hiroshima and Kagawa use original CC0 drawings from their official specifications. The manifest and `NOTICE.md` record each licence.
 - Shared files are copied unchanged and held to recorded hashes (`src/family.test.js`, `src/docs-site.test.js`, `src/standard.test.ts`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
 - The README stays under 64,000 characters (npm cuts it at 65,536); reference material goes to `docs/`.
-- First npm publication and trusted publisher setup are John's.
+- First npm publication and trusted publisher setup are the owner's.
