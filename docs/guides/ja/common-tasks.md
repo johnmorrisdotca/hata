@@ -1,5 +1,5 @@
 ---
-title: "よく使う方法"
+title: "よくある使い方"
 section: how-to
 order: 30
 description: "旗でよく行うことの短い例です。"

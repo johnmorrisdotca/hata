@@ -1,5 +1,5 @@
 ---
-title: "Common tasks / よく使う方法"
+title: "Common tasks / よくある使い方"
 section: how-to
 order: 30
 description: "Short examples for the things a page does most with flags. / 旗でよく行うことの短い例です。"

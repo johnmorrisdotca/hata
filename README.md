@@ -82,12 +82,12 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 - **Maps, quizzes and games**, with flags as square tiles or round markers, never stretched.
   <br>旗を正方形のタイルや丸い目印にする**地図、クイズ、ゲーム**。引き伸ばすことはありません。
 - **Anybody who has to say where a picture came from**: every flag has its source, author and licence in the manifest.
-  <br>**画像の出どころを示す必要がある方。**すべての旗の出典、作者、ライセンスがマニフェストにあります。
+  <br>**画像の出どころを示す必要がある方**。すべての旗の出典、作者、ライセンスがマニフェストにあります。
 
 ## The best of it / 主な魅力
 
 - **Round and square frames that never stretch a flag.** `frame()` and `flag(code, { shape })` put a flag in a 4:3, square or round frame, cropped only where a crop keeps every colour, and drawn again for the shape where flag-icons has done so ([frames](./docs/guides/frames-whole-and-cropped.md)).
-  <br>**旗を引き伸ばさない丸と正方形の枠。**`frame()` と `flag(code, { shape })` は旗を 4:3、正方形、丸の枠に入れます。切り抜くのはすべての色が残る場合だけで、flag-icons が形に合わせて描き直したものはそれを使います（[枠](./docs/guides/frames-whole-and-cropped.md)）。
+  <br>**旗を引き伸ばさない丸と正方形の枠**。`frame()` と `flag(code, { shape })` は旗を 4:3、正方形、丸の枠に入れます。切り抜くのはすべての色が残る場合だけで、flag-icons が形に合わせて描き直したものはそれを使います（[枠](./docs/guides/frames-whole-and-cropped.md)）。
 
 <p align="center">
 <picture>
@@ -120,7 +120,7 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 </p>
 
 - **`<hata-flag>`, one tag in any page**: change `code`, `shape` or `size` and the flag follows, with no framework and no bundler ([the element](./docs/guides/embed-element-and-builder.md)).
-  <br>**どのページでもタグ1つの `<hata-flag>`。**`code`、`shape`、`size` を変えると旗も変わります。フレームワークもバンドラーも要りません（[要素](./docs/guides/embed-element-and-builder.md)）。
+  <br>**どのページでもタグ1つの `<hata-flag>`**。`code`、`shape`、`size` を変えると旗も変わります。フレームワークもバンドラーも要りません（[要素](./docs/guides/embed-element-and-builder.md)）。
 
 <p align="center">
 <picture>
@@ -173,7 +173,7 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
 - **Embed it anywhere**: `<hata-flag>`, an iframe page, and a builder that writes the code ([the element, the iframe and the builder](./docs/guides/embed-element-and-builder.md)).
   <br>**どこにでも埋め込めます**：`<hata-flag>`、iframe 用のページ、コードを書き出すビルダーがあります（[要素、iframe、ビルダー](./docs/guides/embed-element-and-builder.md)）。
 - **Provenance for every flag**, small where it matters, safe to inline, typed, with no dependencies, no network and no DOM.
-  <br>**すべての旗に出所の記録。**大事な所では小さく、そのままページに入れても安全で、型が付き、依存パッケージもネットワークも DOM も要りません。
+  <br>**すべての旗に出所の記録**。容量が気になる所では小さく、そのままページに入れても安全で、型が付き、依存パッケージもネットワークも DOM も要りません。
 
 Every point in full: [what is in Hata](./docs/guides/what-is-in-hata.md); how a drawing is chosen and what each set weighs: [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md).
 
@@ -218,7 +218,7 @@ The alias changes only the import name in your project.
 | Guide / ガイド | What it covers / 内容 |
 | --- | --- |
 | [Entry points and exports / エントリーとエクスポート](docs/guides/entry-points.md) | Every import, what it carries, its size and its exports.<br>すべての読み込み先、内容、大きさ、エクスポートです。 |
-| [Common tasks / よく使う方法](docs/guides/common-tasks.md) | One flag, a flag by code, frames, embedding, former flags, images, sources, names and search.<br>旗1つ、コードでの読み込み、枠、埋め込み、かつての旗、画像、出どころ、名前、検索の例です。 |
+| [Common tasks / よくある使い方](docs/guides/common-tasks.md) | One flag, a flag by code, frames, embedding, former flags, images, sources, names and search.<br>旗1つ、コードでの読み込み、枠、埋め込み、かつての旗、画像、出どころ、名前、検索の例です。 |
 | [Data and licences / データとライセンス](docs/guides/data-and-licences.md) | Where each part of the data comes from, and its licence.<br>データの各部分の出どころとライセンスです。 |
 
 ## Every way to use it / いろいろな使い方
@@ -323,13 +323,13 @@ shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a sh
 (`<hata-flag border shadow theme="dark">`, and its three CSS custom properties), and its size. The demo is the worked example:
 [`demo/demo.js`](./demo/demo.js) and [`demo/hata.css`](./demo/hata.css).
 
-旗の色は各政府が定めたものなので、旗の中には変える所がありません。ページで選ぶのは枠です。形（`flag(code, { shape })`、`frame()`、CSS の `object-fit`）、白いページ上の白い旗のための縁や影（`<hata-flag border shadow theme="dark">` と3つの CSS カスタムプロパティ）、大きさを選びます。実例はデモの [`demo/demo.js`](./demo/demo.js) と [`demo/hata.css`](./demo/hata.css) です。
+旗の色はそれぞれの政府が定めたものなので、旗そのものの見た目は設定できません。ページで選ぶのは枠です。形（`flag(code, { shape })`、`frame()`、CSS の `object-fit`）、白いページ上の白い旗のための縁や影（`<hata-flag border shadow theme="dark">` と3つの CSS カスタムプロパティ）、大きさを選びます。実例はデモの [`demo/demo.js`](./demo/demo.js) と [`demo/hata.css`](./demo/hata.css) です。
 
 ## Limits / 制限
 
 247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 71 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
 
-Kuni にある250か国のうち247か国、16か国の第1階層の地域、かつての国52、理由はあるが旗のないコード71（`LEFT_OUT`）。図はパブリックドメイン、CC0、CC BY、MIT と、ライセンス上の例外2つです。最大の旗は372 KB（バージニア州）で、40 KB の目安を超える旗は59あります。ほかの国の地域、イギリスのカウンティ、都市、軍艦旗や軍旗の完全な収集、ラスター画像の旗ファイルは含みません。デモでは PNG を保存できます。旗のライセンスは図に対するものです。国の旗や紋章の使用は、法律で制限される場合があります。詳しくは [NOTICE.md](./NOTICE.md) をご覧ください。表は[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md#limits)にあります。
+Kuni にある250か国のうち247か国、16か国の第1階層の地域、かつての国52、旗がなく、その理由を記録した71のコード（`LEFT_OUT`）。図はパブリックドメイン、CC0、CC BY、MIT と、ライセンス上の例外2つです。最大の旗は372 KB（バージニア州）で、40 KB の目安を超える旗は59あります。ほかの国の地域、イギリスのカウンティ、都市、軍艦旗や軍旗の完全な収集、ラスター画像の旗ファイルは含みません。デモでは PNG を保存できます。旗のライセンスは図に対するものです。国の旗や紋章の使用は、法律で制限される場合があります。詳しくは [NOTICE.md](./NOTICE.md) をご覧ください。表は[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md#limits)にあります。
 
 ## Accessibility / アクセシビリティ
 
@@ -357,7 +357,7 @@ Korean, Portuguese, Arabic and Russian. The manifest's reasons are in English as
 **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every line of the demo is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md) for fixing one.
 
-コードと SVG はどの言語でも同じです。デモは英語と日本語で、地域名は Kuni のものです。一覧のタグは英語、日本語、フランス語、スペイン語、ドイツ語、簡体字中国語、繁体字中国語、韓国語、ポルトガル語、アラビア語、ロシア語にあります。マニフェストの理由は、出典のとおり英語です。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**デモの文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md)もあります。
+コードと SVG はどの言語でも同じです。デモは英語と日本語で、地域名は Kuni のものです。一覧のタグは英語、日本語、フランス語、スペイン語、ドイツ語、簡体字中国語、繁体字中国語、韓国語、ポルトガル語、アラビア語、ロシア語にあります。マニフェストの理由は、出典のとおり英語です。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します**。デモの文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/hata/issues/new?template=fix-a-translation.md)もあります。
 
 ## Roadmap / 今後の予定
 
@@ -380,7 +380,7 @@ Not planned: share-alike or GPL drawings, or Angular or Solid components. Angula
 
 The root keeps codes and pure SVG helpers separate from lazy loading, names, provenance and the optional element. The [complete original source tree and generation boundaries](./docs/guides/architecture.md) are preserved in the architecture guide.
 
-中心部は、コードと純粋な SVG の補助関数を、遅延読み込み、名前、出所の記録、任意の要素から分けています。[元のソース構成の全体と生成物の境界](./docs/guides/architecture.md)は構成ガイドにあります。
+ルートのエントリーは、コードと純粋な SVG の補助関数を、遅延読み込み、名前、出所の記録、任意の要素から分けています。[ソース構成の全体と生成物の境界](./docs/guides/architecture.md)は構成ガイドにあります。
 
 ## Data and licences / データとライセンス
 
