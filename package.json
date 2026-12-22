@@ -44,7 +44,10 @@
     "esm",
     "browser",
     "node",
-    "itsutsu"
+    "itsutsu",
+    "旗",
+    "国旗",
+    "都道府県旗"
   ],
   "homepage": "https://johnmorrisdotca.github.io/hata/",
   "repository": {
