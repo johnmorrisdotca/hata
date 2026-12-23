@@ -5,6 +5,8 @@
 // A set has its own id namespace: `<prefix>:<slug>`. The colon is in no ISO 3166 code, so no id here can shadow a country's.
 // Every function is pure and works on strings: no DOM, no network, the same answer on a server and in a browser.
 
+import type { FlagTagId } from "./data/catalogue-tags.data";
+import { setTagIds } from "./flag-tag-ids";
 import { mustBeString } from "./svg";
 
 /** Where a drawing's facts were read, and what kind of page it is. */
@@ -62,6 +64,7 @@ type DrawnLoader = () => Promise<{ svg: string }>;
 interface DrawnInfo {
   id: string;
   group: string;
+  readonly tagIds: readonly FlagTagId[];
   name: { en: string; ja: string };
   about: { en: string; ja: string };
   status: DrawnStatus;
@@ -73,7 +76,7 @@ interface DrawnInfo {
   restricted: DrawnRestriction | null;
 }
 
-const drawnSet = <const Records extends readonly DrawnRecord[]>(prefix: string, all: Records, loaders: Readonly<Record<string, DrawnLoader>>) => {
+const drawnSet = <const Records extends readonly DrawnRecord[]>(prefix: string, all: Records, loaders: Readonly<Record<string, DrawnLoader>>, kind: FlagTagId) => {
   // A restricted drawing is in no list and no group: only a call that names it, and asks, gives it.
   const records = all.filter((one) => one.restricted === undefined) as unknown as Records;
   const byId: ReadonlyMap<string, Records[number]> = new Map(all.map((one) => [one.id, one as Records[number]]));
@@ -123,6 +126,7 @@ const drawnSet = <const Records extends readonly DrawnRecord[]>(prefix: string, 
       return {
         id: found.id,
         group: found.group,
+        tagIds: setTagIds(found.id, kind, kind === "military" && found.dates?.until ? "historical" : found.group),
         name: { ...found.name },
         about: { ...found.about },
         status: found.status,

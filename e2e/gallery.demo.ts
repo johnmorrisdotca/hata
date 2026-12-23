@@ -36,6 +36,15 @@ test("finds a flag by its English name, its Japanese name in kanji or kana, or i
   await expect(page).toHaveURL(/q=Atlantis/);
 });
 
+test("finds designs by their multilingual motif tags", async ({ page }) => {
+  await open(page, "?lang=en");
+  for (const [text, code] of [["北欧十字", "DK"], ["diagonal stripes", "TZ"]]) {
+    await type(page, "search", text);
+    await expect(page.locator(at(`tile-${code}`))).toBeVisible();
+    await expect(page.locator(at("tile-JP"))).toBeHidden();
+  }
+});
+
 test("narrows to a country's regions, or the countries of one continent", async ({ page }) => {
   await open(page, "?lang=en");
   const total = FLAG_CODES.length;

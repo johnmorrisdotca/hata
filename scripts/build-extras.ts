@@ -18,7 +18,7 @@ mkdirSync(join(DIST, "svg"), { recursive: true });
 
 // The flags the law restricts (RESTRICTED in /manifest): their modules are built, for the call that asks for one by name, but no file of theirs is in
 // dist/svg (the listing a CDN shows, and what `flagUrl` points into) and no record of them is in manifest.json's list of flags.
-const manifest = (await import(pathToFileURL(join(DIST, "manifest.js")).href)) as { MANIFEST: unknown[]; LEFT_OUT: unknown[]; RESTRICTED: { code: string; variant: { module: string } }[] };
+const manifest = (await import(pathToFileURL(join(DIST, "manifest.js")).href)) as typeof import("../src/manifest.ts");
 const restrictedModules = new Set(manifest.RESTRICTED.map((one) => one.variant.module));
 
 let count = 0;
@@ -69,5 +69,5 @@ export type { FlagProps };
 );
 
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { name: string; version: string };
-writeFileSync(join(DIST, "manifest.json"), `${JSON.stringify({ package: pkg.name, version: pkg.version, flags: manifest.MANIFEST, leftOut: manifest.LEFT_OUT, restricted: manifest.RESTRICTED }, null, 1)}\n`);
+writeFileSync(join(DIST, "manifest.json"), `${JSON.stringify({ package: pkg.name, version: pkg.version, tags: manifest.TAGS, flags: manifest.MANIFEST, leftOut: manifest.LEFT_OUT, restricted: manifest.RESTRICTED }, null, 1)}\n`);
 console.log(`build-extras: ${count} flags' types and SVG files, and manifest.json`);

@@ -88,12 +88,13 @@ later to build, because its scripts are TypeScript that Node runs as it is. Hata
 pnpm check            # lint, types, build, every export's documentation, tests (sizes included), the packed package
 pnpm test:demo        # build the demo and play it in a real browser
 pnpm data             # rebuild src/flags, src/data and the lists in docs/ from data-sources/ (no network, no browser)
-pnpm data:image       # the same in a Linux x64 container with the official Node 24 (Docker), so the gzip sizes are CI's
+pnpm data:image       # the same in a Linux x64 container with the official Node 26 (Docker), so the gzip sizes are CI's
 pnpm data:compare     # draw every shipped flag beside its source, pixel by pixel (Chromium)
 pnpm data:choose      # compare every flag's drawings and choose what ships (Chromium); then pnpm data
 pnpm data:framing     # measure each flag's 4:3, square and round frames (Chromium); then pnpm data
 pnpm data:colours     # measure each flag's colours as hex shares (Chromium); then pnpm data
 pnpm data:tags        # measure each flag's bands, for its tags (Chromium); then pnpm data
+pnpm data:catalogue-tags # rebuild search tags and their review table from the existing flag data
 pnpm data:tags:fetch  # ask Wikidata and Commons what is on each flag, for its tags (network); then pnpm data
 pnpm data:sheet <out.png> <codes…> | --compared   # the drawings side by side, for a person to look at
 pnpm data:wikidata    # take a new Wikidata snapshot (network)

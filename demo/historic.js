@@ -1,6 +1,7 @@
 // The Historic flags page: every country and former country with all of its flags in date order, each with its years, status
 // and source. Written from the manifest when the site is built (historic-data.js), so it cannot drift from the package:
 // a row is a country, a flag in it is a variant (or the country's one flag), and the picture is the package's own SVG.
+import { findFlags } from "./dist/search.js";
 import { ROWS, CONTINENTS } from "./historic-data.js";
 
 const $ = (id) => document.getElementById(id);
@@ -251,16 +252,19 @@ function fillChoices() {
 }
 
 function shown() {
-  const query = norm($("search").value.trim());
+  const text = $("search").value.trim();
+  const query = norm(text);
+  const ids = new Set(findFlags(text, { set: "geographic", variants: true }).map((flag) => flag.id));
   const show = $("show").value;
   const continent = $("continent").value;
-  const rows = ROWS.filter((row) => {
-    if (show === "changed" && (row.former || !hasEarlierFlag(row))) return false;
-    if (show === "same" && (row.former || hasEarlierFlag(row))) return false;
-    if (show === "former" && !row.former) return false;
-    if (continent !== "" && row.continent !== continent) return false;
-    if (query === "") return true;
-    return [row.code, row.en, row.ja, ...row.flags.flatMap((flag) => [flag.en, flag.ja, flag.id ?? ""])].some((text) => norm(text).includes(query));
+  const rows = ROWS.flatMap((row) => {
+    if (show === "changed" && (row.former || !hasEarlierFlag(row))) return [];
+    if (show === "same" && (row.former || hasEarlierFlag(row))) return [];
+    if (show === "former" && !row.former) return [];
+    if (continent !== "" && row.continent !== continent) return [];
+    if (query === "" || [row.code, row.en, row.ja, ...row.flags.flatMap((flag) => [flag.en, flag.ja, flag.id ?? ""])].some((field) => norm(field).includes(query))) return [row];
+    const flags = row.flags.filter((flag) => !flag.restricted && ids.has(flag.isDefault || flag.id === null ? row.code : `${row.code}--${flag.id}`));
+    return flags.length > 0 ? [{ ...row, flags }] : [];
   });
   $("list").replaceChildren(...rows.map(card));
   $("empty").hidden = rows.length > 0;

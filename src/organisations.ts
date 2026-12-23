@@ -6,6 +6,8 @@
 
 import { ORGANISATION_LOADERS, ORGANISATIONS } from "./organisations.data";
 import { svg as EUROPEAN_UNION } from "./sets/organisations/eu";
+import type { FlagTagId } from "./data/catalogue-tags.data";
+import { setTagIds } from "./flag-tag-ids";
 import { mustBeString } from "./svg";
 
 /**
@@ -225,5 +227,22 @@ const organisationSource = (id: string): { file: string; page: string; licence: 
   return found?.source === undefined ? null : { ...found.source };
 };
 
-export { isOrganisationId, ORGANISATION_IDS, organisationAspect, loadOrganisationFlag, organisationFlag, organisationId, organisationName, organisationSource, organisationTerms };
+/**
+ * The catalogue tag IDs for an organisation's flag.
+ *
+ * @param id - The organisation's ID, with or without the `org:` prefix.
+ * @returns The tag IDs, or an empty list for an unknown ID.
+ *
+ * @example
+ * ```ts
+ * import { organisationTagIds } from "@johnmorrisdotca/hata/organisations";
+ * console.log(organisationTagIds("eu")); // ["organisation", "stars"]
+ * ```
+ */
+const organisationTagIds = (id: string): readonly FlagTagId[] => {
+  const known = organisationId(id);
+  return known === null ? Object.freeze([]) : setTagIds(known, "organisation");
+};
+
+export { isOrganisationId, ORGANISATION_IDS, organisationAspect, loadOrganisationFlag, organisationFlag, organisationId, organisationName, organisationSource, organisationTagIds, organisationTerms };
 export type { OrganisationId };

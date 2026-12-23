@@ -11,7 +11,7 @@ import { MILITARY, MILITARY_LOADERS } from "./sets/military.data";
 import type { MilitaryRecordId } from "./sets/military.data";
 import type { DrawnRestriction } from "./drawn";
 
-const set = drawnSet("mil", MILITARY, MILITARY_LOADERS);
+const set = drawnSet("mil", MILITARY, MILITARY_LOADERS, "military");
 
 /**
  * The id of a military flag, written exactly as this package writes it: `mil:`, the country's two letters and a lower-case slug
