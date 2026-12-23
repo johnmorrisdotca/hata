@@ -10,14 +10,14 @@
       "gzip": 188,
       "chunks": {
         "count": 1146,
-        "minified": 16638807,
-        "gzip": 5373369,
-        "largestGzip": 234032
+        "minified": 16638542,
+        "gzip": 5373245,
+        "largestGzip": 233909
       }
     },
     "./manifest": {
-      "minified": 1692672,
-      "gzip": 234739
+      "minified": 1692407,
+      "gzip": 234614
     },
     "./names": {
       "minified": 90090,
@@ -122,9 +122,9 @@
       "gzip": 2338,
       "chunks": {
         "count": 1159,
-        "minified": 16833680,
-        "gzip": 5453064,
-        "largestGzip": 234051
+        "minified": 16833415,
+        "gzip": 5452943,
+        "largestGzip": 233930
       }
     },
     "./element/define": {
@@ -132,9 +132,9 @@
       "gzip": 2338,
       "chunks": {
         "count": 1159,
-        "minified": 16833632,
-        "gzip": 5453042,
-        "largestGzip": 234051
+        "minified": 16833367,
+        "gzip": 5452921,
+        "largestGzip": 233930
       }
     },
     "./bind": {
@@ -142,9 +142,9 @@
       "gzip": 188,
       "chunks": {
         "count": 1148,
-        "minified": 16730130,
-        "gzip": 5401642,
-        "largestGzip": 234041
+        "minified": 16729865,
+        "gzip": 5401520,
+        "largestGzip": 233919
       }
     },
     "./react": {
@@ -152,9 +152,9 @@
       "gzip": 215,
       "chunks": {
         "count": 1149,
-        "minified": 16792403,
-        "gzip": 5441341,
-        "largestGzip": 234051
+        "minified": 16792138,
+        "gzip": 5441220,
+        "largestGzip": 233929
       }
     },
     "./react-picked": {
@@ -166,9 +166,9 @@
       "gzip": 188,
       "chunks": {
         "count": 1148,
-        "minified": 16774898,
-        "gzip": 5418903,
-        "largestGzip": 234041
+        "minified": 16774633,
+        "gzip": 5418781,
+        "largestGzip": 233919
       }
     },
     "./react-native": {
@@ -176,9 +176,9 @@
       "gzip": 215,
       "chunks": {
         "count": 1149,
-        "minified": 16792766,
-        "gzip": 5441448,
-        "largestGzip": 234051
+        "minified": 16792501,
+        "gzip": 5441326,
+        "largestGzip": 233929
       }
     },
     "./flags/ad.1x1": {
