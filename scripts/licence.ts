@@ -14,7 +14,7 @@
 // form read here. A file whose first licence is share-alike but whose page also carries a public-domain
 // template is still left out, and listed apart, because which of the two covers the drawing is a judgement.
 
-// "accepted": a licence outside these, brought in by the maintainer's decision (ACCEPTED in data-config.ts), with the decision in its name.
+// "accepted": an explicit exception (ACCEPTED in data-config.ts), with the reason in the licence name.
 type LicenceKind = "public-domain" | "cc0" | "cc-by" | "accepted";
 
 type Licence =

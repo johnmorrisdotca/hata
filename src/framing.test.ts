@@ -72,7 +72,7 @@ describe("the framings", () => {
     }
   });
 
-  it("offer a curated crop for the flags the owner named: the United States and Uruguay kept at the hoist, Rwanda at the fly", () => {
+  it("keep the United States and Uruguay at the hoist and Rwanda at the fly when cropping", () => {
     for (const code of ["US", "UY", "RW"]) {
       for (const shape of SHAPES) expect(manifest(code)!.framings[shape].crop.rule, `${code} ${shape}`).toBe("curated");
     }

@@ -113,13 +113,13 @@ Every file under `src/flags/` and `src/data/`, and `docs/provenance.md`, `docs/l
   decides is in `scripts/data-config.ts`, each with its reason: `CHOSEN` (which file where Wikidata names two),
   `ITEM` (which item where two carry a code), `NAMED` (a Commons file named by hand: a civil flag where Wikidata
   gives the service flag, a drawing at the law's proportions), `SAME_PLACE` (a subdivision code that is a country
-  code too), `ACCEPTED` (a licence the maintainer accepted), `NO_FLAG`, `FOCUS` (a flag that may be cropped from
+  code too), `ACCEPTED` (an explicit licence exception), `NO_FLAG`, `FOCUS` (a flag that may be cropped from
   the hoist), `REVIEWED` (what a person found where the flag sets draw something else), and
   `SUBDIVISION_COUNTRIES`.
 - **A country's regions come in whole**: every first-level code Kuni gives it has a flag or a reason, or the
   country waits (`docs/decisions.md`).
-- **Use Commons and the MIT flag sets.** The two original prefecture drawings follow the official notices under
-  the maintainer's decision in [docs/decisions.md](docs/decisions.md). A drawing ships under public domain, CC0,
+- **Use Commons and the MIT flag sets.** The two original prefecture drawings follow the official notices, as detailed in
+  [docs/decisions.md](docs/decisions.md). A drawing ships under public domain, CC0,
   CC BY or MIT, with explicit decisions in `ACCEPTED`.
 - **A changed flag is compared before it ships**: `pnpm data:choose <code>`, `pnpm data`, `pnpm data:framing
   <code>`, `pnpm data:colours <code>` and `pnpm data:tags <code>`, `pnpm data` again, then `pnpm data:compare <code>`. A place newly listed in `docs/compared.md` needs a line in `REVIEWED`, written after
