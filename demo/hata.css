@@ -197,5 +197,3 @@ header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; 
 header .intro { min-height: 8.25rem; }
 @media (max-width: 1079px) { header .intro { min-height: 10rem; } }
 @media (max-width: 899px) { header .intro { min-height: 7rem; } }
-header .name a { white-space: nowrap; }
-@media (max-width: 479px) { header nav { column-gap: 3px; } header nav a { padding: 0 2px; } }

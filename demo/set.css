@@ -33,5 +33,3 @@ header .intro { flex: 1 1 0; min-height: 7rem; }
   header nav::after { content: ""; flex-basis: 100%; order: 1; }
   header nav kazoku-language-picker, header nav kazoku-menu { order: 2; }
 }
-header .name a { white-space: nowrap; }
-@media (max-width: 479px) { header nav { column-gap: 3px; } header nav a { padding: 0 2px; } }
