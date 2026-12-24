@@ -30,8 +30,8 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0(@johnmorrisdotca/kuni@1.23.0)
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.10.1
-        version: 1.10.1(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^1.14.3
+        version: 1.16.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
       '@johnmorrisdotca/kuni':
         specifier: 1.23.0
         version: 1.23.0
@@ -581,8 +581,8 @@ packages:
       '@johnmorrisdotca/kuni':
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.10.1':
-    resolution: {integrity: sha512-MRfI0C+yYnCuIdk37Dv3VEa5wabVXyi922Ngg7YpzwSbi+Hy6cJXMhoO4w3/ifq/WXF2V2lm0kWmcyedxGdmpw==}
+  '@johnmorrisdotca/kazoku-ui@1.16.0':
+    resolution: {integrity: sha512-rXfklWxNPejqtGVDLAf53s3es61uF9V8pwt/Ok6dCzbyl1vO465uVKe782F/9Jo2ecFhrz4766gUJTL7O2xEjA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -2327,7 +2327,7 @@ snapshots:
     optionalDependencies:
       '@johnmorrisdotca/kuni': 1.23.0
 
-  '@johnmorrisdotca/kazoku-ui@1.10.1(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.16.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.1
