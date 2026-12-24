@@ -18,7 +18,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px; }
 .family-bld-code .fam-tabs { flex-wrap: wrap; }
 .family-bld-code .fam-tabs button { min-width: 90px; }
 
-header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; }
+@media (width < 1080px) { header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; } }
 /* The words get the room of the longer language, so the header is the same height in English and Japanese. */
 header .intro { flex: 1 1 0; min-height: 7rem; }
 @media (max-width: 1079px) { header .intro { flex-basis: 100%; } }

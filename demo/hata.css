@@ -135,7 +135,7 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .variant-why { margin: 8px 0 0; font-size: .85rem; }
 .variant-why b[data-status="de-facto"], .variant-why b[data-status="historical"], .variant-why b[data-status="local"], .variant-why b[data-status="proposed"] { font-weight: 600; font-style: italic; }
 
-header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; }
+@media (width < 1000px) { header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; flex: none; } }
 
 /* The gallery opens on the frames: the shape bar and its Play button stay in view while the grid scrolls past, the three filters share a row, and a phone gets a shorter header. */
 :root { --intro-room: 15rem; }
@@ -194,6 +194,6 @@ header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; 
 .variant-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
 .variant-date[hidden] { display: none; }
 /* The words get the room of the longer language, so the header is the same height in English and Japanese. */
-header .intro { min-height: 8.25rem; }
-@media (max-width: 1079px) { header .intro { min-height: 10rem; } }
+header .intro { min-height: 11.25rem; }
+@media (max-width: 999px) { header .intro { min-height: 10rem; } }
 @media (max-width: 899px) { header .intro { min-height: 7rem; } }
