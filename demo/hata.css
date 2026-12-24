@@ -193,3 +193,7 @@ header nav a[data-say="pageDocs"] { inline-size: 8rem; justify-content: center; 
 }
 .variant-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
 .variant-date[hidden] { display: none; }
+/* The words get the room of the longer language, so the header is the same height in English and Japanese. */
+header .intro { min-height: 8.25rem; }
+@media (max-width: 1079px) { header .intro { min-height: 10rem; } }
+@media (max-width: 899px) { header .intro { min-height: 7rem; } }

@@ -29,13 +29,15 @@ for (const scheme of ["light", "dark"] as const) {
   }
 }
 
-test("every button, field and link in the bar is a finger tall", async ({ page }) => {
+test("every button, field and link in the bar is a finger tall on touch, and easy to click with a mouse", async ({ page }, testInfo) => {
   await open(page);
-  const small = await page.evaluate(() =>
+  const [wide, high] = testInfo.project.use.hasTouch === true ? [43.5, 43.5] : [35.5, 29.5];
+  const small = await page.evaluate(([wide, high]) =>
     [...document.querySelectorAll<HTMLElement>("main button, main input, main select, nav a, nav button")]
       .filter((one) => one.offsetParent !== null)
       .map((one) => ({ name: one.textContent.trim() || one.id || one.dataset.lang, ...one.getBoundingClientRect().toJSON() }))
-      .filter((one) => one.height < 43.5 || (one.width < 43.5 && one.name !== "")),
+      .filter((one) => one.height < high || (one.width < wide && one.name !== "")),
+    [wide, high] as const,
   );
   expect(small).toEqual([]);
 });

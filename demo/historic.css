@@ -30,3 +30,12 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px; }
 .historic-flag[data-restricted="true"] { width: 220px; }
 @media (max-width: 700px) { .historic-split .split-columns { grid-template-columns: minmax(0, 1fr); } }
 .historic-split .split-none { list-style: none; font-size: .8rem; opacity: .8; }
+/* The words get the room of the longer language, so the header is the same height in English and Japanese. */
+header .intro { flex: 1 1 0; min-height: 7rem; }
+@media (max-width: 1079px) { header .intro { flex-basis: 100%; } }
+@media (max-width: 599px) { header .intro { min-height: 10.5rem; } }
+/* On a narrow window the links always take one row and the two buttons the next, so neither language wraps on its own. */
+@media (max-width: 599px) {
+  header nav::after { content: ""; flex-basis: 100%; order: 1; }
+  header nav kazoku-language-picker, header nav kazoku-menu { order: 2; }
+}
