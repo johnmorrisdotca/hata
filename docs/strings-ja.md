@@ -7,7 +7,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 
 | Name | English | Japanese |
 | --- | --- | --- |
-| `pageApi` | API | API（英語） |
+| `pageApi` | API | API |
 | `pageDocs` | Docs | ドキュメント |
 | `historicLink` | Historic flags: every country with all of its flags, in date order | 歴代の旗：すべての国の旗を年代順に |
 | `pitch` | Flags as SVG for every country, and the regions of Japan, Canada, the United States, Australia, the United Kingdom, Germany, France, Switzerland, Austria, Brazil, Spain, Italy, the Netherlands, Portugal, Pakistan and Ethiopia, at their true proportions, keyed by ISO 3166 code. Tap a flag for where it comes from, its licence, the code to embed it and downloads; or play the quiz. | 世界の国々と、日本・カナダ・アメリカ・オーストラリア・イギリス・ドイツ・フランス・スイス・オーストリア・ブラジル・スペイン・イタリア・オランダ・ポルトガル・パキスタン・エチオピアの地域の旗を、本来の縦横比のSVGで収録し、ISO 3166のコードで引けるようにしたパッケージです。旗をタップすると、出典、ライセンス、埋め込み用のコード、ダウンロードが表示されます。クイズもあります。 |
