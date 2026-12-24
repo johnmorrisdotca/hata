@@ -37,7 +37,7 @@ const words = {
     nameLink: "名前について",
     foot: "選択はリンクに入ります。旗はブラウザで描画されます。",
     toGallery: "旗の一覧",
-    pageDocs: "ドキュメント", pageApi: "API（英語）",
+    pageDocs: "ドキュメント", pageApi: "API",
     makerFlag: "旗",
     makerFlagSays: "本来の縦横比、または枠に収めた旗です。",
     copyLink: "この旗へのリンクをコピー",
