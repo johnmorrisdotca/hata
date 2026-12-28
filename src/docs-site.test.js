@@ -27,7 +27,7 @@ const pkg = JSON.parse(read("package.json"));
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
   version: "2026-11-29-tabs-parts",
-  "e2e/docs-site.demo.mjs": "ee2405f2e4350420491151e77d54e1a2613966e269fa14d304a176c49ca8d350",
+  "e2e/docs-site.demo.mjs": "f90107a7200df07087a1022bca2ea156b603c5e9949b498310c12f38e10bed49",
 };
 
 describe("the documentation site's shared files", () => {
