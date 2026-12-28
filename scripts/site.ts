@@ -15,7 +15,7 @@ import type { Variant } from "../src/manifest.types.ts";
 import { HISTORICAL, RESERVED } from "./data-config.ts";
 import { API_CSS, apiBody, apiPage } from "./api.ts";
 import type { FamilyHead, FamilyHeader } from "./family-header.types.ts";
-import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const familyHead = sharedHead as FamilyHead;
@@ -62,7 +62,7 @@ const uses = [
   `manifest("YE")?.source  // "country-flag-icons"`,
 ];
 
-const gallery = `<section class="fam-panels" id="gallery-panel" role="tabpanel" aria-labelledby="tab-gallery" data-testid="gallery-panel">
+const gallery = `<div class="fam-panels" id="gallery-panel" data-testid="gallery-panel">
         <div class="fam-panel">
           <p class="blurb" data-say="gallery_blurb"></p>
           <div class="framebar" id="framebar" data-testid="framebar">
@@ -92,9 +92,9 @@ const gallery = `<section class="fam-panels" id="gallery-panel" role="tabpanel" 
             <ul id="left-out-list"></ul>
           </details>
         </div>
-      </section>`;
+      </div>`;
 
-const quiz = `<section class="fam-panels" id="quiz-panel" role="tabpanel" aria-labelledby="tab-quiz" data-testid="quiz-panel" hidden>
+const quiz = `<div class="fam-panels" id="quiz-panel" data-testid="quiz-panel">
         <div class="fam-panel">
           <p class="blurb" data-say="quiz_blurb"></p>
           ${row(["Pick what to be asked: the world's countries, or the regions of Japan, Canada, the United States, Australia, Brazil, Spain, Italy, the Netherlands, Ethiopia, Germany or Switzerland, Europe's regions together (the United Kingdom's, Germany's, France's, Switzerland's, Austria's, Spain's, Italy's, the Netherlands' and Portugal's), or the former countries.", "出題範囲を選びます。世界の国、日本・カナダ・アメリカ・オーストラリア・ブラジル・スペイン・イタリア・オランダ・エチオピア・ドイツ・スイスの地域、ヨーロッパの地域（イギリス・ドイツ・フランス・スイス・オーストリア・スペイン・イタリア・オランダ・ポルトガル）をまとめて、または旧国から選べます。"], `<label class="fam-label" for="mode" data-say="mode"></label><select id="mode" class="fam-field" data-testid="mode"></select>`)}
@@ -120,9 +120,9 @@ const quiz = `<section class="fam-panels" id="quiz-panel" role="tabpanel" aria-l
           </div>
           <p class="fam-fine" id="shared" data-testid="shared" aria-live="polite"></p>
         </div>
-      </section>`;
+      </div>`;
 
-const worldMap = `<section class="fam-panels" id="map-panel" role="tabpanel" aria-labelledby="tab-map" data-testid="map-panel" hidden>
+const worldMap = `<div class="fam-panels" id="map-panel" data-testid="map-panel">
         <div class="fam-panel">
           <p class="blurb" data-say="map_blurb"></p>
           <div class="map-chips" id="map-chips" data-testid="map-chips" role="group" data-say-label="map_continents"></div>
@@ -130,7 +130,7 @@ const worldMap = `<section class="fam-panels" id="map-panel" role="tabpanel" ari
           <p class="map-caption" aria-live="polite"><img id="map-flag" data-testid="map-flag" alt="" hidden /><span id="map-name" data-testid="map-name"></span></p>
           <div class="map-regions" id="map-regions" data-testid="map-regions" role="group" data-say-label="map_regions"></div>
         </div>
-      </section>`;
+      </div>`;
 
 const dialog = `<dialog id="detail" class="detail" data-testid="detail" aria-labelledby="detail-title">
       <form method="dialog" class="detail-close"><button type="submit" class="fam-button" data-testid="close" data-say="close"></button></form>
@@ -192,13 +192,13 @@ const FRAME_TEXTS: Record<string, Parameters<typeof pageHeaderHtml>[0]> = {
     ja: { name: "旗 Hata", what: "歴代の旗", description: "どの国のどの旗も、年代順に見られます。今もある国の以前の旗と、かつての国の旗に、使われた年、位置づけ、出典を添えています。" },
   },
 };
-const FRAME_CREDITS = pageCreditsHtml(
-  {
-    en: "Flag drawings from Wikimedia Commons and the flag-icons and country-flag-icons sets, each under its own licence; a flag's own author and licence are with it.",
-    ja: "旗の図はWikimedia Commonsと、flag-iconsとcountry-flag-iconsのセットのもので、それぞれのライセンスに従います。旗ごとの作者とライセンスは、その旗といっしょに示します。",
-  },
-  { href: NOTICE },
-);
+const CREDITS = {
+  en: "Flag drawings from Wikimedia Commons and the flag-icons and country-flag-icons sets, each under its own licence; a flag's own author and licence are with it.",
+  ja: "旗の図はWikimedia Commonsと、flag-iconsとcountry-flag-iconsのセットのもので、それぞれのライセンスに従います。旗ごとの作者とライセンスは、その旗といっしょに示します。",
+};
+const FRAME_CREDITS = pageCreditsHtml(CREDITS, { href: NOTICE });
+const cards = process.env.FAMILY_CARDS;
+const footer = familyFooter({ id, credits: CREDITS.en, creditsJa: CREDITS.ja, creditsHref: NOTICE, cards });
 /** A page's <!--frame:header--> and <!--frame:credits--> filled with its frame. */
 const framed = (html: string, file: string) => html.replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS[file], { meta: true })).replace("<!--frame:credits-->", FRAME_CREDITS);
 
@@ -218,11 +218,16 @@ const pageParts = {
   map: worldMap,
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escapeMarkup(line)}</code></li>`).join("\n          "),
-  footer: familyFooter({ id }),
+  footer,
   dialog,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
-const page = framed(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof pageParts) => pageParts[key]), "index.html");
+const page = withFamilyTabs(readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (whole, key: keyof typeof pageParts) => pageParts[key] ?? whole), {
+  id,
+  own: [{ id: "map", en: "Map", ja: "地図" }],
+  api: "api.html",
+  cards,
+});
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -270,7 +275,7 @@ api.html = `<section class="api-entry" id="flags-"><h2><code>@johnmorrisdotca/ha
 import { svg as tokyo } from "@johnmorrisdotca/hata/flags/jp-13";</pre>
       </section>\n${api.html}`;
 writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Hata", icon: ICON, api }));
+writeFileSync("site/api.html", apiPage({ id, name: "Hata", icon: ICON, footer, api }));
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 // The embed pages' credit line, owed only where a flag's drawing is under a licence that asks for credit (CC BY), in
@@ -305,7 +310,7 @@ writeFileSync("site/embed-builder.js", readFileSync("demo/embed-builder.js", "ut
 const builderWords = {
   "head": familyHead({ id, title: pageTitle(FRAME_TEXTS["builder.html"].en), description: BUILDER_DESCRIPTION }),
   "builderHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
-  "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
+  "unreviewed": familyUnreviewed({ id }), "footer": footer, "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync("site/builder.html", framed(readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof builderWords) => builderWords[key]), "builder.html"));
 
@@ -332,7 +337,7 @@ writeFileSync("site/historic-data.js", `// Made by scripts/site.ts from the mani
 const historicWords = {
   "head": familyHead({ id, title: pageTitle(FRAME_TEXTS["historic.html"].en), description: HISTORIC_DESCRIPTION }),
   "historicHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
-  "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
+  "unreviewed": familyUnreviewed({ id }), "footer": footer, "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync("site/historic.html", framed(readFileSync("demo/historic.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof historicWords) => historicWords[key]), "historic.html"));
 
@@ -347,7 +352,7 @@ writeFileSync("site/codes-data.js", `// Made by scripts/site.ts from the names a
 const codesWords = {
   "head": familyHead({ id, title: pageTitle(FRAME_TEXTS["codes.html"].en), description: CODES_DESCRIPTION }),
   "codesHeader": familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
-  "unreviewed": familyUnreviewed({ id }), "footer": familyFooter({ id }), "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
+  "unreviewed": familyUnreviewed({ id }), "footer": footer, "script": `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync("site/codes.html", framed(readFileSync("demo/codes.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof codesWords) => codesWords[key]), "codes.html"));
 
@@ -372,7 +377,7 @@ for (const file of readdirSync("demo/sets").filter((one) => one.endsWith(".json"
     head: `${familyHead({ id, title: pageTitle(FRAME_TEXTS[page].en), description: config.description.en })}\n    <meta name="hata-set" content="${config.name}" />`,
     setHeader: familyHeader({ id, links: [{ href: "./", say: "toGallery" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
     unreviewed: familyUnreviewed({ id }),
-    footer: familyFooter({ id }),
+    footer,
     script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
   };
   writeFileSync(`site/${page}`, framed(readFileSync("demo/set.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key: keyof typeof parts) => parts[key]), page));

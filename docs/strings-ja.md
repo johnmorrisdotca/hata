@@ -10,15 +10,12 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `pageApi` | API | API |
 | `pageDocs` | Docs | ドキュメント |
 | `historicLink` | Historic flags: every country with all of its flags, in date order | 歴代の旗：すべての国の旗を年代順に |
-| `pitch` | Flags as SVG for every country, and the regions of Japan, Canada, the United States, Australia, the United Kingdom, Germany, France, Switzerland, Austria, Brazil, Spain, Italy, the Netherlands, Portugal, Pakistan and Ethiopia, at their true proportions, keyed by ISO 3166 code. Tap a flag for where it comes from, its licence, the code to embed it and downloads; or play the quiz. | 世界の国々と、日本・カナダ・アメリカ・オーストラリア・イギリス・ドイツ・フランス・スイス・オーストリア・ブラジル・スペイン・イタリア・オランダ・ポルトガル・パキスタン・エチオピアの地域の旗を、本来の縦横比のSVGで収録し、ISO 3166のコードで引けるようにしたパッケージです。旗をタップすると、出典、ライセンス、埋め込み用のコード、ダウンロードが表示されます。クイズもあります。 |
+| `pitch` | The flags of every country, and of the states, provinces and prefectures of many, as SVG at their true proportions. Tap a flag for its source, its licence, the code to embed it and downloads. | 世界の国々と、多くの国の州や県などの旗を、本来の縦横比のSVGで収録しています。旗をタップすると、出典、ライセンス、埋め込み用のコード、ダウンロードが表示されます。 |
 | `name` | Hata (旗) is Japanese for “flag”. | Hataは、国や地域のしるしとして掲げる「旗（はた）」のことです。 |
 | `nameLink` | About the name | 名前について |
 | `foot` | Every flag is drawn from the package's own files in your browser. Nothing leaves this page. | 旗はすべて、パッケージ自身のファイルを使って、お使いのブラウザ上で表示しています。このページの外にデータが送られることはありません。 |
 | `moreTitle` | Using it | 使い方 |
 | `moreText` | Each flag is a module of its own, so a page carries only the flags it imports; the lookup loads one by its code when it is wanted. Each line below is all it takes. | 旗は一つずつ別のモジュールなので、ページには読み込んだ旗だけが含まれます。ISOコードで旗を引く関数は、必要になったときにその旗だけを読み込みます。下の各行がそのまま使えるコードです。 |
-| `tab_gallery` | Flags | 旗の一覧 |
-| `tab_quiz` | Quiz | クイズ |
-| `tab_map` | Map | 地図 |
 | `map_blurb` | The world coloured by continent, with the number of flags on each. Point at a country, or move to it with the keyboard, to see its flag; press it to open the flag. Pick a country below to see its regions. | 世界地図を大陸ごとに色分けし、旗の数を示します。国にカーソルを合わせるか、キーボードで移動すると旗が表示され、クリック（タップ）すると旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
 | `map_all` | All ({n}) | すべて（{n}） |
 | `map_chip` | {name} ({n}) | {name}（{n}） |

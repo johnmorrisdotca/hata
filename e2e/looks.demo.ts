@@ -33,7 +33,7 @@ test("every button, field and link in the bar is a finger tall on touch, and eas
   await open(page);
   const [wide, high] = testInfo.project.use.hasTouch === true ? [43.5, 43.5] : [35.5, 29.5];
   const small = await page.evaluate(([wide, high]) =>
-    [...document.querySelectorAll<HTMLElement>("main button, main input, main select, nav a, nav button")]
+    [...document.querySelectorAll<HTMLElement>("main button, main input, main select, header nav a, header nav button")]
       .filter((one) => one.offsetParent !== null)
       .map((one) => ({ name: one.textContent.trim() || one.id || one.dataset.lang, ...one.getBoundingClientRect().toJSON() }))
       .filter((one) => one.height < high || (one.width < wide && one.name !== "")),

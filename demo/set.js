@@ -85,7 +85,7 @@ function docsLink() {
 function chips() {
   const row = $("chips");
   row.replaceChildren(...[["", say("all")], ...groups.map((one) => [one, pick(CONFIG.groups[one])])].map(([value, label]) => {
-    const button = Object.assign(document.createElement("button"), { type: "button", textContent: label });
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "fam-chip", textContent: label });
     button.setAttribute("aria-pressed", String(group === value));
     button.dataset.kind = value;
     button.setAttribute("data-testid", "chip");
