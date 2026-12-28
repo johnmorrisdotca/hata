@@ -122,17 +122,15 @@ const copy = async (text, field, status) => {
 
 // ----- Tabs ----------------------------------------------------------------------------------------------------
 
+/** The page's tabs, and what each shows here. */
+const VIEWS = { browse: "gallery", quiz: "quiz", map: "map" };
 function showTab(tab) {
   state.tab = tab;
-  for (const button of document.querySelectorAll("[data-tab]")) button.setAttribute("aria-selected", String(button.dataset.tab === tab));
-  $("gallery-panel").hidden = tab !== "gallery";
-  $("quiz-panel").hidden = tab !== "quiz";
-  $("map-panel").hidden = tab !== "map";
   if (tab === "map") drawMap();
   if (tab === "quiz" && quiz.questions.length === 0) startGame(state.seed ?? newSeed());
   remember();
 }
-for (const button of document.querySelectorAll("[data-tab]")) button.addEventListener("click", () => showTab(button.dataset.tab));
+document.addEventListener("family-tab", (event) => showTab(VIEWS[event.detail.tab] ?? "gallery"));
 
 // ----- The gallery ---------------------------------------------------------------------------------------------
 
@@ -962,6 +960,10 @@ fillSets();
 fillRegion();
 drawGallery();
 drawLeftOut();
-showTab(state.tab);
+// An address may name the tab as ?tab=quiz, which is how a shared game is written.
+if (location.hash === "" && state.tab !== "gallery") {
+  history.replaceState(history.state, "", `#${state.tab}`);
+  dispatchEvent(new Event("hashchange"));
+} else showTab(VIEWS[document.querySelector('[data-family-tabs] > [role="tablist"] > [aria-selected="true"]').getAttribute("aria-controls")] ?? "gallery");
 docsLink();
 document.querySelector("main").dataset.ready = "true";

@@ -8,6 +8,8 @@ import { expect, type Locator, type Page, type TestInfo } from "@playwright/test
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 
+const PICTURE = Buffer.from("UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAgA0JaQAA3AA/vuUAAA=", "base64");
+
 /** Serve `site/` at the configured Playwright origin without opening a socket. */
 export async function serve(page: Page) {
   if (!existsSync(join(site, "index.html"))) throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
@@ -17,6 +19,8 @@ export async function serve(page: Page) {
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({ body: readFileSync(file), contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream" });
   });
+  // The pictures of the other packages come from kazoku-ui's site; a test draws nothing there.
+  await page.route(/\/cards\/.+\.webp$/, (route) => route.fulfill({ body: PICTURE, contentType: "image/webp" }));
 }
 
 /** Collect anything the page complains of. */

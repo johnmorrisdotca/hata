@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 import type { FamilyHead, FamilyHeader } from "./family-header.types.ts";
-import { FAMILY_SCRIPT, familyFooter, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 type ExportEntry = string | { default?: string; import?: { default?: string } };
 type DocTag = { name: string; text: string };
@@ -171,7 +171,7 @@ export const API_CSS = `/* The API reference page: made by scripts/api.ts. */
 `;
 
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, api = apiBody() }: { id: string; name: string; icon: string; api?: ReturnType<typeof apiBody> }) {
+export function apiPage({ id, name, icon, footer, api = apiBody() }: { id: string; name: string; icon: string; footer: string; api?: ReturnType<typeof apiBody> }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -185,7 +185,7 @@ export function apiPage({ id, name, icon, api = apiBody() }: { id: string; name:
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
       ${api.html}
       ${familyUnreviewed({ id })}
-      ${familyFooter({ id })}
+      ${footer}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>

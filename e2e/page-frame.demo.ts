@@ -13,17 +13,18 @@ type LoadWindow = Window & { __loads?: (string | null)[] };
 
 const NOTICE = "https://github.com/johnmorrisdotca/hata/blob/main/NOTICE.md";
 const PAGES = [
-  { path: "index.html", en: "flags of countries and regions", ja: "国と地域の旗" },
   { path: "builder.html", en: "embed builder", ja: "埋め込みを作る" },
 ];
 
 test("every page the build wrote has a title, a description, the header and the credit line", () => {
   const pages = readdirSync("site").filter((file) => file.endsWith(".html") && file !== "api.html");
-  expect(pages).toEqual(expect.arrayContaining([...PAGES.map((one) => one.path), "embed.html"]));
+  expect(pages).toEqual(expect.arrayContaining([...PAGES.map((one) => one.path), "index.html", "embed.html"]));
   for (const name of pages) {
     const problems = pageProblems(readFileSync(`site/${name}`, "utf8"), { embed: name === "embed.html" });
     // embed.html's credit line has its words only when the flag shown owes a credit, so the built file carries the
     // empty, hidden line; the browser tests below check it is filled where it is owed and absent where it is not.
+    // The front page is in tabs: its header says what it is, and its footer has the credits.
+    if (name === "index.html") continue;
     if (name === "embed.html") expect(problems.filter((one) => !/credit/i.test(one)), name).toEqual([]);
     else expect(problems, name).toEqual([]);
   }
@@ -47,6 +48,18 @@ for (const lang of ["en", "ja"]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
   }
+}
+
+for (const lang of ["en", "ja"]) {
+  test(`the front page in ${lang} says what it is in its header, and credits the drawings in its footer`, async ({ page }) => {
+    await serve(page);
+    await page.goto(`/index.html?lang=${lang}`);
+    await expect(page.locator("header h1")).toHaveText("Hata 旗");
+    await expect(page.locator("header .slogan")).toHaveText(lang === "ja" ? /国旗/ : /Flags of every country/);
+    await expect(page).toHaveTitle(/Hata/);
+    await expect(page.locator(".fam-foot")).toContainText("Wikimedia Commons");
+    await expect(page.locator(".fam-foot .fam-end").getByRole("link").nth(1)).toHaveAttribute("href", NOTICE);
+  });
 }
 
 /** Record each hata-load from the start, so a test can wait for the flag to be drawn. */
