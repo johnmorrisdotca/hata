@@ -8,6 +8,8 @@ import { aspectOf, FLAG_CODES, flagUrl, toDataUri } from "./dist/index.js";
 import { flag } from "./dist/load.js";
 import { LEFT_OUT, MANIFEST, manifest, variantOn } from "./dist/manifest.js";
 import { flagCode } from "./dist/names.js";
+import { answersFor, questionsOf } from "./quiz.js";
+import { matching } from "./matching.js";
 import { findFlags } from "./dist/search.js";
 import { toMarkdown, toSql } from "./downloads.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
@@ -32,8 +34,10 @@ const GROUPS = ["country", ...new Set(FLAG_CODES.filter((code) => code.length > 
 // The quiz's modes: a set with at least four flags of its own to ask about, and Europe's regions together, since the
 // United Kingdom, France and Austria each have fewer than four flags no other place flies.
 const EUROPE = ["gb", "de", "fr", "ch", "at", "es", "it", "nl", "pt"];
-// How the quiz asks: a flag for its name among four, a name for its flag among four, a flag for its typed name, or as many flags as can be named in a minute.
-const KINDS = ["flag", "name", "typed", "timed"];
+// Keep the original four games on the same draw so an old link still asks the same questions.
+const CLASSIC = ["flag", "name", "typed", "timed"];
+const KINDS = [...CLASSIC, "similar", "colours", "fragment", "odd", "all", "capital", "continent", "date", "match"];
+const countriesOnly = ["similar", "odd", "capital", "continent", "date", "match"];
 const MODES = ["country", "jp", "ca", "us", "au", "br", "es", "it", "nl", "et", "de", "ch", "europe", "historical"];
 const fileOf = (code) => `dist/svg/${code.toLowerCase()}.svg`;
 const KB = (bytes) => (bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`);
@@ -93,6 +97,7 @@ const remember = () => {
   put("fit", state.fit, "auto");
   put("mode", state.tab === "quiz" ? state.mode : null, null);
   put("kind", state.tab === "quiz" ? state.kind : null, "flag");
+  for (const [key, value] of game.parameters()) put(key, state.tab === "quiz" && state.kind === "match" ? value : null, null);
   put("map", state.tab === "map" ? state.map : null, "world");
   put("continent", state.tab === "map" ? state.continent : null, "all");
   put("subregion", state.tab === "map" ? state.subregion : null, "all");
@@ -129,8 +134,9 @@ const copy = async (text, field, status) => {
 const VIEWS = { browse: "gallery", quiz: "quiz", map: "map" };
 function showTab(tab) {
   state.tab = tab;
+  if (tab !== "quiz" && state.kind === "match") game.stop();
   if (tab === "map") drawMap();
-  if (tab === "quiz" && quiz.questions.length === 0) startGame(state.seed ?? newSeed());
+  if (tab === "quiz" && (state.kind === "match" || quiz.questions.length === 0)) startGame(state.seed ?? newSeed());
   remember();
 }
 document.addEventListener("family-tab", (event) => showTab(VIEWS[event.detail.tab] ?? "gallery"));
@@ -198,6 +204,9 @@ function fillSets() {
   const set = $("set");
   set.replaceChildren(...["all", ...GROUPS].map((value) => Object.assign(document.createElement("option"), { value, textContent: say(`set_${value}`) })));
   set.value = state.set;
+  $("kind").replaceChildren(...KINDS.map((value) => Object.assign(document.createElement("option"), { value, textContent: say(`kind_${value}`) })));
+  $("kind").value = state.kind;
+  $("map-quiz").href = `https://johnmorrisdotca.github.io/chizu/?map=world&mode=quiz&lang=${language.lang}`;
   const mode = $("mode");
   mode.replaceChildren(...MODES.map((value) => Object.assign(document.createElement("option"), { value, textContent: say(`mode_${value}`) })));
   mode.value = state.mode;
@@ -611,11 +620,13 @@ $("detail").addEventListener("click", (event) => {
 
 const QUESTIONS = 10;
 const ROUND_SECONDS = 60;
-const quiz = { questions: [], at: 0, score: 0, streak: 0, answered: false, endsAt: 0, over: false, timer: 0 };
+const quiz = { questions: [], at: 0, score: 0, streak: 0, readName: null, endsAt: 0, over: false, timer: 0 };
 
 // Each mode asks only flags no other place shares, so every question has one right answer.
 const shared = new Set(MANIFEST.filter((record) => record.sameAs !== null).flatMap((record) => [record.code, record.sameAs]));
-const poolOf = (mode) => FLAG_CODES.filter((code) => (mode === "europe" ? EUROPE.includes(groupOf(code)) : groupOf(code) === mode) && !shared.has(code));
+const poolOf = (mode, includeShared = false) => FLAG_CODES.filter((code) =>
+  (mode === "europe" ? EUROPE.includes(groupOf(code)) : groupOf(code) === mode) && (includeShared || !shared.has(code)),
+);
 
 // A seeded generator: the same seed and mode give the same game in every browser.
 const hash = (text) => {
@@ -666,29 +677,40 @@ const keepBest = (value) => {
   }
 };
 
-// A typed answer is a name, never a code: a bare code of up to three letters, or a subdivision's, is not accepted.
-const namedBy = (text, code) => {
-  const typed = text.trim();
-  if (typed === "" || /^[A-Za-z0-9-]{1,3}$/.test(typed) || /^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$/.test(typed)) return false;
-  return flagCode(typed) === code;
-};
+const game = matching({ $, say, nameOf, language, records, pool: poolOf("country"), generator, hash, shuffle, asked, remember });
 
 const secondsLeft = () => Math.max(0, Math.ceil((quiz.endsAt - Date.now()) / 1000));
 
 function startGame(seed) {
   window.clearInterval(quiz.timer);
   state.seed = seed;
+  $("seed").textContent = seed;
+  if (countriesOnly.includes(state.kind)) state.mode = "country";
+  const matchingGame = state.kind === "match";
+  $("kind").value = state.kind;
+  $("quiz-mode").hidden = countriesOnly.includes(state.kind);
+  $("match").hidden = !matchingGame;
+  $("scores").hidden = matchingGame;
+  $("stage").hidden = matchingGame;
+  $("shared").textContent = "";
+  if (matchingGame) {
+    game.start(seed);
+    remember();
+    return;
+  }
+  game.stop();
   const random = generator(hash(`${state.mode}|${seed}`));
-  const pool = poolOf(state.mode);
-  quiz.questions = shuffle(pool, random)
-    .slice(0, state.kind === "timed" ? pool.length : QUESTIONS)
-    .map((answer) => ({ answer, options: shuffle([answer, ...shuffle(pool.filter((code) => code !== answer), random).slice(0, 3)], random), picked: null }));
+  const pool = poolOf(state.mode, state.kind === "all");
+  quiz.questions = CLASSIC.includes(state.kind)
+    ? shuffle(pool, random)
+        .slice(0, state.kind === "timed" ? pool.length : QUESTIONS)
+        .map((answer) => ({ answer, options: shuffle([answer, ...shuffle(pool.filter((code) => code !== answer), random).slice(0, 3)], random), picked: null }))
+    : questionsOf(state.kind, pool, records, random, shuffle);
   quiz.at = 0;
   quiz.score = 0;
   quiz.streak = 0;
-  quiz.answered = false;
+  if (state.kind === "typed" || state.kind === "all") quiz.readName = answersFor(pool);
   quiz.over = false;
-  $("shared").textContent = "";
   if (state.kind === "timed") {
     quiz.endsAt = Date.now() + ROUND_SECONDS * 1000;
     quiz.timer = window.setInterval(tick, 250);
@@ -717,32 +739,66 @@ function drawQuestion() {
   const timed = kind === "timed";
   $("seed").textContent = state.seed;
   $("mode").value = state.mode;
-  for (const button of $("kind").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.value === kind));
-  $("best-label").textContent = say(timed ? "best_round" : "best");
+
+  const all = kind === "all";
+  const typed = all || kind === "typed";
+  const pictures = ["name", "colours", "odd", "date"].includes(kind);
+  $("best-label").textContent = say(timed || all ? "best_round" : "best");
   $("score").textContent = String(quiz.score);
   $("streak").textContent = String(quiz.streak);
   $("best").textContent = String(readBest());
   $("progress").textContent = timed ? say("timer_left", { s: secondsLeft() }) : say("progress", { n: quiz.at + 1, total: quiz.questions.length });
   const finished = timed && quiz.over;
-  $("question").closest(".question").hidden = kind === "name" || finished;
-  $("prompt").hidden = kind !== "name" || finished;
-  $("typed").hidden = kind !== "typed" || finished;
-  $("choices").hidden = kind === "typed" || finished;
-  $("choices").classList.toggle("flags", kind === "name");
+  $("question").closest(".question").hidden = pictures || quiz.over;
+  const hasPrompt = pictures || kind === "capital" || kind === "continent";
+  $("prompt").hidden = !hasPrompt || finished;
+  $("typed").hidden = !typed || quiz.over;
+  $("choices").hidden = typed || finished;
+  $("choices").classList.toggle("flags", pictures);
+  $("swatches").hidden = kind !== "colours";
+  if (all) {
+    $("progress").textContent = say("all_progress", { score: quiz.score, total: quiz.questions.length });
+    $("next").hidden = false;
+    $("next").textContent = say(quiz.over ? "again" : "skip");
+    if (quiz.over) {
+      $("verdict").textContent = say("all_done", { total: quiz.score });
+      return;
+    }
+  }
   if (finished) {
     $("verdict").textContent = say("timed_done", { score: quiz.score, asked: quiz.at + (question?.picked === null ? 0 : 1) });
     $("next").hidden = false;
     $("next").textContent = say("again");
     return;
   }
-  $("question").src = fileOf(question.answer);
-  $("question").alt = say("question");
-  $("question").dataset.code = question.answer;
-  $("prompt").textContent = say("prompt_name", { name: nameOf(question.answer) });
+  const place = question.code ?? question.answer;
+  const label = question.labels?.[question.answer][language.lang] ?? nameOf(place);
+  const picture = $("question");
+  if (!pictures) picture.src = fileOf(place);
+  picture.style.clipPath = kind === "fragment" && question.picked === null
+    ? ["inset(0 45% 30% 0)", "inset(20% 20% 20% 20%)", "inset(30% 0 0 45%)"][question.crop]
+    : "";
+  picture.alt = say(kind === "fragment" ? "kind_fragment" : "question");
+  picture.dataset.code = place;
+  if (hasPrompt) $("prompt").textContent = say(`prompt_${kind}`, { name: label, date: question.date });
+  $("choices").setAttribute("aria-label", hasPrompt ? $("prompt").textContent : say("choices"));
+  if (kind === "colours") {
+    $("swatches").replaceChildren(...question.colours.map((colour) => {
+      const swatch = document.createElement("span");
+      swatch.dataset.colour = colour;
+      swatch.textContent = say(`colour_${colour}`);
+      return swatch;
+    }));
+  }
   $("prompt").lang = language.lang;
   $("prompt").dataset.code = question.answer;
+  if (kind === "date") {
+    $("prompt").dataset.place = place;
+    $("prompt").dataset.date = question.date;
+  }
+  $("typed-label").textContent = say(all ? "any_name" : "typed_label");
   const answered = question.picked !== null;
-  if (kind === "typed") {
+  if (typed) {
     const input = $("typed-input");
     input.disabled = answered;
     $("typed-check").disabled = answered;
@@ -751,11 +807,13 @@ function drawQuestion() {
   $("choices").replaceChildren(
     ...question.options.map((code, at) => {
       const button = Object.assign(document.createElement("button"), { type: "button", className: "fam-button choice" });
-      if (kind === "name") {
-        const picture = Object.assign(document.createElement("img"), { src: fileOf(code), alt: "" });
+      const reason = question.reasons?.find((one) => one.code === code);
+      if (reason) button.dataset.reason = JSON.stringify(reason);
+      if (pictures) {
+        const picture = Object.assign(document.createElement("img"), { src: kind === "date" ? MODULE_FILE(code) : fileOf(code), alt: "" });
         button.append(picture);
-        button.setAttribute("aria-label", answered ? nameOf(code) : say("flag_number", { n: at + 1 }));
-      } else button.textContent = nameOf(code);
+        button.setAttribute("aria-label", answered && kind !== "date" ? nameOf(code) : say("flag_number", { n: at + 1 }));
+      } else button.textContent = question.labels?.[code][language.lang] ?? nameOf(code);
       button.lang = language.lang;
       button.dataset.code = code;
       button.setAttribute("data-testid", `choice-${at}`);
@@ -768,11 +826,23 @@ function drawQuestion() {
       return button;
     }),
   );
+  if (all) {
+    if (state.tab === "quiz") $("typed-input").focus({ preventScroll: true });
+    return;
+  }
   const last = quiz.at === quiz.questions.length - 1;
   if (!answered) {
     if (!timed) $("verdict").textContent = "";
-  } else if (last && !timed) $("verdict").textContent = say("done", { score: quiz.score, total: quiz.questions.length });
-  else $("verdict").textContent = question.picked === question.answer ? say("right", { name: nameOf(question.answer) }) : say("wrong", { name: nameOf(question.answer) });
+  } else {
+    const right = question.picked === question.answer;
+    let verdict = say(right ? "right" : "wrong", { name: label });
+    if (kind === "odd") {
+      const continent = CONTINENTS[NAMES[place].continent][language.lang];
+      verdict = say(right ? "date_right" : "date_wrong") + " " + say("odd_result", { name: label, continent });
+    } else if (kind === "date") verdict = say(right ? "date_right" : "date_wrong");
+    else if (kind === "capital" || kind === "continent") verdict = say(right ? "right" : "place_wrong", { name: label });
+    $("verdict").textContent = last && !timed ? `${verdict} ${say("done", { score: quiz.score, total: quiz.questions.length })}` : verdict;
+  }
   $("next").hidden = !answered || timed;
   $("next").textContent = last ? say("again") : say("next");
   if (kind === "typed" && !answered && document.activeElement !== $("typed-input") && state.tab === "quiz") $("typed-input").focus({ preventScroll: true });
@@ -781,6 +851,7 @@ function drawQuestion() {
 function answer(code) {
   const question = quiz.questions[quiz.at];
   if (question.picked !== null || quiz.over) return;
+  if (state.kind === "timed" && secondsLeft() === 0) return endRound();
   question.picked = code;
   const right = code === question.answer;
   if (right) {
@@ -794,6 +865,7 @@ function answer(code) {
     quiz.at += 1;
     drawQuestion();
     $("verdict").textContent = verdict;
+    $("choices").firstElementChild.focus({ preventScroll: true });
     return;
   }
   drawQuestion();
@@ -801,30 +873,61 @@ function answer(code) {
 }
 
 $("next").addEventListener("click", () => {
+  if (state.kind === "all" && !quiz.over) {
+    $("verdict").textContent = "";
+    advanceAll();
+    return;
+  }
   if (quiz.over || quiz.at === quiz.questions.length - 1) startGame(state.seed);
   else {
     quiz.at += 1;
     drawQuestion();
+    if (state.kind !== "typed") $("choices").firstElementChild.focus({ preventScroll: true });
   }
 });
+function advanceAll() {
+  const total = quiz.questions.length;
+  for (let offset = 1; offset <= total; offset += 1) {
+    const index = (quiz.at + offset) % total;
+    if (quiz.questions[index].picked === null) {
+      quiz.at = index;
+      break;
+    }
+  }
+  drawQuestion();
+}
+
 $("typed").addEventListener("submit", (event) => {
   event.preventDefault();
   const question = quiz.questions[quiz.at];
-  if (question.picked !== null || $("typed-input").value.trim() === "") return;
-  const typed = $("typed-input").value;
-  // A right name is the answer; a wrong one is recorded as a pick that is none of the four, so the verdict says what it was.
-  answer(namedBy(typed, question.answer) ? question.answer : "");
+  if (quiz.over || question.picked !== null || $("typed-input").value.trim() === "") return;
+  const code = quiz.readName($("typed-input").value);
+  if (state.kind !== "all") return answer(code ?? "");
+  const found = quiz.questions.find((one) => one.answer === code);
+  if (!found || found.picked !== null) {
+    quiz.streak = 0;
+    $("streak").textContent = "0";
+    $("verdict").textContent = say(found ? "already" : "try_name");
+    $("typed-input").select();
+    return;
+  }
+  found.picked = code;
+  quiz.score += 1;
+  quiz.streak += 1;
+  keepBest(quiz.score);
+  quiz.over = quiz.score === quiz.questions.length;
+  $("verdict").textContent = say("right", { name: nameOf(code) });
+  if (found === question && !quiz.over) advanceAll();
+  else drawQuestion();
+  if (quiz.over) $("next").focus();
 });
-for (const button of $("kind").querySelectorAll("button")) {
-  button.addEventListener("click", () => {
-    if (state.kind === button.dataset.value) return;
-    state.kind = button.dataset.value;
-    startGame(state.seed ?? newSeed());
-  });
-}
+$("kind").addEventListener("change", () => {
+  state.kind = $("kind").value;
+  startGame(state.seed ?? newSeed());
+});
 // Keyboard play: 1 to 4 pick the choices, and Enter goes on when a button has the focus elsewhere.
 document.addEventListener("keydown", (event) => {
-  if (state.tab !== "quiz" || event.ctrlKey || event.metaKey || event.altKey || !/^[1-4]$/.test(event.key) || ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
+  if (state.tab !== "quiz" || state.kind === "match" || event.ctrlKey || event.metaKey || event.altKey || !/^[1-4]$/.test(event.key) || ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
   const button = $("choices").querySelectorAll("button")[Number(event.key) - 1];
   if (button && !button.disabled && !$("choices").hidden) {
     event.preventDefault();
@@ -839,6 +942,7 @@ $("new-game").addEventListener("click", () => startGame(newSeed()));
 $("daily").addEventListener("click", () => startGame(today()));
 $("share").addEventListener("click", async () => {
   const query = new URLSearchParams({ tab: "quiz", mode: state.mode, ...(state.kind === "flag" ? {} : { kind: state.kind }), seed: state.seed, lang: language.lang });
+  if (state.kind === "match") for (const [key, value] of game.parameters()) query.set(key, value);
   const url = `${location.origin}${location.pathname}?${query}`;
   try {
     await navigator.clipboard.writeText(url);
@@ -1047,7 +1151,8 @@ function sayAll() {
   builder?.setLanguage(language.lang);
   drawGallery();
   drawLeftOut();
-  if (quiz.questions.length > 0) drawQuestion();
+  if (state.kind === "match") game.translate();
+  else if (quiz.questions.length > 0) drawQuestion();
   if (state.tab === "map") drawMap();
   if (opened !== null) showDetail(opened, openedVariant ?? undefined);
 }

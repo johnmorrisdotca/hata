@@ -70,7 +70,7 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 
 /* The quiz: the scores, then the flag on the felt with its four names. */
 .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.stage { display: grid; gap: 14px; justify-items: center; }
+.stage { display: grid; gap: 8px; justify-items: center; }
 .map-chips, .map-regions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .map-subregions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
 .map-subregions select { max-width: 100%; min-width: 0; }
@@ -83,14 +83,13 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .map-caption { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 0; font-weight: 600; }
 .map-caption img { height: 32px; width: auto; box-shadow: 0 1px 6px rgba(0, 0, 0, .3); background: #fff; }
 .map-caption img[hidden] { display: none; }
-.prompt { margin: 0; font-size: 1.4rem; font-weight: 600; text-align: center; min-height: 120px; display: grid; place-items: center; }
+.prompt { margin: 0; font-size: 1.4rem; font-weight: 600; text-align: center; min-height: 2em; display: grid; place-items: center; }
 .choices.flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.choices.flags .choice { min-height: 96px; display: grid; place-items: center; }
-.choices.flags .choice img { max-width: 100%; height: 64px; width: auto; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); background: #fff; }
+.choices.flags .choice { min-height: 72px; display: grid; place-items: center; }
+.choices.flags .choice img { max-width: 100%; height: clamp(40px, 8dvh, 64px); width: auto; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); background: #fff; }
 .typed { width: 100%; max-width: 640px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
 .typed .fam-hint { grid-column: 1 / -1; }
-.prompt[hidden], .typed[hidden], .question[hidden], .choices[hidden] { display: none; }
-.question { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; }
+.question { width: 100%; height: clamp(104px, 21dvh, 220px); display: flex; align-items: center; justify-content: center; }
 .question img { max-width: min(100%, 420px); max-height: 100%; width: auto; height: auto; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); background: #fff; }
 .choices { width: 100%; max-width: 640px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .choices .choice { width: 100%; min-height: 52px; padding: 6px 12px; font-size: .95rem; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
@@ -101,8 +100,67 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .next { min-height: 46px; }
 #seed { min-width: 6.5em; text-align: center; }
 @media (max-width: 520px) {
-  .question { height: 150px; }
-  .choices { grid-template-columns: minmax(0, 1fr); }
+  .question { height: clamp(98px, 18dvh, 150px); }
+  .choices .choice { padding: 4px 6px; font-size: .88rem; }
+  .choices.flags .choice { min-height: 62px; }
+  .prompt { font-size: 1.1rem; }
+}
+
+#quiz-panel .fam-panel { gap: 8px; }
+#quiz-panel .fam-felt { padding: 12px; }
+#quiz-panel .fam-row { gap: 6px; }
+#quiz-panel .fam-field { font-size: 1rem; }
+.quiz-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.quiz-settings .fam-row { flex: 1 1 15rem; min-width: 0; flex-wrap: nowrap; }
+.quiz-settings select { flex: 1; width: 0; }
+#map-quiz { font-size: .85rem; }
+#shared, #seed { overflow-wrap: anywhere; }
+#shared:empty { display: none; }
+.scores .fam-card { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px; padding: 4px; }
+.scores .fam-card b { font-size: 1.1rem; }
+#progress { min-height: 1.3em; }
+#swatches, #match-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+#swatches span { display: inline-flex; gap: 5px; align-items: center; font-size: .85rem; }
+#swatches span::before { content: ""; width: 1.2em; height: 1.2em; border: 1px solid white; border-radius: 4px; background: var(--colour); }
+[data-colour="red"] { --colour: #e12b2b; }
+[data-colour="orange"] { --colour: #f7861b; }
+[data-colour="yellow"] { --colour: #ffdc00; }
+[data-colour="green"] { --colour: #008342; }
+[data-colour="light-blue"] { --colour: #79c7ec; }
+[data-colour="blue"] { --colour: #1947b2; }
+[data-colour="purple"] { --colour: #863298; }
+[data-colour="brown"] { --colour: #855233; }
+[data-colour="black"] { --colour: #000; }
+[data-colour="grey"] { --colour: #888; }
+[data-colour="white"] { --colour: #fff; }
+
+#quiz-panel:fullscreen { background: var(--surface); overflow: auto; }
+#match { display: grid; gap: 8px; }
+#match-settings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; order: 1; }
+#match-settings label { font-size: .85rem; }
+#match-settings select { display: block; width: 100%; }
+#match-settings input { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
+#match-table { text-align: center; font-size: .9rem; }
+#match-table[data-theme="blue"] { background: #174379; }
+#match-table[data-theme="red"] { background: #84342b; }
+#match-table[data-theme="black"] { background: #292a2e; }
+#match-status { margin: 8px 0; }
+#match-stats b { font-variant-numeric: tabular-nums; }
+#match-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 640px; margin: auto; }
+#match-grid button { height: clamp(48px, 10dvh, 84px); min-width: 0; padding: 4px; overflow-wrap: anywhere; line-height: 1.1; }
+#match-grid button[data-state="open"], #match-grid button[data-state="found"] { background: #fff; color: #20242c; }
+#match-grid button[data-state="found"] { box-shadow: inset 0 0 0 3px #79bf80; }
+#match-grid img, #match-grid svg { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 600px) {
+  #quiz-panel .fam-panel { padding: 8px; }
+  #quiz-panel .fam-row .fam-button { padding-inline: 8px; }
+  #quiz-panel .fam-row .fam-label { font-size: .8rem; }
+  #seed { min-width: 0; font-size: .8rem; }
+  #map-quiz { line-height: 1.4; }
+  .quiz-settings .fam-row { flex-basis: 13rem; }
+  #match-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #match-grid button { font-size: .75rem; }
+  #match-grid[data-size="24"] button, #match-grid[data-size="20"] button { height: clamp(48px, 8dvh, 70px); }
 }
 
 /* The gallery's frames follow the package's: a crop only where it keeps every colour, the whole flag otherwise. */

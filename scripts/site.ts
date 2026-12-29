@@ -6,6 +6,7 @@ import { FAMILY_EMBED_BUILDER_WORDS, FAMILY_SCRIPT, familyEmbedBuilder, familyFo
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 import { continentName, country, subregionName } from "@johnmorrisdotca/kuni";
+import { capitalsOf } from "@johnmorrisdotca/kuni/capitals";
 import { subdivision, subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
 import { build } from "esbuild";
 import type { DrawnRecord } from "../src/drawn.ts";
@@ -28,7 +29,7 @@ const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
 
 // The names of every place, in English and Japanese, and each country's continent: what the gallery searches and
 // the quiz asks. Written into the site as a module.
-const names: Record<string, { en: string; ja: string; reading: string | null; short?: string | null; shortJa?: string | null; continent?: string; subregion?: string; reserved?: boolean }> = {};
+const names: Record<string, { en: string; ja: string; reading: string | null; short?: string | null; shortJa?: string | null; continent?: string; subregion?: string; reserved?: boolean; capital?: { en: string; ja: string }; aliases?: string[] }> = {};
 const subregions: Record<string, { en: string | null; ja: string | null }> = {};
 for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) {
   if (HISTORICAL[code] !== undefined) {
@@ -39,9 +40,12 @@ for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) {
     const one = country(code)!;
     names[code] = { en: one.name.en, ja: one.name.ja, short: one.shortName?.en ?? null, shortJa: one.shortName?.ja ?? null, reading: one.reading ?? null, continent: one.continent, subregion: one.subregion };
     if (one.subregion) subregions[one.subregion] = { en: subregionName(one.subregion, "en"), ja: subregionName(one.subregion, "ja") };
+    names[code].aliases = [...(one.aliases ?? []), ...(one.name.local ? [one.name.local] : [])];
+    if (one.capital && capitalsOf(code) === null) names[code].capital = one.capital;
   } else {
     const one = subdivision(code)!;
     names[code] = { en: one.name.en, ja: one.name.ja ?? one.name.en, reading: one.reading ?? null };
+    names[code].aliases = [...(one.aliases ?? [])];
   }
 }
 const continents = Object.fromEntries((["AF", "AN", "AS", "EU", "NA", "OC", "SA"] as const).map((code) => [code, { en: continentName(code, "en"), ja: continentName(code, "ja") }]));
@@ -99,22 +103,44 @@ const gallery = `<div class="fam-panels" id="gallery-panel" data-testid="gallery
 
 const quiz = `<div class="fam-panels" id="quiz-panel" data-testid="quiz-panel">
         <div class="fam-panel">
-          <p class="blurb" data-say="quiz_blurb"></p>
-          ${row(["Pick what to be asked: the world's countries, or the regions of Japan, Canada, the United States, Australia, Brazil, Spain, Italy, the Netherlands, Ethiopia, Germany or Switzerland, Europe's regions together (the United Kingdom's, Germany's, France's, Switzerland's, Austria's, Spain's, Italy's, the Netherlands' and Portugal's), or the former countries.", "出題範囲を選びます。世界の国、日本・カナダ・アメリカ・オーストラリア・ブラジル・スペイン・イタリア・オランダ・エチオピア・ドイツ・スイスの地域、ヨーロッパの地域（イギリス・ドイツ・フランス・スイス・オーストリア・スペイン・イタリア・オランダ・ポルトガル）をまとめて、または旧国から選べます。"], `<label class="fam-label" for="mode" data-say="mode"></label><select id="mode" class="fam-field" data-testid="mode"></select>`)}
+          <div class="quiz-settings">
+            ${row(["Choose a game. Press 1 to 4 to pick an answer.", "遊び方を選びます。1～4のキーで答えを選べます。"], `<label class="fam-label" for="kind" data-say="kind"></label><select id="kind" class="fam-field" data-testid="kind"></select>`)}
+            ${row(["Choose the places for this game.", "出題する国や地域を選びます。"], `<label class="fam-label" for="mode" data-say="mode"></label><select id="mode" class="fam-field" data-testid="mode"></select>`, ' id="quiz-mode"')}
+            <a id="map-quiz" href="https://johnmorrisdotca.github.io/chizu/?map=world&amp;mode=quiz" data-say="map_quiz"></a>
+          </div>
           ${row(["The same game, word for word, comes from the same seed: share the link and a friend gets your flags in your order.", "同じシードからは同じ問題が出ます。リンクを共有すると、友だちにも同じ問題が同じ順で出ます。"], `<span class="fam-label" data-say="seed"></span><code class="fam-code" id="seed" data-testid="seed"></code><button type="button" class="fam-button" id="new-game" data-testid="new-game" data-say="new_game"></button><button type="button" class="fam-button" id="daily" data-testid="daily" data-say="daily"></button><button type="button" class="fam-button" id="share" data-testid="share" data-say="share"></button>`)}
-          ${row(["How the quiz asks: name the flag from four names, pick the flag for a name from four flags, type the name, or name as many flags as you can in sixty seconds.", "遊び方を選びます。旗を見て4つの名前から選ぶ、名前を見て4つの旗から選ぶ、名前を入力する、60秒でできるだけ多く答える、の4つがあります。"], `<span class="fam-label" data-say="kind"></span><div class="fam-seg" role="group" id="kind" data-testid="kind" data-say-label="kind"><button type="button" data-value="flag" data-say="kind_flag"></button><button type="button" data-value="name" data-say="kind_name"></button><button type="button" data-value="typed" data-say="kind_typed"></button><button type="button" data-value="timed" data-say="kind_timed"></button></div>`)}
-          <div class="scores" data-testid="scores">
+          <div id="match" hidden>
+            <div class="fam-row">
+              <button type="button" class="fam-button" id="match-options" aria-expanded="false" aria-controls="match-settings" data-say="options"></button>
+              <button type="button" class="fam-button" id="match-full" data-say="fullscreen"></button>
+              <button type="button" class="fam-button" id="match-sound" aria-pressed="false" data-say="sound"></button>
+            </div>
+            <div id="match-settings" hidden>
+              ${["players", "pair", "board", "level", "cards", "speed", "theme"].map((key) => `<label><span data-say="${key}"></span><select class="fam-field" id="match-${key}"></select></label>`).join("")}
+              ${["clock", "moves", "mistakes"].map((key) => `<label><input type="checkbox" id="match-${key}" checked /> <span data-say="${key}"></span></label>`).join("")}
+              <button class="fam-button" id="match-play" type="button" data-say="play"></button>
+            </div>
+            <div class="fam-felt" id="match-table">
+              <div id="match-stats">
+                ${["clock", "moves", "mistakes", "record"].map((key) => `<span><span data-say="${key}"></span> <b id="match-${key}-value"></b></span>`).join("")}
+              </div>
+              <p id="match-status" aria-live="polite"></p>
+              <div id="match-grid"></div>
+            </div>
+          </div>
+          <div class="scores" id="scores" data-testid="scores">
             <div class="fam-card"><b id="score" data-testid="score">0</b><span data-say="score"></span></div>
             <div class="fam-card"><b id="streak" data-testid="streak">0</b><span data-say="streak"></span></div>
             <div class="fam-card"><b id="best" data-testid="best">0</b><span id="best-label" data-say="best"></span></div>
           </div>
-          <div class="fam-felt stage" data-testid="stage">
+          <div class="fam-felt stage" id="stage" data-testid="stage">
             <p class="fam-hint" id="progress" data-testid="progress"></p>
             <div class="question"><img id="question" data-testid="question" alt="" /></div>
             <p class="prompt" id="prompt" data-testid="prompt" hidden></p>
-            <div class="choices" id="choices" data-testid="choices" role="group" data-say-label="choices"></div>
+            <div id="swatches" hidden></div>
+            <div class="choices" id="choices" data-testid="choices" role="group" aria-label=""></div>
             <form class="typed" id="typed" data-testid="typed" hidden>
-              <label class="fam-hint" for="typed-input" data-say="typed_label"></label>
+              <label class="fam-hint" for="typed-input" id="typed-label" data-say="typed_label"></label>
               <input id="typed-input" class="fam-field" data-testid="typed-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-say-placeholder="typed_placeholder" />
               <button type="submit" class="fam-button" id="typed-check" data-testid="typed-check" data-say="check"></button>
             </form>
@@ -245,6 +271,14 @@ cpSync("dist", "site/dist", { recursive: true, filter: (source) => !/\.d\.ts$/.t
 writeFileSync("site/names.js", `// Made by scripts/site.ts from Kuni ${JSON.parse((await import("node:fs")).readFileSync("node_modules/@johnmorrisdotca/kuni/package.json", "utf8")).version}: every place's names, and the continents.\nexport const NAMES = ${JSON.stringify(names)};\nexport const CONTINENTS = ${JSON.stringify(continents)};\n`);
 writeFileSync("site/index.html", page);
 writeFileSync("site/map-groups.js", `export const SUBREGIONS = ${JSON.stringify(subregions)};\nexport const DEPARTMENTS = ${JSON.stringify(departments)};\nexport const BRITISH_COUNTRIES = ${JSON.stringify(britishCountries)};\n`);
+await build({
+  stdin: { contents: 'export { fold } from "@johnmorrisdotca/kuni";', resolveDir: process.cwd() },
+  outfile: "site/quiz-fold.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).

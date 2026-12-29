@@ -10,6 +10,10 @@ All notable changes to this project are written here. The format follows
 
 - The Map tab counts flags by UN subregion and shows flags on the map as you zoom in. Choose the UK or France to see regional flags. Both guides now have a live map (MODULES-1430).
 - 「地図」タブで国連の地域区分ごとに旗の数を確認できます。地図を拡大すると旗が表示されます。英国とフランスの地域の旗も見られます。英語と日本語のガイドで地図を試せます（MODULES-1430）。
+- Play new quizzes on similar flags, colours, fragments, continents, capitals and flags by date. Find the odd one out or name every place in any order. Typed answers now accept more names and kana (MODULES-1424).
+- 似た旗、色、旗の一部、大陸、首都、日付で選ぶ旗のクイズを追加しました。仲間はずれを探したり、好きな順番で全部の名前を答えたりできます。別名やかなでも答えられます（MODULES-1424）。
+- Match flags with flags, names, capitals, outlines or earlier flags. Play alone, with a friend or against the computer, or try to beat your best time. Share a board or play the daily game (MODULES-1419).
+- 旗と同じ旗、名前、首都、国の形、昔の旗を組み合わせるペア探しを追加しました。ひとりでも、友だちやコンピューターと対戦しても遊べます。最短記録に挑戦したり、盤面を共有したり、今日のゲームを遊んだりできます（MODULES-1419）。
 
 ## [1.37.1] - 2026-12-28
 
