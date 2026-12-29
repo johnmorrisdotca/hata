@@ -26,7 +26,8 @@ const flagItems = (rows: readonly Binding[]): Record<string, FlagItem[]> => {
   for (const row of rows) {
     const place = id(row.place!.value);
     const flag = id(row.flag!.value);
-    const list = flags[place] ??= [];
+    flags[place] ??= [];
+    const list = flags[place];
     let item = list.find((one) => one.flag === flag);
     if (item === undefined) {
       item = { flag, depicts: [], inception: [], designers: [] };
