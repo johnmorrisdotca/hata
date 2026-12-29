@@ -4016,5 +4016,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.34.10"
+  "packageManager": "pnpm@10.34.10",
+  "family": {
+    "ownButtons": {
+      "#match-grid button[data-state=\"open\"]": "A turned-over card of the matching game, white so that the flag stands out",
+      "#match-grid button[data-state=\"found\"]": "A matched pair in the matching game, with a green edge"
+    }
+  }
 }
