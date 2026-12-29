@@ -318,9 +318,13 @@ has one, never a flag chosen for being the one most flown.
 **Libya's** 1977 to 2011 green flag (no flag used by more than a few); **Myanmar's** 1974 to 2010 flag, which came in with 1.7.0 as Burma's (`BUMM`, below); **Mississippi's, Utah's
 and Minnesota's** flags before their recent changes (the old ones are replaced everywhere they are official); **civil and state
 flags** that differ only by the arms on them (Belgium's civil flag, Bolivia's, Costa Rica's and Peru's state or war flags,
-Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); military ensigns
-and standards, which are out of scope (README); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
+Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
 `VARIANTS` in `scripts/data-config.ts`.
+
+**Flag kinds** (MODULES-1413). Spain’s civil variant keeps the bands of the public-domain flag and removes the arms.
+The 1981 decree is the source for both versions. Selected ensigns and Peru’s war flag use the drawings and dates in the
+military set. Their use is documented separately from the legal and in-use national flags, so they have no turn in
+`variantOn`. The source must support any claim about who may fly a flag.
 
 How a variant is built: `VARIANTS` in `scripts/data-config.ts` names, for each place, the default and each variant's id, names,
 status, dates, reason, source and Commons file; `pnpm data:commons` fetches the files, `pnpm data` checks each licence like any

@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Filter the gallery by flag kind. See Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. / ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を出典や使用期間とともに見られます。
+
 ## [1.37.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

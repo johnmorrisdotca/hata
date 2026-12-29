@@ -3,9 +3,7 @@
 //
 //   pnpm draw:military        rewrite the data file
 //
-// The Rising Sun Flag of Japan is drawn here and nowhere else in this package: as the ensign of the Japan Maritime Self-Defense Force and
-// as the war ensign of the Imperial Japanese Navy, each with its dates and its source, among the military flags of other countries; it is
-// in no country's record and has no entry of its own. Its construction is the one the Japanese Wikipedia's article on the ensign (自衛艦旗)
+// The two Japanese ensigns are also variants of JP. The construction is the one the Japanese Wikipedia's article on the ensign (自衛艦旗)
 // gives from the Self-Defense Forces Act's enforcement order (Cabinet Order No. 179 of 1954): the ratio 2 to 3, the sun's diameter half the
 // hoist, its centre a sixth of the length from the centre of the flag toward the hoist, the rays and the gaps between them of 11.25 degrees.
 //
@@ -217,4 +215,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(`wrote src/sets/military.data.ts and military/: ${militaryRecords().length} drawings`);
 }
 
-export { commons as militaryCommons, militaryRecords, noticeText as militaryNoticeText, files as militaryFiles };
+export { commons as militaryCommons, drawnRecords, militaryRecords, noticeText as militaryNoticeText, files as militaryFiles };

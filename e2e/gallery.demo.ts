@@ -23,6 +23,25 @@ test("shows every flag, each with its name and code, and says how many", async (
   expect(errors).toEqual([]);
 });
 
+test("filters the gallery by kind and opens the displayed flag in both languages", async ({ page }) => {
+  const errors = await open(page, "?lang=en&flagKind=war-ensign");
+  const kinds = page.locator(at("flag-kind"));
+  await expect(kinds).toHaveValue("war-ensign");
+  await expect(page.locator(at("tile-JP"))).toBeVisible();
+  await expect(page.locator(at("tile-PE"))).toBeHidden();
+  await expect(page.locator(`${at("tile-JP")} img`)).toHaveAttribute("src", "dist/svg/jp--jmsdf-ensign.svg");
+  await page.locator(at("tile-JP")).click();
+  await expect(page.locator(at("variant-jmsdf-ensign"))).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("variant-why"))).toContainText("Warships");
+  await page.goto("/?lang=ja&flagKind=civil");
+  await expect(page.locator(at("flag-kind"))).toHaveValue("civil");
+  await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es--civil.svg");
+  await page.locator(at("flag-kind")).selectOption("all");
+  await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es.svg");
+  await expect(page).not.toHaveURL(/flagKind=/);
+  expect(errors).toEqual([]);
+});
+
 test("finds a flag by its English name, its Japanese name in kanji or kana, or its code", async ({ page }) => {
   await open(page, "?lang=en");
   for (const [text, code] of [["Tokyo", "JP-13"], ["東京", "JP-13"], ["おんたりお", "CA-ON"], ["texas", "US-TX"], ["us-tx", "US-TX"], ["ドイツ", "DE"]]) {

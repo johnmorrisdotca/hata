@@ -74,7 +74,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | Spain's and Italy's regions, and the regions of Russia, India, Portugal, the Netherlands, Indonesia, Pakistan and Ethiopia | circle-flags' README names `es-ib` | several of Spain's and Italy's regional drawings are CC BY-SA, which hata does not ship ([decisions](../decisions.md)) | MODULES-1412, MODULES-1415 |
 | Antarctica, Western Sahara and the Caribbean Netherlands' islands | country-flag-icons and flagpack-core carry the three `BQ-` islands; circle-flags' README names `aq-true_south` | Antarctica and Western Sahara have no default flag, with the proposed flags and the two claimants' flags as variants; the Caribbean Netherlands draw the Netherlands' flag, with Bonaire's as a variant (Saba's and Sint Eustatius's drawings are CC BY-SA) | MODULES-1414 |
 | Ascension, Tristan da Cunha, Abkhazia, South Ossetia, Northern Cyprus | country-flag-icons | not ISO 3166-1 countries | MODULES-1416 |
-| Civil, state and war ensigns as kinds of one flag | | not built yet | MODULES-1413 |
+| More civil and state flags, merchant ensigns and sovereign standards | | Spain has both civil and state flags. Other pairs need sources and drawings. | MODULES-1413 |
 | Facts about a flag: adoption date, designer, what the colours mean | | needs sources that can be carried under MIT | MODULES-1420 |
 | A dated log of flag changes | | not built yet | MODULES-1410 |
 | More kinds of quiz question, and a matching game | | not built yet | MODULES-1424, MODULES-1419 |

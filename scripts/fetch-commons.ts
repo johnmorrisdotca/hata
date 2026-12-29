@@ -129,7 +129,7 @@ const snapshot = JSON.parse(readSource(manifest, wikidataEntry.path).text) as Wi
 // A code with a reason in NO_FLAG needs no file: Wikidata's, where it names one, is not the place's flag.
 const codes = [...COUNTRY_CODES, ...SUBDIVISION_COUNTRIES.flatMap((country) => (subdivisions(country) ?? []).filter((one) => one.level === 1).map((one) => one.code)), ...Object.keys(HISTORICAL), ...Object.keys(RESERVED)].filter((code) => NO_FLAG[code] === undefined);
 // And the drawings of each place's other flags in real use (VARIANTS in data-config.ts).
-const variantFiles = Object.values(VARIANTS).flatMap((set) => set.variants.map((variant) => variant.file).filter((file): file is string => file !== null));
+const variantFiles = Object.values(VARIANTS).flatMap((set) => set.variants.filter((variant) => variant.military === undefined).map((variant) => variant.file).filter((file): file is string => file !== null));
 const everything = [...new Set([...codes.map((code) => selectPlace(code, snapshot).file).filter((file): file is string => file !== null), ...variantFiles])].sort();
 const adding = process.argv.includes("--add");
 const commonsEntry = manifest.files.find((file) => /^commons-\d{4}-\d{2}-\d{2}\.json$/.test(file.path));

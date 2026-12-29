@@ -7,7 +7,7 @@ import { flag, flagOn as loadFlagOn } from "./load";
 import { flagOn, MANIFEST, variantOn, variantsOf } from "./manifest";
 import type { Variant } from "./manifest";
 
-const every = Object.keys(HISTORIC).flatMap((code) => variantsOf(code, { allowRestricted: true }).map((variant) => ({ code, variant })));
+const every = Object.keys(HISTORIC).flatMap((code) => variantsOf(code, { allowRestricted: true }).filter((one) => one.roles.length > 0).map((variant) => ({ code, variant })));
 const sameDays = (variant: Variant): boolean => ["legal", "in-use"].every((role) => variant.roleDates[role as "legal" | "in-use"]?.from === variant.from && variant.roleDates[role as "legal" | "in-use"]?.until === variant.until);
 
 describe("every earlier flag has a role", () => {
@@ -42,7 +42,7 @@ describe("every earlier flag has a role", () => {
   });
 
   it("gives a flag that is neither official nor historical no role (it never has a turn)", () => {
-    for (const record of MANIFEST) for (const variant of record.variants) if (variant.status === "de-facto" || variant.status === "local" || variant.status === "proposed") expect(variant.roles, `${record.code} ${variant.id}`).toEqual([]);
+    for (const record of MANIFEST) for (const variant of record.variants) if (variant.status !== "official" && variant.status !== "historical") expect(variant.roles, `${record.code} ${variant.id}`).toEqual([]);
   });
 });
 

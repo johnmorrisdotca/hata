@@ -3,7 +3,7 @@
 // page, a licence check in a build, or the demo's detail panel. The same data is in manifest.json.
 
 import { LEFT_OUT as LEFT_OUT_ROWS, RECORDS, RESTRICTED_ROWS } from "./data/manifest.data";
-import type { ColourName, FlagColour, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
+import type { ColourName, FlagColour, FlagKind, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
 import { TAGS } from "./data/catalogue-tags.data";
 import type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";
 import { geographicTagIds } from "./flag-tag-ids";
@@ -436,4 +436,4 @@ const flagOn = (code: string, date: string | Date, options?: VariantOptions): Fl
 };
 
 export { flagOn, LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, TAGS, variantOn, variantsOf };
-export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
+export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagKind, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
