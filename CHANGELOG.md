@@ -35,6 +35,9 @@ All notable changes to this project are written here. The format follows
 - `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します（MODULES-1423）。
 - The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶 (MODULES-1425).
 - `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます（MODULES-1425）。
+### Fixed
+
+- `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`. The corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` now turn those effects off. / `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとります。旗の角まで見え、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
 
 ## [1.37.1] - 2026-12-28
 
