@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The Map tab counts flags by UN subregion and shows flags on the map as you zoom in. Choose the UK or France to see regional flags. Both guides now have a live map (MODULES-1430).
+- 「地図」タブで国連の地域区分ごとに旗の数を確認できます。地図を拡大すると旗が表示されます。英国とフランスの地域の旗も見られます。英語と日本語のガイドで地図を試せます（MODULES-1430）。
+
 ## [1.37.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

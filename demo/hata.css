@@ -38,6 +38,8 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .detail h2 { margin: 6px 0 2px; font-size: 1.4rem; overflow-wrap: anywhere; }
 .detail h3 { margin: 18px 0 8px; font-size: .95rem; }
 .detail-other { margin: 0 0 12px; color: var(--muted); overflow-wrap: anywhere; }
+#detail-regions { margin-bottom: 12px; }
+#detail-regions[hidden] { display: none; }
 .detail-flag { clear: both; display: flex; justify-content: center; padding: 14px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .detail-flag img { display: block; max-width: 100%; max-height: 260px; width: auto; height: auto; min-height: 120px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
 .frames { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; margin: 12px 0; }
@@ -70,6 +72,9 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .stage { display: grid; gap: 14px; justify-items: center; }
 .map-chips, .map-regions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.map-subregions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.map-subregions select { max-width: 100%; min-width: 0; }
+.map-marker { pointer-events: none; filter: drop-shadow(0 1px 2px #0008); }
 .map-chips .chip { padding-inline-start: 14px; border-inline-start: 10px solid var(--swatch, transparent); }
 .map-chips [aria-pressed="true"], .map-regions [aria-pressed="true"] { background: var(--fam-ink, #1b1b1b); color: var(--fam-paper, #fff); }
 .map-view { width: 100%; min-width: 0; max-width: 100%; }

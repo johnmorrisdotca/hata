@@ -12,6 +12,7 @@ import { findFlags } from "./dist/search.js";
 import { LEFT_OUT, manifest, MANIFEST, variantOn } from "./dist/manifest.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
 import { FLAG_OPTIONS, HATA_PRODUCT } from "./embed-hata.js";
+import { BRITISH_COUNTRIES, DEPARTMENTS, SUBREGIONS } from "./map-groups.js";
 import { CONTINENTS, NAMES } from "./names.js";
 import { WORDS } from "./words.js";
 
@@ -68,6 +69,7 @@ const state = {
   /** The map tab: the world, or one country's first level (a lower-case country code). */
   map: /^[a-z]{2}$/.test(asked.get("map") ?? "") ? asked.get("map") : "world",
   continent: ["AF", "AS", "EU", "NA", "OC", "SA"].includes(asked.get("continent")) ? asked.get("continent") : "all",
+  subregion: Object.hasOwn(SUBREGIONS, asked.get("subregion")) ? asked.get("subregion") : "all",
   query: asked.get("q") ?? "",
   set: ["all", ...GROUPS].includes(asked.get("set")) ? asked.get("set") : "all",
   region: Object.keys(CONTINENTS).includes(asked.get("region")) ? asked.get("region") : "all",
@@ -93,6 +95,7 @@ const remember = () => {
   put("kind", state.tab === "quiz" ? state.kind : null, "flag");
   put("map", state.tab === "map" ? state.map : null, "world");
   put("continent", state.tab === "map" ? state.continent : null, "all");
+  put("subregion", state.tab === "map" ? state.subregion : null, "all");
   put("seed", state.tab === "quiz" ? state.seed : null, null);
   const search = query.toString();
   history.replaceState(history.state, "", `${location.pathname}${search ? `?${search}` : ""}${location.hash}`);
@@ -385,6 +388,9 @@ async function showDetail(code, variantId, date = "") {
   $("detail-title").textContent = nameOf(code);
   $("detail-title").lang = language.lang;
   $("detail-other").textContent = `${otherName(code)} · ${code}`;
+  const regions = $("detail-regions");
+  regions.hidden = state.tab !== "map" || state.map !== "world" || !Object.hasOwn(mapState.chizu?.COUNTRY_MAPS ?? {}, code.toLowerCase());
+  if (!regions.hidden) regions.textContent = say("map_regions_of", { name: nameOf(code) });
   $("detail-flag").src = own === null ? fileOf(code) : MODULE_FILE(own.module);
   $("detail-flag").alt = nameOf(code);
   drawVariants(code, variants, chosen);
@@ -847,23 +853,46 @@ $("share").addEventListener("click", async () => {
 const CONTINENT_COLOURS = { AF: "#c9822b", AS: "#b5483d", EU: "#3f6fb5", NA: "#4c9a6a", OC: "#8a5cb0", SA: "#b99a1c" };
 const FADED = "#d8d3c4";
 const FLAG_SET = new Set(FLAG_CODES);
-// A division's code on the map, as Hata writes it: Japan's are two digits, the others the country's code and the map's own.
-const hataCodeOf = (country, code) => `${country.toUpperCase()}-${country === "jp" ? code.padStart(2, "0") : code}`;
+function hataCodeOf(country, region) {
+  if (country === "world") return region.code;
+  if (country === "gb") return BRITISH_COUNTRIES[region.group];
+  if (country === "fr") return DEPARTMENTS[region.iso];
+  return region.iso;
+}
 const mapState = { chizu: null, mount: null, drawing: 0 };
 const countryCodes = FLAG_CODES.filter((code) => groupOf(code) === "country");
 
 function mapChips() {
   const counts = new Map();
-  for (const code of countryCodes) counts.set(NAMES[code].continent, (counts.get(NAMES[code].continent) ?? 0) + 1);
+  for (const code of countryCodes) {
+    const { continent, subregion } = NAMES[code];
+    counts.set(continent, (counts.get(continent) ?? 0) + 1);
+    counts.set(subregion, (counts.get(subregion) ?? 0) + 1);
+  }
+  const select = $("map-subregion");
+  const options = Object.entries(SUBREGIONS).map(([value, names]) => {
+    const text = say("map_chip", { name: names[language.lang], n: counts.get(value) ?? 0 });
+    return new Option(text, value);
+  });
+  options.sort((a, b) => a.text.localeCompare(b.text, language.lang));
+  select.replaceChildren(new Option(say("map_subregion_all"), "all"), ...options);
+  select.value = state.subregion;
+  select.onchange = () => {
+    state.subregion = select.value;
+    state.continent = "all";
+    state.map = "world";
+    drawMap();
+  };
   const chips = [["all", say("map_all", { n: countryCodes.length }), null], ...Object.keys(CONTINENT_COLOURS).map((value) => [value, say("map_chip", { name: CONTINENTS[value][language.lang], n: counts.get(value) ?? 0 }), CONTINENT_COLOURS[value]])];
   $("map-chips").replaceChildren(
     ...chips.map(([value, text, colour]) => {
       const button = Object.assign(document.createElement("button"), { type: "button", className: "fam-button chip", textContent: text });
       button.dataset.value = value;
-      button.setAttribute("aria-pressed", String(state.continent === value));
+      button.setAttribute("aria-pressed", String(state.subregion === "all" && state.continent === value));
       if (colour !== null) button.style.setProperty("--swatch", colour);
       button.addEventListener("click", () => {
         state.continent = value;
+        state.subregion = "all";
         state.map = "world";
         remember();
         drawMap();
@@ -881,15 +910,22 @@ function mapRegions() {
       button.dataset.value = value;
       button.lang = language.lang;
       button.setAttribute("aria-pressed", String(state.map === value));
-      button.addEventListener("click", () => {
-        state.map = value;
-        remember();
-        drawMap();
-      });
+      button.addEventListener("click", () => openMap(value));
       return button;
     }),
   );
 }
+
+async function openMap(country) {
+  const fromDetail = $("detail").open;
+  if (fromDetail) $("detail").close();
+  state.map = country;
+  remember();
+  await drawMap();
+  if (fromDetail && state.tab === "map") $("map-view").querySelector(".czm-stage")?.focus();
+}
+
+$("detail-regions").addEventListener("click", () => openMap(opened.toLowerCase()));
 
 function showMapName(code) {
   const known = code !== null && FLAG_SET.has(code);
@@ -902,6 +938,39 @@ function showMapName(code) {
   } else $("map-name").textContent = say(code === null ? "map_hint" : "map_no_flag");
 }
 
+function mapMarkers(regions, codes, colors, { zoom }) {
+  const view = $("map-view");
+  for (const marker of view.querySelectorAll(".map-marker")) marker.remove();
+  if (zoom < 4) return;
+  const stage = view.querySelector(".czm-stage").getBoundingClientRect();
+  const controls = view.querySelector(".czm-controls").getBoundingClientRect();
+  const placed = [];
+  for (const group of view.querySelectorAll(".cz-region")) {
+    const key = group.dataset.code;
+    const code = codes.get(key);
+    if (colors[key] === FADED || placed.some((one) => one.code === code)) continue;
+    const { centroid, bbox } = regions.get(key);
+    const matrix = group.getScreenCTM();
+    if (!matrix || (bbox[2] - bbox[0]) * matrix.a < 64 || (bbox[3] - bbox[1]) * matrix.d < 44) continue;
+    const centre = new DOMPoint(...centroid);
+    const { x, y } = centre.matrixTransform(matrix);
+    if (x < stage.left + 24 || x > stage.right - 24 || y < stage.top + 18 || y > stage.bottom - 18) continue;
+    if (x > controls.left - 24 && y > controls.top - 18) continue;
+    if (placed.some((one) => Math.abs(x - one.x) < 48 && Math.abs(y - one.y) < 34)) continue;
+    if (![...group.querySelectorAll("path")].some((path) => !path.hasAttribute("transform") && path.isPointInFill?.(centre))) continue;
+    const marker = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    marker.classList.add("map-marker");
+    marker.setAttribute("href", fileOf(code));
+    marker.setAttribute("x", String(centre.x - 21 / matrix.a));
+    marker.setAttribute("y", String(centre.y - 14 / matrix.d));
+    marker.setAttribute("width", String(42 / matrix.a));
+    marker.setAttribute("height", String(28 / matrix.d));
+    marker.setAttribute("aria-hidden", "true");
+    group.append(marker);
+    placed.push({ code, x, y });
+  }
+}
+
 async function drawMap() {
   mapState.drawing += 1;
   const drawing = mapState.drawing;
@@ -910,31 +979,38 @@ async function drawMap() {
   const { COUNTRY_MAPS, loadCountry, mountChizu, WORLD } = mapState.chizu;
   const country = Object.hasOwn(COUNTRY_MAPS, state.map) ? state.map : "world";
   state.map = country;
+  if (state.subregion !== "all") state.continent = "all";
   mapChips();
   mapRegions();
-  let map = WORLD;
+  const map = country === "world" ? WORLD : await loadCountry(country);
+  if (drawing !== mapState.drawing || state.tab !== "map") return;
+  const regions = new Map(map.regions.map((region) => [region.code, region]));
+  const codes = new Map();
   const colors = {};
-  let hataCode = (code) => code;
-  if (country === "world") {
-    for (const region of WORLD.regions) {
-      const flagged = FLAG_SET.has(region.code) && groupOf(region.code) === "country";
-      colors[region.code] = flagged && (state.continent === "all" || NAMES[region.code].continent === state.continent) ? CONTINENT_COLOURS[NAMES[region.code].continent] : FADED;
-    }
-  } else {
-    map = await loadCountry(country);
-    if (drawing !== mapState.drawing) return;
-    hataCode = (code) => hataCodeOf(country, code);
-    for (const region of map.regions) colors[region.code] = FLAG_SET.has(hataCode(region.code)) ? CONTINENT_COLOURS[NAMES[country.toUpperCase()]?.continent ?? "AS"] : FADED;
+  for (const region of map.regions) {
+    const code = hataCodeOf(country, region);
+    codes.set(region.code, code);
+    const place = country === "world" ? NAMES[code] : NAMES[country.toUpperCase()];
+    const highlighted = country !== "world" || (
+      (state.continent === "all" || state.continent === place?.continent) &&
+      (state.subregion === "all" || state.subregion === place?.subregion)
+    );
+    colors[region.code] = FLAG_SET.has(code) && highlighted ? CONTINENT_COLOURS[place?.continent] ?? FADED : FADED;
   }
+  const preview = (key) => showMapName(key === null ? null : codes.get(key) ?? "");
   mapState.mount?.destroy();
   mapState.mount = mountChizu($("map-view"), {
     map,
     language: language.lang,
     colors,
-    onHover: (code) => showMapName(code === null ? null : hataCode(code)),
-    onFocus: (code) => showMapName(code === null ? null : hataCode(code)),
-    onSelect: (code) => {
-      if (code !== null && FLAG_SET.has(hataCode(code))) showDetail(hataCode(code));
+    onHover: preview,
+    onFocus: preview,
+    onView: (view) => mapMarkers(regions, codes, colors, view),
+    keepSelection: false,
+    onSelect: (key) => {
+      mapState.mount.select(key);
+      const code = codes.get(key);
+      if (FLAG_SET.has(code)) showDetail(code);
     },
   });
   showMapName(null);
