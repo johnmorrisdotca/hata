@@ -19,6 +19,7 @@ export function answersFor(pool) {
     for (const word of words) {
       if (!word) continue;
       const key = keyOf(word);
+      if (code === "GB" && ["england", "scotland", "wales", "northernireland"].includes(key)) continue;
       if (names.has(key) && names.get(key) !== code) names.set(key, null);
       else names.set(key, code);
     }
@@ -72,7 +73,7 @@ export function datedFlags(record) {
     const date = variant.roleDates["in-use"]?.from;
     if (!date || variant.restricted || flags.some((one) => one.module === variant.module)) continue;
     const found = variantOn(record.code, date, { role: "in-use" });
-    if (found?.id === variant.id && !found.withheld) flags.push({ date, module: variant.module });
+    if (found?.id === variant.id && !found.withheld) flags.push({ date, module: variant.module, file: variant.drawing.file });
   }
   return flags;
 }
@@ -87,10 +88,19 @@ export function questionsOf(kind, pool, records, random, shuffle) {
   });
   if (kind === "all") return shuffle(pool, random).map((answer) => ({ answer, picked: null, options: [] }));
   if (kind === "date") {
-    const dates = pool.map((code) => ({ code, flags: datedFlags(records.get(code)) })).filter(({ flags }) => flags.length >= 2);
+    const dates = pool.map((code) => ({ code, flags: datedFlags(records.get(code)) }))
+      .filter(({ flags }) => flags.some((one) => one.file !== flags[0].file));
     return pick(dates, 10).map(({ code, flags }) => {
-      const [right, ...others] = pick(flags, 4);
-      return make(right.module, others.map((one) => one.module), { code, date: right.date });
+      const [right, ...others] = shuffle(flags, random);
+      const seen = new Set([right.file]);
+      const options = [];
+      for (const one of others) {
+        if (seen.has(one.file)) continue;
+        seen.add(one.file);
+        options.push(one.module);
+        if (options.length === 3) break;
+      }
+      return make(right.module, options, { code, date: right.date });
     });
   }
   const labels = kind === "capital" ? Object.fromEntries(pool.map((code) => [code, NAMES[code].capital])) : CONTINENTS;

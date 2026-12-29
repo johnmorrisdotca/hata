@@ -1,5 +1,11 @@
+import WORLD from "@johnmorrisdotca/chizu/world";
+import { country } from "@johnmorrisdotca/kuni";
 import { expect, test, type Page } from "@playwright/test";
+
+import { flagName } from "../src/names.ts";
 import { at, open } from "./demo.ts";
+
+const { manifest } = await import(new URL("../dist/manifest.js", import.meta.url).href) as typeof import("../src/manifest.ts");
 
 const cards = (page: Page) => page.locator("#match-grid button");
 const card = (page: Page, index: number) => cards(page).nth(index);
@@ -66,16 +72,17 @@ test("resets a pending computer move when a new game starts", async ({ page }) =
   await card(page, 1).click();
   await page.clock.fastForward(500);
   await expect(page.locator("#match-status")).toContainText("Computer’s turn");
+  await page.locator("#match-options").click();
+  await expect(page.locator("#match-table")).toBeVisible();
   await page.clock.fastForward(500);
-  await expect(page.locator('#match-grid [data-state="open"]')).toHaveCount(1);
+  await expect(page.locator('#match-grid [data-state="open"]')).toBeVisible();
   await page.locator(at("new-game")).click();
   await page.clock.fastForward(5000);
   await expect(page.locator('#match-grid [data-state="closed"]')).toHaveCount(8);
   await expect(page.locator("#match-moves-value")).toHaveText("0");
 });
 
-test("stops the clock after the last match and keeps the best time on the device", async ({ page }) => {
-  await start(page, "timed");
+async function finishBoard(page: Page) {
   const seen = new Map<string, number[]>();
   for (let i = 0; i < 8; i += 1) {
     await card(page, i).click();
@@ -90,6 +97,11 @@ test("stops the clock after the last match and keeps the best time on the device
     await card(page, second).click();
   }
   await expect(page.locator("#match-status")).toHaveText("All 4 pairs found!");
+}
+
+test("stops the clock after the last match and keeps the best time on the device", async ({ page }) => {
+  await start(page, "timed");
+  await finishBoard(page);
   const result = await page.locator("#match-clock-value").textContent();
   await page.clock.fastForward(5000);
   await expect(page.locator("#match-clock-value")).toHaveText(result!);
@@ -97,8 +109,19 @@ test("stops the clock after the last match and keeps the best time on the device
   await expect(page.locator("#match-record-value")).toHaveText(result!);
 });
 
+test("keeps a faster record saved while the board was open", async ({ page }) => {
+  await start(page, "timed");
+  const record = page.locator("#match-record-value");
+  await expect(record).toHaveText("–");
+  await page.evaluate(() => localStorage.setItem("hata.match.best.flag.all.8.normal.fast", "100"));
+  await finishBoard(page);
+  await expect(record).toHaveText("0:00.1");
+  await page.reload();
+  await expect(record).toHaveText("0:00.1");
+});
+
 test("offers both colour sets, motifs and all four ways to pair a flag with something else", async ({ page }) => {
-  await open(page, "?lang=en&tab=quiz&kind=match&seed=sets");
+  await start(page, "solo");
   const options = page.locator("#match-options");
   await options.click();
   for (const set of ["blue-white-red", "red-yellow-green", "stars", "cross", "animal"]) {
@@ -110,10 +133,36 @@ test("offers both colour sets, motifs and all four ways to pair a flag with some
     await page.locator("#match-pair").selectOption(pair);
     await page.locator("#match-play").click();
     await expect(cards(page)).toHaveCount(8);
-    await card(page, 0).click();
-    await card(page, 1).click();
-    await expect(page.locator("#match-moves-value")).toHaveText("1");
-    await expect(page.locator('#match-grid [data-state="closed"]')).toHaveCount(6);
+    const faces: string[] = [];
+    for (let i = 0; i < 8; i += 1) {
+      const button = card(page, i);
+      await button.click();
+      faces.push(await button.evaluate((one) =>
+        one.querySelector("img")?.getAttribute("src") ?? one.querySelector("path")?.getAttribute("d") ?? one.textContent ?? "",
+      ));
+      if (i % 2) await page.clock.fastForward(500);
+    }
+    await expect(page.locator("#match-moves-value")).toHaveText("4");
+    const flags = faces.filter((src) => /^dist\/svg\/[a-z]{2}\.svg$/.test(src));
+    expect(flags).toHaveLength(4);
+    expect(new Set(faces).size).toBe(8);
+    for (const src of flags) {
+      const code = src.slice(-6, -4).toUpperCase();
+      const second = faces.findIndex((value) => {
+        if (pair === "name") return value === flagName(code);
+        if (pair === "capital") return value === country(code)!.capital!.en;
+        if (pair === "outline") return value === WORLD.regions.find((one) => one.code === code)!.path;
+        const record = manifest(code)!;
+        return record.variants.some((one) => one.drawing.file !== record.file && one.roleDates["in-use"]?.from && value === `dist/svg/${one.module}.svg`);
+      });
+      expect(second, `${code} · ${pair}`).toBeGreaterThanOrEqual(0);
+      const first = card(page, faces.indexOf(src));
+      if (await first.getAttribute("data-state") === "found") continue;
+      await first.click();
+      await card(page, second).click();
+      await expect(first).toHaveAttribute("data-state", "found");
+    }
+    await expect(page.locator("#match-status")).toHaveText("All 4 pairs found!");
     await options.click();
   }
 });

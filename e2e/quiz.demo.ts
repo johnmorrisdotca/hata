@@ -191,9 +191,14 @@ test("accepts names in any order once, folds kana and keeps skipped places in pl
   const first = await questionCode(page);
   await page.locator(at("next")).click();
   expect(await questionCode(page)).not.toBe(first);
-  for (const name of ["ﾄｳｷｮｳﾄ", "とうきょうと", "JP-13"]) {
+  for (const [name, verdict] of [
+    ["ﾄｳｷｮｳﾄ", "東京都"],
+    ["とうきょうと", "その場所はもう答えました。"],
+    ["JP-13", "別の名前を試してみてください。"],
+  ]) {
     await input.fill(name);
     await input.press("Enter");
+    await expect(page.locator(at("verdict"))).toContainText(verdict);
     await expect(page.locator(at("score"))).toHaveText("1");
   }
   await expect(page.locator(at("progress"))).toContainText("47");
@@ -209,6 +214,23 @@ test("accepts names in any order once, folds kana and keeps skipped places in pl
   await input.press("Enter");
   await expect(page.locator(at("score"))).toHaveText("3");
   await expect(page.locator("#map-quiz")).toHaveAttribute("href", /chizu\/\?map=world&mode=quiz&lang=ja/);
+});
+
+test("accepts Britain and Great Britain but keeps the four constituent names separate", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=all&seed=britain");
+  const input = page.locator(at("typed-input"));
+  for (const name of ["England", "Scotland", "Wales", "Northern Ireland"]) {
+    await input.fill(name);
+    await input.press("Enter");
+    await expect(page.locator(at("verdict"))).toHaveText("Try another name.");
+  }
+  await input.fill("Britain");
+  await input.press("Enter");
+  await expect(page.locator(at("verdict"))).toContainText("United Kingdom");
+  await input.fill("Great Britain");
+  await input.press("Enter");
+  await expect(page.locator(at("verdict"))).toHaveText("You already named that place.");
+  await expect(page.locator(at("score"))).toHaveText("1");
 });
 
 test("finishes only after every place has been named and replays the same set", async ({ page }) => {
@@ -310,12 +332,34 @@ test("asks for the flag in use on a recorded date and omits restricted flags", a
     const right = variantOn(place, date, { role: "in-use" })!;
     expect(right.withheld).toBe(false);
     await expect(prompt).toContainText(date);
-    const codes = await page.locator("#choices button").evaluateAll((buttons) => buttons.map((one) => one.dataset.code));
+    const codes = await page.locator("#choices button").evaluateAll((buttons) => buttons.map((one) => one.dataset.code!));
     expect(codes).toContain(right.module);
     expect(codes).not.toContain("de--swastika-1935");
     expect(new Set(codes).size).toBe(codes.length);
+    const files = codes.map((code) => manifest(place)!.variants.find((one) => one.module === code)!.drawing.file);
+    expect(new Set(files).size).toBe(files.length);
+    expect(files.length).toBeGreaterThanOrEqual(2);
     await page.locator(`#choices button[data-code="${right.module}"]`).click();
     await expect(page.locator(at("score"))).toHaveText(String(q + 1));
     await page.locator(at("next")).click();
   }
+});
+
+test("keeps the dated answer when two periods use the same drawing", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=date&seed=history");
+  const questions: { code: string; date: string; answer: string; options: string[] }[] = await page.evaluate(async () => {
+    const path = "/quiz.js";
+    const { questionsOf } = await import(path);
+    const source = "/dist/manifest.js";
+    const { manifest } = await import(source);
+    const codes = ["DE", "RU", "LY"];
+    const records = new Map(codes.map((code) => [code, manifest(code)]));
+    return questionsOf("date", codes, records, () => 0, (list: unknown[]) => list);
+  });
+  expect(questions.map((one) => one.code)).toEqual(["DE", "RU"]);
+  expect(questions[0].date).toBe("1871-04-16");
+  expect(questions[0].answer).toBe("de--imperial-bwr");
+  expect(questions[0].options).toEqual(["de--imperial-bwr", "de--weimar-bkrg", "de"]);
+  expect(questions[1].answer).toBe("ru--tricolour-empire");
+  expect(questions[1].options).toHaveLength(4);
 });

@@ -59,7 +59,8 @@ export function matching({ $, say, nameOf, language, records, pool, generator, h
     if (pair === "older") {
       return codes.filter((code) => {
         if (!older.has(code)) {
-          const flags = datedFlags(records.get(code)).filter((one) => one.module !== code.toLowerCase());
+          const record = records.get(code);
+          const flags = datedFlags(record).filter((one) => one.file !== record.file);
           older.set(code, flags.at(-1));
         }
         return older.get(code);
@@ -92,11 +93,21 @@ export function matching({ $, say, nameOf, language, records, pool, generator, h
     if (board) draw();
   }
 
+  function readBest(key) {
+    try {
+      const best = Number(localStorage.getItem(key));
+      return Number.isFinite(best) && best > 0 ? best : 0;
+    } catch {
+      return 0;
+    }
+  }
+
   async function start(nextSeed) {
     stop();
     seed = nextSeed;
     const current = revision;
     grid.replaceChildren();
+    table.hidden = !field("settings").hidden;
     table.dataset.theme = settings.theme;
     status.textContent = "";
     field("stats").hidden = true;
@@ -124,14 +135,8 @@ export function matching({ $, say, nameOf, language, records, pool, generator, h
       { code, face: settings.pair },
     ]), random);
     const key = `hata.match.best.${settings.pair}.${settings.board}.${count}.${settings.level}.${settings.speed}`;
-    let best = 0;
-    try {
-      best = Number(localStorage.getItem(key)) || 0;
-    } catch {
-      best = 0;
-    }
     board = {
-      cards, random, key, best, open: [], seen: [], found: new Set(), pairs: [0, 0],
+      cards, random, key, best: readBest(key), open: [], seen: [], found: new Set(), pairs: [0, 0],
       turn: 0, started: null, elapsed: 0, moves: 0, mistakes: 0, busy: false,
     };
     field("stats").hidden = false;
@@ -215,7 +220,10 @@ export function matching({ $, say, nameOf, language, records, pool, generator, h
   function finish() {
     clearInterval(clock);
     board.elapsed = Math.max(1, Date.now() - board.started);
-    if (settings.players === "timed" && (!board.best || board.elapsed < board.best)) {
+    if (settings.players !== "timed") return;
+    const stored = readBest(board.key);
+    if (stored && (!board.best || stored < board.best)) board.best = stored;
+    if (!board.best || board.elapsed < board.best) {
       board.best = board.elapsed;
       try {
         localStorage.setItem(board.key, String(board.best));
@@ -294,7 +302,7 @@ export function matching({ $, say, nameOf, language, records, pool, generator, h
   }
   function showSettings(open) {
     field("settings").hidden = !open;
-    table.hidden = open;
+    table.hidden = open && (board?.started == null || finished());
     field("options").setAttribute("aria-expanded", String(open));
     if (!open) field("options").focus({ preventScroll: true });
   }
