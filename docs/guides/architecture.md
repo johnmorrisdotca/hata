@@ -12,7 +12,7 @@ src/
 ├── index.ts            the main entry: the codes, flagCode, flagUrl, and the helpers from svg.ts
 ├── svg.ts              aspectOf, frame and toDataUri: pure string work on a flag's SVG
 ├── load.ts             the "/load" entry: a flag by its code, by dynamic import, framed as measured
-├── nameFold.ts         the fold a name is compared by, the same one Kuni 1.18 uses, so /names does not pull Kuni in
+├── nameFold.ts         the same name folding as the version of Kuni used to build the data, so /names can run on its own
 ├── names.ts            the "/names" entry: names, alpha-3, numeric, IOC and FIFA lookups, and flag emoji
 ├── names/              one "/names/<language>" entry each (fr, es, de, zh-Hans, zh-Hant, ko, pt, ar, ru): that language's country names only
 ├── organisations.ts    the "/organisations" entry: the flags of international organisations by their "org:" id

@@ -58,6 +58,8 @@ test("each chip shows the number of flags it would find and selects those flags"
     await expect(chip).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(at("count"))).toHaveText(`${codes.length} of ${FLAG_CODES.length} flags`);
     await expect(shown(page)).toHaveCount(codes.length);
+    const visible = await shown(page).locator("button").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-code")));
+    expect(visible, name).toEqual(codes);
     await tap(page, chip, testInfo);
     await expect(shown(page)).toHaveCount(47);
   }

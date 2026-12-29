@@ -97,8 +97,10 @@ const fromMeasure = (measured: Measured, colours: number): TagRecord[] => {
 const hasRepeatedBands = (svg: string): boolean => {
   const width = /viewBox="0 0 (\d+) /.exec(svg)?.[1];
   if (width === undefined) return false;
-  for (const [, path] of svg.matchAll(/<path [^>]*stroke="[^"]+"[^>]* d="([^"]+)"/g)) {
-    const runs = /^M0 \d+h(\d+)m0 ([1-9]\d*)H0m0 \2h\1/.exec(path!);
+  for (const [path] of svg.matchAll(/<path\s[^>]*>/g)) {
+    const stroke = /\sstroke="([^"]+)"/.exec(path)?.[1]?.trim().toLowerCase();
+    if (!stroke || stroke === "none") continue;
+    const runs = /\sd="M0 \d+h(\d+)m0 ([1-9]\d*)H0m0 \2h\1/.exec(path);
     if (runs?.[1] === width) return true;
   }
   return false;
