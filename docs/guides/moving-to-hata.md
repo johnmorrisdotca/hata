@@ -79,7 +79,7 @@ import { flag } from "@johnmorrisdotca/hata/load";
 const brazil = await flag("BR", { shape: "round", label: "Brazil" });   // an SVG string drawn for the circle
 ```
 
-What changes: a round hata flag is drawn again for the circle where a crop would lose a colour (the red bars of Canada's), where a circle-flags drawing is one design for the circle. A circle-flags file for a place hata has no flag for (the README names `es-ib`, the Balearic Islands) has no equal yet (MODULES-1412).
+What changes: a round hata flag is drawn again for the circle where a crop would lose a colour (the red bars of Canada's), where a circle-flags drawing is one design for the circle. A circle-flags file for a place hata has no flag for (the README names `es-ib`, the Balearic Islands) has no equal yet.
 
 ## From react-world-flags
 

@@ -79,7 +79,7 @@ import { flag } from "@johnmorrisdotca/hata/load";
 const brazil = await flag("BR", { shape: "round", label: "Brazil" });   // 円のために描かれたSVGの文字列
 ```
 
-変わる点：円形のHataの旗は、切り取ると色が失われる場合（カナダの赤い帯）、円のために描き直されます。circle-flagsの図は、円のための1つのデザインです。Hataに旗がない地域のcircle-flagsのファイル（READMEにある`es-ib`、バレアレス諸島）には、まだ同等のものがありません（MODULES-1412）。
+変わる点：円形のHataの旗は、切り取ると色が失われる場合（カナダの赤い帯）、円のために描き直されます。circle-flagsの図は、円のための1つのデザインです。Hataに旗がない地域のcircle-flagsのファイル（READMEにある`es-ib`、バレアレス諸島）には、まだ同等のものがありません。
 
 ## react-world-flagsから
 
