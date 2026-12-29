@@ -33,17 +33,6 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `features` | Features | 模様 |
 | `colours` | Colours | 色 |
 | `only_colours` | Only these | この色だけ |
-| `colour_red` | Red | 赤 |
-| `colour_orange` | Orange | オレンジ |
-| `colour_yellow` | Yellow | 黄 |
-| `colour_green` | Green | 緑 |
-| `colour_light-blue` | Light blue | 水色 |
-| `colour_blue` | Blue | 青 |
-| `colour_purple` | Purple | 紫 |
-| `colour_brown` | Brown | 茶 |
-| `colour_black` | Black | 黒 |
-| `colour_grey` | Grey | 灰 |
-| `colour_white` | White | 白 |
 | `tag_source_computed` | computed | 図から計算 |
 | `tag_source_wikidata` | Wikidata | ウィキデータ |
 | `tag_source_reviewed` | reviewed | 確認済み |
@@ -216,6 +205,17 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `place_wrong` | Not quite. The answer is {name}. | 残念！正解は{name}です。 |
 | `date_right` | Right! | 正解！ |
 | `date_wrong` | The right flag is marked. | 正解の旗に印を付けました。 |
+| `colour_red` | Red | 赤 |
+| `colour_orange` | Orange | オレンジ |
+| `colour_yellow` | Yellow | 黄 |
+| `colour_green` | Green | 緑 |
+| `colour_light-blue` | Light blue | 水色 |
+| `colour_blue` | Blue | 青 |
+| `colour_purple` | Purple | 紫 |
+| `colour_brown` | Brown | 茶 |
+| `colour_black` | Black | 黒 |
+| `colour_grey` | Grey | 灰 |
+| `colour_white` | White | 白 |
 | `options` | Options | 設定 |
 | `fullscreen` | Full screen | 全画面 |
 | `full_error` | Full screen is unavailable. | 全画面表示は使えません。 |
