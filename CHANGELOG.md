@@ -25,6 +25,8 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The "Flags by date" quiz no longer offers two flags that differ only in their number of stars, such as two of Brazil’s.
+- 「日付で選ぶ旗」のクイズでは、星の数だけが違う旗（ブラジルの旗など）を、同じ問題の選択肢に並べなくなりました。
 - `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`, so the corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` turn those effects off.
 - `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとるようになり、旗の角まで見えて、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
 - When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
