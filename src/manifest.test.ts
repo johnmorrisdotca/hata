@@ -30,10 +30,37 @@ describe("coverage against Kuni", () => {
   });
 
   it("has every country's whole first level accounted for, and names no code Kuni does not know", () => {
-    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20, NL: 18, PT: 20, PK: 7, ET: 13 };
+    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20, NL: 18, PT: 20, PK: 7, ET: 13, ID: 7, IN: 36, RU: 83 };
     expect(Object.keys(expected)).toEqual([...SUBDIVISION_COUNTRIES]);
     for (const [country, count] of Object.entries(expected)) expect(subdivisionsOf(country), country).toHaveLength(count);
     for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) expect([...kuniCodes, ...historicalCodes], code).toContain(code);
+  });
+
+  it("accounts for Indonesia's island groups without using a province's flag for its group", async () => {
+    expect(leftOut("id-jw")?.reason).toContain("island group");
+    for (const code of ["ID-JB", "ID-JT"]) {
+      expect(leftOut(code)).toBeNull();
+      expect(await flag(code)).toBeNull();
+    }
+  });
+
+  it("distinguishes a proposed flag, an unadopted flag and a former flag in India", async () => {
+    expect(leftOut("IN-KA")?.reason).toContain("proposed");
+    expect(leftOut("IN-DL")?.reason).toContain("not adopted");
+    expect(leftOut("IN-JK")?.reason).toContain("2019");
+    for (const code of ["IN-JK", "IN-LA", "PK-GB"]) {
+      expect(leftOut(code)).toMatchObject({ disputed: true, defaultVariant: null, variants: [] });
+      expect(await flag(code)).toBeNull();
+    }
+    expect(manifest("PK-JK")).toMatchObject({ disputed: true, defaultVariant: "azad-kashmir" });
+  });
+
+  it("keeps the Ukrainian codes for contested regions out of Russia's list", () => {
+    expect(subdivisionsOf("RU")).toContain("RU-BA");
+    for (const code of ["UA-43", "UA-40", "UA-14", "UA-09"]) {
+      expect(manifest(code)).toBeNull();
+      expect(leftOut(code)).toBeNull();
+    }
   });
 
   it("ships all 47 Japanese prefecture flags", () => {

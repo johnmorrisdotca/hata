@@ -646,6 +646,7 @@ for (const one of variantAliases) {
 for (const old of readdirSync(FLAGS_DIR)) if (!written.has(old)) rmSync(join(FLAGS_DIR, old));
 
 const codes = shipped.map((one) => one.place.code);
+const subdivisionCountries = new Set(shipped.filter((one) => one.place.code.includes("-")).map((one) => one.place.group));
 const columns = (list: string[], per: number): string => {
   const lines: string[] = [];
   for (let at = 0; at < list.length; at += per) lines.push(`  ${list.slice(at, at + per).map(quote).join(", ")},`);
@@ -658,7 +659,7 @@ writeDocumentedFile(
 
 /**
  * Every code with a flag in this version, in order: the countries by ISO 3166-1 alpha-2 code ("AD" to "ZW", and
- * "XK" for Kosovo), then the first-level subdivisions of ${SUBDIVISION_COUNTRIES.length} countries by ISO 3166-2 code ("AT-1", "AU-NSW",
+ * "XK" for Kosovo), then the first-level subdivisions of ${subdivisionCountries.size} countries by ISO 3166-2 code ("AT-1", "AU-NSW",
  * "CA-AB", "DE-BY", "JP-01", "US-AK"), then ${shipped.filter((one) => one.place.group === "historical").length} former countries by their ISO 3166-3 code ("ANHH" the Netherlands Antilles, "DDDE" East Germany,
  * "SUHH" the Soviet Union, "YUCS" Yugoslavia) or, where that standard has none, the IOC's ("FRG", "BOH", "WIF"). The
  * other codes a table holds for them ("SU", "URS", "GDR") are \`FLAG_ALIASES\`, which \`flagCode\` and \`flag\` read. A place
@@ -1015,6 +1016,9 @@ const groupName: Record<Group, string> = {
   pt: "Portugal's districts and autonomous regions",
   pk: "Pakistan's provinces and territories",
   et: "Ethiopia's regions and chartered cities",
+  id: "Indonesia's island groups",
+  in: "India's states and union territories",
+  ru: "Russia's federal subjects",
   reserved: "Places with a code ISO 3166-1 reserves",
   historical: "Former countries",
 };
@@ -1043,6 +1047,7 @@ made is in \`scripts/choose.ts\`; the reason for each flag is in its row.
 ${groups
   .map((group) => {
     const { total, flags } = count(group);
+    if (flags === 0) return `## ${groupName[group]}: 0 of ${total}\n\nSee [the reasons for each code](left-out.md).`;
     return `## ${groupName[group]}: ${flags} of ${total}
 
 | Code | Place | Drawing | Licence | Author | Size | Why this drawing |
@@ -1060,8 +1065,7 @@ const lookAt = shipped.filter((one) => one.designDiffers.length > 0);
 const unreviewed = lookAt.filter((one) => REVIEWED[one.place.code] === undefined).map((one) => one.place.code);
 const leftOutDoc = `# The codes with no flag in this version, and why
 
-Made by \`pnpm data\`; a test fails if this list and the data differ. Every code Kuni knows (${places.filter((place) => place.group !== "historical").length}: the
-${places.filter((place) => place.group === "country").length} countries and the first level of ${SUBDIVISION_COUNTRIES.join(", ")}), and every former country or team of sport that Hata lists (${places.filter((place) => place.group === "historical").length}, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
+Made by \`pnpm data\`. Each of the ${places.filter((place) => place.group === "country").length} countries in Kuni, the first-level subdivisions of ${SUBDIVISION_COUNTRIES.join(", ")}, the places with reserved codes and the ${places.filter((place) => place.group === "historical").length} former countries and teams of sport has a flag or a reason here.
 The decisions behind the reasons are in [decisions.md](decisions.md).
 
 ${

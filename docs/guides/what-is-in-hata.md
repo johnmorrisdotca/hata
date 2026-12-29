@@ -17,7 +17,7 @@ Hata is the flag set a site that already knows its countries and regions by ISO 
   17 of France's 26 regions and overseas collectivities, 26 of Switzerland's 26 cantons, 9 of Austria's 9 states,
   27 of Brazil's 27 states and Federal District, 12 of Spain's 19 autonomous communities and cities, 15 of Italy's 20 regions, 16 of the Netherlands' 18 provinces and Caribbean territories, 1 of Portugal's 20 districts and autonomous regions, 3 of Pakistan's 7 provinces and territories, 11 of Ethiopia's 13 regions and chartered cities and 52 former countries that a medal table or a record book
   still names (the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia, Austria-Hungary, the Ottoman Empire,
-  Prussia, the Kingdom of Hawaii and 44 more: see [former countries](former-countries.md)). The 71 codes with no flag are listed with their reasons.
+  Prussia, the Kingdom of Hawaii and 44 more: see [former countries](former-countries.md)). The 197 codes with no flag are listed with their reasons. These include India's 36 states and union territories, Indonesia's seven island groups and Russia's 83 federal subjects. The Russian flags and licences still need checking.
 - **Disputed and alternative flags, offered side by side.** A place with more than one flag in real use has them all,
   each with a status (official, de facto, historical or local), dates, the reason it is offered and a source, and a
   `disputed` mark where more than one authority claims the place's flag: Afghanistan's Republic tricolour and the

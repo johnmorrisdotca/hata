@@ -5,7 +5,7 @@
 //      more than one current item carries the code, ITEM in data-config.ts must name the one meant.
 //   2. If any statement left is ranked preferred, only the preferred ones count.
 //   3. If one file is left, it is the flag. If several are, CHOSEN in data-config.ts must name one of them.
-//   4. None left, or no item for the code: no flag, with that reason.
+//   4. No current flag, no item, or the code was outside the saved query: give the reason.
 //
 // Two lines of data-config.ts come first: SAME_PLACE (a subdivision code that is a country's code too, such as
 // FR-971 for Guadeloupe, takes the country's selection whole) and NAMED (a subdivision whose Commons file is named
@@ -35,6 +35,7 @@ interface WikidataItem {
 
 interface WikidataSnapshot {
   read: string;
+  queries?: { subdivisions: string };
   countries: Record<string, WikidataItem[]>;
   subdivisions: Record<string, WikidataItem[]>;
   // The former countries' items, by the code this package gives them (HISTORICAL in data-config.ts): ended items and ended statements stay.
@@ -93,14 +94,19 @@ const selectHistorical = (code: string, items: readonly WikidataItem[] | undefin
  * One place's selection from the whole snapshot: a country by its code, a subdivision by its own, and a code in
  * SAME_PLACE by the country it is the same place as (the selection keeps the subdivision's code).
  */
-const selectPlace = (code: string, snapshot: Pick<WikidataSnapshot, "countries" | "subdivisions" | "historical">): Selection => {
+const selectPlace = (code: string, snapshot: Pick<WikidataSnapshot, "countries" | "subdivisions" | "historical" | "queries">): Selection => {
   if (HISTORICAL[code] !== undefined) return selectHistorical(code, snapshot.historical[code]);
   const reserved = RESERVED[code];
   if (reserved?.file != null) return { code, file: reserved.file, item: null, rule: "named", why: reserved.why, others: [] };
   const same = SAME_PLACE[code];
   if (same !== undefined) return { ...select(same, (same.includes("-") ? snapshot.subdivisions : snapshot.countries)[same]), code };
 
-  return select(code, (code.includes("-") ? snapshot.subdivisions : snapshot.countries)[code]);
+  if (!code.includes("-")) return select(code, snapshot.countries[code]);
+  const items = snapshot.subdivisions[code];
+  if (items === undefined && snapshot.queries && !snapshot.queries.subdivisions.includes(`"${code}"`)) {
+    return { code, file: null, item: null, reason: "The saved query did not cover this region. Its official flag and the drawing's licence still need checking." };
+  }
+  return select(code, items);
 };
 
 export { select, selectPlace };

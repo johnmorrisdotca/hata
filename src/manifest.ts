@@ -81,8 +81,8 @@ const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS.map((one) => ({
 })));
 
 /**
- * Every code Kuni knows that has no flag in this version, with the reason: no source names one, or the only
- * drawing's licence is not one this package can ship. Frozen.
+ * Every covered code with no flag in this version, with the reason. The record says whether a flag or its
+ * licence still needs checking. Frozen.
  *
  * @example
  * ```ts
@@ -123,7 +123,7 @@ const normal = (code: string): string => {
 const manifest = (code: string): FlagRecord | null => BY_CODE.get(normal(code)) ?? null;
 
 /**
- * Why a code Kuni knows has no flag in this version.
+ * Why a covered code has no flag in this version.
  *
  * @param code - A code in any case.
  * @returns The record with its reason, or `null` when the code has a flag, or is not one Kuni knows here.

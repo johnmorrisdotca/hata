@@ -91,7 +91,7 @@ interface FlagRecord {
   colours: FlagColour[];
   /** What is on the flag, as tags from a closed list, each with where it comes from and what it rests on; see `FlagTagRecord`. */
   tags: FlagTagRecord[];
-  /** True where more than one authority or community claims the place's flag at the same time (Afghanistan, Northern Ireland); this package takes no side, and says why each default was chosen (README). */
+  /** True where the territory or the choice of flag is disputed (Azad Kashmir, Afghanistan). The record explains the choice of flag. */
   disputed: boolean;
   /** The `id` of the variant `flag(code)` gives; null where the place has one flag (`variants` is then empty) or none of its own by default. */
   defaultVariant: string | null;
@@ -410,7 +410,7 @@ interface Variant {
 }
 
 /**
- * A code Kuni knows, or a former team of sport Hata lists, that has no flag in this version, and why.
+ * A covered code with no flag in this version, and why.
  *
  * @example
  * ```ts
@@ -423,7 +423,7 @@ interface Variant {
 interface LeftOutRecord {
   /** The code, as Kuni writes it (a former team's is the IOC's: "EUN"). */
   code: string;
-  /** Why: `no-flag` (no source names one), `not-svg` (the source's file is not an SVG) or `licence` (not public domain, CC0 or CC BY). */
+  /** Why: `no-flag` (no flag selected), `not-svg` (the source's file is not an SVG) or `licence` (not public domain, CC0 or CC BY). */
   kind: "no-flag" | "not-svg" | "licence";
   /** The reason in a sentence. */
   reason: string;
@@ -433,7 +433,7 @@ interface LeftOutRecord {
   page: string | null;
   /** The licence Commons gives the file, where it was the reason; null otherwise. */
   licence: string | null;
-  /** True where the place's flag is claimed by more than one authority or community (Northern Ireland). */
+  /** True where the territory or the choice of flag is disputed (Jammu and Kashmir, Northern Ireland). */
   disputed: boolean;
   /** The `id` of the variant a place with no flag of its own gives by default: always null here, since a code in this list has no default flag. */
   defaultVariant: string | null;

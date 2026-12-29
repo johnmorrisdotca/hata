@@ -4,12 +4,12 @@
 import { FORMER_HISTORICAL, FORMER_VARIANTS } from "./former-flags.ts";
 import { HISTORIC } from "./historic-flags.ts";
 
-// The first level of these countries' subdivisions has flags in this version. Kuni's lists are the ones checked, and
+// These countries' first-level subdivisions are covered. Kuni's lists are the ones checked, and
 // a country is added only whole: every first-level code Kuni gives it has a flag here or a reason in NO_FLAG (or one
 // the build writes itself, such as a licence that is not free). Japan, Canada and the United States came in 1.0.0;
 // Australia, the United Kingdom, Germany and France in 1.1.0, with Switzerland, Austria and Brazil; Spain and Italy
-// after them, each community and region with a flag or a reason, then the Netherlands and Portugal. Mexico and India wait (docs/decisions.md says why).
-const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT", "NL", "PT", "PK", "ET"] as const;
+// after them, each community and region with a flag or a reason, then the Netherlands and Portugal. The reasons for the other countries are in docs/decisions.md.
+const SUBDIVISION_COUNTRIES = ["JP", "CA", "US", "AU", "GB", "DE", "FR", "CH", "AT", "BR", "ES", "IT", "NL", "PT", "PK", "ET", "ID", "IN", "RU"] as const;
 
 // Subdivision codes that are the same place as a country code: France's overseas regions and collectivities, which
 // ISO 3166 lists both as countries and as French subdivisions. The subdivision takes whatever the country's code
@@ -148,7 +148,52 @@ for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET",
 // Codes with no flag in this version, and why. The coverage test holds every code of Kuni to either a flag or a
 // line here (or a line the build writes itself, such as a licence that is not free).
 const PORTUGAL_DISTRICT = "Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none.";
+const INDONESIAN_ISLAND_GROUP = "This code covers an island group. Provincial flags belong to the second level and do not represent the whole group.";
+const INDIAN_REGION = "No official flag is recorded for this state or union territory.";
 const NO_FLAG: Readonly<Record<string, string>> = {
+  "ID-JW": INDONESIAN_ISLAND_GROUP,
+  "ID-KA": INDONESIAN_ISLAND_GROUP,
+  "ID-ML": INDONESIAN_ISLAND_GROUP,
+  "ID-NU": INDONESIAN_ISLAND_GROUP,
+  "ID-PP": INDONESIAN_ISLAND_GROUP,
+  "ID-SL": INDONESIAN_ISLAND_GROUP,
+  "ID-SM": INDONESIAN_ISLAND_GROUP,
+  "IN-AN": INDIAN_REGION,
+  "IN-AP": INDIAN_REGION,
+  "IN-AR": INDIAN_REGION,
+  "IN-AS": INDIAN_REGION,
+  "IN-BR": INDIAN_REGION,
+  "IN-CG": INDIAN_REGION,
+  "IN-CH": INDIAN_REGION,
+  "IN-DH": INDIAN_REGION,
+  "IN-DL": "Delhi has not adopted the flag listed for it.",
+  "IN-GA": INDIAN_REGION,
+  "IN-GJ": INDIAN_REGION,
+  "IN-HP": INDIAN_REGION,
+  "IN-HR": INDIAN_REGION,
+  "IN-JH": INDIAN_REGION,
+  "IN-JK": "The former state of Jammu and Kashmir stopped using its flag in 2019. The present union territory has no official flag.",
+  "IN-KA": "Karnataka has proposed a flag but has not adopted it.",
+  "IN-KL": INDIAN_REGION,
+  "IN-LA": "No official flag is recorded for the union territory of Ladakh.",
+  "IN-LD": INDIAN_REGION,
+  "IN-MH": INDIAN_REGION,
+  "IN-ML": INDIAN_REGION,
+  "IN-MN": INDIAN_REGION,
+  "IN-MP": INDIAN_REGION,
+  "IN-MZ": INDIAN_REGION,
+  "IN-NL": INDIAN_REGION,
+  "IN-OD": INDIAN_REGION,
+  "IN-PB": INDIAN_REGION,
+  "IN-PY": INDIAN_REGION,
+  "IN-RJ": INDIAN_REGION,
+  "IN-SK": INDIAN_REGION,
+  "IN-TN": INDIAN_REGION,
+  "IN-TR": INDIAN_REGION,
+  "IN-TS": INDIAN_REGION,
+  "IN-UK": INDIAN_REGION,
+  "IN-UP": INDIAN_REGION,
+  "IN-WB": INDIAN_REGION,
   "ET-DD":
     "Dire Dawa has a flag on Commons (Flag of Dire Dawa, Ethiopia.svg), but the file declares more XML entities than the optimiser reads (its limit guards against an entity-expansion attack), so it cannot be shipped as it is, and nothing is redrawn. Held back until Commons has a cleaner drawing of the same flag.",
   "PT-01": PORTUGAL_DISTRICT,
@@ -802,6 +847,9 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
       },
     ],
   },
+  "IN-JK": { disputed: true, default: null, variants: [] },
+  "IN-LA": { disputed: true, default: null, variants: [] },
+  "PK-GB": { disputed: true, default: null, variants: [] },
   "PK-JK": {
     disputed: true,
     default: "azad-kashmir",
