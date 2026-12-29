@@ -6,8 +6,30 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-- Look up the design, adoption date, designer, official meanings and use of a flag with `flagFacts` in `/facts` or through the manifest. / `/facts` の `flagFacts` やマニフェストで、旗の図柄、採用日、デザイナー、公的な意味、使い方を調べられます。
-- See recent flag changes and proposals in the guides. Dated lookups now cover the current flags of Honduras, Kyrgyzstan, Mississippi and Utah. / ガイドで最近の旗の変更や提案を読めます。日付を指定して、ホンジュラス、キルギス、ミシシッピ州、ユタ州の現在の旗を調べられます。
+## [1.39.0] - 2026-12-29
+
+### Added
+
+- Look up the design, adoption date, designer, official meanings and use of a flag with `flagFacts` in `/facts` or through the manifest.
+- `/facts` の `flagFacts` やマニフェストで、旗の図柄、採用日、デザイナー、公的な意味、使い方を調べられます。
+- Filter the gallery by flag kind: see Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. National shows country flags, Regional shows flags such as those of Japan’s prefectures, and downloads name the flag you chose.
+- ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を、出典や使用期間とともに見られます。「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示し、ダウンロードした一覧には選んだ旗の名前が入ります。
+- Find flags by features and colours with `flagsWith` and `flagCounts`. The gallery shows a count on each choice, and the details show where each feature comes from.
+- `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します。
+- The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶.
+- `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます。
+- `leftOut(code)` now explains why there is no flag for each of India’s 36 states and union territories and Indonesia’s seven island groups. It also lists Russia’s 83 federal subjects, whose flags and licences are still to be checked.
+- `leftOut(code)` で、インドの36の州・連邦直轄領とインドネシアの7つの島のグループに旗がない理由を確認できます。ロシアの83の連邦構成主体も一覧に加えました。旗とライセンスの確認はこれからです。
+- The guides list recent flag changes and proposals. Dated lookups now cover the current flags of Honduras, Kyrgyzstan, Mississippi and Utah.
+- ガイドで最近の旗の変更や提案を読めます。日付を指定して、ホンジュラス、キルギス、ミシシッピ州、ユタ州の現在の旗を調べられます。
+
+### Fixed
+
+- `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`, so the corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` turn those effects off.
+- `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとるようになり、旗の角まで見えて、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
+- When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
+- 日付のある旗も既定の旗もない地域では、`flagOn(code, date)` が `leftOut(code)` と同じ理由を返すようになりました。
+
 ## [1.38.0] - 2026-12-28
 
 ### Added
@@ -18,26 +40,6 @@ All notable changes to this project are written here. The format follows
 - 似た旗、色、旗の一部、大陸、首都、日付で選ぶ旗のクイズを追加しました。仲間はずれを探したり、好きな順番で全部の名前を答えたりできます。別名やかなでも答えられます（MODULES-1424）。
 - Match flags with flags, names, capitals, outlines or earlier flags. Play alone, with a friend or against the computer, or try to beat your best time. Share a board or play the daily game (MODULES-1419).
 - 旗を、同じ旗、名前、首都、国の形、昔の旗のどれかと組み合わせるペア探しを追加しました。ひとりでも、友だちやコンピューターと対戦しても遊べます。最短記録に挑戦したり、カードの並びを共有したり、今日の問題を遊んだりできます（MODULES-1419）。
-- National shows country flags. Regional shows flags such as those of Japan’s prefectures. Downloads include the selected flag’s name and code. / 「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示します。ダウンロードした一覧には、選んだ旗の名前とコードが入ります。
-- Filter the gallery by flag kind. See Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. / ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を出典や使用期間とともに見られます。
-### Added
-
-- `leftOut(code)` now explains why there is no flag for each of India's 36 states and union territories and Indonesia's seven island groups. It also lists Russia's 83 federal subjects pending a check of their flags and licences (MODULES-1415).
-- `leftOut(code)` で、インドの36の州・連邦直轄領とインドネシアの7つの島のグループに旗がない理由を確認できます。ロシアの83の連邦構成主体も一覧に加えました。旗とライセンスの確認はこれからです（MODULES-1415）。
-
-### Fixed
-
-- When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
-- 日付のある旗も既定の旗もない地域では、`flagOn(code, date)` が `leftOut(code)` と同じ理由を返すようになりました。
-### Added
-
-- Use `flagsWith` and `flagCounts` to find flags by features and colours. The gallery shows counts on each choice and the source of each feature in the details (MODULES-1423).
-- `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します（MODULES-1423）。
-- The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶 (MODULES-1425).
-- `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます（MODULES-1425）。
-### Fixed
-
-- `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`. The corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` now turn those effects off. / `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとります。旗の角まで見え、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
 
 ## [1.37.1] - 2026-12-28
 
