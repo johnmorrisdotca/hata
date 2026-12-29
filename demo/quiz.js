@@ -78,6 +78,9 @@ export function datedFlags(record) {
   return flags;
 }
 
+// Flags that differ only in the number of their stars look the same at the size of an answer.
+const lookOf = (flag) => flag.module.replace(/--(?:[a-z]+-\d+-stars|stars-\d+)$/, "");
+
 export function questionsOf(kind, pool, records, random, shuffle) {
   const pick = (list, n) => shuffle(list, random).slice(0, n);
   const make = (answer, others, extra = {}) => ({
@@ -89,14 +92,14 @@ export function questionsOf(kind, pool, records, random, shuffle) {
   if (kind === "all") return shuffle(pool, random).map((answer) => ({ answer, picked: null, options: [] }));
   if (kind === "date") {
     const dates = pool.map((code) => ({ code, flags: datedFlags(records.get(code)) }))
-      .filter(({ flags }) => flags.some((one) => one.file !== flags[0].file));
+      .filter(({ flags }) => flags.some((one) => one.file !== flags[0].file && lookOf(one) !== lookOf(flags[0])));
     return pick(dates, 10).map(({ code, flags }) => {
       const [right, ...others] = shuffle(flags, random);
-      const seen = new Set([right.file]);
+      const seen = new Set([right.file, lookOf(right)]);
       const options = [];
       for (const one of others) {
-        if (seen.has(one.file)) continue;
-        seen.add(one.file);
+        if (seen.has(one.file) || seen.has(lookOf(one))) continue;
+        seen.add(one.file).add(lookOf(one));
         options.push(one.module);
         if (options.length === 3) break;
       }

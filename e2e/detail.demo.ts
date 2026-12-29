@@ -17,6 +17,8 @@ test("opens on a tap with the flag's names, code, proportions, source, licence a
   await expect(facts).toContainText("Wikimedia Commons");
   await expect(facts).toContainText("Public domain");
   await expect(facts).toContainText("insignia");
+  await expect(facts).toContainText("Sun (Wikidata)");
+  await expect(facts).toContainText("Circle (unreviewed)");
   await expect(facts.locator("a").first()).toHaveAttribute("href", /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   // Each shape shows the whole flag beside a crop of it, and says how each was made and which is the default.
   await expect(page.locator(`${at("frames")} img`)).toHaveCount(6);
@@ -29,6 +31,12 @@ test("opens on a tap with the flag's names, code, proportions, source, licence a
   await tap(page, at("close"), testInfo);
   await expect(panel).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+test("shows where the bands on the German flag come from", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&set=country&q=Germany");
+  await tap(page, at("tile-DE"), testInfo);
+  await expect(page.locator(at("facts"))).toContainText("Horizontal stripes (computed)");
 });
 
 test("says which drawing won and why, and what it was kept over", async ({ page }, testInfo) => {
@@ -58,6 +66,7 @@ test("shows the original prefecture drawings and links their official notices", 
     await expect(page.locator(at("detail-title"))).toHaveText(title);
     const facts = page.locator(at("facts"));
     await expect(facts).toContainText("公式仕様に基づく独自作図");
+    await expect(facts).toContainText("しるし (確認済み)");
     await expect(facts).toContainText("CC0 1.0");
     const source = facts.getByRole("link", { name: notice });
     await expect(source).toHaveAttribute("href", /^https:\/\/web\.archive\.org\//);

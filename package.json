@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/hata",
-  "version": "1.38.0",
+  "version": "1.39.0",
   "description": "Hata 旗 — Country and region flags as SVG: country, regional and former-country flags (the Soviet Union, Yugoslavia and more), native ratios and curated frames, source/author/licence metadata, one module per flag, lazy loading and an optional custom element. Zero dependencies.",
   "keywords": [
     "flags",
@@ -73,6 +73,10 @@
     "./load": {
       "types": "./dist/load.d.ts",
       "default": "./dist/load.js"
+    },
+    "./facts": {
+      "types": "./dist/facts.d.ts",
+      "default": "./dist/facts.js"
     },
     "./manifest": {
       "types": "./dist/manifest.d.ts",

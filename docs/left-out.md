@@ -1,7 +1,6 @@
 # The codes with no flag in this version, and why
 
-Made by `pnpm data`; a test fails if this list and the data differ. Every code Kuni knows (582: the
-250 countries and the first level of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT, NL, PT, PK, ET), and every former country or team of sport that Hata lists (71, the Olympic teams that marched under the Olympic flag among them), either has a flag or is here with its reason.
+Made by `pnpm data`. Each of the 250 countries in Kuni, the first-level subdivisions of JP, CA, US, AU, GB, DE, FR, CH, AT, BR, ES, IT, NL, PT, PK, ET, ID, IN, RU, the places with reserved codes and the 71 former countries and teams of sport has a flag or a reason here.
 The decisions behind the reasons are in [decisions.md](decisions.md).
 
 | Code | Place | Why | Commons file |
@@ -28,6 +27,49 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `FR-PAC` | Provence-Alpes-Côte-d’Azur | Provence-Alpes-Côte d'Azur has no flag: its regional council uses a logo, and the flag on Commons that Wikidata names joins the arms of Provence, the Dauphiné and Nice in a design that no authority adopted. Provence's own flag covers only part of the region. |  |
 | `FR-PDL` | Pays-de-la-Loire | Pays de la Loire has no flag: its regional council uses a logo, and the flag that Wikidata names is a cultural flag that no authority adopted. |  |
 | `GB-NIR` | Northern Ireland | Northern Ireland has had no official flag of its own since 1973: the Union Flag is the only flag its government flies. The Ulster Banner (the former Government of Northern Ireland's, 1953 to 1972) and St Patrick's Saltire are flown by some and not by others, and Wikidata gives neither. It has no default flag here; the Union Flag and the Ulster Banner are its variants, asked for by name (`flag("GB-NIR", { variant: "union-flag" })`, docs/decisions.md). |  |
+| `ID-JW` | Java | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-KA` | Kalimantan | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-ML` | Maluku Islands | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-NU` | Lesser Sunda Islands | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-PP` | Papua Islands | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-SL` | Sulawesi | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `ID-SM` | Sumatra | This code covers an island group. Provincial flags belong to the second level and do not represent the whole group. |  |
+| `IN-AN` | Andaman and Nicobar Islands | No official flag is recorded for this state or union territory. |  |
+| `IN-AP` | Andhra Pradesh | No official flag is recorded for this state or union territory. |  |
+| `IN-AR` | Arunachal Pradesh | No official flag is recorded for this state or union territory. |  |
+| `IN-AS` | Assam | No official flag is recorded for this state or union territory. |  |
+| `IN-BR` | Bihar | No official flag is recorded for this state or union territory. |  |
+| `IN-CG` | Chhattisgarh | No official flag is recorded for this state or union territory. |  |
+| `IN-CH` | Chandigarh | No official flag is recorded for this state or union territory. |  |
+| `IN-DH` | Dadra and Nagar Haveli and Daman and Diu | No official flag is recorded for this state or union territory. |  |
+| `IN-DL` | Delhi | Delhi has not adopted the flag listed for it. |  |
+| `IN-GA` | Goa | No official flag is recorded for this state or union territory. |  |
+| `IN-GJ` | Gujarat | No official flag is recorded for this state or union territory. |  |
+| `IN-HP` | Himachal Pradesh | No official flag is recorded for this state or union territory. |  |
+| `IN-HR` | Haryana | No official flag is recorded for this state or union territory. |  |
+| `IN-JH` | Jharkhand | No official flag is recorded for this state or union territory. |  |
+| `IN-JK` | Jammu and Kashmir | The former state of Jammu and Kashmir stopped using its flag in 2019. The present union territory has no official flag. |  |
+| `IN-KA` | Karnataka | Karnataka has proposed a flag but has not adopted it. |  |
+| `IN-KL` | Kerala | No official flag is recorded for this state or union territory. |  |
+| `IN-LA` | Ladakh | No official flag is recorded for the union territory of Ladakh. |  |
+| `IN-LD` | Lakshadweep | No official flag is recorded for this state or union territory. |  |
+| `IN-MH` | Maharashtra | No official flag is recorded for this state or union territory. |  |
+| `IN-ML` | Meghalaya | No official flag is recorded for this state or union territory. |  |
+| `IN-MN` | Manipur | No official flag is recorded for this state or union territory. |  |
+| `IN-MP` | Madhya Pradesh | No official flag is recorded for this state or union territory. |  |
+| `IN-MZ` | Mizoram | No official flag is recorded for this state or union territory. |  |
+| `IN-NL` | Nagaland | No official flag is recorded for this state or union territory. |  |
+| `IN-OD` | Odisha | No official flag is recorded for this state or union territory. |  |
+| `IN-PB` | Punjab | No official flag is recorded for this state or union territory. |  |
+| `IN-PY` | Puducherry | No official flag is recorded for this state or union territory. |  |
+| `IN-RJ` | Rajasthan | No official flag is recorded for this state or union territory. |  |
+| `IN-SK` | Sikkim | No official flag is recorded for this state or union territory. |  |
+| `IN-TN` | Tamil Nadu | No official flag is recorded for this state or union territory. |  |
+| `IN-TR` | Tripura | No official flag is recorded for this state or union territory. |  |
+| `IN-TS` | Telangana | No official flag is recorded for this state or union territory. |  |
+| `IN-UK` | Uttarākhand | No official flag is recorded for this state or union territory. |  |
+| `IN-UP` | Uttar Pradesh | No official flag is recorded for this state or union territory. |  |
+| `IN-WB` | West Bengal | No official flag is recorded for this state or union territory. |  |
 | `IT-34` | Veneto | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Veneto.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Veneto.svg) |
 | `IT-45` | Emilia-Romagna | Commons gives its licence as CC BY-SA 4.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Emilia-Romagna (de facto).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Emilia-Romagna_(de_facto).svg) |
 | `IT-52` | Tuscany | Commons gives its licence as CC BY-SA 3.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Tuscany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tuscany.svg) |
@@ -58,6 +100,89 @@ The decisions behind the reasons are in [decisions.md](decisions.md).
 | `PT-17` | Vila Real | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
 | `PT-18` | Viseu | Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none. |  |
 | `PT-30` | Madeira | Commons gives its licence as CC BY-SA 1.0, which is not public domain, CC0 or CC BY, and no MIT flag set draws the same flag at its proportions | [Flag of Madeira.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg) |
+| `RU-AD` | Adygea | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-AL` | Altai Republic | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ALT` | Altai Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-AMU` | Amur | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ARK` | Arkhangelsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-AST` | Astrakhan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-BA` | Bashkortostan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-BEL` | Belgorod | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-BRY` | Bryansk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-BU` | Buryatia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-CE` | Chechnya | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-CHE` | Chelyabinsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-CHU` | Chukotka Okrug | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-CU` | Chuvashia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-DA` | Dagestan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-IN` | Ingushetia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-IRK` | Irkutsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-IVA` | Ivanovo | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KAM` | Kamchatka Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KB` | Kabardino-Balkaria | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KC` | Karachay-Cherkessia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KDA` | Krasnodar Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KEM` | Kemerovo | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KGD` | Kaliningrad | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KGN` | Kurgan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KHA` | Khabarovsk Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KHM` | Khanty-Mansi | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KIR` | Kirov | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KK` | Khakassia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KL` | Kalmykia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KLU` | Kaluga | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KO` | Komi Republic | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KOS` | Kostroma | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KR` | Karelia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KRS` | Kursk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-KYA` | Krasnoyarsk Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-LEN` | Leningrad | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-LIP` | Lipetsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-MAG` | Magadan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ME` | Mari El | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-MO` | Mordovia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-MOS` | Moscow Province | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-MOW` | Moscow | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-MUR` | Murmansk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-NEN` | Nenets | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-NGR` | Novgorod | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-NIZ` | Nizhny Novgorod | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-NVS` | Novosibirsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-OMS` | Omsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ORE` | Orenburg | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ORL` | Oryol | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-PER` | Perm Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-PNZ` | Penza | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-PRI` | Primorsky Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-PSK` | Pskov | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ROS` | Rostov | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-RYA` | Ryazan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SA` | Sakha | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SAK` | Sakhalin | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SAM` | Samara | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SAR` | Saratov | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SE` | North Ossetia-Alania | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SMO` | Smolensk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SPE` | Saint Petersburg | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-STA` | Stavropol Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-SVE` | Sverdlovsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TA` | Tatarstan | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TAM` | Tambov | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TOM` | Tomsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TUL` | Tula | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TVE` | Tver | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TY` | Tuva | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-TYU` | Tyumen | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-UD` | Udmurtia | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ULY` | Ulyanovsk | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-VGG` | Volgograd | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-VLA` | Vladimir | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-VLG` | Vologda | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-VOR` | Voronezh | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-YAN` | Yamalo-Nenets Okrug | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-YAR` | Yaroslavl | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-YEV` | Jewish | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
+| `RU-ZAB` | Zabaykalsky Krai | The saved query did not cover this region. Its official flag and the drawing's licence still need checking. |  |
 | `AIN` | Individual Neutral Athletes | The neutral athletes at Paris 2024 competed under the Olympic flag, the IOC's mark, so there is no flag to ship. A site draws a badge with the code. |  |
 | `ANZ` | Australasia | The combined team of Australia and New Zealand at the Games of 1908 and 1912 had no flag of its own, and the Australian and New Zealand flags of the time are not one picture, so there is none to ship. A site draws a badge with the code. |  |
 | `BQAQ` | British Antarctic Territory | The territory (created 1962, code BQ until 1979, and still a territory) used the Falkland Islands' flag until a Blue Ensign with its coat of arms was introduced on 1969-05-30 as a government ensign. The only drawing on Commons is the flag granted on 1998-04-21, and no source read says the ensign of 1969 is the same drawing, so none is shipped. |  |

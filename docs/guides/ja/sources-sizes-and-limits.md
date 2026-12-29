@@ -51,7 +51,7 @@ flag-icons 7.6.0は2026-11-27に読んだ。変更履歴には「Fix color bleed
 | 国 | Kuniに含まれる250か国のうち247 | `FLAG_CODES` |
 | 地域 | 日本（47のうち47）、カナダ（13のうち13）、アメリカ（57のうち57）、オーストラリア（8のうち8）、イギリス（4のうち3）、ドイツ（16のうち16）、フランス（26のうち17）、スイス（26のうち26）、オーストリア（9のうち9）、ブラジル（27のうち27）、スペイン（19のうち12）、イタリア（20のうち15）、オランダ（18のうち16）、ポルトガル（20のうち1）、パキスタン（7のうち3）、エチオピア（13のうち11）の第1レベルの行政区画 | `FLAG_CODES` |
 | かつての国 | 旗52、理由つきのコードがさらに19 | `FLAG_CODES`、`LEFT_OUT`、[かつての国の一覧](../../historical.md) |
-| 旗のないコード | 72のコード、それぞれに理由 | `LEFT_OUT`、[旗のないコードの一覧](../../left-out.md) |
+| 旗のないコード | 197のコード、それぞれに理由。インド（36）、インドネシア（7）、ロシア（83）は第1レベルの行政区画をすべて掲載 | `LEFT_OUT`、[旗のないコードの一覧](../../left-out.md) |
 | ライセンス | パブリックドメイン、CC0、CC BY、MIT、および承認済みの例外2件 | `manifest(code).licence` |
 | 最大の旗 | 372 KB（バージニア）、40 KBの目安を超えるものが59 | [大きさの一覧](../../sizes.md) |
 
@@ -86,7 +86,7 @@ interface FlagRecord {
   colours: FlagColour[];  // "#bc002d", 0.1884, "red": measured from the drawing
   tags: FlagTagRecord[];  // docs/tags.md
   readonly tagIds: readonly FlagTagId[];  // 検索用のタグと、その上位のタグ
-  disputed: boolean;              // 複数の当事者が旗を主張しているか
+  disputed: boolean;              // 領有や旗の選択について見解が分かれているか
   defaultVariant: string | null;  // 既定の別旗のID
   variants: Variant[];            // 収録している別旗
   historical?: HistoricalEra;     // かつての国の存続期間と別コード

@@ -43,6 +43,7 @@ src/
 ├── vue.ts              /vue。Vue コンポーネント
 ├── svelte/             /svelte。Svelte コンポーネント
 ├── react-native.ts     /react-native。createFlag(SvgXml) で使うコンポーネント
+├── facts.ts            /facts。旗の図柄や変更履歴
 ├── manifest.ts         /manifest。旗の記録と未収録の理由
 ├── manifest.types.ts   旗の記録と未収録コードの型
 ├── manifest-framing.types.ts   枠と切り抜きの型
@@ -53,7 +54,7 @@ src/
 
 `scripts/build-data.ts` は `data-sources/` の入力ファイルを SHA-256 で検証し、指定された旗セットと合わせて旗を生成します。通常の生成にネットワークやブラウザーは不要です。図版の比較、枠や色、縞の測定にはブラウザーを使います。各言語の国名は `scripts/build-name-languages.ts` が Kuni の CLDR データから個別に生成します。
 
-`scripts/build-lookups.ts` は Kuni 1.18.0 とFIFAのスナップショットから、追加コード、表記を正規化した名前、旗の絵文字の表を生成します。実行時は `KUNI_ENTRY` に Kuni 1.18.0 の `dist/index.js` を指定します。
+`scripts/build-lookups.ts` は `pnpm data` の実行時に、インストール済みの Kuni とFIFAのスナップショットから、追加コード、表記を正規化した名前、旗の絵文字の表を生成します。
 
 ## 説明を生成する
 

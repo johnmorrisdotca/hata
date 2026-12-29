@@ -1,8 +1,9 @@
 // /names looks a flag up by more than its alpha-2, and gives the flag emoji back.
+import { countries } from "@johnmorrisdotca/kuni";
 import { describe, expect, it } from "vitest";
 
-import { flagCode as coreFlagCode } from "./index";
-import { flagCode, flagEmoji } from "./names";
+import { FLAG_ALIASES as formerAliases, FLAG_CODES, flagCode as coreFlagCode } from "./index";
+import { FLAG_ALIASES, flagCode, flagEmoji } from "./names";
 
 const tag = (region: string): string => `\u{1F3F4}${[...region].map((letter) => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join("")}\u{E007F}`;
 
@@ -24,7 +25,8 @@ describe("flagCode in /names", () => {
     expect(flagCode("SCO")).toBe("GB-SCT");
     expect(flagCode("WAL")).toBe("GB-WLS");
     expect(flagCode("NIR")).toBeNull();
-    expect(flagCode("BES")).toBeNull();
+    expect(flagCode("BES")).toBe("BQ");
+    expect(flagCode("535")).toBe("BQ");
   });
 
   it("reads a name in English or Japanese, with Kuni's folding", () => {
@@ -34,6 +36,9 @@ describe("flagCode in /names", () => {
     expect(flagCode("にほん")).toBe("JP");
     expect(flagCode("ドイツ")).toBe("DE");
     expect(flagCode("どいつ")).toBe("DE");
+    expect(flagCode("すうえーでん")).toBe("SE");
+    expect(flagCode("ｽｳｪｰﾃﾞﾝ")).toBe("SE");
+    expect(flagCode("すうえーてん")).toBeNull();
     expect(flagCode("Cote d'Ivoire")).toBe("CI");
     expect(flagCode("Clipperton Island")).toBe("FR-CP");
     expect(flagCode("French Polynesia")).toBe("PF");
@@ -63,6 +68,31 @@ describe("flagCode in /names", () => {
 
   it("throws only for an argument that is not a string", () => {
     expect(() => flagCode(undefined as unknown as string)).toThrow(TypeError);
+  });
+});
+
+describe("FLAG_ALIASES in /names", () => {
+  it("has only unambiguous codes for current countries with a flag", () => {
+    expect(FLAG_ALIASES).toMatchObject({ JPN: "JP", "392": "JP", GER: "DE", SUI: "CH", EQG: "GQ", BES: "BQ" });
+    for (const code of ["CS", "ANT", "BRN", "BUR", "URS", "ENG", "NIR", "JP"]) expect(FLAG_ALIASES).not.toHaveProperty(code);
+    expect(Object.isFrozen(FLAG_ALIASES)).toBe(true);
+    expect(formerAliases.URS).toBe("SUHH");
+    expect(formerAliases.JPN).toBeUndefined();
+  });
+
+  it("round trips the countries with a flag through their aliases and emoji", () => {
+    const flags = new Set<string>(FLAG_CODES);
+    const current = new Set<string>(countries().map((country) => country.alpha2));
+    for (const [code, target] of Object.entries(FLAG_ALIASES)) {
+      expect(current.has(target!), code).toBe(true);
+      expect(flagCode(code), code).toBe(target);
+    }
+    for (const country of countries()) {
+      if (!flags.has(country.alpha2)) continue;
+      expect(flagEmoji(country.alpha2)).toBe(country.flag);
+      expect(flagCode(country.flag)).toBe(country.alpha2);
+      expect(FLAG_ALIASES[country.numeric]).toBe(country.alpha2);
+    }
   });
 });
 

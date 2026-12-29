@@ -622,6 +622,18 @@ made is in `scripts/choose.ts`; the reason for each flag is in its row.
 | `ET-SW` | Southwest Ethiopia Peoples (南西エチオピア諸民族州) | [Flag of South West Ethiopia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_West_Ethiopia.svg) | public domain | AquaVacation | 484 B | Commons, the only drawing at its true proportions and in its full design (2:1, 466 bytes): circle-flags draws it round, a framing. |
 | `ET-TI` | Tigray (ティグレ州) | [Flag of the Tigray Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Tigray_Region.svg) | public domain | Flag of the Tigray Region; Image made by J. Ollé also see es:Wikipedia:Autorizaciones/Banderas de Jaume Ollé | 238 B | Commons, the only drawing at its true proportions and in its full design (7:4, 220 bytes): circle-flags draws it round, a framing. |
 
+## Indonesia's island groups: 0 of 7
+
+See [the reasons for each code](left-out.md).
+
+## India's states and union territories: 0 of 36
+
+See [the reasons for each code](left-out.md).
+
+## Russia's federal subjects: 0 of 83
+
+See [the reasons for each code](left-out.md).
+
 ## Places with a code ISO 3166-1 reserves: 2 of 2
 
 | Code | Place | Drawing | Licence | Author | Size | Why this drawing |

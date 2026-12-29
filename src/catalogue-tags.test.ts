@@ -70,6 +70,17 @@ describe("flag catalogue tags", () => {
     expect(medievalInfo("med:scotland-saltire")?.tagIds).toEqual(["cross", "historical", "medieval", "saltire"]);
   });
 
+  it("finds war flags and naval ensigns under military, keeping historical tags", () => {
+    const options = { set: "geographic", variants: true } as const;
+    const military = findFlags("", { ...options, tag: "military" }).map((flag) => flag.id);
+    const national = findFlags("", { ...options, tag: "national" }).map((flag) => flag.id);
+    for (const id of ["JP--jmsdf-ensign", "JP--ijn-ensign", "PE--war-flag"]) {
+      expect(military).toContain(id);
+      expect(national).not.toContain(id);
+    }
+    expect(variantsOf("JP").find((flag) => flag.id === "ijn-ensign")?.tagIds).toContain("historical");
+  });
+
   it("finds Nordic crosses by ID, script, kana and every shipped language", () => {
     for (const text of [
       "nordic-cross", "Scandinavian cross", "北欧十字", "ほくおうじゅうじ", "hokuou juuji",
