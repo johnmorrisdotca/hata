@@ -27,15 +27,24 @@ const compareFiles = (files: readonly CommonsEntry[], history: readonly History[
   return files.map((one) => {
     const title = `File:${one.file}`;
     const original = normalized.get(title) ?? title;
-    const target = redirects.get(original) ?? original;
+    let target = original;
+    const seen = new Set<string>();
+    while (redirects.has(target)) {
+      if (seen.has(target)) throw new Error(`Commons redirect cycle at ${target}`);
+      seen.add(target);
+      target = redirects.get(target)!;
+    }
     const revisions = versions.get(target);
     if (revisions === undefined) throw new Error(`Commons omitted ${target}`);
     const newest = revisions[0];
-    const replaced = revisions.some((info) => Date.parse(info.timestamp) > Date.parse(one.uploaded)) || (newest !== undefined && newest.sha1 !== one.sha1);
+    const uploads = revisions.filter((info) => Date.parse(info.timestamp) > Date.parse(one.uploaded));
+    const replaced = uploads.length > 0 || (newest !== undefined && newest.sha1 !== one.sha1);
     return {
       ...one,
       renamed: target === original ? null : target.slice(5),
       missing: missing.has(target) || newest === undefined,
+      needsLatest: !missing.has(target) && newest === undefined,
+      uploads,
       newest: replaced ? newest.timestamp : null,
     };
   });
@@ -53,5 +62,12 @@ const inceptionOf = (items: readonly FlagItem[]): string[] | null => {
   return items.map((item) => `${item.flag} ${item.inception!.join(", ") || "no date"}`).sort();
 };
 
-export { compareFiles, currentOf, inceptionOf };
-export type { CommonsEntry, History, Statement };
+type FlagSnapshot = { places?: string[]; flags: Record<string, FlagItem[]> };
+const savedInception = (snapshot: FlagSnapshot, id: string): string[] | null => {
+  const items = snapshot.flags[id];
+  if (items !== undefined) return inceptionOf(items);
+  return snapshot.places?.includes(id) ? [] : null;
+};
+
+export { compareFiles, currentOf, inceptionOf, savedInception };
+export type { CommonsEntry, FlagSnapshot, History, Statement };

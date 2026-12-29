@@ -9,10 +9,10 @@
 // Polite by design: fifty files a request for Commons, a hundred items a request for Wikidata, a pause between requests, and a
 // User-Agent that names this project.
 
-import { compareFiles, currentOf, inceptionOf } from "./currency-check.ts";
-import type { CommonsEntry, History, Statement } from "./currency-check.ts";
+import { compareFiles, currentOf, inceptionOf, savedInception } from "./currency-check.ts";
+import type { CommonsEntry, FlagSnapshot, History, Statement } from "./currency-check.ts";
 import { flagItems, flagQuery } from "./flag-claims.ts";
-import type { Binding, FlagItem } from "./flag-claims.ts";
+import type { Binding } from "./flag-claims.ts";
 import { readManifest, readSource, USER_AGENT } from "./sources.ts";
 
 const COMMONS = "https://commons.wikimedia.org/w/api.php";
@@ -43,16 +43,15 @@ const latest = (pattern: RegExp): string => {
 // A later upload can restore the saved bytes.
 const commons = JSON.parse(readSource(manifest, latest(/^commons-\d{4}-\d{2}-\d{2}\.json$/)).text) as { read: string; files: CommonsEntry[] };
 const files: ReturnType<typeof compareFiles> = [];
-for (let at = 0; at < commons.files.length; at += 50) {
-  const batch = commons.files.slice(at, at + 50);
+const readHistory = async (batch: CommonsEntry[], end?: string): Promise<History[]> => {
   const history: History[] = [];
-  const end = batch.map((one) => one.uploaded).sort()[0]!;
   let more: Record<string, string> | undefined = {};
   while (more !== undefined) {
     const params = new URLSearchParams({
       action: "query", format: "json", formatversion: "2", prop: "imageinfo", redirects: "1",
-      iiprop: "sha1|timestamp", iilimit: "max", iiend: end, titles: batch.map((one) => `File:${one.file}`).join("|"), ...more,
+      iiprop: "sha1|timestamp", iilimit: end ? "max" : "1", titles: batch.map((one) => `File:${one.file}`).join("|"), ...more,
     });
+    if (end) params.set("iiend", end);
     const response = await fetch(`${COMMONS}?${params}`, { headers: { "user-agent": USER_AGENT } });
     if (!response.ok) throw new Error(`Commons answered ${response.status}`);
     const body = (await response.json()) as { query: History; continue?: Record<string, string> };
@@ -60,6 +59,15 @@ for (let at = 0; at < commons.files.length; at += 50) {
     more = body.continue;
     await pause(PAUSE_MS);
   }
+  return history;
+};
+for (let at = 0; at < commons.files.length; at += 50) {
+  const batch = commons.files.slice(at, at + 50);
+  const end = batch.map((one) => one.uploaded).sort()[0]!;
+  const history = await readHistory(batch, end);
+  const retry = compareFiles(batch, history).filter((one) => one.needsLatest);
+  // A deleted revision can leave the latest surviving upload before the cutoff.
+  if (retry.length > 0) history.push(...await readHistory(retry));
   files.push(...compareFiles(batch, history));
 }
 const changedFiles = files.filter((one) => one.newest !== null);
@@ -77,8 +85,7 @@ const sparql = async (query: string): Promise<Binding[]> => {
 // Wikidata: the flag images with no end date, by item.
 const wikidata = JSON.parse(readSource(manifest, latest(/^wikidata-\d{4}-\d{2}-\d{2}\.json$/)).text) as Snapshot;
 const items = new Map<string, { code: string; label: string | null; kept: string[] }>();
-const tags = JSON.parse(readSource(manifest, latest(/^flag-tags-\d{4}-\d{2}-\d{2}\.json$/)).text) as { wikidata: { flags: Record<string, FlagItem[]> } };
-const hasBaseline = Object.values(tags.wikidata.flags).some((list) => list.some((one) => one.inception !== undefined));
+const tags = JSON.parse(readSource(manifest, latest(/^flag-tags-\d{4}-\d{2}-\d{2}\.json$/)).text) as { wikidata: FlagSnapshot };
 const inceptionChanges: { code: string; kept: string[] | null; now: string[] }[] = [];
 for (const table of [wikidata.countries, wikidata.subdivisions]) {
   for (const [code, list] of Object.entries(table)) for (const item of list) if (!item.ended) items.set(item.id, { code, label: item.label, kept: currentOf(item.flags) });
@@ -105,7 +112,7 @@ for (let at = 0; at < ids.length; at += 100) {
   for (const [id, list] of rows) now.set(id, currentOf(list));
   const flags = flagItems(await sparql(flagQuery(batch, false)));
   for (const id of batch) {
-    const kept = hasBaseline ? inceptionOf(tags.wikidata.flags[id] ?? []) : null;
+    const kept = savedInception(tags.wikidata, id);
     const current = inceptionOf(flags[id] ?? [])!;
     if (kept === null && current.length === 0 && tags.wikidata.flags[id] === undefined) continue;
     if (kept === null || kept.join("|") !== current.join("|")) inceptionChanges.push({ code: items.get(id)!.code, kept, now: current });

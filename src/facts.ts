@@ -11,6 +11,7 @@ type Text = { readonly en: string; readonly ja: string };
  * ```ts
  * import { flagFacts, type FlagChange } from "@johnmorrisdotca/hata/facts";
  * const events: readonly FlagChange[] = flagFacts("HN")?.changes ?? [];
+ * console.log(events.length);
  * ```
  */
 type FlagChange = {

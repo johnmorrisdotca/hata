@@ -2,7 +2,7 @@ import type { FlagFacts } from "../src/facts.ts";
 import type { ColourName, ColourRecord } from "./colour-data.ts";
 import type { FlagItem } from "./flag-claims.ts";
 import { HISTORIC } from "./historic-flags.ts";
-import { recentChanges } from "./recent-changes.ts";
+import { beehive, magnolia, rays, recentChanges } from "./recent-changes.ts";
 import type { Measured, TagRecord } from "./tag-data.ts";
 
 const text = (en: string, ja: string) => ({ en, ja });
@@ -49,9 +49,11 @@ const descriptions: Record<string, ReturnType<typeof text>> = {
 const dates: Record<string, [string, string]> = {
   AU: ["1954-04-14", "https://www.nma.gov.au/defining-moments/resources/australian-flag-defined"],
   IN: ["1947-07-22", india],
+  KG: [rays.date, rays.source],
   MQ: ["2023-02-02", martinique],
   NZ: ["1902-03-24", "https://www.wipo.int/wipolex/en/text/497108"],
-  "US-UT": ["2024-03-09", "https://le.utah.gov/~2023/bills/static/SB0031.html"],
+  "US-MS": [magnolia.date, magnolia.source],
+  "US-UT": [beehive.date, beehive.source],
 };
 // Some timelines start at the first known use or a later change of shade.
 // Only reuse dates that the cited law or government record gives for the design.
@@ -93,17 +95,18 @@ const usage: Record<string, FlagFacts["usage"]> = {
   IN: { status: "national", source: india, whoMayFly: null },
   JP: { status: "national", source: japan, whoMayFly: null },
   US: { status: "national", source: us, whoMayFly: null },
-  MQ: { status: "state", source: martinique, whoMayFly: null },
   "US-MS": { status: "state", source: mississippi, whoMayFly: null },
   "US-UT": { status: "state", source: utah, whoMayFly: null },
   ZA: { status: "national", source: southAfrica, whoMayFly: null },
 };
 
+const usStates = new Set("AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY".split(" "));
+
 const useOf = (code: string, page: string): FlagFacts["usage"] => {
   if (usage[code]) return usage[code];
   if (code.startsWith("DE-")) return { status: "civil", source: page, whoMayFly: text("Anyone may fly it.", "誰でも掲げられます。") };
   if (code.startsWith("AT-")) return { status: "civil", source: page, whoMayFly: null };
-  if ((code.startsWith("US-") || code.startsWith("BR-")) && code !== "US-DC" && code !== "BR-DF") return { status: "state", source: page, whoMayFly: null };
+  if ((code.startsWith("US-") && usStates.has(code.slice(3))) || (code.startsWith("BR-") && code !== "BR-DF")) return { status: "state", source: page, whoMayFly: null };
   if (code === "FR-BRE") return { status: "unofficial", source: page, whoMayFly: null };
   const official = HISTORIC[code]?.variants.find((one) => one.file === null && one.sourceKind === "official");
   return official ? { status: "national", source: official.source, whoMayFly: null } : null;
@@ -157,17 +160,10 @@ const describe = (picture: Measured | undefined, colours: ColourRecord[], tags: 
   );
 };
 
-const adoptionOf = (item: FlagItem | undefined): string | null => {
-  if (item?.inception?.length !== 1) return null;
-  const date = item.inception[0]!;
-  if (!/^\d{4}(-\d{2}){0,2}$/.test(date)) return null;
-  return date.length === 7 ? date.slice(0, 4) : date;
-};
-
 const factsOf = (code: string, page: string, picture: Measured | undefined, colours: ColourRecord[], tags: TagRecord[], items: FlagItem[]): FlagFacts => {
   const item = items.length === 1 ? items[0] : undefined;
   const source = item ? `https://www.wikidata.org/wiki/${item.flag}` : null;
-  const adopted = dates[code]?.[0] ?? adoptionOf(item);
+  const adopted = dates[code]?.[0] ?? null;
   const designer = designers[code] ?? (item?.designers?.join(", ") || null);
   const design = descriptions[code] ?? describe(picture, colours, tags);
   return {
@@ -176,7 +172,7 @@ const factsOf = (code: string, page: string, picture: Measured | undefined, colo
     symbols: symbols[code] ?? [],
     usage: useOf(code, page),
     sources: {
-      adopted: dates[code]?.[1] ?? (adopted && source ? `${source}#P571` : null),
+      adopted: dates[code]?.[1] ?? null,
       designer: designers[code] ? page : designer && source ? `${source}#P287` : null,
       design: design ? page : null,
       colours: page,

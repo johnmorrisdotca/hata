@@ -181,7 +181,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
 };
 
 /**
- * Every flag of a place that has more than one in real use, with its status, roles, dates, reason and drawing: Afghanistan's
+ * The recorded variants of a place, with their status, roles, dates, reason and drawing. Examples include Afghanistan's
  * Republic tricolour (the default) and the Taliban's flag, Bavaria's lozenges and stripes, Northern Ireland's Union Flag
  * and former Ulster Banner (it has no flag of its own by default), the French tricolour and the local flag of each French
  * territory, and the earlier flags of countries that still exist, Canada's Union Flag and Red Ensigns among them. The package takes no side between them: each has a status, and the default's reason is in its `why`.
@@ -191,7 +191,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * @param code - A code in any case: "AF", "de-by", "GB_NIR". A code that is the same place as another (Guadeloupe's "FR-971" and "GP") gives the same list.
  * @param options - `allowRestricted`, to include the restricted flags of the place.
- * @returns The place's variants, the default's first where there is one; an empty list where the place has one flag, or the code is not one Kuni knows here.
+ * @returns The place's variants in the order recorded. Historic timelines run from earlier to later flags. A single dated flag can have one entry. The list is empty for a lone undated flag or an unknown code.
  * @throws TypeError when `code` is not a string, or `options` is not as above.
  *
  * @example

@@ -62,9 +62,18 @@ describe("the README", () => {
   });
 
   it("lists the flag changes since 2020 that the data holds, with their dates", () => {
-    const changes = readFileSync("docs/changes.md", "utf8");
+    const [changes, snapshot] = readFileSync("docs/changes.md", "utf8").split("\n## Dates in the snapshots and variants\n");
     const en = readFileSync("docs/guides/recent-flag-changes.md", "utf8");
     const ja = readFileSync("docs/guides/ja/recent-flag-changes.md", "utf8");
+    const keys = [
+      "NR 2026-08", "KG 2026-03", "HN 2026-01-25", "MF 2026", "SY 2024-12-08", "US-UT 2024-03-09",
+      "KG 2023-12-26", "MQ 2023-02-02", "HN 2022-01-27", "MF 2022", "MQ 2021-11", "AF 2021-08-15",
+      "US-MS 2021-01-11", "FR 2020-07-13",
+    ];
+    for (const key of keys) {
+      const [code, date] = key.split(" ");
+      expect(manifest.manifest(code)?.facts.changes.map((event) => event.date), code).toContain(date);
+    }
     for (const record of manifest.MANIFEST) {
       for (const event of record.facts.changes) {
         const prefix = `| ${event.date} | \`${SAME_PLACE[record.code] ?? record.code}\` |`;
@@ -75,7 +84,7 @@ describe("the README", () => {
         }
       }
     }
-    for (const [date, code] of [["2024-12-08", "SY"], ["2023-12-26", "KG"], ["2021-08-15", "AF"], ["2023-02-02", "MQ"]]) expect(changes).toMatch(new RegExp(`\\| ${date} \\| `+"`"+`${code}`+"`"+` \\|`));
+    for (const [date, code] of [["2024-12-08", "SY"], ["2023-12-26", "KG"], ["2021-08-15", "AF"], ["2023-02-02", "MQ"]]) expect(snapshot).toContain(`| ${date} | \`${code}\` |`);
   });
 
   it("pins a CDN address to this package's major version", () => {

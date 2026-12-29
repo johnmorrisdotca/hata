@@ -93,9 +93,9 @@ interface FlagRecord {
   tags: FlagTagRecord[];
   /** True where more than one authority or community claims the place's flag at the same time (Afghanistan, Northern Ireland); this package takes no side, and says why each default was chosen (README). */
   disputed: boolean;
-  /** The `id` of the variant `flag(code)` gives; null where the place has one flag (`variants` is then empty) or none of its own by default. */
+  /** The `id` of the variant `flag(code)` gives, or null when there is no default variant. */
   defaultVariant: string | null;
-  /** Every flag of the place in real use, the default's included, each with its status and reason; empty where the place has one flag. See `Variant`. */
+  /** The place's variants in recorded order, including any default variant. A single dated flag can have one entry. See `Variant`. */
   variants: Variant[];
   /** How the flag is framed at 4:3, square and round by `flag(code, { shape })`, and by `frame()`; see `Framing`. */
   framings: Record<"4:3" | "1:1" | "round", Framing>;

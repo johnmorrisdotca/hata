@@ -159,7 +159,7 @@ const define: (name?: string) => void = defineFlag;
 const props: FlagProps = { code: "JP", which: "in-use", date: "1962" };
 const bound: Promise<unknown> = resolveFlag(props);
 type Element = HataFlagElement;
-export { alfa, bound, code, cross, define, eu, mine, register, sanada, first, framed, later, name, organisation, record, square, uri, url, white };
+export { alfa, bound, code, cross, define, eu, facts, mine, register, sanada, first, framed, later, name, organisation, record, square, uri, url, white };
 export type { Element };
 `,
 );

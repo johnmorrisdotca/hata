@@ -20,8 +20,8 @@ import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
 import process from "node:process";
 
-import { flagItems, flagQuery } from "./flag-claims.ts";
 import { RECORDS } from "../src/data/manifest.data.ts";
+import { flagItems, flagQuery } from "./flag-claims.ts";
 import { readManifest, recordFile, ROOT, sha256, SOURCES_DIR, USER_AGENT, writeManifest } from "./sources.ts";
 import { WIKIDATA_TAGS } from "./tag-config.ts";
 
@@ -124,7 +124,7 @@ console.log(`Commons: the categories of ${files.length} files`);
 const read = new Date().toISOString().slice(0, 10);
 const snapshot = {
   read,
-  wikidata: { endpoint: SPARQL, depictsQuery, kindsQuery, flags: Object.fromEntries(places.filter((place) => flags[place] !== undefined).map((place) => [place, flags[place]])), kinds: Object.fromEntries(things.filter((thing) => kinds[thing] !== undefined).map((thing) => [thing, kinds[thing]])), labels: Object.fromEntries(named.map((item) => [item, labels[item] ?? ""])) },
+  wikidata: { endpoint: SPARQL, places, depictsQuery, kindsQuery, flags: Object.fromEntries(places.filter((place) => flags[place] !== undefined).map((place) => [place, flags[place]])), kinds: Object.fromEntries(things.filter((thing) => kinds[thing] !== undefined).map((thing) => [thing, kinds[thing]])), labels: Object.fromEntries(named.map((item) => [item, labels[item] ?? ""])) },
   commons: { endpoint: COMMONS_API, categories: Object.fromEntries(files.map((file) => [file, categories[file]])) },
 };
 const text = `${JSON.stringify(snapshot, null, 1)}\n`;

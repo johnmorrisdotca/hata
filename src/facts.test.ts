@@ -49,6 +49,21 @@ describe("flagFacts", () => {
     expect(flagFacts("US")?.symbols[0]?.meaning.en).toContain("state");
   });
 
+  it.each([["KG", "2023-12-26"], ["US-MS", "2021-01-11"]])("uses the adoption of the current drawing for %s", (code, date) => {
+    const facts = flagFacts(code)!;
+    const event = facts.changes.find((one) => one.status === "adopted");
+    expect(facts.adopted).toBe(date);
+    expect(facts.sources.adopted).toBe(event?.source);
+  });
+
+  it("limits US state flags to the 50 states", () => {
+    const states = MANIFEST.filter((one) => one.code.startsWith("US-") && one.facts.usage?.status === "state");
+    expect(states).toHaveLength(50);
+    for (const code of ["US-AS", "US-DC", "US-GU", "US-MP", "US-PR", "US-UM", "US-VI", "PR", "MQ", "FR-972"]) {
+      expect(flagFacts(code)?.usage, code).toBeNull();
+    }
+  });
+
   it("describes the order of plain bands and distinguishes civil, state and unofficial flags", () => {
     expect(flagFacts("DE")?.design?.en).toContain("black, red, yellow");
     expect(flagFacts("FR")?.design?.ja).toContain("左から青、白、赤");

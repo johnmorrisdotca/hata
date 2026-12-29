@@ -26,6 +26,7 @@ describe("variantsOf", () => {
   });
 
   it("keeps the two dark blue periods of Honduras apart", async () => {
+    expect(variantsOf("HN").map((one) => one.id)).toEqual(["dark-blue-1949", "dark-blue"]);
     expect(variantOn("HN", "2022-01-26")?.id).toBe("dark-blue-1949");
     expect(await flag("HN", { date: "2022-01-26" })).toBe(await flag("HN"));
     expect(await flag("HN", { date: "2022-01-27" })).toBeNull();
@@ -42,7 +43,8 @@ describe("variantsOf", () => {
     expect(list[1]!.source).toMatch(/^https:\/\//);
   });
 
-  it("gives a code that is the same place as another that place's variants, and none to a place with one flag", () => {
+  it("shares variants across codes and lists a single flag when it has a dated entry", () => {
+    expect(variantsOf("KG").map((one) => one.id)).toEqual(["straight-rays"]);
     expect(variantsOf("fr-971")).toEqual(variantsOf("GP"));
     expect(variantsOf("GP").map((one) => one.id)).toEqual(["france", "local"]);
     expect(variantsOf("AO")).toEqual([]);
