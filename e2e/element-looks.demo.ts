@@ -31,8 +31,10 @@ test("nothing is added unless an attribute asks: no animation, no gloss, no roun
 });
 
 test("wave: the picture sways while the flag is on the screen, and stays inside its box, whole", async ({ page }) => {
-  await open(page, '<hata-flag id="wave" code="CA" size="96" wave></hata-flag>');
+  await open(page, '<hata-flag id="wave" code="CA" size="96" wave title="Maple Leaf" label="Canada"></hata-flag>');
   await expect(imageOf(page, "wave")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  await expect(page.locator("#wave")).toHaveAttribute("title", "Maple Leaf");
+  await expect(page.locator("#wave")).toHaveAccessibleName("Canada");
   await expect.poll(() => animation(page, "wave")).toMatchObject({ state: "running" });
   expect((await animation(page, "wave")).name).toMatch(/-wave$/);
   // the picture is never larger than its box and never crops: at several moments of the sway its box is inside the flag's
@@ -54,11 +56,11 @@ test("wave: the picture sways while the flag is on the screen, and stays inside 
 });
 
 test("wave: paused while the flag is out of sight, and again when it leaves", async ({ page }) => {
-  await open(page, '<div style="height:4000px"></div><hata-flag id="far" code="DE" size="48" wave></hata-flag><div style="height:4000px"></div>');
-  // far down the page the flag is not even loaded yet; it is paused from the start
-  await expect(page.locator("#far")).toHaveAttribute("data-hata-offscreen", "");
-  await page.locator("#far").scrollIntoViewIfNeeded();
+  await open(page, '<div style="height:4000px"></div><hata-flag id="far" code="DE" size="48" wave loading="eager"></hata-flag><div style="height:4000px"></div>');
   await expect(imageOf(page, "far")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  await expect(page.locator("#far")).toHaveAttribute("data-hata-offscreen", "");
+  expect((await animation(page, "far")).state).toBe("paused");
+  await page.locator("#far").scrollIntoViewIfNeeded();
   await expect(page.locator("#far")).not.toHaveAttribute("data-hata-offscreen", "");
   expect((await animation(page, "far")).state).toBe("running");
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -78,16 +80,52 @@ test("wave: switched off by taking the attribute away, and still for a reader wh
   await expect(page.locator("#calm")).not.toHaveAttribute("data-hata-offscreen", "");
 });
 
-test("rounded softens the corners of the box; a round frame stays round; gloss lies over the flag and takes no press", async ({ page }) => {
-  await open(page, '<hata-flag id="tile" code="CA" size="96" rounded gloss></hata-flag><hata-flag id="disc" code="CA" size="96" shape="round" rounded></hata-flag>');
+test("rounded and gloss dress the frame outside the whole flag; a round frame stays round", async ({ page }) => {
+  await open(page, '<hata-flag id="tile" code="CA" size="96" rounded gloss shadow></hata-flag><hata-flag id="disc" code="CA" size="96" shape="round" rounded></hata-flag>');
   await expect(imageOf(page, "tile")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
-  const tile = await page.locator("#tile").evaluate((node) => ({ radius: getComputedStyle(node).borderRadius, overflow: getComputedStyle(node).overflow, after: getComputedStyle(node, "::after").content, events: getComputedStyle(node, "::after").pointerEvents, image: getComputedStyle(node, "::after").backgroundImage.startsWith("linear-gradient") }));
+  const tile = await page.locator("#tile").evaluate((node) => {
+    const box = node.getBoundingClientRect();
+    const picture = node.querySelector("img")!.getBoundingClientRect();
+    const frame = getComputedStyle(node);
+    const light = getComputedStyle(node, "::after");
+    return {
+      radius: frame.borderRadius,
+      overflow: frame.overflow,
+      shadow: frame.boxShadow,
+      inset: picture.left > box.left && picture.right < box.right && picture.bottom < box.bottom,
+      clear: box.top + Number.parseFloat(light.height) <= picture.top + 0.1,
+      events: light.pointerEvents,
+      image: light.backgroundImage.startsWith("linear-gradient"),
+    };
+  });
   expect(tile.radius).not.toBe("0px");
-  expect(tile.overflow).toBe("hidden");
-  expect(tile).toMatchObject({ after: '""', events: "none", image: true });
+  expect(tile.shadow).toContain("3px");
+  expect(tile).toMatchObject({ overflow: "visible", inset: true, clear: true, events: "none", image: true });
+  const source = await imageOf(page, "tile").getAttribute("src");
+  await page.locator("#tile").evaluate((node) => {
+    const flag = node as HataFlagElement;
+    flag.gloss = false;
+    flag.rounded = false;
+    flag.shadow = false;
+    return flag.ready;
+  });
+  expect(await imageOf(page, "tile").getAttribute("src")).toBe(source);
+  expect(await imageOf(page, "tile").evaluate((node) => node.getBoundingClientRect().height)).toBe(96);
   expect(await page.locator("#disc").evaluate((node) => getComputedStyle(node).borderRadius)).toBe("50%");
   // the property and the attribute are one thing, for a framework that sets properties
   await page.locator("#disc").evaluate((node) => { (node as HataFlagElement).wave = true; (node as HataFlagElement).gloss = true; });
   await expect(page.locator("#disc")).toHaveAttribute("wave", "");
   await expect(page.locator("#disc")).toHaveAttribute("gloss", "");
+});
+
+test("false values leave the flag plain, even when the attributes are present", async ({ page }) => {
+  await open(page, '<hata-flag id="plain" code="JP" size="48" rounded="off" gloss="no" wave="false" shadow="0"></hata-flag>');
+  await expect(imageOf(page, "plain")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  expect((await animation(page, "plain")).name).toBe("none");
+  const look = await page.locator("#plain").evaluate((node) => ({
+    gloss: getComputedStyle(node, "::after").content,
+    radius: getComputedStyle(node).borderRadius,
+    shadow: getComputedStyle(node).boxShadow,
+  }));
+  expect(look).toEqual({ gloss: "none", radius: "0px", shadow: "none" });
 });

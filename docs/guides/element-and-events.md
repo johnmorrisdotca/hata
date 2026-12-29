@@ -17,16 +17,19 @@ The side-effect entry registers `<hata-flag>` in a browser. Import it once befor
 
 ## Optional looks
 
-Three attributes dress the flag, and every one is off until you ask. They are for the element: the typed framework components draw the flag as it is.
+The element has four optional effects. Each is off by default. The typed framework components draw the flag as it is.
 
 ```html
-<hata-flag code="CA" size="96" rounded gloss></hata-flag>
+<hata-flag code="CA" size="96" rounded gloss shadow></hata-flag>
 <hata-flag code="JP" size="96" wave></hata-flag>
 ```
 
-- `rounded` rounds the corners of the flag's box (8%, or `--hata-flag-corner`). The corners are clipped, so use it for a tile and not where every pixel of the flag must show. A round frame is already round.
-- `gloss` lays a soft light across the flag. It is a layer over the picture: the SVG is not changed and no colour is recoloured.
-- `wave` sways the picture gently, as in a light wind (`--hata-flag-wave-time` sets the period, `--hata-flag-depth` the perspective). It is a transform on the graphics card, with no timer and no script. It stands still for a reader whose system asks for reduced motion, it is paused while the flag is out of sight and runs again when it comes into view, and the flag keeps its name for a screen reader. The sway keeps the picture a little inside its box, so nothing is cropped, and the flag is never recoloured.
+- `rounded` rounds the corners of the frame (8%, or `--hata-flag-corner`). A round frame is already round.
+- `gloss` adds a soft highlight along the top of the frame.
+- `shadow` adds a soft shadow outside the frame.
+- `wave` sways the picture gently. Set the period with `--hata-flag-wave-time` and the perspective with `--hata-flag-depth`. The flag stays still when the reader asks for reduced motion. It pauses off screen and resumes when it comes back into view. The flag keeps its title and spoken name.
+
+With `rounded` or `gloss`, the picture fits inside the frame with room around it. The whole picture stays visible in its original colours.
 
 Each is also a property (`flag.wave = true`), as a framework sets it.
 

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`. The corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` now turn those effects off. / `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとります。旗の角まで見え、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
+
 ## [1.37.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
