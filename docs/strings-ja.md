@@ -33,6 +33,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `features` | Features | 模様 |
 | `colours` | Colours | 色 |
 | `only_colours` | Only these | この色だけ |
+| `more_filters` | More filters | ほかの絞り込み |
 | `tag_source_computed` | computed | 図から計算 |
 | `tag_source_wikidata` | Wikidata | ウィキデータ |
 | `tag_source_reviewed` | reviewed | 確認済み |
