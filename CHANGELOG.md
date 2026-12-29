@@ -22,6 +22,8 @@ All notable changes to this project are written here. The format follows
 - `leftOut(code)` で、インドの36の州・連邦直轄領とインドネシアの7つの島のグループに旗がない理由を確認できます。ロシアの83の連邦構成主体も一覧に加えました。旗とライセンスの確認はこれからです。
 - The guides list recent flag changes and proposals. Dated lookups now cover the current flags of Honduras, Kyrgyzstan, Mississippi and Utah.
 - ガイドで最近の旗の変更や提案を読めます。日付を指定して、ホンジュラス、キルギス、ミシシッピ州、ユタ州の現在の旗を調べられます。
+- On a phone, the gallery’s flag kind, features and colours filters open from a “More filters” button, so the flags stay on the first screen.
+- スマートフォンでは、旗の種類、特徴、色の絞り込みは「ほかの絞り込み」ボタンで開きます。最初の画面に旗が見えるままです。
 
 ### Fixed
 

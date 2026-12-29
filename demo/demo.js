@@ -260,6 +260,12 @@ for (const [key, names] of [["features", FLAG_TAGS], ["colours", COLOUR_NAMES]])
   }
 }
 if (state.colours.length === 0) state.only = false;
+const showFilters = (on) => {
+  $("gallery-panel").toggleAttribute("data-filters", on);
+  $("more-filters").setAttribute("aria-expanded", String(on));
+};
+$("more-filters").addEventListener("click", () => showFilters(!$("gallery-panel").hasAttribute("data-filters")));
+showFilters(state.flagKind !== "all" || state.features.length > 0 || state.colours.length > 0);
 $("only").addEventListener("click", () => {
   state.only = !state.only;
   drawGallery();

@@ -83,8 +83,15 @@ test("finds designs by their multilingual motif tags", async ({ page }) => {
   }
 });
 
+// On a phone the extra filters wait behind one button.
+const openFilters = async (page: Page) => {
+  const more = page.locator(at("more-filters"));
+  if (await more.isVisible()) await more.click();
+};
+
 test("each chip shows the number of flags it would find and selects those flags", async ({ page }, testInfo) => {
   const errors = await open(page, "?lang=en&set=jp");
+  await openFilters(page);
   for (const name of [...FLAG_TAGS, ...COLOUR_NAMES]) {
     const feature = FLAG_TAGS.find((tag) => tag === name);
     const colour = COLOUR_NAMES.find((one) => one === name);
@@ -105,6 +112,7 @@ test("each chip shows the number of flags it would find and selects those flags"
 
 test("combines stars and horizontal stripes and keeps both in the address", async ({ page }, testInfo) => {
   await open(page, "?lang=en&set=country");
+  await openFilters(page);
   await tap(page, at("features-stars"), testInfo);
   const stripes = page.locator(at("features-stripes-horizontal"));
   const expected = flagsWith({ within: "countries", features: ["stars", "stripes-horizontal"] });
@@ -124,6 +132,7 @@ test("combines stars and horizontal stripes and keeps both in the address", asyn
 
 test("only red and white keeps Japan and Poland and leaves out the United States", async ({ page }, testInfo) => {
   await open(page, "?lang=en&set=country");
+  await openFilters(page);
   await tap(page, at("colours-red"), testInfo);
   await tap(page, at("colours-white"), testInfo);
   await expect(page.locator(at("tile-US"))).toBeVisible();

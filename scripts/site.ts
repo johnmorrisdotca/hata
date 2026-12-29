@@ -75,19 +75,20 @@ const gallery = `<div class="fam-panels" id="gallery-panel" data-testid="gallery
           <div class="framebar" id="framebar" data-testid="framebar">
             ${seg("shape", "shape", [["flag", "shape_flag"], ["4:3", "shape_43"], ["1:1", "shape_11"], ["round", "shape_round"]], ["See every flag at its own proportions, or framed at 4:3, square or round as the package frames it: never stretched, cropped only where a crop keeps every colour, and drawn again for the shape where flag-icons has done so.", "旗を本来の縦横比のまま、またはこのパッケージと同じ方法で4:3・正方形・円形の枠に収めて表示します。引き伸ばさず、切り抜くのはどの色も残る場合だけで、flag-iconsがその形用に描いた図があればそれを使います。"])}
             <button type="button" class="fam-button" id="play" data-testid="play" aria-pressed="false" data-tip-en="Play the frames: the flags go from their own proportions to 4:3, square and round, and round again, while you search and filter. Choosing a shape stops it." data-tip-ja="枠を順に切り替えます。旗が本来の縦横比から4:3、正方形、円形へと変わり、また元に戻ります。検索や絞り込みをしている間も続きます。形を選ぶと止まります。"></button>
+            <button type="button" class="fam-button filters-toggle" id="more-filters" data-testid="more-filters" data-say="more_filters" aria-expanded="false"></button>
             ${seg("fit", "fit", [["auto", "fit_auto"], ["whole", "fit_whole"], ["crop", "fit_crop"]], ["How a 4:3, square or round frame shows a flag: the best for the flag (a crop where one keeps it true, else the whole flag), always the whole flag, or a crop kept at the side chosen for it, such as the United States' stars and stripes rather than its middle stripes.", "4:3・正方形・円形の枠での旗の見せ方を選びます。旗に合わせた最適な表示（正しく表せる切り抜きがあれば切り抜き、なければ全体）、常に旗の全体、または旗ごとに選んだ側を残した切り抜き（アメリカなら、中央の縞ではなく星のある側）です。"]).replace('<div class="fam-seg"', '<div class="fam-seg" hidden')}
           </div>
           <div class="filters">
             ${row(["Type a place's name in English or Japanese, or its code (JP-13, CA-ON, US-TX).", "地名（英語でも日本語でも）か、コード（JP-13、CA-ON、US-TX）を入力します。"], `<label class="fam-label" for="search" data-say="search"></label><input id="search" class="fam-field" data-testid="search" type="search" spellcheck="false" autocomplete="off" autocapitalize="off" data-say-placeholder="search_hint" />`)}
             ${row(["Show every flag, or only the countries, or one country's regions: Japan's prefectures, Canada's provinces, the American states, Australia's states, the United Kingdom's four countries, Germany's states, France's regions, Switzerland's cantons, Austria's states, Brazil's states, Spain's autonomous communities, Italy's regions, the Netherlands' provinces, Portugal's autonomous regions, Pakistan's provinces, Ethiopia's regions or the former countries (the Soviet Union, East and West Germany, Yugoslavia and more).", "すべての旗を表示するか、国だけ、または一つの国の地域だけに絞り込みます。日本の都道府県、カナダの州と準州、アメリカの州、オーストラリアの州と準州、イギリスの4つの構成国、ドイツの州、フランスの地域圏、スイスの州、オーストリアの州、ブラジルの州、スペインの自治州、イタリアの州、オランダの州、ポルトガルの自治州、パキスタンの州、エチオピアの州、旧国（ソビエト連邦、東西ドイツ、ユーゴスラビアなど）から選べます。"], `<label class="fam-label" for="set" data-say="set"></label><select id="set" class="fam-field" data-testid="set"></select>`)}
             ${row(["Narrow the countries to one continent.", "国を大陸で絞り込みます。"], `<label class="fam-label" for="region" data-say="region"></label><select id="region" class="fam-field" data-testid="region"></select>`, ` id="region-row"`)}
-            ${row(["Choose a kind of flag. Open a place to see its other flags.", "旗の種類を選びます。地域を開くと、ほかの旗も見られます。"], `<label class="fam-label" for="flag-kind" data-say="flag_kind"></label><select id="flag-kind" class="fam-field" data-testid="flag-kind"></select>`)}
+            ${row(["Choose a kind of flag. Open a place to see its other flags.", "旗の種類を選びます。地域を開くと、ほかの旗も見られます。"], `<label class="fam-label" for="flag-kind" data-say="flag_kind"></label><select id="flag-kind" class="fam-field" data-testid="flag-kind"></select>`, " data-extra")}
           </div>
-          <div class="gallery-chips" role="group" data-say-label="features">
+          <div class="gallery-chips" data-extra role="group" data-say-label="features">
             <span class="fam-label" data-say="features"></span>
             <div class="chip-row" id="features"></div>
           </div>
-          <div class="gallery-chips" role="group" data-say-label="colours">
+          <div class="gallery-chips" data-extra role="group" data-say-label="colours">
             <span class="fam-label" data-say="colours"></span>
             <div class="chip-row" id="colours"></div>
             <button type="button" class="fam-button" id="only" data-testid="only" data-say="only_colours" aria-pressed="false"></button>

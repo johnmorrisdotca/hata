@@ -210,8 +210,11 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .gallery-chips { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .gallery-chips .fam-label { min-width: 0; flex: none; }
 .chip-row { display: flex; gap: 6px; overflow-x: auto; min-width: 0; flex: 1; padding: 4px; }
-.gallery-chips .fam-button { flex: none; min-height: 36px; border-radius: 999px; white-space: nowrap; }
+.gallery-chips .fam-button { flex: none; min-height: var(--control-height); border-radius: 999px; white-space: nowrap; }
 .gallery-chips [aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+/* A phone keeps the flags in the first screen: the flag kind, features and colours wait behind one button. */
+.framebar .filters-toggle { display: none; }
+@media (max-width: 640px) { .framebar .filters-toggle { display: inline-flex; } #gallery-panel:not([data-filters]) [data-extra] { display: none; } }
 .pic img { transition: width .45s ease, height .45s ease, border-radius .45s ease; }
 @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
 @media (max-width: 700px) {

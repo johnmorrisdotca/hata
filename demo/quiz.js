@@ -92,7 +92,7 @@ export function questionsOf(kind, pool, records, random, shuffle) {
   if (kind === "all") return shuffle(pool, random).map((answer) => ({ answer, picked: null, options: [] }));
   if (kind === "date") {
     const dates = pool.map((code) => ({ code, flags: datedFlags(records.get(code)) }))
-      .filter(({ flags }) => flags.some((one) => lookOf(one) !== lookOf(flags[0])));
+      .filter(({ flags }) => flags.some((one) => one.file !== flags[0].file && lookOf(one) !== lookOf(flags[0])));
     return pick(dates, 10).map(({ code, flags }) => {
       const [right, ...others] = shuffle(flags, random);
       const seen = new Set([right.file, lookOf(right)]);
