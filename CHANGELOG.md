@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-28
+
 ### Added
 
 - The Map tab counts flags by UN subregion and shows flags on the map as you zoom in. Choose the UK or France to see regional flags. Both guides now have a live map (MODULES-1430).
