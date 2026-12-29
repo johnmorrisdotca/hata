@@ -1,5 +1,5 @@
 // A place's other flags in real use: Afghanistan's two, Bavaria's two, Northern Ireland's two and no default, the French
-// territories' local flags. Each has a status, dates and a reason, and its own module and Commons drawing.
+// territories' local flags. Each has a status, dates and a reason, and its own module and drawing.
 import { describe, expect, it } from "vitest";
 
 import { VARIANT_ALIASES, VARIANTS } from "../scripts/data-config";
@@ -113,6 +113,7 @@ describe("variantsOf", () => {
 
   it("offers Bavaria's two flags of equal standing and Syria's before and after 2024-12-08", () => {
     expect(variantsOf("DE-BY").map((one) => [one.id, one.status])).toEqual([["lozenges", "official"], ["stripes", "official"]]);
+    expect(variantsOf("DE-BY").map((one) => one.kind)).toEqual(["regional", "regional"]);
     expect(variantsOf("SY").map((one) => [one.id, one.status, one.until])).toEqual([["2025", "official", null], ["assad-era", "historical", "2024-12-08"]]);
   });
 
@@ -123,7 +124,7 @@ describe("variantsOf", () => {
       expect(list.length, code).toBe(set.variants.length);
       expect(list.filter((one) => one.default).length, code).toBe(set.default === null ? 0 : 1);
       for (const one of list) {
-        expect(["official", "de-facto", "historical", "local", "proposed"], `${code} ${one.id}`).toContain(one.status);
+        expect(["official", "de-facto", "historical", "local", "proposed", "documented"], `${code} ${one.id}`).toContain(one.status);
         expect(one.why.length, `${code} ${one.id}`).toBeGreaterThan(40);
         expect(one.source, `${code} ${one.id}`).toMatch(/^https:\/\//);
         expect(["official", "reference", "encyclopedia"], `${code} ${one.id}`).toContain(one.sourceKind);
@@ -136,6 +137,59 @@ describe("variantsOf", () => {
       }
     }
     for (const record of [...MANIFEST, ...LEFT_OUT]) expect(record.defaultVariant === null ? record.variants.every((one) => !one.default) : record.variants.find((one) => one.default)?.id).toBe(record.defaultVariant ?? true);
+  });
+});
+
+describe("flag kinds", () => {
+  it("lists the naval ensigns with their sources and keeps them out of the national timeline", async () => {
+    for (const code of ["AU", "BE", "DE", "DK", "FI", "GB", "GR", "IN", "JP", "NZ", "PL"]) {
+      const ensigns = variantsOf(code).filter((one) => one.kind === "war-ensign");
+      expect(ensigns.length, code).toBeGreaterThan(0);
+      for (const one of ensigns) {
+        expect(one).toMatchObject({ default: false, usage: "warships", roles: [], status: "documented" });
+        expect(one.drawing.author, one.id).toBeTruthy();
+        expect(await flag(code, { variant: one.id })).toContain(`data-hata="${one.module}"`);
+      }
+    }
+  });
+
+  it("keeps the flags of a navy alongside the national flag with their own dates and sources", async () => {
+    const ensigns = variantsOf("JP").filter((one) => one.kind === "war-ensign");
+    expect(ensigns).toMatchObject([
+      { id: "jmsdf-ensign", from: "1954-06-30", until: null, usage: "warships", roles: [], sourceKind: "encyclopedia" },
+      { id: "ijn-ensign", from: "1889-10-07", until: "1945", usage: "warships", roles: [], sourceKind: "encyclopedia" },
+    ]);
+    expect(ensigns[1]!.why).toContain("geometry");
+    expect(variantOn("JP", "1960")).toMatchObject({ id: "hinomaru-1870", kind: "merchant", usage: "merchant-ships" });
+    expect(variantOn("JP", "2026")?.id).toBe("hinomaru");
+    expect(await flag("JP", { variant: "jmsdf-ensign" })).toContain('data-hata="jp--jmsdf-ensign"');
+    expect(await flag("JP")).toBe(await flag("JP", { variant: "hinomaru" }));
+    expect(await flag("GB", { variant: "white-ensign" })).toContain('data-hata="gb--white-ensign"');
+    expect(await flag("GB")).toBe(britain);
+  });
+
+  it("keeps the Spanish civil bands and the state flag's arms in separate drawings", async () => {
+    const [civil] = variantsOf("ES").filter((one) => one.kind === "civil");
+    expect(civil).toMatchObject({ id: "civil", usage: "public", sourceKind: "official", roles: [], drawing: { file: "Flag of Spain.svg", licence: { kind: "public-domain" } } });
+    const plain = (await flag("ES", { variant: "civil" }))!;
+    expect(plain).toContain('data-hata="es--civil"');
+    expect(aspectOf(plain)).toBeCloseTo(1.5);
+    expect(plain).toContain('viewBox="0 0 750 500"');
+    expect(plain).toContain('<path fill="#ad1519" d="M0 0h750v500H0z"/>');
+    expect(plain).toContain('<path fill="#fabd00" d="M0 125h750v250H0z"/>');
+    expect(plain.length).toBeLessThan(500);
+    expect(variantOn("ES", "2026")).toMatchObject({ id: "current", kind: "state" });
+    const state = await flag("ES");
+    expect(state).toContain('fill="#b50027" d="M249.8 223');
+    expect(state).toBe(await flag("ES", { variant: "current" }));
+  });
+
+  it("keeps a war flag distinct from a naval ensign and leaves unknown national dates open", async () => {
+    expect(variantsOf("PE")).toMatchObject([{ default: true, kind: "national" }, { kind: "war-flag", usage: "armed-forces" }]);
+    expect(variantsOf("FI")[1]).toMatchObject({ kind: "war-ensign", usage: "warships", drawing: { source: "commons", file: "Naval Ensign of Finland.svg" } });
+    expect(variantOn("FI", "2026")).toBeNull();
+    expect(await flag("FI", { variant: "naval-ensign" })).toContain('data-hata="fi--naval-ensign"');
+    expect(variantsOf("XAH")[0]?.kind).toBe("merchant");
   });
 });
 

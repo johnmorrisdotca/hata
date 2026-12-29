@@ -21,7 +21,7 @@ description: "すべての読み込み先、内容、大きさ、エクスポー
 | `@johnmorrisdotca/hata/samurai/<code>` | 図1つの SVG 文字列（`/samurai/ii-igeta`）。`samurai:ii-igeta` で読み込むモジュールです。制限付きは名前指定のみです | 中央値388 B、最大4.8 KB |
 | `@johnmorrisdotca/hata/medieval` | 中世の旗印42点（このパッケージで描いた6点と、Wikimedia Commons のパブリックドメインまたは CC0 の36点）。`med:` の ID で、年代、出典、ファイル、ライセンスがあります | 記録だけで83 KB（gzip で12 KB）。図は必要なときに読みます |
 | `@johnmorrisdotca/hata/medieval/<code>` | 図1つの SVG 文字列（`/medieval/red-cross`）。`med:red-cross` で読み込むモジュールです。制限付きは名前指定のみです | 中央値1.6 KB、最大110 KB |
-| `@johnmorrisdotca/hata/military` | 30を超える海軍の軍艦旗、艦首旗、戦闘旗60点（日本の旭日旗はここだけにあり、軍艦旗2点として収録しています）を `mil:` の ID で収録し、日付、出典、ライセンス、作者があります。南軍の戦闘旗は初期設定では出しません | 記録だけで99 KB（gzip で11 KB）。図は必要なときに読みます |
+| `@johnmorrisdotca/hata/military` | 30を超える海軍の軍艦旗、艦首旗、戦闘旗60点（日本の旭日旗は軍艦旗2点として収録しています）を `mil:` の ID で収録し、日付、出典、ライセンス、作者があります。南軍の戦闘旗は初期設定では出しません | 記録だけで99 KB（gzip で11 KB）。図は必要なときに読みます |
 | `@johnmorrisdotca/hata/military/<code>` | 図1つの SVG 文字列（`/military/gb-white-ensign`）。`mil:gb-white-ensign` で読み込むモジュールです。制限付きは名前指定のみです | 中央値1.5 KB、最大134 KB |
 | `@johnmorrisdotca/hata/organisations` | 団体の旗（欧州連合の旗と Commons の6点）を `org:` の ID で収録します | 7.4 KB（gzip で2.5 KB）：記録と欧州連合の図。ほかは別のファイルで、必要なときに読みます |
 | `@johnmorrisdotca/hata/organisations/<code>` | 図1つの SVG 文字列（`/organisations/eu`）。`org:eu` で読み込むモジュールです。制限付きは名前指定のみです | 中央値885 B、最大40 KB |

@@ -327,6 +327,21 @@ shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a sh
 
 旗の色はそれぞれの政府が定めたものなので、旗そのものの見た目は設定できません。ページで選ぶのは枠です。形（`flag(code, { shape })`、`frame()`、CSS の `object-fit`）、白いページ上の白い旗のための縁や影（`<hata-flag border shadow theme="dark">` と3つの CSS カスタムプロパティ）、大きさを選びます。実例はデモの [`demo/demo.js`](./demo/demo.js) と [`demo/hata.css`](./demo/hata.css) です。
 
+## Flag kinds / 旗の種類
+
+Choose **Flag kind** in the gallery or check the `kind` and `usage` of a variant. A missing usage is `null`. Open a place to see its other flags and the sources for their use. The flag of a day still follows the national flag timeline.
+
+ギャラリーで「旗の種類」を選ぶか、バリアントの `kind` と `usage` を確認します。誰が掲げるか分からない場合は `null` です。地域を開くと、ほかの旗とその使用についての出典が見られます。日付で探す場合は、その日の国旗を表示します。
+
+```ts
+import { flag } from "@johnmorrisdotca/hata/load";
+import { variantsOf } from "@johnmorrisdotca/hata/manifest";
+
+const ensigns = variantsOf("JP").filter((one) => one.kind === "war-ensign");
+const whiteEnsign = await flag("GB", { variant: "white-ensign" });
+const civil = await flag("ES", { variant: "civil" });
+```
+
 ## Limits / 制限
 
 247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 71 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).

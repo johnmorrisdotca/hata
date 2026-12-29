@@ -18,6 +18,8 @@ All notable changes to this project are written here. The format follows
 - 似た旗、色、旗の一部、大陸、首都、日付で選ぶ旗のクイズを追加しました。仲間はずれを探したり、好きな順番で全部の名前を答えたりできます。別名やかなでも答えられます（MODULES-1424）。
 - Match flags with flags, names, capitals, outlines or earlier flags. Play alone, with a friend or against the computer, or try to beat your best time. Share a board or play the daily game (MODULES-1419).
 - 旗を、同じ旗、名前、首都、国の形、昔の旗のどれかと組み合わせるペア探しを追加しました。ひとりでも、友だちやコンピューターと対戦しても遊べます。最短記録に挑戦したり、カードの並びを共有したり、今日の問題を遊んだりできます（MODULES-1419）。
+- National shows country flags. Regional shows flags such as those of Japan’s prefectures. Downloads include the selected flag’s name and code. / 「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示します。ダウンロードした一覧には、選んだ旗の名前とコードが入ります。
+- Filter the gallery by flag kind. See Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. / ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を出典や使用期間とともに見られます。
 
 ## [1.37.1] - 2026-12-28
 

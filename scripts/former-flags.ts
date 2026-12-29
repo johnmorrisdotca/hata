@@ -546,7 +546,7 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     disputed: false,
     default: "savoy-1816",
     variants: [
-      { id: "savoy-1816", name: "The state flag and war ensign of 1816 to 1848", nameJa: "1816年から1848年の国旗・軍艦旗", status: "official", roles: BOTH, from: "1816", until: "1848", why: "The state flag and war ensign of the Savoyard states, with the cross of Savoy, from 1816 to 1848.", whyJa: "サヴォイア家の十字がある、サヴォイア家の国々の国旗と軍艦旗で、1816年から1848年まで使われました。", source: "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia", sourceKind: "encyclopedia", file: null },
+      { id: "savoy-1816", kind: "state", name: "The state flag and war ensign of 1816 to 1848", nameJa: "1816年から1848年の国旗・軍艦旗", status: "official", roles: BOTH, from: "1816", until: "1848", why: "The state flag and war ensign of the Savoyard states, with the cross of Savoy, from 1816 to 1848.", whyJa: "サヴォイア家の十字がある、サヴォイア家の国々の国旗と軍艦旗で、1816年から1848年まで使われました。", source: "https://en.wikipedia.org/wiki/Kingdom_of_Sardinia", sourceKind: "encyclopedia", file: null },
       { id: "tricolour", name: "The tricolour with the Savoy arms", nameJa: "サヴォイア家の紋章入りの三色旗", status: "official", roles: BOTH, from: "1851", until: "1861-03-17", why: "The green, white and red tricolour with the Savoy arms on the white band, the Kingdom of Sardinia's flag from 1851 until the Kingdom of Italy was proclaimed on 1861-03-17; the same design as the Kingdom of Italy's first flag.", whyJa: "緑・白・赤の三色旗で、白い帯にサヴォイア家の紋章があります。1851年から、1861年3月17日にイタリア王国が宣言されるまでの、サルデーニャ王国の旗です。イタリア王国の最初の旗と同じデザインです。", source: "https://en.wikipedia.org/wiki/Flag_of_Italy", sourceKind: "encyclopedia", file: "Flag of Italy (1861–1946).svg" },
     ],
   },
@@ -637,7 +637,7 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     default: "civil-ensign",
     variants: [
       {
-        id: "civil-ensign", name: "The civil ensign with both coats of arms", nameJa: "二つの紋章の入った商船旗", status: "official", roles: [{ role: "in-use" }], from: "1869-08-01", until: "1918-11",
+        id: "civil-ensign", kind: "merchant", usage: "merchant-ships", name: "The civil ensign with both coats of arms", nameJa: "二つの紋章の入った商船旗", status: "official", roles: [{ role: "in-use" }], from: "1869-08-01", until: "1918-11",
         roleNoteJa: "法律は、二重君主国の旗を1つも定めませんでした。1867年の妥協と1868年のクロアチア・ハンガリー和協で、それぞれの国に独自の象徴が残されたので、法律上の国旗はありません。1869年2月18日に定められたこの旗は、海上と領事館で掲げられ、君主国全体の旗として、よく示されます。", roleNote: { why: "The law made no flag the Dual Monarchy's: the 1867 compromise and the Croatian-Hungarian settlement of 1868 left each half its own symbols, so no flag is the legal national flag. This one, decreed on 1869-02-18, was flown at sea and by the consulates, and is often shown for the whole monarchy.", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia" },
         why: "Red, white and red with the arms of Austria and of Hungary side by side in the white band, in use from 1869-08-01 until the monarchy ended in November 1918.", whyJa: "赤・白・赤の旗で、白い帯にオーストリアとハンガリーの紋章が並んでいます。1869年8月1日から、君主国が終わる1918年11月まで使われました。", source: "https://en.wikipedia.org/wiki/Flag_of_Austria-Hungary", sourceKind: "encyclopedia", file: null,
       },
@@ -766,7 +766,7 @@ const FORMER_VARIANTS: Readonly<Record<string, VariantSet>> = {
     default: "tricolour",
     variants: [
       { id: "tricolour", name: "The white, blue and red tricolour", nameJa: "白・青・赤の三色旗", status: "official", roles: BOTH, from: "1896-04-29", until: "1917", why: "White, blue and red horizontal stripes, the merchant flag since 1705 and made the sole national flag by an imperial order of 1896-04-29; the Provisional Government kept it after the revolution of February 1917.", whyJa: "白・青・赤の横縞で、1705年から商船旗で、1896年4月29日の勅令で唯一の国旗になりました。1917年2月の革命のあとも、臨時政府が引き継ぎました。", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: null },
-      { id: "black-yellow-white", name: "The black, yellow and white state flag", nameJa: "黒・黄・白の国旗", status: "historical", roles: BOTH, from: "1858-06-23", until: "1896-04-29", why: "Black, yellow and white horizontal stripes, the Romanov dynastic colours, decreed by Alexander II on 1858-06-23 (11 June in the Russian calendar of the day) as the heraldic state flag, flown on government buildings beside the tricolour until the order of 1896.", whyJa: "黒・黄・白の横縞で、ロマノフ家の色です。アレクサンドル2世が1858年6月23日（当時のロシア暦で6月11日）に、紋章の旗として定め、1896年の勅令まで、官庁の建物に三色旗と並べて掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: "Flag of Russia (1858–1896).svg" },
+      { id: "black-yellow-white", kind: "state", name: "The black, yellow and white state flag", nameJa: "黒・黄・白の国旗", status: "historical", roles: BOTH, from: "1858-06-23", until: "1896-04-29", why: "Black, yellow and white horizontal stripes, the Romanov dynastic colours, decreed by Alexander II on 1858-06-23 (11 June in the Russian calendar of the day) as the heraldic state flag, flown on government buildings beside the tricolour until the order of 1896.", whyJa: "黒・黄・白の横縞で、ロマノフ家の色です。アレクサンドル2世が1858年6月23日（当時のロシア暦で6月11日）に、紋章の旗として定め、1896年の勅令まで、官庁の建物に三色旗と並べて掲げられました。", source: "https://en.wikipedia.org/wiki/Flag_of_Russia", sourceKind: "encyclopedia", file: "Flag of Russia (1858–1896).svg" },
     ],
   },
   XSX: {

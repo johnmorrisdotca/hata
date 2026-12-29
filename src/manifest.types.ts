@@ -332,6 +332,19 @@ interface RestrictedVariant {
 }
 
 /**
+ * The use of a flag, independent of its status or dates. A flag with several uses has one main kind.
+ *
+ * @example
+ * ```ts
+ * import { variantsOf, type FlagKind } from "@johnmorrisdotca/hata/manifest";
+ *
+ * const kind: FlagKind = "war-ensign";
+ * const ensigns = variantsOf("JP").filter((one) => one.kind === kind);
+ * ```
+ */
+type FlagKind = "national" | "regional" | "state" | "civil" | "war-ensign" | "war-flag" | "merchant" | "sovereign-standard";
+
+/**
  * One of a place's flags in real use, for `flag(code, { variant })` and `variantsOf(code)`: Afghanistan's Republic tricolour and
  * the Taliban's flag, Bavaria's lozenges and stripes, Guadeloupe's French tricolour and its local flag.
  *
@@ -340,6 +353,7 @@ interface RestrictedVariant {
  * - `historical`: no longer official, and still flown.
  * - `local`: in use there, and not made the place's own flag by its authority.
  * - `proposed`: a design put forward for a place that has no flag of its own, adopted by no government (Antarctica's).
+ * - `documented`: a source describes its use.
  *
  * @example
  * ```ts
@@ -352,6 +366,10 @@ interface RestrictedVariant {
  * ```
  */
 interface Variant {
+  /** The main use of the flag. See `FlagKind`. */
+  kind: FlagKind;
+  /** Who flies it where known. See `why` and `source` for the scope of the claim. */
+  usage: "public" | "government" | "warships" | "armed-forces" | "merchant-ships" | "sovereign" | null;
   /** Kebab case, unique within the place: "de-facto", "stripes", "local". */
   id: string;
   /** A name for a menu, in English. */
@@ -359,7 +377,7 @@ interface Variant {
   /** The same in Japanese. */
   nameJa: string;
   /** Its standing: see above. */
-  status: "official" | "de-facto" | "historical" | "local" | "proposed";
+  status: "official" | "de-facto" | "historical" | "local" | "proposed" | "documented";
   /** When it came into use, as precisely as is known (`"2021-08-15"`, `"1953"`); null where it is not known or not dated. */
   from: string | null;
   /** When it went out of official use; null where it has not. */
@@ -367,7 +385,7 @@ interface Variant {
   /**
    * Which questions this flag answers on its days: `legal` (the flag the law made the country's national flag) and `in-use` (the flag it
    * flew as its own in practice). Most flags are both. Canada's Red Ensigns before 1965 are `in-use` only and its Union Flag is `legal` only.
-   * Empty for a `de-facto` or `local` flag, which `variantOn` never gives. See `FlagRole`.
+   * Empty for flags outside the national timeline, including separate naval ensigns. See `FlagRole`.
    */
   roles: FlagRole[];
   /** The days of each role it has, where they are not the flag's own `from` and `until` (Australia's Blue Ensign was flown from 1901 and became the national flag in law in 1954). Each role in `roles` has an entry. */
@@ -392,7 +410,7 @@ interface Variant {
   module: string;
   /** What `frame()` does with this variant's SVG at each shape by default: `cover` (a centre crop), `crop` (a crop at a chosen side) or `contain` (the whole flag). */
   frames: Record<"4:3" | "1:1" | "round", "cover" | "crop" | "contain">;
-  /** Where this drawing comes from: its Commons file, page, licence, author and size, as for a flag's record. */
+  /** Where this drawing comes from: its file or citation, page, licence, author and size. */
   drawing: {
     source: FlagSource;
     file: string;
@@ -443,4 +461,4 @@ interface LeftOutRecord {
   historical?: HistoricalEra;
 }
 
-export type { ColourName, FlagColour, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant };
+export type { ColourName, FlagColour, FlagKind, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant };

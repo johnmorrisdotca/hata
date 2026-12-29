@@ -1,4 +1,4 @@
-// The military flags: naval ensigns, jacks and war flags of many navies; the Rising Sun Flag of Japan only here, as the Self-Defense Force's and the
+// The military flags: naval ensigns, jacks and war flags of many navies; the Rising Sun Flag of Japan, as the Self-Defense Force's and the
 // Imperial Navy's ensign; and the Confederate battle flags, withheld by default.
 import { readFileSync } from "node:fs";
 
@@ -44,10 +44,11 @@ describe("the flags", () => {
     expect(militaryInfo("mil:no-naval-jack")?.dates).toEqual({ from: "1905", until: null });
   });
 
-  it("keep the Rising Sun Flag in this set only, as two ensigns, and in no country's record", async () => {
+  it("include both Japanese ensigns in the military set and as named variants", async () => {
     const sun = MILITARY_IDS.filter((id) => (militaryRecords().find((one) => one.id === id)?.svg ?? "").includes("a150 150"));
     expect(sun).toEqual(["mil:jp-jmsdf-ensign", "mil:jp-ijn-ensign"]);
-    expect(manifest("JP")?.variants.every((variant) => !/sun|旭日/i.test(variant.name))).toBe(true);
+    expect(manifest("JP")?.variants.filter((variant) => variant.kind === "war-ensign").map((variant) => variant.id)).toEqual(["jmsdf-ensign", "ijn-ensign"]);
+    expect(manifest("JP")?.defaultVariant).toBe("hinomaru");
     expect(FLAG_CODES.some((code) => /^mil/i.test(code))).toBe(false);
     for (const id of sun) expect(militaryAbout(id)).toMatch(/Self-Defense|Imperial Japanese Navy/);
     expect(militaryInfo("mil:jp-jmsdf-ensign")?.note.en).toMatch(/#bd0029/);

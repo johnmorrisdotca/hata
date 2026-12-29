@@ -28,6 +28,7 @@ import { setCandidates, setNamed } from "./candidates.ts";
 import type { SourceName } from "./candidates.ts";
 import { ACCEPTED, ALIASES, BUDGET_BYTES, CEILING_BYTES, FOCUS, HISTORICAL, NO_FLAG, REVIEWED, SAME_PLACE, SUBDIVISION_COUNTRIES, VARIANT_ALIASES, VARIANTS } from "./data-config.ts";
 import type { FlagRole, RestrictedSpec, RoleNote, RoleSpec, VariantSpec } from "./data-config.ts";
+import { drawnRecords } from "./draw-military.ts";
 import { HISTORIC } from "./historic-flags.ts";
 import type { Anchor } from "./data-config.ts";
 import { classify, restrictionsOf } from "./licence.ts";
@@ -145,6 +146,9 @@ const sourceNamed = (pattern: RegExp): string => {
 const wikidata = JSON.parse(sourceNamed(/^wikidata-\d{4}-\d{2}-\d{2}\.json$/)) as WikidataSnapshot & { read: string };
 const commons = JSON.parse(sourceNamed(/^commons-\d{4}-\d{2}-\d{2}\.json$/)) as CommonsSnapshot;
 const commonsByFile = new Map(commons.files.map((file) => [file.file, file]));
+const naval = JSON.parse(sourceNamed(/^military-commons-\d{4}-\d{2}-\d{2}\.json$/)) as CommonsSnapshot;
+const militaryDrawings = drawnRecords();
+const militaryByFile = new Map(naval.files.map((file) => [file.file, file]));
 const CHOICES = JSON.parse(readFileSync(join(ROOT, "scripts", "choices.data.json"), "utf8")) as Record<string, Choice>;
 // The author of a Commons file whose own Artist field is empty, as its description page names it (or "Unknown author",
 // Commons' own words, where it names none), each with where on the page that is said: scripts/authors.data.json.
@@ -365,6 +369,8 @@ const adaptedFor = (one: Shipped, shape: FramedShape): Adapted | undefined => ad
 // 3b. Each place's other flags in real use (VARIANTS in data-config.ts): the drawing of each is fetched and licence-checked
 // like any flag's, shipped as its own module (`<code>--<id>`), or as the module of the picture it shares with a flag.
 interface VariantRecord {
+  kind: NonNullable<VariantSpec["kind"]>;
+  usage: NonNullable<VariantSpec["usage"]> | null;
   id: string;
   name: string;
   nameJa: string;
@@ -478,7 +484,7 @@ for (const [code, set] of Object.entries(VARIANTS)) {
   if (new Set(ids).size !== ids.length) throw new Error(`VARIANTS ${code}: two variants share an id`);
   if (!ids.every((id) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))) throw new Error(`VARIANTS ${code}: an id is not kebab case`);
   if (set.default !== null && !ids.includes(set.default)) throw new Error(`VARIANTS ${code}: default ${set.default} is not one of its variants`);
-  const own = set.variants.filter((variant) => variant.file === null);
+  const own = set.variants.filter((variant) => variant.file === null && variant.military === undefined);
   const place = shippedByCode.get(code);
   if (set.default === null) {
     if (own.length > 0 || place !== undefined) throw new Error(`VARIANTS ${code}: no default means the place has no flag of its own, and every variant names a file`);
@@ -486,21 +492,53 @@ for (const [code, set] of Object.entries(VARIANTS)) {
   const records: VariantRecord[] = [];
   for (const spec of set.variants) {
     if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(spec.whyJa ?? "")) throw new Error(`VARIANTS ${code} ${spec.id}: whyJa is the Japanese of why`);
-    const base = { id: spec.id, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, whyJa: spec.whyJa, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
-    if (spec.file === null) {
+    const kind = spec.kind ?? (code.includes("-") ? "regional" : "national");
+    const base = { id: spec.id, kind, usage: spec.usage ?? null, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, whyJa: spec.whyJa, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
+    if (spec.file === null && spec.military === undefined) {
       const one = place!;
       const measured = FRAMINGS_FILE[one.owner]!;
       records.push({ ...base, module: moduleName(code), frames: { "4:3": measured["4:3"].fit, "1:1": measured["1:1"].fit, round: measured.round.fit }, drawing: { source: one.drawing.source, file: one.drawing.file, page: one.drawing.page, licence: one.drawing.licence, author: one.drawing.author, credit: one.drawing.credit, attributionRequired: one.drawing.attributionRequired, restrictions: shippedRestrictions(one), uploaded: one.drawing.uploaded, width: one.optimised.width, height: one.optimised.height, bytes: size(one) } });
       continue;
     }
-    const file = commonsByFile.get(spec.file);
-    if (file === undefined) throw new Error(`VARIANTS ${code} ${spec.id}: ${spec.file} is not in the Commons snapshot: run pnpm data:commons`);
-    const licence = licenceOf(file);
-    if (file.mime !== "image/svg+xml" || !licence.shipped) {
-      variantsLeftOut.push({ code, id: spec.id, file: spec.file, reason: file.mime !== "image/svg+xml" ? `a ${file.mime} file, not an SVG` : `licence ${licence.name}` });
-      continue;
+    let drawing: Drawing;
+    let restrictions: string[] = [];
+    if (spec.file === null) {
+      const record = militaryDrawings.find((one) => one.id === `mil:${spec.military}`);
+      if (record === undefined) throw new Error(`No drawing for ${spec.military}`);
+      drawing = {
+        key: record.id,
+        source: "drawn",
+        file: record.source.title,
+        page: record.source.url,
+        version: null,
+        licence: { kind: "mit", name: "MIT", url: "https://opensource.org/license/mit" },
+        author: "Hata",
+        credit: record.source.title,
+        attributionRequired: false,
+        templates: [],
+        uploaded: null,
+        bytes: Buffer.byteLength(record.svg),
+        text: record.svg.replace(/ data-hata-mil="[^"]+"/, ""),
+      };
+    } else {
+      const file = (spec.military === undefined ? commonsByFile : militaryByFile).get(spec.file);
+      if (file === undefined) throw new Error(`VARIANTS ${code} ${spec.id}: ${spec.file} is missing from its Commons snapshot`);
+      const licence = licenceOf(file);
+      if (file.mime !== "image/svg+xml" || !licence.shipped) {
+        variantsLeftOut.push({ code, id: spec.id, file: spec.file, reason: file.mime !== "image/svg+xml" ? `a ${file.mime} file, not an SVG` : `licence ${licence.name}` });
+        continue;
+      }
+      drawing = commonsDrawing(file, licence);
+      restrictions = restrictionsOf(file.metadata);
+      if (spec.military !== undefined && !drawing.author?.trim()) drawing.author = "Unknown author";
+      if (code === "ES" && spec.id === "civil") {
+        // Keep just the two rectangles of the public-domain drawing. Stop if the source changes.
+        if (file.sha256 !== "af0b860424a9bd6af63dce070d7f7cb4c7b490c6269fc1cd4f35c45679a20500" || licence.kind !== "public-domain") throw new Error("Review the plain Spanish flag against its source");
+        drawing.key = "es--civil";
+        drawing.text = drawing.text.replace(/<g transform=[\s\S]*<\/g>/, "");
+        drawing.credit = "Bands from Flag of Spain.svg, with the coat of arms removed.";
+      }
     }
-    const drawing = commonsDrawing(file, licence);
     const module = `${moduleName(code)}--${spec.id}`;
     const sharer = shipped.find((one) => one.drawing.key === drawing.key);
     let optimised: Optimised | null = null;
@@ -513,7 +551,7 @@ for (const [code, set] of Object.entries(VARIANTS)) {
     variantModules.push({ module, owner: sharer === undefined ? null : moduleName(sharer.owner), drawing, optimised, name: spec.name, spec: `${code} ${spec.id}` });
     const measured = FRAMINGS_FILE[sharer?.owner ?? `${code}--${spec.id}`];
     const frames = measured === undefined ? ({ "4:3": "cover", "1:1": "cover", round: "cover" } as const) : ({ "4:3": measured["4:3"].fit, "1:1": measured["1:1"].fit, round: measured.round.fit } as const);
-    records.push({ ...base, module, frames, drawing: { source: "commons", file: drawing.file, page: drawing.page, licence: drawing.licence, author: drawing.author, credit: drawing.credit, attributionRequired: drawing.attributionRequired, restrictions: restrictionsOf(file.metadata), uploaded: drawing.uploaded, width: picture.width, height: picture.height, bytes: Buffer.byteLength(picture.svg) } });
+    records.push({ ...base, module, frames, drawing: { source: drawing.source, file: drawing.file, page: drawing.page, licence: drawing.licence, author: drawing.author, credit: drawing.credit, attributionRequired: drawing.attributionRequired, restrictions, uploaded: drawing.uploaded, width: picture.width, height: picture.height, bytes: Buffer.byteLength(picture.svg) } });
   }
   variantSets.set(code, { disputed: set.disputed, default: set.default, variants: records });
 }
@@ -1200,23 +1238,21 @@ writeDocumentedFile(join(ROOT, "docs", "framing.md"), framingDoc);
 // Every place with more than one flag in real use: docs/variants.md.
 const variantsDoc = `# Disputed and alternative flags
 
-Made by \`pnpm data\`; a test fails if this list and the data differ. A place with more than one flag in real use has them
-all here, each with its status, its dates, the reason it is offered and a source, and one of them is the default
-(\`flag(code)\`), except where the place has no flag of its own (Northern Ireland). Hata takes no side: the status says what
-authority a flag has, and the default is the flag of the authority the world recognises, or the place's own flag where it has one.
+Made by \`pnpm data\`; a test fails if this list and the data differ. A place with more than one flag in real use has
+its flags listed by kind, with their status, dates, use and sources. One is the default
+(\`flag(code)\`), except where the place has no flag of its own (Northern Ireland). Hata takes no side: the status describes the flag’s standing, and the default is the flag of the authority the world recognises, or the place's own flag where it has one.
 The decisions behind the defaults are in [decisions.md](decisions.md).
 
 \`flag(code, { variant: id })\` loads one; \`variantsOf(code)\` from \`/manifest\` lists them; \`<hata-flag code variant>\` draws one; each is its
 own module, \`/flags/<code>--<id>\`, and file, \`svg/<code>--<id>.svg\`. The earlier flags of present-day countries (the United States'
 48 stars, Canada's Red Ensign) are in [historical.md](historical.md#earlier-flags-of-present-day-countries), with their dates.
 
-| Code | Place | Id | Status | Dates | Default | Why | Source | Drawing | Licence |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Code | Place | Id | Kind | Flown by | Status | Dates | Default | Why | Source | Drawing | Licence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${listedSets
-  .filter(([code]) => !Object.hasOwn(HISTORIC, code))
   .flatMap(([code, set]) => {
     const place = places.find((candidate) => candidate.code === code)!;
-    return set.variants.map((variant) => `| \`${code}\`${set.disputed ? " (disputed)" : ""} | ${cell(place.en)} | \`${variant.id}\` | ${variant.status} | ${cell([variant.from, variant.until].filter((one) => one !== null).join(" to ") || "")} | ${variant.default ? "yes" : ""} | ${cell(variant.why)} | [source](${variant.source}) | ${linkTo(variant.drawing.file, variant.drawing.page)} | ${cell(variant.drawing.licence.name)} |`);
+    return set.variants.filter((one) => !Object.hasOwn(HISTORIC, code) || one.roles.length === 0 || one.kind !== "national").map((variant) => `| \`${code}\`${set.disputed ? " (disputed)" : ""} | ${cell(place.en)} | \`${variant.id}\` | ${variant.kind} | ${variant.usage ?? ""} | ${variant.status} | ${cell([variant.from, variant.until].filter((one) => one !== null).join(" to ") || "")} | ${variant.default ? "yes" : ""} | ${cell(variant.why)} | [source](${variant.source}) | ${linkTo(variant.drawing.file, variant.drawing.page)} | ${cell(variant.drawing.licence.name)} |`);
   })
   .join("\n")}
 
@@ -1327,7 +1363,9 @@ writeDocumentedFile(join(ROOT, "docs", "changes.md"), changesDoc);
 // The former countries and teams of sport, with every code that finds each: docs/historical.md.
 const formerFlags = shipped.filter((one) => one.place.group === "historical");
 const formerLeftOut = leftOut.filter((one) => one.place.group === "historical");
-const historicSets = listedSets.filter(([code]) => Object.hasOwn(HISTORIC, code));
+const historicSets = listedSets
+  .filter(([code]) => Object.hasOwn(HISTORIC, code))
+  .map(([code, set]) => [code, { ...set, variants: set.variants.filter((one) => one.roles.length > 0) }] as const);
 const historicCount = historicSets.reduce((sum, [, set]) => sum + set.variants.length, 0);
 const historicKinds = { official: 0, reference: 0, encyclopedia: 0 };
 for (const [, set] of historicSets) for (const variant of set.variants) historicKinds[variant.sourceKind] += 1;

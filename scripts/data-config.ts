@@ -2,6 +2,8 @@
 // says why it is here. scripts/select.ts and scripts/build-data.ts read this file; nothing else is hand-written.
 
 import { FORMER_HISTORICAL, FORMER_VARIANTS } from "./former-flags.ts";
+import type { Variant } from "../src/manifest.types.ts";
+import { KIND_VARIANTS } from "./flag-kinds.ts";
 import { HISTORIC } from "./historic-flags.ts";
 import { beehive, darkBlue, magnolia, rays, turquoise } from "./recent-changes.ts";
 
@@ -271,15 +273,15 @@ const FOCUS: Readonly<Record<string, Focus>> = { ...SIDES, ...Object.fromEntries
 // `variantsOf(code)` and the manifest. Where a place has more than one flag in real use, `default` names the one
 // `flag(code)` gives (its drawing is the place's own selection: NAMED, CHOSEN or Wikidata's), and every variant with a
 // `file` is another Commons drawing, fetched, licence-checked and shipped as `/flags/<code>--<id>`. A variant whose
-// `file` is null is the place's own flag. `default: null` means the place has no flag of its own here (Northern
+// `file` is null and has no military slug is the place's own flag. A military slug names a drawing in that set. `default: null` means the place has no flag of its own here (Northern
 // Ireland): `flag(code)` is null and the variants are asked for by name. `disputed` is true where more than one
 // authority or community claims its flag at the same time; the package takes no side (README, Disputed and
 // alternative flags). `status`: official (adopted by the authority that has the right to), de-facto (flown by whoever
 // holds the territory, without that recognition), historical (no longer official, still flown) or local (a flag in
 // use there that its authority has not made the place's own) or proposed (a design put forward for a place that has no
-// flag of its own, adopted by no government). A variant whose drawing's licence cannot ship is left out, and the build says so.
+// flag of its own, adopted by no government). Documented use has no turn in the national timeline. A variant whose drawing's licence cannot ship is left out, and the build says so.
 // `name`/`nameJa` are for a menu; the Japanese is marked for review (docs/strings-ja.md).
-type VariantStatus = "official" | "de-facto" | "historical" | "local" | "proposed";
+type VariantStatus = Variant["status"];
 // What kind of page a variant's dates come from: `official` (a government, parliament, archive or law text), `reference` (a
 // vexillological reference or a scholarly article) or `encyclopedia` (Wikipedia: a better source is wanted). Left out, `encyclopedia`.
 type SourceKind = "official" | "reference" | "encyclopedia";
@@ -303,6 +305,9 @@ interface RestrictedSpec {
   allowedForJa: string;
 }
 interface VariantSpec {
+  kind?: Variant["kind"];
+  usage?: Variant["usage"];
+  military?: string;
   id: string;
   name: string;
   nameJa: string;
@@ -373,6 +378,7 @@ const VARIANTS: Readonly<Record<string, VariantSet>> = {
   KG: current(rays, "straight-rays", "Sun with straight rays", "直線の光を放つ太陽"),
   "US-MS": current(magnolia, "magnolia", "Magnolia flag", "モクレンの旗"),
   "US-UT": current(beehive, "beehive", "Beehive flag", "蜂の巣箱の旗"),
+  ...KIND_VARIANTS,
   AF: {
     disputed: true,
     default: "republic",

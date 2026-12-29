@@ -198,11 +198,11 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .variant-why { margin: 8px 0 0; font-size: .85rem; }
 .variant-why b[data-status="de-facto"], .variant-why b[data-status="historical"], .variant-why b[data-status="local"], .variant-why b[data-status="proposed"] { font-weight: 600; font-style: italic; }
 
-/* The gallery opens on the frames: the shape bar and its Play button stay in view while the grid scrolls past, the three filters share a row, and a phone gets a shorter header. */
+/* The gallery opens on the frames: the shape bar and its Play button stay in view while the grid scrolls past, the filters share a row, and a phone gets a shorter header. */
 #gallery-panel { overflow: clip; }
 .framebar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 0; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .framebar .fam-button { min-width: 6.5rem; }
-.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
 .filters .fam-row { display: grid; gap: 4px; align-content: end; }
 .filters .fam-label { min-width: 0; }
 .filters .fam-field { width: 100%; min-width: 0; flex: none; }

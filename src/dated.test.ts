@@ -30,9 +30,9 @@ describe("the earlier flags of present-day countries", () => {
     expect(total).toBeGreaterThan(70);
     for (const [code, set] of Object.entries(HISTORIC)) {
       // A restricted flag is in no list unless asked for.
-      const list = variantsOf(code, { allowRestricted: true });
+      const list = variantsOf(code, { allowRestricted: true }).filter((one) => one.roles.length > 0);
       expect(list.length, code).toBe(set.variants.length);
-      expect(variantsOf(code).length, code).toBe(set.variants.filter((one) => one.restricted === undefined).length);
+      expect(variantsOf(code).filter((one) => one.roles.length > 0).length, code).toBe(set.variants.filter((one) => one.restricted === undefined).length);
       const today = list.find((one) => one.default)!;
       expect(today, code).toMatchObject({ status: "official", until: null });
       expect(today.module, code).toBe(manifest(code)!.code.toLowerCase());
@@ -76,7 +76,7 @@ describe("the earlier flags of present-day countries", () => {
   it("name a drawing that is public domain, CC0 or CC BY, and a kind of source that says whether a better one is wanted", () => {
     const kinds = new Set<string>();
     for (const code of Object.keys(HISTORIC)) {
-      for (const one of variantsOf(code)) {
+      for (const one of variantsOf(code).filter((variant) => variant.roles.length > 0)) {
         expect(["public-domain", "cc0", "cc-by"], `${code} ${one.id}`).toContain(one.drawing.licence.kind);
         kinds.add(one.sourceKind);
         // A page of an encyclopedia is the one kind that is not enough: it is flagged, never dressed as official.

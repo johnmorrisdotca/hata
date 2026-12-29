@@ -65,7 +65,9 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const SHAPE_ORDER = ["flag", "4:3", "1:1", "round"];
 /** How long each shape stays, in milliseconds: 3800, or what `?gap=` says (the tests make it shorter). */
 const FRAME_MS = Math.min(Math.max(Number(asked.get("gap")) || 3800, 150), 20000);
+const flagKinds = new Set(["national", ...MANIFEST.flatMap((record) => record.variants.map((one) => one.kind))]);
 const state = {
+  flagKind: flagKinds.has(asked.get("flagKind")) ? asked.get("flagKind") : "all",
   playing: !reducedMotion.matches && !asked.has("shape") && asked.get("play") === "1",
   /** True while the mouse is over the flags (it plays them and leaving stops them). */
   hover: false,
@@ -92,6 +94,7 @@ const remember = () => {
   put("q", state.query, "");
   put("set", state.set, "all");
   put("region", state.region, "all");
+  put("flagKind", state.flagKind, "all");
   put("shape", running() ? "" : state.shape, "flag");
   put("play", state.playing ? "1" : "", "");
   put("fit", state.fit, "auto");
@@ -176,7 +179,7 @@ for (const code of FLAG_CODES) {
     badge.setAttribute("data-testid", `disputed-${code}`);
     button.append(badge);
   }
-  button.addEventListener("click", () => showDetail(code));
+  button.addEventListener("click", () => showDetail(code, tiles.get(code).variant?.id));
   item.append(button);
   tiles.set(code, { item, name, badge });
   $("grid").append(item);
@@ -187,7 +190,15 @@ const searchText = new Map(FLAG_CODES.map((code) => [code, [code, NAMES[code].en
 // hand for it where there is one and the frame is not "whole", else the flag's own file, fitted by CSS the way the package
 // fits it (data-fit: cover, crop or contain; data-at: the side a crop keeps).
 function drawTilePicture(code) {
-  const image = tiles.get(code).item.querySelector("img");
+  const { item, variant } = tiles.get(code);
+  const image = item.querySelector("img");
+  if (variant && !variant.default) {
+    const src = MODULE_FILE(variant.module);
+    if (image.getAttribute("src") !== src) image.src = src;
+    image.dataset.fit = state.shape === "flag" ? "cover" : state.fit === "whole" ? "contain" : state.fit === "crop" ? "crop" : variant.frames[state.shape];
+    delete image.dataset.at;
+    return;
+  }
   const framing = state.shape === "flag" ? null : records.get(code).framings[state.shape];
   const owner = (records.get(code).sameAs ?? code).toLowerCase();
   const drawn = framing?.method === "adapted" && state.fit !== "whole";
@@ -201,6 +212,9 @@ function drawTilePicture(code) {
 }
 
 function fillSets() {
+  const kinds = $("flag-kind");
+  kinds.replaceChildren(...["all", ...flagKinds].map((value) => Object.assign(document.createElement("option"), { value, textContent: say(`flag_kind_${value.replace("-", "_")}`) })));
+  kinds.value = state.flagKind;
   const set = $("set");
   set.replaceChildren(...["all", ...GROUPS].map((value) => Object.assign(document.createElement("option"), { value, textContent: say(`set_${value}`) })));
   set.value = state.set;
@@ -222,6 +236,15 @@ function fillRegion() {
 let galleryQuery;
 let galleryOrder = FLAG_CODES;
 let galleryMatches = new Set(FLAG_CODES);
+// Keep one card per place. Prefer a current flag and let the detail panel show the rest.
+function variantOfKind(code, wanted) {
+  const matches = records.get(code).variants.filter((one) => {
+    const sameKind = state.flagKind === "national" ? one.default : one.kind === state.flagKind;
+    return sameKind && (galleryMatches.has(code) || [one.name, one.nameJa].some((name) => fold(name).includes(wanted)));
+  });
+  return matches.find((one) => one.default) ?? matches.find((one) => one.until === null) ?? matches[0];
+}
+
 function drawGallery() {
   const wanted = fold(state.query);
   if (galleryQuery !== state.query) {
@@ -240,11 +263,16 @@ function drawGallery() {
   let shown = 0;
   for (const code of galleryOrder) {
     const tile = tiles.get(code);
-    tile.name.textContent = nameOf(code);
+    const group = groupOf(code);
+    tile.variant = state.flagKind === "all" ? undefined : variantOfKind(code, wanted);
+    const variant = tile.variant;
+    const placeKind = group === "country" ? "national" : code.includes("-") ? "regional" : null;
+    const matchesPlace = galleryMatches.has(code) && (state.flagKind === "all" || (state.flagKind === placeKind && records.get(code).variants.length === 0));
+    const matchesVariant = variant !== undefined && (state.flagKind !== "national" || group === "country");
+    tile.name.textContent = variant && !variant.default ? (ja() ? variant.nameJa : variant.name) : nameOf(code);
     tile.name.lang = language.lang;
     if (tile.badge !== null) tile.badge.textContent = say("disputed");
-    const group = groupOf(code);
-    const visible = (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region)) && galleryMatches.has(code);
+    const visible = (matchesPlace || matchesVariant) && (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region));
     tile.item.hidden = !visible;
     if (visible) {
       shown += 1;
@@ -343,6 +371,11 @@ $("set").addEventListener("change", () => {
   drawGallery();
   remember();
 });
+$("flag-kind").addEventListener("change", () => {
+  state.flagKind = $("flag-kind").value;
+  drawGallery();
+  remember();
+});
 $("region").addEventListener("change", () => {
   state.region = $("region").value;
   drawGallery();
@@ -352,8 +385,17 @@ $("region").addEventListener("change", () => {
 const LIST_COLUMNS = ["code", "english", "japanese", "source", "licence", "file"];
 const listRows = () =>
   FLAG_CODES.filter((code) => !tiles.get(code).item.hidden).map((code) => {
-    const record = records.get(code);
-    return { code, english: NAMES[code].en, japanese: NAMES[code].ja, source: record.source, licence: record.licence.name, file: record.file };
+    const variant = tiles.get(code).variant;
+    const selected = variant && !variant.default ? variant : null;
+    const record = selected?.drawing ?? records.get(code);
+    return {
+      code: selected ? `${code}--${selected.id}` : code,
+      english: selected?.name ?? NAMES[code].en,
+      japanese: selected?.nameJa ?? NAMES[code].ja,
+      source: record.source,
+      licence: record.licence.name,
+      file: record.file,
+    };
   });
 $("download-list").addEventListener("click", () => {
   const lines = [LIST_COLUMNS.join("\t"), ...listRows().map((row) => LIST_COLUMNS.map((column) => row[column]).join("\t"))];
@@ -401,7 +443,7 @@ async function showDetail(code, variantId, date = "") {
   regions.hidden = state.tab !== "map" || state.map !== "world" || !Object.hasOwn(mapState.chizu?.COUNTRY_MAPS ?? {}, code.toLowerCase());
   if (!regions.hidden) regions.textContent = say("map_regions_of", { name: nameOf(code) });
   $("detail-flag").src = own === null ? fileOf(code) : MODULE_FILE(own.module);
-  $("detail-flag").alt = nameOf(code);
+  $("detail-flag").alt = own === null ? nameOf(code) : ja() ? own.nameJa : own.name;
   drawVariants(code, variants, chosen);
   $("variant-date").value = date;
   $("variant-date-note").textContent = "";
@@ -412,12 +454,12 @@ async function showDetail(code, variantId, date = "") {
     fact(facts, say("fact_code"), `${code} · ${own.id}`);
     fact(facts, say("fact_ratio"), ratioOf(drawing));
     fact(facts, say("fact_size"), say("fact_size_plain", { bytes: KB(drawing.bytes) }));
-    fact(facts, say("fact_source"), say("source_commons"));
+    fact(facts, say("fact_source"), say(drawing.source === "drawn" ? "source_drawn" : "source_commons"));
     fact(facts, say("fact_file"), drawing.file, { href: drawing.page, lang: "en" });
     fact(facts, say("fact_author"), drawing.author ?? say("none"), { lang: "en" });
     fact(facts, say("fact_licence"), drawing.licence.name, drawing.licence.url ? { href: drawing.licence.url, lang: "en" } : { lang: "en" });
     fact(facts, say("fact_restrictions"), drawing.restrictions.length > 0 ? drawing.restrictions.join(", ") : say("none"), { lang: "en" });
-    fact(facts, say("fact_dates"), say("fact_dates_uploaded", { uploaded: drawing.uploaded ?? "" }));
+    if (drawing.uploaded !== null) fact(facts, say("fact_dates"), say("fact_dates_uploaded", { uploaded: drawing.uploaded }));
   } else {
     fact(facts, say("fact_code"), code);
     fact(facts, say("fact_ratio"), ratioOf(record));
@@ -488,9 +530,11 @@ function drawVariants(code, variants, chosen) {
   const dates = chosen.from !== null && chosen.until !== null ? say("variant_dates_between", { from: chosen.from, until: chosen.until }) : chosen.from !== null ? say("variant_dates_since", { from: chosen.from }) : chosen.until !== null ? say("variant_dates_until", { until: chosen.until }) : "";
   const status = Object.assign(document.createElement("b"), { textContent: say(`status_${chosen.status.replace("-", "_")}`) });
   status.dataset.status = chosen.status;
-  const reason = Object.assign(document.createElement("span"), { textContent: ` ${chosen.why}`, lang: "en" });
+  const reason = Object.assign(document.createElement("span"), { textContent: ` ${ja() ? chosen.whyJa : chosen.why}`, lang: language.lang });
+  const kind = say(`flag_kind_${chosen.kind.replace("-", "_")}`);
+  const usage = chosen.usage === null ? "" : ` · ${say(`usage_${chosen.usage.replace("-", "_")}`)}`;
   const source = Object.assign(document.createElement("a"), { href: chosen.source, textContent: `${say("variant_source")} (${say(`source_kind_${chosen.sourceKind}`)})`, rel: "noopener" });
-  why.replaceChildren(status, ...(dates === "" ? [] : [` · ${dates}`]), ...(chosen.default ? [` · ${say("variant_default")}`] : []), document.createElement("br"), reason, " ", source);
+  why.replaceChildren(status, ` · ${kind}${usage}`, ...(dates === "" ? [] : [` · ${dates}`]), ...(chosen.default ? [` · ${say("variant_default")}`] : []), document.createElement("br"), reason, " ", source);
   why.dataset.variant = chosen.id;
 }
 

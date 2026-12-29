@@ -379,6 +379,8 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "hinomaru-1870",
+        kind: "merchant",
+        usage: "merchant-ships",
         name: "Hinomaru (1870 specification, 7:10)",
         nameJa: "日の丸（1870年の規定、7対10）",
         status: "historical",
@@ -914,6 +916,8 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
       },
       {
         id: "current",
+        kind: "state",
+        usage: "government",
         name: "Red-yellow-red with the arms of 1981 (current)",
         nameJa: "赤・黄・赤の旗（1981年の紋章、現在）",
         status: "official",
@@ -954,6 +958,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "norwegian-flag",
+        kind: "civil",
         name: "Norwegian flag (red with blue Nordic cross edged white)",
         nameJa: "ノルウェー国旗（赤地に青い十字）",
         status: "official",
@@ -1054,6 +1059,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "lion-sun-tricolour-1907",
+        kind: "state",
         name: "Tricolour with lion and sun (1907 constitutional flag)",
         nameJa: "獅子と太陽の三色旗（1907年の憲法旗）",
         status: "historical",
@@ -1068,6 +1074,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
       },
       {
         id: "lion-sun-1933",
+        kind: "state",
         name: "Tricolour with lion and sun (1933 redrawing)",
         nameJa: "獅子と太陽の三色旗（1933年の描き直し）",
         status: "historical",
@@ -1082,6 +1089,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
       },
       {
         id: "pahlavi-1964",
+        kind: "state",
         name: "Pahlavi tricolour with lion and sun (1964 form)",
         nameJa: "パフラヴィー朝の獅子と太陽の三色旗（1964年の形）",
         status: "historical",
@@ -1434,6 +1442,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "state-flag",
+        kind: "state",
         name: "The state flag (white over red, blue wedge)",
         nameJa: "チェコの国旗（白・赤に青い三角）",
         status: "official",
@@ -1756,6 +1765,7 @@ const HISTORIC: Readonly<Record<string, VariantSet>> = {
     variants: [
       {
         id: "white-and-red",
+        kind: "civil",
         name: "Polish national flag (white over red)",
         nameJa: "ポーランドの国旗（白・赤）",
         status: "official",

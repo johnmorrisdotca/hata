@@ -5,7 +5,7 @@
 import { FACTS } from "./data/facts.data";
 import type { FlagFacts } from "./facts";
 import { LEFT_OUT as LEFT_OUT_ROWS, RECORDS, RESTRICTED_ROWS } from "./data/manifest.data";
-import type { ColourName, FlagColour, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
+import type { ColourName, FlagColour, FlagKind, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
 import { TAGS } from "./data/catalogue-tags.data";
 import type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";
 import { geographicTagIds } from "./flag-tag-ids";
@@ -191,7 +191,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * @param code - A code in any case: "AF", "de-by", "GB_NIR". A code that is the same place as another (Guadeloupe's "FR-971" and "GP") gives the same list.
  * @param options - `allowRestricted`, to include the restricted flags of the place.
- * @returns The place's variants in the order recorded. Historic timelines run from earlier to later flags. A single dated flag can have one entry. The list is empty for a lone undated flag or an unknown code.
+ * @returns The place's variants in the order recorded. Historic timelines run from earlier to later flags, and a single dated flag can have one entry. The `default` field marks the default where there is one. The list is empty for a lone undated flag or an unknown code.
  * @throws TypeError when `code` is not a string, or `options` is not as above.
  *
  * @example
@@ -200,7 +200,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * console.log(variantsOf("AF").map((one) => `${one.id}: ${one.status}`)); // ["republic: official", "de-facto: de-facto"]
  * console.log(variantsOf("GB-NIR").map((one) => one.id));                  // ["union-flag", "ulster-banner"]
- * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru"]
+ * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru", "jmsdf-ensign", "ijn-ensign"]
  * console.log(variantsOf("DE").some((one) => one.restricted !== null));    // false: left out of every list
  * console.log(variantsOf("DE", { allowRestricted: true }).some((one) => one.restricted !== null)); // true
  * ```
@@ -438,4 +438,4 @@ const flagOn = (code: string, date: string | Date, options?: VariantOptions): Fl
 };
 
 export { flagOn, LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, TAGS, variantOn, variantsOf };
-export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
+export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagKind, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
