@@ -35,6 +35,18 @@ describe("choosing a flag from the Wikidata snapshot", () => {
     expect(() => select("GP", [item("Q1", [statement("changed.svg")])])).toThrow(/not one of its flag statements/);
   });
 
+  it("distinguishes a region outside the saved query from a query that returned no item", () => {
+    const snapshot = {
+      countries: {},
+      subdivisions: { "RU-TA": [item("Q1", [statement("flag.svg")])] },
+      historical: {},
+      queries: { subdivisions: 'VALUES ?code { "RU-TA" "RU-BA" }' },
+    };
+    expect(selectPlace("RU-CE", snapshot)).toMatchObject({ file: null, reason: expect.stringContaining("still need checking") });
+    expect(selectPlace("RU-BA", snapshot)).toMatchObject({ file: null, reason: expect.stringContaining("no current item") });
+    expect(selectPlace("RU-TA", snapshot)).toMatchObject({ file: "flag.svg", rule: "only" });
+  });
+
   it("uses the country drawing for a subdivision alias, preserving the requested code", () => {
     const france = "Flag of France.svg";
     const local = "local.svg";

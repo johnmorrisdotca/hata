@@ -20,6 +20,15 @@ All notable changes to this project are written here. The format follows
 - 旗を、同じ旗、名前、首都、国の形、昔の旗のどれかと組み合わせるペア探しを追加しました。ひとりでも、友だちやコンピューターと対戦しても遊べます。最短記録に挑戦したり、カードの並びを共有したり、今日の問題を遊んだりできます（MODULES-1419）。
 - National shows country flags. Regional shows flags such as those of Japan’s prefectures. Downloads include the selected flag’s name and code. / 「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示します。ダウンロードした一覧には、選んだ旗の名前とコードが入ります。
 - Filter the gallery by flag kind. See Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. / ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を出典や使用期間とともに見られます。
+### Added
+
+- `leftOut(code)` now explains why there is no flag for each of India's 36 states and union territories and Indonesia's seven island groups. It also lists Russia's 83 federal subjects pending a check of their flags and licences (MODULES-1415).
+- `leftOut(code)` で、インドの36の州・連邦直轄領とインドネシアの7つの島のグループに旗がない理由を確認できます。ロシアの83の連邦構成主体も一覧に加えました。旗とライセンスの確認はこれからです（MODULES-1415）。
+
+### Fixed
+
+- When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
+- 日付のある旗も既定の旗もない地域では、`flagOn(code, date)` が `leftOut(code)` と同じ理由を返すようになりました。
 
 ## [1.37.1] - 2026-12-28
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { HISTORIC } from "../scripts/historic-flags";
 import { flag, flagOn as loadFlagOn } from "./load";
-import { flagOn, MANIFEST, variantOn, variantsOf } from "./manifest";
+import { flagOn, leftOut, MANIFEST, variantOn, variantsOf } from "./manifest";
 import type { Variant } from "./manifest";
 
 const every = Object.keys(HISTORIC).flatMap((code) => variantsOf(code, { allowRestricted: true }).filter((one) => one.roles.length > 0).map((variant) => ({ code, variant })));
@@ -116,7 +116,8 @@ describe("flagOn: never a bare null", () => {
     expect(flagOn("SUHH", "1992-01-01").none?.kind).toBe("ended");
     expect(flagOn("SUHH", "1900-01-01").none?.kind).toBe("not-yet");
     expect(flagOn("ZA", "1920-01-01").none?.kind).toBe("not-yet");
-    expect(flagOn("JP-13", "1962").none?.kind).toBe("undated");
+    expect(flagOn("JP-13", "1962").none).toEqual({ kind: "undated", reason: "This place has no dated flags here: ask for its flag without a date." });
+    expect(flagOn("IN-KA", "2026").none).toEqual({ kind: "undated", reason: leftOut("IN-KA")?.reason });
     expect(flagOn("xx", "1962").none?.kind).toBe("unknown");
     expect(flagOn("DE", "1947-01-01").none).toMatchObject({ kind: "gap" });
     expect(flagOn("CA", "1962-09-29").none).toBeNull();
