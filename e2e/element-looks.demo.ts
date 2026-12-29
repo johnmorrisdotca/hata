@@ -25,8 +25,8 @@ test("nothing is added unless an attribute asks: no animation, no gloss, no roun
   const said = await open(page, '<hata-flag id="plain" code="JP" size="48"></hata-flag>');
   await expect(imageOf(page, "plain")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   expect((await animation(page, "plain")).name).toBe("none");
-  const look = await page.locator("#plain").evaluate((node) => ({ after: getComputedStyle(node, "::after").content, radius: getComputedStyle(node).borderRadius, overflow: getComputedStyle(node).overflow, offscreen: node.hasAttribute("data-hata-offscreen") }));
-  expect(look).toEqual({ after: "none", radius: "0px", overflow: "visible", offscreen: false });
+  const look = await page.locator("#plain").evaluate((node) => ({ gloss: getComputedStyle(node, "::before").content, radius: getComputedStyle(node).borderRadius, overflow: getComputedStyle(node).overflow, offscreen: node.hasAttribute("data-hata-offscreen") }));
+  expect(look).toEqual({ gloss: "none", radius: "0px", overflow: "visible", offscreen: false });
   expect(said).toEqual([]);
 });
 
@@ -68,6 +68,32 @@ test("wave: paused while the flag is out of sight, and again when it leaves", as
   expect((await animation(page, "far")).state).toBe("paused");
 });
 
+test("wave: the last sighting wins and a disconnected observer cannot restart the wave", async ({ page }) => {
+  await open(page, '<hata-flag id="flag-test" code="CA" size="48" loading="eager"></hata-flag>');
+  await expect(imageOf(page, "flag-test")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  const states = await page.locator("#flag-test").evaluate((node) => {
+    const flag = node as HataFlagElement;
+    const updates: ((...visible: boolean[]) => void)[] = [];
+    window.IntersectionObserver = class extends IntersectionObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        super(callback);
+        updates.push((...visible) => callback(visible.map((isIntersecting) => ({ isIntersecting }) as IntersectionObserverEntry), this));
+      }
+    };
+    const image = flag.querySelector("img")!;
+    flag.wave = true;
+    updates[0](true, false);
+    const batched = getComputedStyle(image).animationPlayState;
+    flag.remove();
+    document.body.append(flag);
+    updates[0](true);
+    const stale = getComputedStyle(image).animationPlayState;
+    updates[1](true);
+    return { batched, stale, current: getComputedStyle(image).animationPlayState };
+  });
+  expect(states).toEqual({ batched: "paused", stale: "paused", current: "running" });
+});
+
 test("wave: switched off by taking the attribute away, and still for a reader who asks for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, '<hata-flag id="calm" code="CA" size="48" wave></hata-flag>');
@@ -87,20 +113,19 @@ test("rounded and gloss dress the frame outside the whole flag; a round frame st
     const box = node.getBoundingClientRect();
     const picture = node.querySelector("img")!.getBoundingClientRect();
     const frame = getComputedStyle(node);
-    const light = getComputedStyle(node, "::after");
+    const light = getComputedStyle(node, "::before");
     return {
       radius: frame.borderRadius,
       overflow: frame.overflow,
       shadow: frame.boxShadow,
-      inset: picture.left > box.left && picture.right < box.right && picture.bottom < box.bottom,
-      clear: box.top + Number.parseFloat(light.height) <= picture.top + 0.1,
+      inset: picture.left > box.left && picture.right < box.right && picture.top > box.top && picture.bottom < box.bottom,
       events: light.pointerEvents,
       image: light.backgroundImage.startsWith("linear-gradient"),
     };
   });
   expect(tile.radius).not.toBe("0px");
   expect(tile.shadow).toContain("3px");
-  expect(tile).toMatchObject({ overflow: "visible", inset: true, clear: true, events: "none", image: true });
+  expect(tile).toMatchObject({ overflow: "visible", inset: true, events: "none", image: true });
   const source = await imageOf(page, "tile").getAttribute("src");
   await page.locator("#tile").evaluate((node) => {
     const flag = node as HataFlagElement;
@@ -116,6 +141,47 @@ test("rounded and gloss dress the frame outside the whole flag; a round frame st
   await page.locator("#disc").evaluate((node) => { (node as HataFlagElement).wave = true; (node as HataFlagElement).gloss = true; });
   await expect(page.locator("#disc")).toHaveAttribute("wave", "");
   await expect(page.locator("#disc")).toHaveAttribute("gloss", "");
+  const disc = await page.locator("#disc").evaluate((node) => {
+    const light = getComputedStyle(node, "::before");
+    return { width: light.width, height: light.height, radius: light.borderRadius, size: light.backgroundSize, repeat: light.backgroundRepeat };
+  });
+  expect(disc).toEqual({ width: "96px", height: "96px", radius: "50%", size: "100% 8%", repeat: "no-repeat" });
+});
+
+test("gloss stays behind the corner at the start of the sway", async ({ page }) => {
+  await open(page, '<hata-flag id="sway" code="CA" size="200" gloss wave></hata-flag>');
+  await expect(imageOf(page, "sway")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  await expect.poll(() => animation(page, "sway")).toMatchObject({ state: "running" });
+  const corner = await page.locator("#sway").evaluate(async (node) => {
+    const image = node.querySelector("img")!;
+    const wave = image.getAnimations()[0];
+    wave.pause();
+    await wave.ready;
+    wave.currentTime = 0;
+    const box = node.getBoundingClientRect();
+    const light = getComputedStyle(node, "::before");
+    return {
+      overlap: image.getBoundingClientRect().top < box.top + box.height * 0.08,
+      behind: light.zIndex === "auto" && getComputedStyle(image).position === "absolute",
+      above: getComputedStyle(node, "::after").content,
+    };
+  });
+  expect(corner).toEqual({ overlap: true, behind: true, above: "none" });
+});
+
+test("a 10px flag has one outer edge even with all three frame options", async ({ page }) => {
+  await open(page, '<hata-flag id="tiny" code="CA" size="10" rounded></hata-flag>');
+  await expect(imageOf(page, "tiny")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
+  const edges = await page.locator("#tiny").evaluate((node) => {
+    const flag = node as HataFlagElement;
+    const rounded = getComputedStyle(flag).boxShadow;
+    flag.gloss = true;
+    flag.border = true;
+    return { rounded, combined: getComputedStyle(flag).boxShadow };
+  });
+  expect(edges.rounded).toContain("1px");
+  expect(edges.rounded).not.toContain("inset");
+  expect(edges.combined).toBe(edges.rounded);
 });
 
 test("false values leave the flag plain, even when the attributes are present", async ({ page }) => {
@@ -123,7 +189,7 @@ test("false values leave the flag plain, even when the attributes are present", 
   await expect(imageOf(page, "plain")).toHaveAttribute("src", /^data:image\/svg\+xml,/);
   expect((await animation(page, "plain")).name).toBe("none");
   const look = await page.locator("#plain").evaluate((node) => ({
-    gloss: getComputedStyle(node, "::after").content,
+    gloss: getComputedStyle(node, "::before").content,
     radius: getComputedStyle(node).borderRadius,
     shadow: getComputedStyle(node).boxShadow,
   }));

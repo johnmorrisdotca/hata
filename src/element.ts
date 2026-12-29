@@ -158,9 +158,9 @@ const FITS = ["auto", "whole", "crop", "cover", "hoist", "contain"] as const;
 // The styles every <hata-flag> starts from, put once at the head of the document so that the page's own CSS,
 // which comes after, can change any of them.
 const BASE_CSS = `${FLAG_ELEMENT_NAME}{display:inline-block;height:1em;vertical-align:-0.125em;line-height:0;box-sizing:border-box;--hata-flag-border-light:rgba(0,0,0,.22);--hata-flag-border-dark:rgba(255,255,255,.32);--hata-flag-shadow:0 1px 3px rgba(0,0,0,.28)}${FLAG_ELEMENT_NAME}>img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}`
-  // The highlight fits in the gap above the picture, even where the SVG is transparent.
+  // The highlight follows the whole frame and paints behind the picture as it sways.
   + `${FLAG_ELEMENT_NAME}[data-hata-frame]{position:relative}${FLAG_ELEMENT_NAME}[data-hata-frame]>img{position:absolute;inset:8% 8% auto;width:84%;height:84%;object-fit:contain}`
-  + `${FLAG_ELEMENT_NAME}[data-hata-frame=gloss]::after{content:"";position:absolute;inset:0 0 auto;height:8%;border-radius:inherit;pointer-events:none;background:linear-gradient(rgba(0,0,0,.12),rgba(255,255,255,.6),transparent)}`
+  + `${FLAG_ELEMENT_NAME}[data-hata-frame=gloss]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(rgba(0,0,0,.12),rgba(255,255,255,.6),transparent) top/100% 8% no-repeat}`
   + `@keyframes ${FLAG_ELEMENT_NAME}-wave{0%,100%{transform:scale(.95) perspective(var(--hata-flag-depth,500px)) rotateY(-5deg) skewY(-1.2deg)}50%{transform:scale(.95) perspective(var(--hata-flag-depth,500px)) rotateY(5deg) skewY(1.2deg)}}`
   + `${FLAG_ELEMENT_NAME}[data-hata-wave]>img{animation:${FLAG_ELEMENT_NAME}-wave var(--hata-flag-wave-time,3.2s) ease-in-out infinite}${FLAG_ELEMENT_NAME}[data-hata-wave][data-hata-offscreen]>img{animation-play-state:paused}`
   + `@media (prefers-reduced-motion:reduce){${FLAG_ELEMENT_NAME}[data-hata-wave]>img{animation:none}}`;
@@ -260,7 +260,7 @@ const build = (): CustomElementConstructor => {
       const theme = this.getAttribute("theme");
       const dark = theme === "dark" || (theme !== "light" && typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches);
       const edge = `0 0 0 1px var(--hata-flag-border-${dark ? "dark" : "light"})`;
-      const shadows = [rounded || gloss ? `inset ${edge}` : "", on("border") ? edge : "", on("shadow") ? "var(--hata-flag-shadow)" : ""].filter(Boolean);
+      const shadows = [rounded || gloss || on("border") ? edge : "", on("shadow") ? "var(--hata-flag-shadow)" : ""].filter(Boolean);
       this.style.boxShadow = shadows.join(", ");
       this.setAttribute("role", "img");
 
