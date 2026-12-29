@@ -28,7 +28,10 @@ const documented = readme + entryGuide + readFileSync("docs/guides/flag-resource
 
 describe("the README", () => {
   it("names every entry package.json exports", () => {
-    const exported = Object.keys(pkg.exports).filter((key) => key !== "." && key !== "./package.json").map((key) => `${pkg.name}/${key.slice(2).replace("*", "<code>")}`.replace("/svg/<code>", "/svg/<code>.svg"));
+    const exported = Object.keys(pkg.exports).filter((key) => key !== "." && key !== "./package.json").map((key) => {
+      const placeholder = key === "./css/*" || key === "./sprite/*" ? "<group>" : "<code>";
+      return `${pkg.name}/${key.slice(2).replace("*", placeholder)}`.replace("/svg/<code>", "/svg/<code>.svg");
+    });
     for (const entry of exported) expect(documented, entry).toContain(`\`${entry}\``);
   });
 

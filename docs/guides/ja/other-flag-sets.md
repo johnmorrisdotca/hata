@@ -27,7 +27,7 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 
 | セット | 形式と使い方 | フレームワークのコンポーネント |
 | --- | --- | --- |
-| hata | 旗ごとのSVGファイル、SVGの文字列を持つモジュール、データURI、`<hata-flag>`要素、iframeのページ。デモはブラウザーでSVG・PNG・JSONを保存できる | 型付きのReact・Vue・Svelte・React Nativeのコンポーネント。そのほかには要素 |
+| hata | 旗ごとのSVGファイル、SVGの文字列を持つモジュール、データURI、CSSのクラス、SVGスプライト、`<hata-flag>`要素、iframeのページ。デモはブラウザーでSVG・PNG・JSONを保存できる | 型付きのReact・Vue・Svelte・React Nativeのコンポーネント。そのほかには要素 |
 | flag-icons | CSSのクラス（`.fi .fi-xx`）、SVGファイル、含める国を選べるSASS | READMEには書かれていない |
 | country-flag-icons | SVGファイル、JavaScriptの文字列、SVGをデータURLとして埋め込んだCSSのクラス、Unicodeの絵文字。`hasFlag`と`countries` | すべての旗のReactコンポーネント。Vue 3向けは実験的 |
 | circle-flags | `…/flags/xx.svg`という形のアドレスにあるSVGファイル | React、React Native / Expo、SolidJS向けの別パッケージ。READMEからリンクされている |
@@ -67,7 +67,6 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 
 | ないもの | どこにあるか | ここにない理由 | チケット |
 | --- | --- | --- | --- |
-| CSSのクラスと、1枚のスプライトシート（`fi-xx`形式） | flag-icons、country-flag-icons、world-flags-sprite | まだ作っていません。Hataが提供するのはSVGの文字列とファイルです | MODULES-1426 |
 | 決まった幅のPNGやWebP、すべてをまとめたzip | svg-country-flags（PNG 100・250・1000 px） | デモはブラウザーでPNGを作ります。PNGのファイルは配布していません | MODULES-1427 |
 | EU以外の組織の旗（国連、アフリカ連合、NATOなど） | | 組織の旗は、その使用条件がMITのパッケージに載せることを許す場合だけ入れます | MODULES-1417 |
 | 文化的な旗、先住民の旗、国を持たない民族の旗 | | どこまで扱うかの判断が必要です。ページは`/custom`で独自の旗を登録できます | MODULES-1418 |
@@ -82,7 +81,7 @@ description: Hataと、よく使われる7つの旗のセット、そしてTwemo
 
 ## どれを選ぶか
 
-- 旗をCSSのクラスとして要素につけたいだけなら、今のところflag-iconsかworld-flags-spriteが使えます。Hataにはまだありません。
+- 空のspanで旗を表示するには[HataのCSSのクラス](html-and-cdn.md)を使います。[ほかのセットからの切り替え方](moving-to-hata.md)もあります。
 - 円形のアイコンだけが必要なら、circle-flagsです。
 - 正しい縦横比で、ライセンスと作者つきで、ここにあるどの国や地域の旗でも、どの形でも欲しいなら、Hataです。
 - それらに加えて250 pxのPNGが必要なら、PNGはsvg-country-flagsにあり、HataはSVGを描きます。

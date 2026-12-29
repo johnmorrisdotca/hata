@@ -9,6 +9,21 @@ description: flag-icons、country-flag-icons、circle-flags、react-world-flags�
 
 どの場合も共通のことが3つあります。Hataのコードは、ISO 3166-1 alpha-2のコード（`gr`でも`GR`でも）、または地域のISO 3166-2のコード（`JP-13`、`DE-BY`）です。旗は、箱の中に本来の縦横比で描かれ、引き伸ばされません。そのため、flag-iconsの4:3の`fi`と、同じ大きさの枠に入れたHataの旗は、日本、カナダ、スイスなどで違って見えます。幅と高さの両方ではなく、幅だけを決めてください。そして、描かれた図ごとのライセンスはそれぞれ別なので、公開する前に[形式、大きさ、ライセンス](formats-and-licences.md)を読んでください。
 
+## クラスの切り替え
+
+今のCSSと一緒に[Hataのスタイルシート](html-and-cdn.md)を読み込みます。クラス名は `hata-` で始まるので、旗を1つずつ切り替えられます。古いクラスを置き換えるときも、読み上げる名前は残してください。
+
+| セット | 変更前 | Hata |
+| --- | --- | --- |
+| flag-icons | `fi fi-gr` | `hata-gr hata-4x3` |
+| flag-icons | `fi fi-gr fis` | `hata-gr hata-1x1` |
+| country-flag-icons | `flag:US` | `hata-us` |
+| circle-flags | `flags/br.svg` | `hata-br hata-round` |
+
+このクラスは、Hataに既定の旗があるコードだけに使えます。北アイルランドには既定の旗がありません。`@johnmorrisdotca/hata/load` の `flag` で別の旗を指定してください。ユニオン・フラッグなら `await flag("GB-NIR", { variant: "union-flag" })` です。
+
+country-flag-iconsのコードは小文字にして `hata-` の後に付けます。circle-flagsでは画像のファイル名からコードを取り、画像を、読み上げる名前を付けたspanに置き換えます。ブラジルなら `<span class="hata-br hata-round" role="img" aria-label="ブラジル"></span>` です。
+
 ## flag-iconsから
 
 [flag-icons](https://github.com/lipis/flag-icons)は、空の`span`にクラスをつけます。
@@ -24,7 +39,7 @@ Hataでは、要素がいちばん近いものです。正方形の旗は`shape=
 <hata-flag code="GR" size="32"></hata-flag> <hata-flag code="GR" shape="square" size="32"></hata-flag>
 ```
 
-変わる点：HataにはCSSのクラスやスプライトがまだない（MODULES-1426）ので、スタイルシートで`.fi-gr`にスタイルを当てているページは、代わりに要素か、[`flagUrl`](html-and-cdn.md)のアドレスを使った`<img>`が必要です。
+CSSで `.fi-gr` を指定していたところは `.hata-gr` に変えます。今までと同じ枠にするには `hata-4x3` を加えます。
 
 ## country-flag-iconsから
 
@@ -64,7 +79,7 @@ import { flag } from "@johnmorrisdotca/hata/load";
 const brazil = await flag("BR", { shape: "round", label: "Brazil" });   // 円のために描かれたSVGの文字列
 ```
 
-変わる点：円形のHataの旗は、切り取ると色が失われる場合（カナダの赤い帯）、円のために描き直されます。circle-flagsの図は、円のための1つのデザインです。Hataに旗がない地域のcircle-flagsのファイル（READMEにある`es-ib`、バレアレス諸島）には、まだ同等のものがありません（MODULES-1412）。
+変わる点：円形のHataの旗は、切り取ると色が失われる場合（カナダの赤い帯）、円のために描き直されます。circle-flagsの図は、円のための1つのデザインです。Hataに旗がない地域のcircle-flagsのファイル（READMEにある`es-ib`、バレアレス諸島）には、まだ同等のものがありません。
 
 ## react-world-flagsから
 

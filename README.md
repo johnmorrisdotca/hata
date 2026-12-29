@@ -320,6 +320,10 @@ A flag's record, field by field, is in [sources, sizes, limits and the flag reco
 
 ## Theming / 見た目の設定
 
+Use [CSS classes or an SVG sprite](docs/guides/html-and-cdn.md) for flags on a plain page. Import `@johnmorrisdotca/hata/css` and add `class="hata-jp"`, or serve `@johnmorrisdotca/hata/sprite.svg` with your page and use `#hata-jp`.
+
+通常のページでは[CSSのクラスやSVGスプライト](docs/guides/ja/html-and-cdn.md)で旗を表示できます。`@johnmorrisdotca/hata/css` を読み込んで `class="hata-jp"` を付けるか、ページと同じサイトに `@johnmorrisdotca/hata/sprite.svg` を置いて `#hata-jp` を使います。
+
 A flag is its government's colours, so there is nothing to theme in it. What a page chooses is the frame: its
 shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a shadow for a white flag on a white page
 (`<hata-flag border shadow theme="dark">`, and its three CSS custom properties), and its size. The demo is the worked example:

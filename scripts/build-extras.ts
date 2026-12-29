@@ -10,6 +10,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { flagFiles } from "./flag-assets.ts";
 import { ROOT } from "./sources.ts";
 
 const SRC = join(ROOT, "src", "flags");
@@ -22,6 +23,7 @@ const manifest = (await import(pathToFileURL(join(DIST, "manifest.js")).href)) a
 const restrictedModules = new Set(manifest.RESTRICTED.map((one) => one.variant.module));
 
 let count = 0;
+const pictures = new Map<string, string>();
 for (const file of readdirSync(SRC).filter((name) => name.endsWith(".ts")).sort()) {
   const code = file.slice(0, -3);
   const source = readFileSync(join(SRC, file), "utf8");
@@ -30,8 +32,18 @@ for (const file of readdirSync(SRC).filter((name) => name.endsWith(".ts")).sort(
   writeFileSync(join(DIST, "flags", `${code}.d.ts`), `${doc}\ndeclare const svg: string;\n\nexport { svg };\nexport default svg;\n`);
   const built = (await import(pathToFileURL(join(DIST, "flags", `${code}.js`)).href)) as { svg: string; default: string };
   if (built.default !== built.svg || !built.svg.startsWith("<svg")) throw new Error(`dist/flags/${code}.js does not export its SVG`);
-  if (!restrictedModules.has(code)) writeFileSync(join(DIST, "svg", `${code}.svg`), `${built.svg}\n`);
+  if (!restrictedModules.has(code)) {
+    writeFileSync(join(DIST, "svg", `${code}.svg`), `${built.svg}\n`);
+    pictures.set(code, built.svg);
+  }
   count += 1;
+}
+
+mkdirSync(join(DIST, "css"), { recursive: true });
+mkdirSync(join(DIST, "sprite"), { recursive: true });
+for (const { name, css, sprite } of flagFiles(manifest.MANIFEST, (code) => pictures.get(code)!)) {
+  writeFileSync(join(DIST, name === "all" ? "hata.css" : `css/${name}.css`), css);
+  writeFileSync(join(DIST, name === "all" ? "sprite.svg" : `sprite/${name}.svg`), sprite);
 }
 
 // The sets drawn for this package: each drawing's types (dist/<set>/<slug>.d.ts), with the doc comment carried over from src/sets/<set>/<slug>.ts.

@@ -32,6 +32,10 @@ description: "すべての読み込み先、内容、大きさ、エクスポー
 | `@johnmorrisdotca/hata/manifest` | すべての旗の出典、ライセンス、作者、選んだ理由、各枠の作り方、ほかに実際に使われている旗と国の以前の旗（`variantsOf`、`variantOn`）、旗のないコード | 1,185 KB（gzip で151 KB） |
 | `@johnmorrisdotca/hata/svg/<code>.svg` | すべての旗のファイル。`&lt;img&gt;`、CSS の `url()`、CDN で使います。`<code>.1x1.svg` と `.4x3.svg` もあります | モジュールの文字列と同じ |
 | `@johnmorrisdotca/hata/manifest.json` | JSON 形式のマニフェスト | 848 KB |
+| `@johnmorrisdotca/hata/css` | すべての旗のクラス | [大きさ](../../sizes.md) |
+| `@johnmorrisdotca/hata/css/<group>` | `css/country` や `css/us` など、1グループ | [大きさ](../../sizes.md) |
+| `@johnmorrisdotca/hata/sprite.svg` | すべての旗のシンボル | [大きさ](../../sizes.md) |
+| `@johnmorrisdotca/hata/sprite/<group>` | `sprite/country` や `sprite/us` など、1グループ | [大きさ](../../sizes.md) |
 
 ## 各エントリーのエクスポート
 

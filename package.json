@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/hata",
-  "version": "1.39.0",
+  "version": "1.40.0",
   "description": "Hata 旗 — Country and region flags as SVG: country, regional and former-country flags (the Soviet Union, Yugoslavia and more), native ratios and curated frames, source/author/licence metadata, one module per flag, lazy loading and an optional custom element. Zero dependencies.",
   "keywords": [
     "flags",
@@ -56,7 +56,9 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "./dist/element-define.js"
+    "./dist/element-define.js",
+    "./dist/hata.css",
+    "./dist/css/*.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -204,6 +206,10 @@
       "types": "./dist/react-native.d.ts",
       "default": "./dist/react-native.js"
     },
+    "./css": "./dist/hata.css",
+    "./css/*": "./dist/css/*.css",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./sprite/*": "./dist/sprite/*.svg",
     "./svg/*": "./dist/svg/*",
     "./package.json": "./package.json",
     "./flags/ad.1x1": {
@@ -3923,6 +3929,8 @@
   },
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsup && node scripts/build-extras.ts",
+    "css": "node scripts/flag-subset.ts css",
+    "sprite": "node scripts/flag-subset.ts sprite",
     "lint": "biome lint",
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",

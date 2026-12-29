@@ -27,7 +27,7 @@ The sets: [flag-icons](https://github.com/lipis/flag-icons), [country-flag-icons
 
 | Set | Formats and ways to use it | Framework components |
 | --- | --- | --- |
-| hata | an SVG file for each flag, a module that holds the SVG string, a data URI, the `<hata-flag>` element, an iframe page; the demo saves SVG, PNG and JSON in the browser | typed React, Vue, Svelte and React Native components; the element for the rest |
+| hata | an SVG file for each flag, a module that holds the SVG string, a data URI, CSS classes, an SVG sprite, the `<hata-flag>` element, an iframe page; the demo saves SVG, PNG and JSON in the browser | typed React, Vue, Svelte and React Native components; the element for the rest |
 | flag-icons | CSS classes (`.fi .fi-xx`), SVG files, SASS with a list of the countries to include | its README names none |
 | country-flag-icons | SVG files, JavaScript strings, CSS classes with the SVG inlined as data URLs, Unicode emoji; `hasFlag` and `countries` | React components for every flag; an experimental one for Vue 3 |
 | circle-flags | SVG files, at an address of the form `…/flags/xx.svg` | separate packages for React, React Native / Expo and SolidJS, each linked from its README |
@@ -67,7 +67,6 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 
 | Not here | Where it is found | Why it is not here | Ticket |
 | --- | --- | --- | --- |
-| CSS classes and one sprite sheet (`fi-xx` style) | flag-icons, country-flag-icons, world-flags-sprite | not built yet; hata ships SVG strings and files | MODULES-1426 |
 | PNG or WebP files at set widths, and a zip of everything | svg-country-flags (PNG 100, 250, 1000 px) | the demo makes PNG in the browser; no file is shipped | MODULES-1427 |
 | Flags of organisations beyond the EU (the UN, the African Union, NATO…) | | an organisation's flag goes in only where its terms let an MIT package carry it | MODULES-1417 |
 | Cultural, indigenous and stateless-nation flags | | needs a decision on how far to go; a page can register its own with `/custom` | MODULES-1418 |
@@ -82,7 +81,7 @@ Not planned: share-alike or GPL drawings, or Angular or Solid components. Angula
 
 ## Which to choose
 
-- You need the flag as a CSS class on an element and nothing else: flag-icons or the world-flags-sprite do that today, and hata does not yet.
+- For a flag on an empty span, use [Hata's CSS classes](html-and-cdn.md) or [switch from another set](moving-to-hata.md).
 - You need round icons and nothing else: circle-flags.
 - You need the right flag at the right proportions, with its licence and author, in any shape, for any country or region listed here: hata.
 - You need all of that and a PNG at 250 px: svg-country-flags has the PNG, and hata draws the SVG.

@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-29
+
+### Added
+
+- Show flags with CSS classes or an SVG sprite. Choose a group or build a file with just the codes you use.
+- CSSのクラスやSVGスプライトで旗を表示できます。国や地域のグループを選んだり、使う旗のコードだけでファイルを作ったりできます。
+
 ## [1.39.0] - 2026-12-29
 
 ### Added

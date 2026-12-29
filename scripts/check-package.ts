@@ -10,6 +10,8 @@ import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import { groupOf } from "./flag-assets.ts";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 type ExportTarget = string | { [condition: string]: ExportTarget };
 type PackedFile = { filename: string; files: { path: string }[]; size: number; unpackedSize: number };
@@ -48,7 +50,15 @@ console.log("ok   nothing from src/, docs/ or data-sources/ and no raster pictur
 
 // 2. Everything package.json points at is in the tarball; a wildcard is checked through every flag, and a set's through every drawing in its folder.
 const targets = (entry: ExportTarget): string[] => (typeof entry === "string" ? [entry] : Object.values(entry).flatMap(targets));
-const pointed = [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports).flatMap(targets)].flatMap((file) => (/^\.\/dist\/(signals|samurai|military|medieval|organisations)\//.test(file) && file.includes("*") ? readdirSync(join(root, "dist", file.split("/")[2])).filter((name) => name.endsWith(".js")).map((name) => file.replace("*", name.slice(0, -3))) : file.includes("*") ? FLAG_CODES.map((code) => file.replace("*", file.includes("/svg/") ? `${code.toLowerCase()}.svg` : code.toLowerCase())) : [file]));
+const groups = new Set(FLAG_CODES.map(groupOf));
+const pointed = [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports).flatMap(targets)].flatMap((file) => {
+  if (!file.includes("*")) return [file];
+  if (/^\.\/dist\/(css|sprite)\//.test(file)) return [...groups].map((group) => file.replace("*", group));
+  if (/^\.\/dist\/(signals|samurai|military|medieval|organisations)\//.test(file)) {
+    return readdirSync(join(root, "dist", file.split("/")[2])).filter((name) => name.endsWith(".js")).map((name) => file.replace("*", name.slice(0, -3)));
+  }
+  return FLAG_CODES.map((code) => file.replace("*", file.includes("/svg/") ? `${code.toLowerCase()}.svg` : code.toLowerCase()));
+});
 for (const file of new Set(pointed)) if (!inTarball.has(file.replace(/^\.\//, ""))) fail(`package.json points at ${file}, which is not in the tarball`);
 console.log(`ok   every file package.json points at is in the tarball (${new Set(pointed).size}, every flag's module, types and SVG among them)`);
 for (const named of pkg.files) {
@@ -107,6 +117,10 @@ const facts = flagFacts("jp");
 if (!facts || JSON.stringify(facts) !== JSON.stringify(json.flags.find((one) => one.code === "JP")?.facts)) throw new Error("the flag facts differ from the manifest");
 const file = readFileSync(createRequire(import.meta.url).resolve("${pkg.name}/svg/jp.svg"), "utf8").trim();
 if (file !== wanted) throw new Error("svg/jp.svg is not the module's SVG");
+for (const [entry, marker] of [["css", ".hata-jp {"], ["css/us", ".hata-us-tx {"], ["sprite.svg", '<symbol id="hata-jp"'], ["sprite/us", '<symbol id="hata-us-tx"']]) {
+  const asset = readFileSync(createRequire(import.meta.url).resolve("${pkg.name}/" + entry), "utf8");
+  if (!asset.includes(marker)) throw new Error(entry + " is missing " + marker);
+}
 const required = createRequire(import.meta.url)("${pkg.name}/flags/jp");
 if (required.default !== wanted) throw new Error("require() of flags/jp gave " + typeof required.default);
 console.log("every entry, flags/jp, flags/ca.1x1, /load, /names, /organisations, /signals, /samurai, /military, /medieval, /custom, /element, svg/jp.svg, manifest.json and require()");
