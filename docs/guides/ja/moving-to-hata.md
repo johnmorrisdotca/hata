@@ -20,6 +20,8 @@ description: flag-icons、country-flag-icons、circle-flags、react-world-flags�
 | country-flag-icons | `flag:US` | `hata-us` |
 | circle-flags | `flags/br.svg` | `hata-br hata-round` |
 
+このクラスは、Hataに標準の旗があるコードだけに使えます。北アイルランドには標準の旗がありません。`@johnmorrisdotca/hata/load` の `flag` で旗を選びます。ユニオン・フラッグなら `await flag("GB-NIR", { variant: "union-flag" })` です。
+
 country-flag-iconsのコードは小文字にして `hata-` の後に付けます。circle-flagsでは画像の名前からコードを取り、画像を名前付きのspanに置き換えます。ブラジルなら `<span class="hata-br hata-round" role="img" aria-label="ブラジル"></span>` です。
 
 ## flag-iconsから

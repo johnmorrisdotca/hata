@@ -20,6 +20,8 @@ Load [Hata's stylesheet](html-and-cdn.md#css-classes) beside your existing CSS. 
 | country-flag-icons | `flag:US` | `hata-us` |
 | circle-flags | `flags/br.svg` | `hata-br hata-round` |
 
+Use these classes only for codes with a default flag in Hata. Northern Ireland has no default flag. Choose a variant with `flag` from `@johnmorrisdotca/hata/load`, for example `await flag("GB-NIR", { variant: "union-flag" })`.
+
 For country-flag-icons, use the lower-case code after `hata-`. For circle-flags, take the code from the image name and replace the image with a labelled span. For example, `<span class="hata-br hata-round" role="img" aria-label="Brazil"></span>`.
 
 ## From flag-icons

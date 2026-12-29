@@ -37,9 +37,14 @@ function stylesheet(flags: readonly Flag[], base = "./svg") {
   const rules = flags.map((flag) => {
     const background = (shape: Shape) => {
       const { method, crop } = flag.framings[shape];
+      const image = `url("${base}/${imageOf(flag, shape)}.svg")`;
+      if (shape === "round" && method === "contain") {
+        const width = (100 * flag.width / Math.hypot(flag.width, flag.height)).toFixed(4);
+        return `${image} no-repeat center / ${width}% auto #e6e6e6`;
+      }
       const position = method === "crop" ? crop.at.replace("centre", "center") : "center";
       const size = method === "crop" || method === "cover" ? "cover" : "contain";
-      return `url("${base}/${imageOf(flag, shape)}.svg") no-repeat ${position} / ${size}`;
+      return `${image} no-repeat ${position} / ${size}`;
     };
     const code = imageOf(flag);
     return `.hata-${code} {
