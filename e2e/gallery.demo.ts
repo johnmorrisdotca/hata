@@ -14,6 +14,12 @@ const { COLOUR_NAMES, FLAG_TAGS, flagsWith, TAGS } = await import(new URL("../di
 
 const shown = (page: Page) => page.locator(`${at("grid")} li:not([hidden])`);
 
+// On a phone the extra filters wait behind one button.
+const openFilters = async (page: Page) => {
+  const more = page.locator(at("more-filters"));
+  if (await more.isVisible()) await more.click();
+};
+
 test("shows every flag, each with its name and code, and says how many", async ({ page }) => {
   const errors = await open(page, "?lang=en");
   await expect(shown(page)).toHaveCount(FLAG_CODES.length);
@@ -82,12 +88,6 @@ test("finds designs by their multilingual motif tags", async ({ page }) => {
     await expect(page.locator(at("tile-JP"))).toBeHidden();
   }
 });
-
-// On a phone the extra filters wait behind one button.
-const openFilters = async (page: Page) => {
-  const more = page.locator(at("more-filters"));
-  if (await more.isVisible()) await more.click();
-};
 
 test("each chip shows the number of flags it would find and selects those flags", async ({ page }, testInfo) => {
   const errors = await open(page, "?lang=en&set=jp");
@@ -158,6 +158,7 @@ test("text finds Brazil and Saudi Arabia, and the continent narrows the count", 
     await expect(page.locator(at(`features-${tag.id}`))).toContainText(tag.ja);
   }
   await expect(page.locator(at("colours-light-blue"))).toContainText("水色");
+  await openFilters(page);
   await tap(page, at("features-text"), testInfo);
   await expect(page.locator(at("tile-BR"))).toBeVisible();
   await expect(page.locator(at("tile-SA"))).toBeVisible();
