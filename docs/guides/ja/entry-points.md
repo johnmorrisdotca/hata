@@ -12,6 +12,7 @@ description: "すべての読み込み先、内容、大きさ、エクスポー
 | `@johnmorrisdotca/hata` | コード、`flagCode`、`flagUrl`、`frame`、`aspectOf`、`toDataUri`。旗は含みません | 13 KB（gzip で4.7 KB） |
 | `@johnmorrisdotca/hata/flags/<code>` | 旗1つの SVG 文字列（`/flags/jp`、`/flags/jp-13`、`/flags/ca-on`、`/flags/de-by`、かつての国は `/flags/suhh` のように小文字）。枠用に描かれた flag-icons の図がある旗には `/flags/<code>.1x1` と `.4x3` もあります | 中央値755バイト。日本は176バイト |
 | `@johnmorrisdotca/hata/load` | `flag(code, { shape, fit, variant, date, role })`。旗ごとに動的インポートします | 26 KB（gzip で5.7 KB）と旗のファイル。枠を指定すると gzip で3.6 KB の表、別の旗を指定すると0.5 KB の表も読みます |
+| `@johnmorrisdotca/hata/facts` | 旗の図柄、採用日、デザイナー、公的な意味、使い方、変更履歴 | データのみ |
 | `@johnmorrisdotca/hata/names` | 英語と日本語の名前、縦横比、コードと名前の検索、旗の絵文字 | 85 KB（gzip で26 KB） |
 | `@johnmorrisdotca/hata/names/fr` | `flagName(code)`：Kuni が持つ Unicode CLDR の名前による、フランス語の国名です。`es`、`de`、`zh-Hans`、`zh-Hant`、`ko`、`pt`、`ar`、`ru` の `/names/` エントリーも同じです。読み込んだ言語の分だけを受け取ります。その言語の名前が Kuni にない地域は null です | その言語の国名だけ |
 | `@johnmorrisdotca/hata/signals` | 国際信号書の船舶信号旗40枚（`ics:`）とアメリカ海軍の特別な長旗18枚（`usn:`）。意味は英語と日本語です | 記録だけで91 KB（gzip で8.6 KB）。図は別のファイルで、必要なときに読みます |
@@ -39,6 +40,7 @@ description: "すべての読み込み先、内容、大きさ、エクスポー
 | `@johnmorrisdotca/hata` | `FLAG_CODES`、`FLAG_ALIASES`、`isFlagCode`、`flagCode`、`flagUrl`、`aspectOf`、`frame`、`toDataUri`、`VERSION` と、型 `FlagCode`、`FlagUrlOptions`、`FrameOptions`、`Shape`、`Fit` |
 | `@johnmorrisdotca/hata/flags/<code>` | 旗の SVG 文字列（default と `svg`） |
 | `@johnmorrisdotca/hata/load` | `flag`、`flagDataUri`、`flagOn` と、型 `FlagOptions`、`FrameOptions`、`LoadedFlagOn` |
+| `@johnmorrisdotca/hata/facts` | `flagFacts` と、型 `FlagFacts`、`FlagChange` |
 | `@johnmorrisdotca/hata/names` | `flagName`、`flagAspect`、`flagCode`（alpha-3、数字、IOC、FIFA、名前、絵文字も可）、`flagEmoji` と、型 `NameLanguage` |
 | `@johnmorrisdotca/hata/names/fr` | `flagName`。`es`、`de`、`zh-Hans`、`zh-Hant`、`ko`、`pt`、`ar`、`ru` の `/names/` エントリーも同じです |
 | `@johnmorrisdotca/hata/signals` | `SIGNAL_IDS`、`isSignalId`、`signalId`、`signalFlag`、`signalName`、`signalMeaning`、`signalAspect`、`signalInfo`、`signalsFor`、型 `SignalId`、`SignalInfo` |

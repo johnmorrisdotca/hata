@@ -6,6 +6,9 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Look up the design, adoption date, designer, official meanings and use of a flag with `flagFacts` in `/facts` or through the manifest. / `/facts` の `flagFacts` やマニフェストで、旗の図柄、採用日、デザイナー、公的な意味、使い方を調べられます。
+- See recent flag changes and proposals in the guides. Dated lookups now cover the current flags of Honduras, Kyrgyzstan, Mississippi and Utah. / ガイドで最近の旗の変更や提案を読めます。日付を指定して、ホンジュラス、キルギス、ミシシッピ州、ユタ州の現在の旗を調べられます。
+
 ## [1.37.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import type { FlagItem } from "./flag-claims.ts";
 import { readManifest, readSource, ROOT } from "./sources.ts";
 import { CATEGORY_DESCRIBES, CATEGORY_TAGS, EMBLEM_COLOURS, FLAG_TAGS, TAG_REVIEWS, TAG_SOURCES, WIKIDATA_TAGS } from "./tag-config.ts";
 import type { FlagTag, TagSource } from "./tag-config.ts";
@@ -21,7 +22,7 @@ export interface Measured {
 }
 interface Snapshot {
   read: string;
-  wikidata: { flags: Record<string, { flag: string; depicts: [id: string, label: string][] }[]>; kinds: Record<string, string[]>; labels: Record<string, string> };
+  wikidata: { flags: Record<string, FlagItem[]>; kinds: Record<string, string[]>; labels: Record<string, string> };
   commons: { categories: Record<string, string[]> };
 }
 interface TagRecord {
@@ -176,5 +177,5 @@ ${rows.map(([key, name, tags]) => `| \`${key}\` | ${cell(name)} | ${tags.map((on
 `;
 };
 
-export { tagsDataFile, tagsDoc, tagsOfPicture };
+export { MEASURED, SNAPSHOT, tagsDataFile, tagsDoc, tagsOfPicture };
 export type { TagRecord };

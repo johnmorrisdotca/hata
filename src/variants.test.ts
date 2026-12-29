@@ -12,6 +12,26 @@ import { leftOut, manifest, MANIFEST, LEFT_OUT, variantOn, variantsOf } from "./
 import { coloursOf, tagsOf } from "./search";
 
 describe("variantsOf", () => {
+  it.each([
+    ["HN", "2026-01-24", "2026-01-25", "dark-blue"],
+    ["KG", "2023-12-25", "2023-12-26", "straight-rays"],
+    ["US-MS", "2021-01-10", "2021-01-11", "magnolia"],
+    ["US-UT", "2024-03-08", "2024-03-09", "beehive"],
+  ])("uses the new drawing for %s from the first day it applied", async (code, before, from, id) => {
+    expect(variantOn(code, before)).toBeNull();
+    expect(variantOn(code, from)?.id).toBe(id);
+    expect(await flag(code, { date: before })).toBeNull();
+    expect(await flag(code, { date: from })).toBe(await flag(code));
+    expect(manifest(code)?.facts.changes.some((event) => event.date === from)).toBe(true);
+  });
+
+  it("keeps the two dark blue periods of Honduras apart", async () => {
+    expect(variantOn("HN", "2022-01-26")?.id).toBe("dark-blue-1949");
+    expect(await flag("HN", { date: "2022-01-26" })).toBe(await flag("HN"));
+    expect(await flag("HN", { date: "2022-01-27" })).toBeNull();
+    expect(await flag("HN", { date: "2023-01-01" })).toBeNull();
+  });
+
   it("lists Afghanistan's two flags, the Republic's tricolour the default and the Taliban's the de-facto one", () => {
     const list = variantsOf("AF");
     expect(list.map((one) => [one.id, one.status, one.default])).toEqual([["republic", "official", true], ["de-facto", "de-facto", false]]);

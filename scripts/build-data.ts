@@ -41,7 +41,9 @@ import { selectPlace } from "./select.ts";
 import type { WikidataSnapshot } from "./select.ts";
 import { coloursDataFile, coloursOfPicture } from "./colour-data.ts";
 import { refreshGeneratedExamples, writeDocumentedFile } from "./data-docs.ts";
-import { tagsDataFile, tagsDoc, tagsOfPicture } from "./tag-data.ts";
+import { factsOf } from "./facts.ts";
+import { recentChanges } from "./recent-changes.ts";
+import { MEASURED, SNAPSHOT, tagsDataFile, tagsDoc, tagsOfPicture } from "./tag-data.ts";
 import type { TagRecord } from "./tag-data.ts";
 
 import { readManifest, readSource, ROOT, sha256, SOURCES_DIR } from "./sources.ts";
@@ -911,6 +913,24 @@ const eraOf = (code: string): { historical?: { from: string; until: string; alia
   return spec === undefined ? {} : { historical: { from: spec.from, until: spec.until, aliases: [...spec.aliases] } };
 };
 
+const factsRows = shipped.map((one) => {
+  const code = one.place.code;
+  const place = SAME_PLACE[code] ?? code;
+  const item = shippedByCode.get(place)?.item;
+  const claims = item && item === pictureAbout.get(one.owner)?.item ? SNAPSHOT.wikidata.flags[item] ?? [] : [];
+  const facts = factsOf(place, one.drawing.page, MEASURED[one.owner], coloursOfPicture(one.owner) ?? [], tagsOf(moduleName(code)), claims);
+  return `  ${JSON.stringify(code)}: ${JSON.stringify(facts)},`;
+});
+writeDocumentedFile(join(DATA_DIR, "facts.data.ts"), `${HEADER}
+import type { FlagFacts } from "../facts";
+
+const FACTS: Readonly<Record<string, FlagFacts>> = {
+${factsRows.join("\n")}
+};
+
+export { FACTS };
+`);
+
 // The manifest: one row a flag, and one a code left out.
 const row = (one: Shipped): string => {
   const { drawing, reference } = one;
@@ -1206,8 +1226,62 @@ ${variantsLeftOut.length === 0 ? "None: every drawing named in VARIANTS ships." 
 `;
 writeDocumentedFile(join(ROOT, "docs", "variants.md"), variantsDoc);
 
-// Flag changes since 2020, from what the data already holds: the dates on Wikidata's flag image statements (P41, CC0) and the dated
-// variants, each with its source. docs/changes.md; `pnpm data:currency` is what asks the sources again.
+const statusJa = {
+  adopted: "採用", changed: "変更", proposed: "提案", rejected: "取り消し",
+  unofficial: "非公式", "de-facto": "実際の使用", "name-only": "名称のみ",
+};
+const recentTable = (lang: "en" | "ja"): string => {
+  const header = lang === "en" ? "| Date | Code | Place | Status | What changed | Source |" : "| 日付 | コード | 地域 | 状況 | 変更内容 | 出典 |";
+  const rows = recentChanges.map((event) => {
+    const place = places.find((one) => one.code === event.code);
+    if (place === undefined || !shippedByCode.has(event.code)) throw new Error(`No flag for ${event.code} in recent changes`);
+    const status = lang === "en" ? event.status : statusJa[event.status];
+    const source = new URL(event.source).hostname;
+    return `| ${event.date} | \`${event.code}\` | ${cell(place[lang])} | ${status} | ${cell(event.description[lang])} | [${source}](${event.source}) |`;
+  });
+  return [header, "| --- | --- | --- | --- | --- | --- |", ...rows].join("\n");
+};
+
+writeDocumentedFile(join(ROOT, "docs", "guides", "recent-flag-changes.md"), `---
+title: "Recent flag changes"
+section: explanation
+order: 33
+description: "Flag changes and proposals since 2020, with dates and sources."
+---
+
+A year or month gives the finest date available. The log includes proposals, unofficial flags and changes of name. Only a dated drawing can appear in a lookup by date.
+
+${recentTable("en")}
+
+## Look up a flag
+
+Use \`flagFacts(code)\` from \`@johnmorrisdotca/hata/facts\` or read \`manifest(code)?.facts\` from the manifest. The \`changes\` list covers the place. The other fields describe the default flag. Unknown dates, designers, meanings and rules are null. Only government sources supply meanings.
+
+Honduras used turquoise between the two dark blue periods. The package has no turquoise drawing, so \`flag("HN", { date: "2023-01-01" })\` returns null. Saint Martin still uses the French flag here. The name for NR is Nauru.
+
+See [historic flags](historic-flags.md) for dated lookups.
+`);
+writeDocumentedFile(join(ROOT, "docs", "guides", "ja", "recent-flag-changes.md"), `---
+title: "最近の旗の変更"
+section: explanation
+order: 33
+description: "2020年以降の旗の変更と提案を日付と出典つきで紹介します。"
+---
+
+年や月だけの日付は、出典で分かる範囲を示します。提案や非公式の旗、名称の変更も載せています。日付で調べられるのは、使用期間が分かる図がある旗だけです。
+
+${recentTable("ja")}
+
+## 旗を調べる
+
+\`@johnmorrisdotca/hata/facts\` の \`flagFacts(code)\` やマニフェストの \`manifest(code)?.facts\` を使います。\`changes\` はその地域の履歴です。他の項目は初期設定の旗についての情報です。日付、デザイナー、意味、使用規則が不明な場合は null です。色や図柄の意味は政府の資料にあるものだけを載せています。
+
+ホンジュラスでは濃い青の旗を使った2つの時期の間に青緑の旗を使いました。この図がないため、\`flag("HN", { date: "2023-01-01" })\` は null を返します。サン・マルタンにはフランスの旗を使います。NR の名前はナウルです。
+
+日付で調べる方法は[歴史上の旗](historic-flags.md)をご覧ください。
+`);
+
+// Keep the source dates even when no drawing is available.
 const RECENT = "2020-01-01";
 const changeRows = new Map<string, { code: string; place: string; date: string; parts: string[] }>();
 const noteChange = (code: string, date: string, part: string): void => {
@@ -1233,13 +1307,13 @@ for (const [code, set] of listedSets) {
   }
 }
 const shippedFileOf = (code: string): string => shipped.find((one) => one.place.code === code)?.drawing.file ?? "no flag shipped";
-const changesDoc = `# Flag changes since 2020
+const changesDoc = `# Recent flag changes since 2020
 
-Made by \`pnpm data\`; a test fails if this list and the data differ. It lists what the data already holds: the dates on Wikidata's flag image
-statements (CC0) and the dated flags of \`variantsOf\`, each with its source. It is not a news log: a change that no snapshot or variant records is
-not here, and a new shade of one design (France's blue, 2020-07-13) is on Wikidata as a change and is listed as it records it.
-\`pnpm data:currency\` asks Commons and Wikidata today what has moved since the snapshots (MAINTENANCE.md); the earlier flags of present-day
-countries are in [historical.md](historical.md#earlier-flags-of-present-day-countries).
+${recentTable("en")}
+
+## Dates in the snapshots and variants
+
+The table below records the starts and ends of Wikidata flag images (P41, CC0) and the dated variants. See [historic flags](historical.md#earlier-flags-of-present-day-countries) for earlier designs.
 
 | Date | Code | Place | What is recorded | The drawing hata ships for the code |
 | --- | --- | --- | --- | --- |

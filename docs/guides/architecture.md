@@ -43,6 +43,7 @@ src/
 ├── vue.ts              the "/vue" entry: the Vue component
 ├── svelte/             the "/svelte" entry: Flag.svelte, copied to dist/svelte by scripts/build-extras.ts
 ├── react-native.ts     the "/react-native" entry: createFlag(SvgXml), the React Native component
+├── facts.ts            the "/facts" entry for designs and changes
 ├── manifest.ts         the "/manifest" entry: every flag's record, and the codes left out
 ├── manifest.types.ts   the shapes of a flag's record and a code left out
 ├── manifest-framing.types.ts  the shapes of a frame and its crop

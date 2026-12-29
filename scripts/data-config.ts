@@ -3,6 +3,7 @@
 
 import { FORMER_HISTORICAL, FORMER_VARIANTS } from "./former-flags.ts";
 import { HISTORIC } from "./historic-flags.ts";
+import { beehive, darkBlue, magnolia, rays, turquoise } from "./recent-changes.ts";
 
 // The first level of these countries' subdivisions has flags in this version. Kuni's lists are the ones checked, and
 // a country is added only whole: every first-level code Kuni gives it has a flag here or a reason in NO_FLAG (or one
@@ -339,9 +340,39 @@ const france = (place: string, placeJa: string, article: string): VariantSpec =>
   file: FRANCE_FILE,
 });
 
+const current = (event: typeof darkBlue, id: string, name: string, nameJa: string, earlier?: VariantSpec): VariantSet => ({
+  disputed: false,
+  default: id,
+  variants: [
+    ...(earlier === undefined ? [] : [earlier]),
+    {
+      id, name, nameJa, status: "official", from: event.date, until: null, file: null,
+      source: event.source, sourceKind: event === beehive ? "official" : "reference",
+      why: `${event.description.en} This is the drawing in use from ${event.date}.`,
+      whyJa: `${event.description.ja}この図は${event.date}から使われています。`,
+    },
+  ],
+});
+
 const VARIANTS: Readonly<Record<string, VariantSet>> = {
   ...HISTORIC,
   ...FORMER_VARIANTS,
+  HN: current(darkBlue, "dark-blue", "Dark blue bands and stars", "濃い青の帯と星", {
+    id: "dark-blue-1949",
+    name: "Dark blue before the turquoise flag",
+    nameJa: "青緑の旗の前の濃い青の旗",
+    status: "historical",
+    from: "1949-01-26",
+    until: turquoise.date,
+    why: "The earlier dark blue flag used the same drawing as the one restored in 2026.",
+    whyJa: "以前の濃い青の旗は、2026年に復活した旗と同じ図です。",
+    source: turquoise.source,
+    sourceKind: "reference",
+    file: "Flag of Honduras (1949–2022, 2026–present).svg",
+  }),
+  KG: current(rays, "straight-rays", "Sun with straight rays", "直線の光を放つ太陽"),
+  "US-MS": current(magnolia, "magnolia", "Magnolia flag", "モクレンの旗"),
+  "US-UT": current(beehive, "beehive", "Beehive flag", "蜂の巣箱の旗"),
   AF: {
     disputed: true,
     default: "republic",

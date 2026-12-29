@@ -20,6 +20,7 @@ const flags = readdirSync(join(DIST, "flags")).filter((file) => file.endsWith(".
 const entries = [
   ["@johnmorrisdotca/hata", "index.d.ts"],
   ["@johnmorrisdotca/hata/load", "load.d.ts"],
+  ["@johnmorrisdotca/hata/facts", "facts.d.ts"],
   ["@johnmorrisdotca/hata/manifest", "manifest.d.ts"],
   ["@johnmorrisdotca/hata/names", "names.d.ts"],
   ["@johnmorrisdotca/hata/organisations", "organisations.d.ts"],

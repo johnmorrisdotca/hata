@@ -2,6 +2,8 @@
 // was chosen, and the codes with no flag and why. Data only, kept out of the main entry and the flags, for a credits
 // page, a licence check in a build, or the demo's detail panel. The same data is in manifest.json.
 
+import { FACTS } from "./data/facts.data";
+import type { FlagFacts } from "./facts";
 import { LEFT_OUT as LEFT_OUT_ROWS, RECORDS, RESTRICTED_ROWS } from "./data/manifest.data";
 import type { ColourName, FlagColour, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
 import { TAGS } from "./data/catalogue-tags.data";
@@ -39,7 +41,7 @@ type Variant = VariantData & { readonly tagIds: readonly FlagTagId[] };
  * console.log(manifest("DK")?.tagIds);
  * ```
  */
-type FlagRecord = Omit<FlagRecordData, "variants"> & { readonly tagIds: readonly FlagTagId[]; variants: Variant[] };
+type FlagRecord = Omit<FlagRecordData, "variants"> & { readonly facts: FlagFacts; readonly tagIds: readonly FlagTagId[]; variants: Variant[] };
 /**
  * Why a code has no default flag, and any named variants it has.
  *
@@ -77,7 +79,7 @@ const taggedVariant = (code: string, variant: VariantData): Variant => ({
  * ```
  */
 const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS.map((one) => ({
-  ...one, tagIds: geographicTagIds(one.code), variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
+  ...one, facts: FACTS[one.code], tagIds: geographicTagIds(one.code), variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
 })));
 
 /**

@@ -74,6 +74,10 @@
       "types": "./dist/load.d.ts",
       "default": "./dist/load.js"
     },
+    "./facts": {
+      "types": "./dist/facts.d.ts",
+      "default": "./dist/facts.js"
+    },
     "./manifest": {
       "types": "./dist/manifest.d.ts",
       "default": "./dist/manifest.js"

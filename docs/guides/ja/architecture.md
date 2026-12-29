@@ -43,6 +43,7 @@ src/
 ├── vue.ts              /vue。Vue コンポーネント
 ├── svelte/             /svelte。Svelte コンポーネント
 ├── react-native.ts     /react-native。createFlag(SvgXml) で使うコンポーネント
+├── facts.ts            /facts。旗の図柄や変更履歴
 ├── manifest.ts         /manifest。旗の記録と未収録の理由
 ├── manifest.types.ts   旗の記録と未収録コードの型
 ├── manifest-framing.types.ts   枠と切り抜きの型
