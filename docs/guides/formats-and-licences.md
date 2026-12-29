@@ -20,7 +20,8 @@ One drawing, in the forms below. Sizes are from [docs/sizes.md](../sizes.md), ma
 | Framework component | typed `Flag` for React, Vue, Svelte and React Native | `@johnmorrisdotca/hata/react`, `/vue`, `/svelte`, `/react-native` | the flag's own module |
 | Iframe | a page that draws one flag | the [embed page](embed-in-an-iframe.md) | one page and one flag |
 | Saved file | SVG, PNG at the size you chose, and JSON of the flag's facts | the demo's detail panel, made in the browser when asked ([the guide](gallery-and-downloads.md)) | made on request; no PNG file is shipped |
-| CSS class or sprite | | not built yet (MODULES-1426) | |
+| CSS class | one SVG per flag used | `@johnmorrisdotca/hata/css` and `class="hata-jp"` | [CSS plus the requested SVGs](../sizes.md) |
+| SVG sprite | a symbol for every code in the file | `@johnmorrisdotca/hata/sprite.svg` and `#hata-jp` | [one file for the whole set or group](../sizes.md) |
 | PNG or WebP at set widths | | not built yet (MODULES-1427) | |
 
 The largest flags carry a coat of arms or a seal drawn as their source draws it: Virginia's is 372.3 KB, and the list of flags over the 40 KB budget is in [docs/sizes.md](../sizes.md). Nothing is redrawn to make it smaller.

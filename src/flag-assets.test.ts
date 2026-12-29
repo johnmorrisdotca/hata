@@ -1,0 +1,84 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import process from "node:process";
+
+import { describe, expect, it } from "vitest";
+
+import { groupOf, selectFlags, stylesheet } from "../scripts/flag-assets";
+import { RECORDS } from "./data/manifest.data";
+
+const classes = (css: string) => Array.from(css.matchAll(/^\.hata-([\w-]+) \{$/gm), (match) => match[1]);
+const symbols = (svg: string) => Array.from(svg.matchAll(/<symbol id="hata-([^"]+)"/g), (match) => match[1]);
+
+describe("flag styles and sprites", () => {
+  it("chooses default flags once each in manifest order and rejects missing or unknown codes", () => {
+    const flags = selectFlags(RECORDS, ["--only", " jp,CA,us,JP "]);
+    expect(flags.map((flag) => flag.code)).toEqual(["CA", "JP", "US"]);
+    for (const args of [["--only"], ["--only", "jp,"], ["--only", "jp,gb-nir"], ["--only", "../jp"], ["--only", "de--swastika-1935"]]) {
+      expect(() => selectFlags(RECORDS, args)).toThrow();
+    }
+  });
+
+  it("uses the original ratio, the owner's adapted drawings and the recorded crops", () => {
+    const css = stylesheet(selectFlags(RECORDS, ["--only", "jp,hm,us-tx,gb,bi"]));
+    expect(css).toContain("aspect-ratio: 900 / 600;");
+    expect(css).toContain('background: url("./svg/jp.svg") no-repeat center / contain;');
+    expect(css).toContain('background: url("./svg/hm.svg") no-repeat center / contain;');
+    expect(css).toContain('--hata-4x3: url("./svg/au.4x3.svg")');
+    expect(css).toContain('--hata-1x1: url("./svg/au.1x1.svg")');
+    expect(css).toContain('--hata-round: url("./svg/us-tx.svg") no-repeat left / cover;');
+    expect(css).toContain('--hata-round: url("./svg/gb.svg") no-repeat center / cover;');
+    expect(css).toContain('--hata-round: url("./svg/bi.svg") no-repeat center / contain;');
+    expect(css).not.toContain(".fi");
+  });
+
+  it("writes just the selected classes, images and symbols from a clean directory", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "hata-subset-"));
+    const script = resolve("scripts/flag-subset.ts");
+    try {
+      for (const format of ["css", "sprite"]) {
+        execFileSync(process.execPath, [script, format, "--only", "jp,hm"], { cwd });
+      }
+      const read = (file: string) => readFileSync(join(cwd, "dist", file), "utf8");
+      expect(classes(read("hata-subset.css"))).toEqual(["hm", "jp"]);
+      expect(readdirSync(join(cwd, "dist", "svg")).sort()).toEqual(["au.1x1.svg", "au.4x3.svg", "hm.svg", "jp.1x1.svg", "jp.4x3.svg", "jp.svg"]);
+      expect(symbols(read("sprite-subset.svg"))).toEqual(["hm", "jp"]);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+
+  it("ships one class and one symbol per code, with distinct IDs even for copies of the same drawing", () => {
+    const css = readFileSync("dist/hata.css", "utf8");
+    const svg = readFileSync("dist/sprite.svg", "utf8");
+    const codes = RECORDS.map((flag) => flag.code.toLowerCase());
+    expect(classes(css)).toEqual(codes);
+    expect(symbols(svg)).toEqual(codes);
+    expect(svg.match(/<\/symbol>/g)).toHaveLength(codes.length);
+    const ids = Array.from(svg.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const code of ["au", "hm"]) {
+      expect(svg).toContain('id="hata-' + code + '" data-hata="au"');
+      expect(svg).toContain('viewBox="0 0 10080 5040"');
+      expect(svg).toContain('url(#hata-art-' + code + '-a)');
+      expect(svg).toContain('href="#hata-art-' + code + '-c"');
+    }
+    const files = new Set(readdirSync("dist/svg"));
+    for (const [, image] of css.matchAll(/url\("\.\/svg\/([^"]+)"\)/g)) expect(files.has(image), image).toBe(true);
+  });
+
+  it("splits both files by group and keeps US states out of the country files", () => {
+    for (const name of new Set(RECORDS.map((flag) => groupOf(flag.code)))) {
+      const codes = RECORDS.filter((flag) => groupOf(flag.code) === name).map((flag) => flag.code.toLowerCase());
+      const css = readFileSync("dist/css/" + name + ".css", "utf8");
+      expect(classes(css)).toEqual(codes);
+      expect(css).toContain('url("../svg/');
+      expect(symbols(readFileSync("dist/sprite/" + name + ".svg", "utf8"))).toEqual(codes);
+    }
+    expect(classes(readFileSync("dist/css/country.css", "utf8"))).toContain("us");
+    expect(classes(readFileSync("dist/css/country.css", "utf8"))).not.toContain("us-tx");
+    expect(symbols(readFileSync("dist/sprite/us.svg", "utf8"))).toContain("us-tx");
+  });
+});

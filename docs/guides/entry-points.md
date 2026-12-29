@@ -31,6 +31,10 @@ description: "Every import, what it carries, its size and its exports. / すべ�
 | `@johnmorrisdotca/hata/manifest` | Every flag's source, licence, author and why it was chosen, how each frame is made, the flags in real use besides and the earlier flags of a country (`variantsOf`, `variantOn`), and the codes with no flag<br>すべての旗の出典、ライセンス、作者、選んだ理由、各枠の作り方、ほかに実際に使われている旗と国の以前の旗（`variantsOf`、`variantOn`）、旗のないコード | 1,185 KB, 151 KB gzipped<br>1,185 KB（gzip で151 KB） |
 | `@johnmorrisdotca/hata/svg/<code>.svg` | Every flag as a file, for an `&lt;img&gt;`, a CSS `url()` or a CDN; `<code>.1x1.svg` and `.4x3.svg` too<br>すべての旗のファイル。`&lt;img&gt;`、CSS の `url()`、CDN で使います。`<code>.1x1.svg` と `.4x3.svg` もあります | the same as the module's string<br>モジュールの文字列と同じ |
 | `@johnmorrisdotca/hata/manifest.json` | The manifest as JSON<br>JSON 形式のマニフェスト | 848 KB |
+| `@johnmorrisdotca/hata/css` | All flag classes<br>すべての旗のクラス | [Sizes](../sizes.md) |
+| `@johnmorrisdotca/hata/css/<group>` | One group, such as `css/country` or `css/us`<br>国の旗や米国の州旗など、1グループ | [Sizes](../sizes.md) |
+| `@johnmorrisdotca/hata/sprite.svg` | All symbols<br>すべての旗のシンボル | [Sizes](../sizes.md) |
+| `@johnmorrisdotca/hata/sprite/<group>` | One group, such as `sprite/country` or `sprite/us`<br>国の旗や米国の州旗など、1グループ | [Sizes](../sizes.md) |
 
 ## Exports of each entry / 各エントリーのエクスポート
 

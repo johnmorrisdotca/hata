@@ -10,7 +10,7 @@ export default defineConfig({
       include: [
         "src/**/*.{ts,js,svelte}",
         "demo/{downloads,embed-builder}.js",
-        "scripts/{candidates,colour-data,colour-measure,data-docs,draw-*,licence,optimise,places,select,sources,tag-data}.ts",
+        "scripts/{candidates,colour-data,colour-measure,data-docs,draw-*,flag-assets,licence,optimise,places,select,sources,tag-data}.ts",
       ],
       exclude: ["**/*.test.*", "**/*.data.ts", "**/*.d.ts", "src/{data,flags,sets}/**"],
       thresholds: { lines: 76, branches: 71, functions: 78, statements: 75 },

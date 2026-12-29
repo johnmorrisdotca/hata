@@ -41,6 +41,7 @@ import { selectPlace } from "./select.ts";
 import type { WikidataSnapshot } from "./select.ts";
 import { coloursDataFile, coloursOfPicture } from "./colour-data.ts";
 import { refreshGeneratedExamples, writeDocumentedFile } from "./data-docs.ts";
+import { flagFiles, stylesheet } from "./flag-assets.ts";
 import { tagsDataFile, tagsDoc, tagsOfPicture } from "./tag-data.ts";
 import type { TagRecord } from "./tag-data.ts";
 
@@ -1345,6 +1346,17 @@ const sizes = owners.map(size).sort((a, b) => a - b);
 const median = sizes[Math.floor(sizes.length / 2)] ?? 0;
 const over = owners.filter((one) => size(one) > BUDGET_BYTES).sort((a, b) => size(b) - size(a));
 
+const assetFlags = shipped.map((one) => ({
+  code: one.place.code,
+  sameAs: one.owner === one.place.code ? null : one.owner,
+  width: one.optimised.width,
+  height: one.optimised.height,
+  framings: framingOf(one),
+}));
+const assetSize = (text: string) => `${Buffer.byteLength(text)} | ${gzipSync(text, { level: 9 }).length}`;
+const assets = flagFiles(assetFlags, (code) => shippedByCode.get(code.toUpperCase())!.optimised.svg);
+const sample = stylesheet(assetFlags.slice(0, 478));
+
 const sizesDoc = `# Sizes
 
 Made by \`pnpm data\`; a test fails if this list and the data differ. Sizes are of the optimised SVG as shipped
@@ -1357,6 +1369,17 @@ Made by \`pnpm data\`; a test fails if this list and the data differ. Sizes are 
 | The median flag | | ${KB(median)} | |
 | The countries alone | ${owners.filter((one) => one.place.group === "country").length} | ${KB(owners.filter((one) => one.place.group === "country").reduce((sum, one) => sum + size(one), 0))} | ${KB(owners.filter((one) => one.place.group === "country").reduce((sum, one) => sum + one.gzip, 0))} |
 | Drawings made for a frame (flag-icons' 4:3 and square, \`/flags/<code>.4x3\`, \`.1x1\`) | ${adapted.length} | ${KB(adapted.reduce((sum, one) => sum + Buffer.byteLength(one.optimised.svg), 0))} | ${KB(adapted.reduce((sum, one) => sum + gzipSync(one.optimised.svg, { level: 9 }).length, 0))} |
+
+## Stylesheets and SVG sprites
+
+Each column gives bytes for one file. CSS refers to separate SVGs. The sprite includes the drawings.
+The full files are \`dist/hata.css\` and \`dist/sprite.svg\`. For a group, use \`dist/css/<group>.css\` or \`dist/sprite/<group>.svg\`.
+The sample takes the first 478 codes in the manifest.
+
+| Group | Codes | CSS | CSS gzipped | Sprite | Sprite gzipped |
+| --- | --- | --- | --- | --- | --- |
+${Array.from(assets, ({ name, count, css, sprite }) => `| \`${name}\` | ${count} | ${assetSize(css)} | ${assetSize(sprite)} |`).join("\n")}
+| Sample | 478 | ${assetSize(sample)} | | |
 
 ## Over the budget
 

@@ -9,6 +9,19 @@ Each section starts with a line from that set's own README (linked, read on 2026
 
 Three things are the same for every move. A hata code is the ISO 3166-1 alpha-2 code in either case (`gr` or `GR`), or an ISO 3166-2 code for a region (`JP-13`, `DE-BY`). A flag is drawn at its own proportions inside a box, never stretched, so a flag-icons `fi` of 4:3 and a hata flag of the same box differ for Japan, Canada, Switzerland and others: set the width, not both sides. And the licence of each drawing is its own, so read [formats, sizes and licences](formats-and-licences.md) before you ship.
 
+## Switching classes
+
+Load [Hata's stylesheet](html-and-cdn.md#css-classes) beside your existing CSS. The `hata-` prefix lets you switch one flag at a time. Replace the old classes on each flag and keep its accessible name.
+
+| Set | Before | Hata |
+| --- | --- | --- |
+| flag-icons | `fi fi-gr` | `hata-gr hata-4x3` |
+| flag-icons | `fi fi-gr fis` | `hata-gr hata-1x1` |
+| country-flag-icons | `flag:US` | `hata-us` |
+| circle-flags | `flags/br.svg` | `hata-br hata-round` |
+
+For country-flag-icons, use the lower-case code after `hata-`. For circle-flags, take the code from the image name and replace the image with a labelled span. For example, `<span class="hata-br hata-round" role="img" aria-label="Brazil"></span>`.
+
 ## From flag-icons
 
 [flag-icons](https://github.com/lipis/flag-icons) uses classes on an empty `span`.
@@ -24,7 +37,7 @@ In hata the element is the nearest thing. A squared flag is `shape="square"`.
 <hata-flag code="GR" size="32"></hata-flag> <hata-flag code="GR" shape="square" size="32"></hata-flag>
 ```
 
-What changes: hata has no CSS classes or sprite yet (MODULES-1426), so a page that styles `.fi-gr` in a stylesheet needs the element or an `<img>` from [`flagUrl`](html-and-cdn.md) instead.
+For a CSS rule targeting `.fi-gr`, use `.hata-gr`. Add `hata-4x3` to keep the old frame.
 
 ## From country-flag-icons
 

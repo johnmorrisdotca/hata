@@ -45,6 +45,42 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
 </html>
 ```
 
+## CSSのクラス
+
+スタイルシートを1つ読み込み、小文字のコードを使います。高さは1emで、幅は旗の縦横比に合わせます。文字の大きさを変えると旗も大きくなります。枠を付けるには `hata-4x3`、`hata-1x1`、`hata-round` のどれかを加えます。隣に地名がないときは旗に名前を付けます。
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/hata.css">
+<span class="hata-jp" role="img" aria-label="日本"></span>
+<span class="hata-ca hata-4x3" role="img" aria-label="カナダ"></span>
+<span class="hata-us-tx hata-round" role="img" aria-label="テキサス州"></span>
+```
+
+ブラウザーは使うSVGだけを読み込みます。国の旗だけなら [country.css](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/css/country.css) を使います。米国の州旗には `css/us.css`、日本の都道府県旗には `css/jp.css` を加えます。バンドラーで全ての旗を使うには `@johnmorrisdotca/hata/css`、国の旗だけなら `@johnmorrisdotca/hata/css/country` を読み込みます。
+
+## SVGスプライト
+
+[sprite.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite.svg) または [country.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite/country.svg) をダウンロードします。ページと同じオリジンに置いてください。別のオリジンへの `<use>` はブラウザーが止めることがあります。パッケージ内のパスは `@johnmorrisdotca/hata/sprite.svg` と `@johnmorrisdotca/hata/sprite/country` です。
+
+```html
+<svg width="48" height="32" role="img" aria-label="日本">
+  <use href="sprite.svg#hata-jp"/>
+</svg>
+```
+
+シンボルはそれぞれの旗の `viewBox` を保ちます。スプライトに入った旗はまとめて読み込まれます。全体とグループごとの大きさは[ファイルの大きさ](../../sizes.md)で確認できます。
+
+## 使う旗だけを選ぶ
+
+ソースのあるフォルダーで、標準の旗があるコードをカンマで区切って指定します。
+
+```sh
+pnpm css --only jp,ca,us
+pnpm sprite --only jp,ca,us
+```
+
+`dist/hata-subset.css` と、そこから参照する `dist/svg/` のSVGを、同じフォルダー構成でコピーします。スプライトは `dist/sprite-subset.svg` だけをコピーして `sprite-subset.svg#hata-jp` を使います。旗と一緒に[出典とライセンス](formats-and-licences.md)も載せてください。
+
 ## 注意
 
 - `<script type="module">` を使います。普通の script では `import` できません。

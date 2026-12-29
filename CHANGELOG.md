@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Show flags with CSS classes or an SVG sprite. Choose a group or build a file with just the codes you use (MODULES-1426).
+- CSSのクラスやSVGスプライトで旗を表示できます。国や地域のグループを選んだり、使う旗のコードだけでファイルを作ったりできます（MODULES-1426）。
+
 ## [1.38.0] - 2026-12-28
 
 ### Added

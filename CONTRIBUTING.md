@@ -87,6 +87,8 @@ later to build, because its scripts are TypeScript that Node runs as it is. Hata
 ```sh
 pnpm check            # lint, types, build, every export's documentation, tests (sizes included), the packed package
 pnpm test:demo        # build the demo and play it in a real browser
+pnpm css --only jp,ca,us     # write dist/hata-subset.css and its SVGs
+pnpm sprite --only jp,ca,us  # write dist/sprite-subset.svg
 pnpm data             # rebuild src/flags, src/data and the lists in docs/ from data-sources/ (no network, no browser)
 pnpm data:image       # the same in a Linux x64 container with the official Node 26 (Docker), so the gzip sizes are CI's
 pnpm data:compare     # draw every shipped flag beside its source, pixel by pixel (Chromium)
