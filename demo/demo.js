@@ -156,9 +156,9 @@ for (const code of FLAG_CODES) {
   const picture = document.createElement("span");
   picture.className = "pic";
   const image = document.createElement("img");
+  image.loading = "lazy";
   image.src = fileOf(code);
   image.alt = "";
-  image.loading = "lazy";
   image.decoding = "async";
   picture.append(image);
   const label = document.createElement("span");
