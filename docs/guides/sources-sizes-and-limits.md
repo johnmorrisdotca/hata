@@ -86,7 +86,7 @@ interface FlagRecord {
   colours: FlagColour[];  // "#bc002d", 0.1884, "red": measured from the drawing
   tags: FlagTagRecord[];  // docs/tags.md
   readonly tagIds: readonly FlagTagId[];  // Catalogue tags, including their parents
-  disputed: boolean;              // whether different authorities or communities claim the flag
+  disputed: boolean;              // whether the territory or the choice of flag is disputed
   defaultVariant: string | null;  // the default variant ID
   variants: Variant[];            // the place’s listed variants
   historical?: HistoricalEra;     // a former country’s years and aliases

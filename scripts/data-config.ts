@@ -145,7 +145,7 @@ for (const code of ["AU-ACT", "BB", "BS", "BZ", "CA-BC", "DJ", "DM", "ES", "ET",
   (REVIEWED as Record<string, string>)[code] = SAME_DESIGN;
 }
 
-// Codes with no flag in this version, and why. The coverage test holds every code of Kuni to either a flag or a
+// Codes with no flag in this version, and why. The coverage test holds every covered code to either a flag or a
 // line here (or a line the build writes itself, such as a licence that is not free).
 const PORTUGAL_DISTRICT = "Portugal's districts are administrative divisions of the State, not self-governing places, and have no official flag; Wikidata names none.";
 const INDONESIAN_ISLAND_GROUP = "This code covers an island group. Provincial flags belong to the second level and do not represent the whole group.";
@@ -316,8 +316,8 @@ const FOCUS: Readonly<Record<string, Focus>> = { ...SIDES, ...Object.fromEntries
 // `flag(code)` gives (its drawing is the place's own selection: NAMED, CHOSEN or Wikidata's), and every variant with a
 // `file` is another Commons drawing, fetched, licence-checked and shipped as `/flags/<code>--<id>`. A variant whose
 // `file` is null is the place's own flag. `default: null` means the place has no flag of its own here (Northern
-// Ireland): `flag(code)` is null and the variants are asked for by name. `disputed` is true where more than one
-// authority or community claims its flag at the same time; the package takes no side (README, Disputed and
+// Ireland): `flag(code)` is null and the variants are asked for by name. `disputed` is true where the territory
+// or the choice of flag is disputed. The package takes no side (README, Disputed and
 // alternative flags). `status`: official (adopted by the authority that has the right to), de-facto (flown by whoever
 // holds the territory, without that recognition), historical (no longer official, still flown) or local (a flag in
 // use there that its authority has not made the place's own) or proposed (a design put forward for a place that has no

@@ -223,12 +223,12 @@ const shipped: Shipped[] = [];
 const leftOut: LeftOut[] = [];
 const chosen: { place: Place; drawing: Drawing; reference: Shipped["reference"]; item: string | null; choice: Omit<Choice, "source" | "file">; named?: string }[] = [];
 for (const place of places) {
-  const selection = selectPlace(place.code, wikidata);
   const handWritten = NO_FLAG[place.code];
   if (handWritten !== undefined) {
     leftOut.push({ place, kind: "no-flag", reason: handWritten });
     continue;
   }
+  const selection = selectPlace(place.code, wikidata);
   const prefecture = PREFECTURE_FLAGS[place.code];
   if (prefecture !== undefined) {
     const svg = prefecture.draw();
@@ -662,8 +662,9 @@ writeDocumentedFile(
  * "XK" for Kosovo), then the first-level subdivisions of ${subdivisionCountries.size} countries by ISO 3166-2 code ("AT-1", "AU-NSW",
  * "CA-AB", "DE-BY", "JP-01", "US-AK"), then ${shipped.filter((one) => one.place.group === "historical").length} former countries by their ISO 3166-3 code ("ANHH" the Netherlands Antilles, "DDDE" East Germany,
  * "SUHH" the Soviet Union, "YUCS" Yugoslavia) or, where that standard has none, the IOC's ("FRG", "BOH", "WIF"). The
- * other codes a table holds for them ("SU", "URS", "GDR") are \`FLAG_ALIASES\`, which \`flagCode\` and \`flag\` read. A place
- * Kuni knows, or a former team a medal table lists, that this list leaves out is in /manifest's \`LEFT_OUT\` with the reason.
+ * other codes a table holds for them ("SU", "URS", "GDR") are \`FLAG_ALIASES\`, which \`flagCode\` and \`flag\` read.
+ * For each covered code with no flag, /manifest's \`LEFT_OUT\` gives the reason. Regional coverage stops at the first
+ * level of ${SUBDIVISION_COUNTRIES.length} countries.
  *
  * @example
  * \`\`\`ts

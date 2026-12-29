@@ -19,8 +19,8 @@ Hata is the flag set a site that already knows its countries and regions by ISO 
   still names (the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia, Austria-Hungary, the Ottoman Empire,
   Prussia, the Kingdom of Hawaii and 44 more: see [former countries](former-countries.md)). The 197 codes with no flag are listed with their reasons. These include India's 36 states and union territories, Indonesia's seven island groups and Russia's 83 federal subjects. The Russian flags and licences still need checking.
 - **Disputed and alternative flags, offered side by side.** A place with more than one flag in real use has them all,
-  each with a status (official, de facto, historical or local), dates, the reason it is offered and a source, and a
-  `disputed` mark where more than one authority claims the place's flag: Afghanistan's Republic tricolour and the
+  each with a status (official, de facto, historical or local), dates, the reason it is offered and a source.
+  The `disputed` mark covers disputes over territory or the choice of flag. Examples include Afghanistan's Republic tricolour and the
   Taliban's flag, Bavaria's lozenges and stripes, Northern Ireland's Union Flag and former Ulster Banner, Syria's
   flag before and after 2024-12-08, and each French territory's local flag. Hata takes no side
   and says why each default was chosen ([disputed and alternative flags](places-with-more-than-one-flag.md#disputed-and-alternative-flags)).

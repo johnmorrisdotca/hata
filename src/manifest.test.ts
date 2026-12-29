@@ -7,9 +7,11 @@ import { subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
 import { describe, expect, it } from "vitest";
 
 import { HISTORICAL, RESERVED, SUBDIVISION_COUNTRIES, VARIANT_ALIASES } from "../scripts/data-config";
+import type { WikidataSnapshot } from "../scripts/select";
+import { readManifest, readSource } from "../scripts/sources";
 import { FLAG_CODES } from "./index";
 import { flag } from "./load";
-import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED } from "./manifest";
+import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, variantsOf } from "./manifest";
 import { flagAspect, flagName } from "./names";
 
 // Every code the package answers for: each country, and the first level of each country whose subdivisions it has.
@@ -48,11 +50,24 @@ describe("coverage against Kuni", () => {
     expect(leftOut("IN-KA")?.reason).toContain("proposed");
     expect(leftOut("IN-DL")?.reason).toContain("not adopted");
     expect(leftOut("IN-JK")?.reason).toContain("2019");
+    expect(variantsOf("IN-JK")).toEqual([]);
     for (const code of ["IN-JK", "IN-LA", "PK-GB"]) {
       expect(leftOut(code)).toMatchObject({ disputed: true, defaultVariant: null, variants: [] });
       expect(await flag(code)).toBeNull();
     }
     expect(manifest("PK-JK")).toMatchObject({ disputed: true, defaultVariant: "azad-kashmir" });
+  });
+
+  it("keeps the pending review reason for Russian regions outside the saved query", () => {
+    const sources = readManifest();
+    const entry = sources.files.find((file) => /^wikidata-\d{4}-\d{2}-\d{2}\.json$/.test(file.path))!;
+    const snapshot = JSON.parse(readSource(sources, entry.path).text) as WikidataSnapshot;
+    const query = snapshot.queries!.subdivisions;
+    expect(query).not.toContain('"RU-BA"');
+    for (const code of subdivisionsOf("RU")) {
+      if (query.includes(`"${code}"`)) continue;
+      expect(leftOut(code)?.reason, code).toContain("still need checking");
+    }
   });
 
   it("keeps the Ukrainian codes for contested regions out of Russia's list", () => {

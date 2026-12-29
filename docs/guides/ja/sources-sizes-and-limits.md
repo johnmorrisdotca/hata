@@ -86,7 +86,7 @@ interface FlagRecord {
   colours: FlagColour[];  // "#bc002d", 0.1884, "red": measured from the drawing
   tags: FlagTagRecord[];  // docs/tags.md
   readonly tagIds: readonly FlagTagId[];  // 検索用のタグと、その上位のタグ
-  disputed: boolean;              // 複数の当事者が旗を主張しているか
+  disputed: boolean;              // 領有や旗の選択について見解が分かれているか
   defaultVariant: string | null;  // 既定の別旗のID
   variants: Variant[];            // 収録している別旗
   historical?: HistoricalEra;     // かつての国の存続期間と別コード

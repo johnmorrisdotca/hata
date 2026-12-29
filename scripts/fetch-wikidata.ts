@@ -205,6 +205,7 @@ if (addAt !== -1) {
   console.log(`asking Wikidata for the flags of ${codes.length} subdivisions of ${added.join(", ")}`);
   const asked = group(await ask(subdivisionQuery(codes)));
   console.log(`  ${Object.keys(asked).length} codes`);
+  for (const code of codes) delete snapshot.subdivisions[code];
   snapshot.subdivisions = Object.fromEntries(Object.entries({ ...snapshot.subdivisions, ...asked }).sort(([a], [b]) => byText(a, b)));
   const covered = SUBDIVISION_CODES.filter((code) => codes.includes(code) || snapshot.queries.subdivisions.includes(`"${code}"`));
   snapshot.queries.subdivisions = subdivisionQuery(covered);
