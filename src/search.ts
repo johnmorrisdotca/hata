@@ -4,7 +4,9 @@
 // flags, so that no page pays for it unless it searches.
 
 import { FLAG_ALIASES } from "./data/aliases.data";
+import { FLAG_CODES } from "./data/codes.data";
 import { COLOUR_NAMES as NAMES, COLOURS } from "./data/colours.data";
+import { FLAG_EMOJI } from "./data/lookups.data";
 import { TAG_NAMES, TAG_SOURCES as SOURCES, TAGS as MOTIFS } from "./data/tags.data";
 import type { ColourName, FlagColour, FlagTag, TagName, TagSource } from "./manifest.types";
 import { mustBeString } from "./svg";
@@ -142,16 +144,86 @@ const tagsOf = (code: string, options?: { variant?: string }): readonly FlagTag[
 };
 
 /**
+ * The colours and features a flag must have, and where to look for it.
+ *
+ * @example
+ * ```ts
+ * import { flagsWith, type FlagFilter } from "@johnmorrisdotca/hata/search";
+ * const filter: FlagFilter = { within: "JP", colours: ["white"], features: ["emblem"] };
+ * console.log(flagsWith(filter));
+ * ```
+ */
+type FlagFilter = {
+  colours?: readonly ColourName[];
+  only?: boolean;
+  features?: readonly TagName[];
+  tags?: readonly TagName[];
+  sources?: readonly TagSource[];
+  within?: string | readonly string[];
+};
+
+const scopeOf = (within: FlagFilter["within"]) => {
+  if (Array.isArray(within)) {
+    const codes = new Set(within.map((code) => normal(code)));
+    return (code: string) => codes.has(code);
+  }
+  const scope = mustBeString(within === undefined ? "all" : within, "within").trim().toUpperCase();
+  if (scope === "ALL") return () => true;
+  if (scope === "COUNTRIES") return (code: string) => code.length === 2 && Object.hasOwn(FLAG_EMOJI, code);
+  if (scope === "RESERVED") return (code: string) => code.length === 2 && !Object.hasOwn(FLAG_EMOJI, code);
+  if (scope === "HISTORICAL") return (code: string) => code.length > 2 && !code.includes("-");
+  if (scope === "SUBDIVISIONS") return (code: string) => code.includes("-");
+  return (code: string) => code.startsWith(`${scope}-`);
+};
+
+const emptyCounts = <T extends string>(names: readonly T[]) => Object.fromEntries(names.map((name) => [name, 0])) as Record<T, number>;
+type Counts = { features: Record<TagName, number>; colours: Record<ColourName, number> };
+
+const matching = (query: FlagFilter, counts?: Counts): string[] => {
+  const listOf = <T extends string>(given: readonly T[] | undefined, all: readonly T[], what: string, list: string, whenLeftOut: readonly T[]): readonly T[] => {
+    if (given === undefined) return whenLeftOut;
+    if (!Array.isArray(given) || !given.every((name) => all.includes(name))) throw new TypeError(`${what} must be a list of names of ${list}: ${all.join(", ")}`);
+
+    return given;
+  };
+  if (typeof query !== "object" || query === null) throw new TypeError("flagsWith takes { colours, only, features, tags, sources, within }");
+  const asked = listOf(query.colours, NAMES, "colours", "COLOUR_NAMES", []);
+  const tags = [...listOf(query.tags, TAG_NAMES, "tags", "FLAG_TAGS", []), ...listOf(query.features, TAG_NAMES, "features", "FLAG_TAGS", [])];
+  const sources = listOf(query.sources, SOURCES, "sources", "TAG_SOURCES", SOURCES);
+  const inScope = scopeOf(query.within);
+  const found: string[] = [];
+  for (const key of FLAG_CODES) {
+    if (!inScope(key)) continue;
+    const shares = new Map<ColourName, number>();
+    for (const one of coloursAt(key)) shares.set(one.name, (shares.get(one.name) ?? 0) + one.share);
+    if (!asked.every((name) => (shares.get(name) ?? 0) >= HAS)) continue;
+    const has = tagsAt(key).filter((one) => sources.includes(one.source));
+    if (!tags.every((tag) => has.some((one) => one.tag === tag))) continue;
+    const extra = query.only === true ? [...shares].filter(([name, share]) => !asked.includes(name) && share > OTHER) : [];
+    if (extra.length === 0) found.push(key);
+    if (counts === undefined) continue;
+    // With "only", adding the one extra colour can bring a flag back into the results.
+    if (extra.length === 1) counts.colours[extra[0]![0]] += 1;
+    if (extra.length > 0) continue;
+    for (const one of has) counts.features[one.tag] += 1;
+    for (const [name, share] of shares) if (share >= HAS) counts.colours[name] += 1;
+  }
+
+  return found;
+};
+
+/**
  * The flags that have every colour and every tag asked for. A flag has a colour when the colours of that name cover
  * at least 1% of it. With `only`, the flags with those colours and no other: no other name covers more than 3% of
  * the flag, so a small emblem does not keep Mexico out of "green, white and red". A flag has a tag when one of the
  * `sources` gives it: every source when left out, or only the ones named, to leave the guesses out.
  *
  * @param query - `colours`: the names to look for, of `COLOUR_NAMES`. `only`: true to leave out a flag with another
- *   colour. `tags`: the tags to look for, of `FLAG_TAGS`. `sources`: the tag sources that count, of `TAG_SOURCES`.
- *   With no colours and no tags, every flag is found (with `only`, none).
+ *   colour. `features` and `tags`: the tags to look for, of `FLAG_TAGS`. `sources`: the tag sources that count, of `TAG_SOURCES`.
+ *   `within`: all flags by default, "countries", "reserved", "historical", "subdivisions", a country's code for
+ *   its subdivisions, or a list of flag codes. With no colours and no tags, every flag in scope is found (with `only`, none).
  * @returns The codes, in the order of `FLAG_CODES`; a place's default flag is the one looked at.
- * @throws TypeError when `colours`, `tags` or `sources` is not a list of names of its closed list.
+ * @throws TypeError for an invalid list of colours, features, tags or sources, or a scope other than a string or list of strings.
  *
  * @example
  * ```ts
@@ -163,36 +235,27 @@ const tagsOf = (code: string, options?: { variant?: string }): readonly FlagTag[
  * console.log(flagsWith({ tags: ["stripes-horizontal"], sources: ["reviewed", "computed"], colours: ["yellow"] })); // Germany, Ukraine …
  * ```
  */
-const flagsWith = (query: { colours?: readonly ColourName[]; only?: boolean; tags?: readonly TagName[]; sources?: readonly TagSource[] }): string[] => {
-  const listOf = <T extends string>(given: readonly T[] | undefined, all: readonly T[], what: string, list: string, whenLeftOut: readonly T[]): readonly T[] => {
-    if (given === undefined) return whenLeftOut;
-    if (!Array.isArray(given) || !given.every((name) => all.includes(name))) throw new TypeError(`${what} must be a list of names of ${list}: ${all.join(", ")}`);
+const flagsWith = (query: FlagFilter): string[] => matching(query);
 
-    return given;
-  };
-  if (typeof query !== "object" || query === null) throw new TypeError("flagsWith takes { colours, only, tags, sources }");
-  const asked = listOf(query.colours, NAMES, "colours", "COLOUR_NAMES", []);
-  const tags = listOf(query.tags, TAG_NAMES, "tags", "FLAG_TAGS", []);
-  const sources = listOf(query.sources, SOURCES, "sources", "TAG_SOURCES", SOURCES);
-  const found: string[] = [];
-  for (const key of Object.keys(COLOURS)) {
-    if (key.includes("--")) continue;
-    const shares = new Map<ColourName, number>();
-    for (const one of coloursAt(key)) shares.set(one.name, (shares.get(one.name) ?? 0) + one.share);
-    if (!asked.every((name) => (shares.get(name) ?? 0) >= HAS)) continue;
-    if (query.only === true && [...shares].some(([name, share]) => !asked.includes(name) && share > OTHER)) continue;
-    if (tags.length > 0) {
-      const has = tagsAt(key);
-      if (!tags.every((tag) => has.some((one) => one.tag === tag && sources.includes(one.source)))) continue;
-    }
-    found.push(key);
-  }
-
-  return found;
+/**
+ * Count the flags that would match after adding each feature or colour to the current filters.
+ *
+ * @param query - The same filters as `flagsWith`, defaulting to all flags.
+ * @returns The matching codes and the counts for every feature and colour, including zero.
+ * @example
+ * ```ts
+ * import { flagCounts } from "@johnmorrisdotca/hata/search";
+ * const result = flagCounts({ within: ["JP", "PL", "US"], colours: ["red"] });
+ * console.log(result.colours.white, result.features.stars); // 3, 1
+ * ```
+ */
+const flagCounts = (query: FlagFilter = {}) => {
+  const counts = { features: emptyCounts(FLAG_TAGS), colours: emptyCounts(COLOUR_NAMES) };
+  return { codes: matching(query, counts), ...counts };
 };
 
-export { COLOUR_NAMES, coloursOf, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf };
-export type { ColourName, FlagColour, FlagTag, TagName, TagSource };
+export { COLOUR_NAMES, coloursOf, flagCounts, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf };
+export type { ColourName, FlagColour, FlagFilter, FlagTag, TagName, TagSource };
 
 export { TAGS } from "./data/catalogue-tags.data";
 export type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";

@@ -29,6 +29,12 @@ All notable changes to this project are written here. The format follows
 
 - When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
 - 日付のある旗も既定の旗もない地域では、`flagOn(code, date)` が `leftOut(code)` と同じ理由を返すようになりました。
+### Added
+
+- Use `flagsWith` and `flagCounts` to find flags by features and colours. The gallery shows counts on each choice and the source of each feature in the details (MODULES-1423).
+- `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します（MODULES-1423）。
+- The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶 (MODULES-1425).
+- `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます（MODULES-1425）。
 
 ## [1.37.1] - 2026-12-28
 

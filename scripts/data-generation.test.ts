@@ -132,6 +132,15 @@ describe("generated drawings and tags", () => {
     expect(optimiseFlag(input, "ZZ", { ratio: [2, 1] })).toMatchObject({ width: 20, height: 10 });
   });
 
+  it("suggests horizontal stripes when strokes span the flag under a canton", () => {
+    const svg = '<svg viewBox="0 0 100 60"><path stroke="white" d="M0 5h100m0 10H0m0 10h100"/></svg>';
+    const about = { item: null, file: "", colours: 3, svg };
+    expect(tagsOfPicture("US", about)).toContainEqual({ tag: "stripes-horizontal", source: "unreviewed", from: "repeated full-width strokes in the drawing" });
+    expect(tagsOfPicture("US", { ...about, svg: svg.replace('stroke="white"', 'stroke="none"') })).toEqual([]);
+    expect(tagsOfPicture("US", { ...about, svg: svg.replace("stroke=", "data-stroke=") })).toEqual([]);
+    expect(tagsOfPicture("US", { ...about, svg: svg.replaceAll("h100", "h50") })).toEqual([]);
+  });
+
   it("takes band direction from the committed measurements and leaves unmeasured drawings untagged", () => {
     const about = { item: null, file: "", colours: 3 };
     expect(tagsOfPicture("NL", about)).toEqual([

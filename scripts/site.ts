@@ -83,6 +83,15 @@ const gallery = `<div class="fam-panels" id="gallery-panel" data-testid="gallery
             ${row(["Narrow the countries to one continent.", "国を大陸で絞り込みます。"], `<label class="fam-label" for="region" data-say="region"></label><select id="region" class="fam-field" data-testid="region"></select>`, ` id="region-row"`)}
             ${row(["Choose a kind of flag. Open a place to see its other flags.", "旗の種類を選びます。地域を開くと、ほかの旗も見られます。"], `<label class="fam-label" for="flag-kind" data-say="flag_kind"></label><select id="flag-kind" class="fam-field" data-testid="flag-kind"></select>`)}
           </div>
+          <div class="gallery-chips" role="group" data-say-label="features">
+            <span class="fam-label" data-say="features"></span>
+            <div class="chip-row" id="features"></div>
+          </div>
+          <div class="gallery-chips" role="group" data-say-label="colours">
+            <span class="fam-label" data-say="colours"></span>
+            <div class="chip-row" id="colours"></div>
+            <button type="button" class="fam-button" id="only" data-testid="only" data-say="only_colours" aria-pressed="false"></button>
+          </div>
           <div class="tools">
             <p class="count" id="count" data-testid="count" aria-live="polite"></p>
             <div class="fam-actions">
