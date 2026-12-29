@@ -2,20 +2,18 @@
 // footer, with the family's stylesheet, Hata's own, the page's script, its words, the names of the places (from
 // Kuni, at build time, so the page needs no network and no Kuni of its own) and the built package beside it.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-
+import { FAMILY_EMBED_BUILDER_WORDS, FAMILY_SCRIPT, familyEmbedBuilder, familyFooter, familyUnreviewed, familyHead as sharedHead, familyHeader as sharedHeader, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { build } from "esbuild";
 
 import { continentName, country, subregionName } from "@johnmorrisdotca/kuni";
 import { subdivision, subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
-
+import { build } from "esbuild";
 import type { DrawnRecord } from "../src/drawn.ts";
 import type { Variant } from "../src/manifest.types.ts";
+import { API_CSS, apiBody, apiPage } from "./api.ts";
 // The former countries and teams of sport are Hata's own list, not Kuni's (which knows the countries of today).
 import { HISTORICAL, RESERVED } from "./data-config.ts";
-import { API_CSS, apiBody, apiPage } from "./api.ts";
 import type { FamilyHead, FamilyHeader } from "./family-header.types.ts";
-import { FAMILY_SCRIPT, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder, familyFooter, familyHead as sharedHead, familyHeader as sharedHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const familyHead = sharedHead as FamilyHead;

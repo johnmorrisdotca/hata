@@ -5,11 +5,11 @@
 // Kuni's, written into names.js when the site is built. The page's words are set as text, never as HTML.
 import "./dist/element-define.js";
 import { aspectOf, FLAG_CODES, flagUrl, toDataUri } from "./dist/index.js";
-import { toMarkdown, toSql } from "./downloads.js";
 import { flag } from "./dist/load.js";
+import { LEFT_OUT, MANIFEST, manifest, variantOn } from "./dist/manifest.js";
 import { flagCode } from "./dist/names.js";
 import { findFlags } from "./dist/search.js";
-import { LEFT_OUT, manifest, MANIFEST, variantOn } from "./dist/manifest.js";
+import { toMarkdown, toSql } from "./downloads.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
 import { FLAG_OPTIONS, HATA_PRODUCT } from "./embed-hata.js";
 import { BRITISH_COUNTRIES, DEPARTMENTS, SUBREGIONS } from "./map-groups.js";

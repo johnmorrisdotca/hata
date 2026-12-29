@@ -1,7 +1,8 @@
 // The map tab's one bundle: the world, the mounted map, and the divisions maps of the countries whose first level is the one Hata has flags for, each a chunk of its own.
-import WORLD from "@johnmorrisdotca/chizu/world";
-import { mountChizu } from "@johnmorrisdotca/chizu/mount";
+
 import { mapOutlines } from "@johnmorrisdotca/chizu";
+import { mountChizu } from "@johnmorrisdotca/chizu/mount";
+import WORLD from "@johnmorrisdotca/chizu/world";
 
 const COUNTRY_MAPS = {
   jp: () => import("@johnmorrisdotca/chizu/divisions/jp"),
