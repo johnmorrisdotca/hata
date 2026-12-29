@@ -1,17 +1,20 @@
-// The same fold Kuni uses for a name (kuni 1.18.0's fold, then its spaces taken out): width, case, accents
-// apart from the two marks that make が and ぱ, katakana to hiragana, apostrophes dropped. Kept here so a
-// name lookup does not pull Kuni in. A small kana stays small, as it does in that release.
+// Keep name lookup independent of Kuni at runtime. The build checks the keys against Kuni's fold.
 
 const KATAKANA_FIRST = 0x30a1;
 const KATAKANA_LAST = 0x30f6;
 const KANA_OFFSET = 0x60;
 const VOICED_MARK = "\u3099";
 const SEMI_VOICED_MARK = "\u309a";
+const FULL_SIZE = { ァ: "ア", ィ: "イ", ゥ: "ウ", ェ: "エ", ォ: "オ", ッ: "ツ", ャ: "ヤ", ュ: "ユ", ョ: "ヨ", ヮ: "ワ", ヵ: "カ", ヶ: "ケ" } as const;
+const PLAIN = { ł: "l", ß: "ss", ø: "o", đ: "d", ı: "i", æ: "ae", œ: "oe", ð: "d", þ: "th" } as const;
 
 const fold = (text: string): string =>
   String(text)
     .normalize("NFKC")
+    .replace(/[ぁ-ゖゝゞ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + KANA_OFFSET))
+    .replace(/[ァィゥェォッャュョヮヵヶ]/g, (kana) => FULL_SIZE[kana as keyof typeof FULL_SIZE])
     .toLowerCase()
+    .replace(/[łßøđıæœðþ]/g, (letter) => PLAIN[letter as keyof typeof PLAIN])
     .normalize("NFD")
     .replace(/\p{M}/gu, (mark: string) => (mark === VOICED_MARK || mark === SEMI_VOICED_MARK ? mark : ""))
     .normalize("NFC")

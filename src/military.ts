@@ -1,7 +1,7 @@
 // The entry @johnmorrisdotca/hata/military: military flags (naval ensigns, a war ensign and naval jacks) drawn for this package from the sources
 // named in each record, and kept apart from the countries' flags. Ids are `mil:<slug>` ("mil:gb-white-ensign"), a namespace no ISO 3166 code can be
-// in. Every drawing is one record in sets/military.data.ts, made by scripts/draw-military.ts, with its dates and its source. The Rising Sun Flag of
-// Japan is in this set and nowhere else in the package.
+// in. Every drawing is one record in sets/military.data.ts, made by scripts/draw-military.ts, with its dates and its source. Both Japanese
+// ensigns are also variants of JP.
 //
 // Every function is pure and works on strings: no DOM, no network, the same answer on a server and in a browser.
 

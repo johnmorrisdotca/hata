@@ -189,7 +189,6 @@ const read = new Date().toISOString().slice(0, 10);
 const historicalOnly = process.argv.includes("--historical");
 const addAt = process.argv.indexOf("--add");
 const added = addAt === -1 ? [] : process.argv.slice(addAt + 1).map((code) => code.toUpperCase());
-const note = `Wikidata, the flag image (P41) of every country (P297), of the first-level subdivisions (P300) of ${SUBDIVISION_COUNTRIES.join(", ")} and of the former countries named in HISTORICAL (CC0)`;
 
 let snapshot: WikidataSnapshot;
 let name: string;
@@ -206,8 +205,10 @@ if (addAt !== -1) {
   console.log(`asking Wikidata for the flags of ${codes.length} subdivisions of ${added.join(", ")}`);
   const asked = group(await ask(subdivisionQuery(codes)));
   console.log(`  ${Object.keys(asked).length} codes`);
+  for (const code of codes) delete snapshot.subdivisions[code];
   snapshot.subdivisions = Object.fromEntries(Object.entries({ ...snapshot.subdivisions, ...asked }).sort(([a], [b]) => byText(a, b)));
-  snapshot.queries.subdivisions = SUBDIVISION_QUERY;
+  const covered = SUBDIVISION_CODES.filter((code) => codes.includes(code) || snapshot.queries.subdivisions.includes(`"${code}"`));
+  snapshot.queries.subdivisions = subdivisionQuery(covered);
 } else if (historicalOnly) {
   // Only the former countries are asked for again: the rest of today's snapshot (or the last one) stays as it was read.
   const manifest = readManifest();
@@ -242,6 +243,8 @@ if (addAt !== -1) {
   };
   name = `wikidata-${read}.json`;
 }
+const coveredCountries = SUBDIVISION_COUNTRIES.filter((country) => snapshot.queries.subdivisions.includes(`"${country}-`));
+const note = `Wikidata, the flag image (P41) of every country (P297), of the first-level subdivisions (P300) of ${coveredCountries.join(", ")} and of the former countries named in HISTORICAL (CC0)`;
 const text = stringify(snapshot);
 for (const old of readdirSync(SOURCES_DIR).filter((file) => /^wikidata-\d{4}-\d{2}-\d{2}\.json$/.test(file) && file !== name)) rmSync(join(SOURCES_DIR, old));
 writeFileSync(join(SOURCES_DIR, name), text);

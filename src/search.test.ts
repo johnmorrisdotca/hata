@@ -11,7 +11,7 @@ import { VARIANT_PICTURES } from "./data/manifest.data";
 import { FLAG_CODES } from "./index";
 import { flag } from "./load";
 import { manifest, MANIFEST, variantsOf } from "./manifest";
-import { COLOUR_NAMES, coloursOf, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf } from "./search";
+import { COLOUR_NAMES, coloursOf, flagCounts, FLAG_TAGS, flagsWith, TAG_SOURCES, tagsOf } from "./search";
 
 const measured = JSON.parse(readFileSync("scripts/colours.data.json", "utf8")) as Record<string, { width: number; height: number; drawn: number; colours: [string, number][]; merged: number }>;
 
@@ -117,6 +117,27 @@ describe("coloursOf", () => {
 });
 
 describe("flagsWith", () => {
+  it("limits a search to countries, one country's subdivisions, or the given codes", () => {
+    expect(flagsWith({ within: "countries" })).toEqual(FLAG_CODES.filter((code) => code.length === 2 && code !== "IC" && code !== "CP"));
+    expect(flagsWith({ within: "reserved" })).toEqual(["CP", "IC"]);
+    expect(flagsWith({ within: "historical" })).toContain("SUHH");
+    expect(flagsWith({ within: "subdivisions" })).toContain("JP-13");
+    expect(flagsWith({ within: "jp" })).toEqual(FLAG_CODES.filter((code) => code.startsWith("JP-")));
+    expect(flagsWith({ within: ["jp_13", "JP", "JP", "XX"] })).toEqual(["JP", "JP-13"]);
+    expect(flagsWith({ within: [] })).toEqual([]);
+    expect(flagsWith({ within: "XX" })).toEqual([]);
+    expect(() => flagsWith({ within: 1 as unknown as string })).toThrow(TypeError);
+  });
+
+  it("requires every feature and colour, including any tags and the sources asked for", () => {
+    const query = { within: "countries", features: ["stars", "stripes-horizontal"], colours: ["red", "white"] } as const;
+    expect(flagsWith(query)).toContain("US");
+    expect(flagsWith({ ...query, features: ["stars"], tags: ["stripes-horizontal"] })).toEqual(flagsWith(query));
+    expect(flagsWith({ ...query, sources: ["computed", "reviewed"] })).not.toContain("US");
+    expect(flagsWith({ within: "countries", features: ["text"] })).toEqual(expect.arrayContaining(["BR", "SA"]));
+    expect(() => flagsWith({ features: ["star"] as unknown as [] })).toThrow(TypeError);
+  });
+
   it("finds the flags that have every colour asked for", () => {
     const redWhite = flagsWith({ colours: ["red", "white"] });
     for (const code of ["JP", "CA", "FR", "US", "PL", "CH"]) expect(redWhite, code).toContain(code);
@@ -139,6 +160,28 @@ describe("flagsWith", () => {
   it("refuses a name that is not on the list", () => {
     for (const bad of [["pink"], ["Red"], "red", [1]]) expect(() => flagsWith({ colours: bad as unknown as [] }), String(bad)).toThrow(TypeError);
     expect(() => flagsWith(undefined as unknown as { colours: [] })).toThrow(TypeError);
+  });
+});
+
+describe("flagCounts", () => {
+  it("counts all the choices after the current filters, including zero", () => {
+    const query = { within: ["JP", "PL", "US", "BR", "SA", "DE"], colours: ["white"], sources: ["wikidata", "computed"] } as const;
+    const counts = flagCounts(query);
+    expect(counts.codes).toEqual(flagsWith(query));
+    for (const tag of FLAG_TAGS) expect(counts.features[tag], tag).toBe(flagsWith({ ...query, features: [tag] }).length);
+    for (const name of COLOUR_NAMES) expect(counts.colours[name], name).toBe(flagsWith({ ...query, colours: ["white", name] }).length);
+    expect(counts.features.text).toBe(2);
+    expect(counts.colours.purple).toBe(0);
+    expect(flagCounts().codes).toEqual([...FLAG_CODES]);
+  });
+
+  it("counts flags that would qualify if one more colour were allowed", () => {
+    const query = { within: ["JP", "PL", "US"], colours: ["red"], only: true } as const;
+    const counts = flagCounts(query);
+    expect(counts.codes).toEqual([]);
+    expect(counts.colours.white).toBe(2);
+    expect(counts.features.stars).toBe(0);
+    expect(flagCounts({ ...query, colours: ["red", "white"] }).codes).toEqual(["JP", "PL"]);
   });
 });
 
@@ -204,7 +247,7 @@ describe("the tags (scripts/tag-config.ts, scripts/tag-data.ts)", () => {
         // Nothing automated passes as checked: a reviewed tag is one a person put in TAG_REVIEWS.
         if (one.source === "reviewed") expect(TAG_REVIEWS[record.sameAs ?? record.code]?.[one.tag], `${record.code} ${one.tag}`).toBe("yes");
         if (one.source === "wikidata") expect(one.from, `${record.code} ${one.tag}`).toMatch(/^Q\d+ depicts .*\(Q\d+\)/);
-        if (one.source === "unreviewed") expect(one.from, `${record.code} ${one.tag}`).toMatch(/^(Commons category "|the same |a band across|\d+ colours)/);
+        if (one.source === "unreviewed") expect(one.from, `${record.code} ${one.tag}`).toMatch(/^(Commons category "|the same |a band across|repeated full-width strokes|\d+ colours)/);
       }
       expect(tagsOf(record.code), record.code).toEqual(tags.map(({ tag, source }) => ({ tag, source })));
     }

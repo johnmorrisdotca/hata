@@ -12,7 +12,7 @@ src/
 ├── index.ts            the main entry: the codes, flagCode, flagUrl, and the helpers from svg.ts
 ├── svg.ts              aspectOf, frame and toDataUri: pure string work on a flag's SVG
 ├── load.ts             the "/load" entry: a flag by its code, by dynamic import, framed as measured
-├── nameFold.ts         the fold a name is compared by, the same one Kuni 1.18 uses, so /names does not pull Kuni in
+├── nameFold.ts         the same name folding as the version of Kuni used to build the data, so /names can run on its own
 ├── names.ts            the "/names" entry: names, alpha-3, numeric, IOC and FIFA lookups, and flag emoji
 ├── names/              one "/names/<language>" entry each (fr, es, de, zh-Hans, zh-Hant, ko, pt, ar, ru): that language's country names only
 ├── organisations.ts    the "/organisations" entry: the flags of international organisations by their "org:" id
@@ -43,6 +43,7 @@ src/
 ├── vue.ts              the "/vue" entry: the Vue component
 ├── svelte/             the "/svelte" entry: Flag.svelte, copied to dist/svelte by scripts/build-extras.ts
 ├── react-native.ts     the "/react-native" entry: createFlag(SvgXml), the React Native component
+├── facts.ts            the "/facts" entry for designs and changes
 ├── manifest.ts         the "/manifest" entry: every flag's record, and the codes left out
 ├── manifest.types.ts   the shapes of a flag's record and a code left out
 ├── manifest-framing.types.ts  the shapes of a frame and its crop
@@ -51,7 +52,7 @@ src/
 └── flags/              written by scripts/build-data.ts: the "/flags/<code>" entries, the "<code>--<id>" variants, and the ".1x1" and ".4x3" drawings
 ```
 
-`scripts/build-lookups.ts` writes the extra codes, folded names and emoji from Kuni 1.18.0 and the FIFA snapshot. Set `KUNI_ENTRY` to that version's `dist/index.js` when running the script. `scripts/build-name-languages.ts` writes `src/data/name-languages/` and the `src/names/<language>.ts` entries from Kuni's CLDR name tables. `scripts/build-data.ts` (`pnpm data`) makes `src/flags/` and the main tables in `src/data/` from the inputs in `data-sources/` and the
+`scripts/build-lookups.ts` writes the extra codes, folded names and emoji from the installed Kuni version and the FIFA snapshot when you run `pnpm data`. `scripts/build-name-languages.ts` writes `src/data/name-languages/` and the `src/names/<language>.ts` entries from Kuni's CLDR name tables. `scripts/build-data.ts` (`pnpm data`) makes `src/flags/` and the main tables in `src/data/` from the inputs in `data-sources/` and the
 flag sets in `node_modules`, with no network and no browser, and checks every input's SHA-256 first; run twice, it
 leaves the tree as it was. `scripts/choose.ts` (`pnpm data:choose`) is the comparison that decides which drawing
 ships; `scripts/framing.ts` (`pnpm data:framing`) measures how each flag is framed; `scripts/colours.ts` (`pnpm data:colours`) measures each flag's colours, and `scripts/colour-data.ts` names them; `scripts/tags.ts` (`pnpm data:tags`) measures each flag's bands, `scripts/fetch-tags.ts` (`pnpm data:tags:fetch`) asks Wikidata and Commons what is on it, and `scripts/tag-data.ts` makes the tags by the tables in `scripts/tag-config.ts`; `scripts/optimise.ts` is the SVGO settings and the safety checks; `scripts/data-config.ts` holds the few

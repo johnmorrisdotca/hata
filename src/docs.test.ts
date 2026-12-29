@@ -5,11 +5,12 @@ import process from "node:process";
 import { describe, expect, it } from "vitest";
 
 import { WORDS } from "../demo/words.js";
-import { RESERVED, REVIEWED } from "../scripts/data-config.ts";
+import { RESERVED, REVIEWED, SAME_PLACE } from "../scripts/data-config.ts";
 import { stringsJa } from "../scripts/strings-ja.ts";
 import * as main from "./index.ts";
 import * as element from "./element.ts";
 import * as load from "./load.ts";
+import * as facts from "./facts.ts";
 import * as manifest from "./manifest.ts";
 import * as names from "./names.ts";
 import * as organisations from "./organisations.ts";
@@ -37,7 +38,7 @@ describe("the README", () => {
   it("names in the entry guide's export table every runtime export of every entry", () => {
     const table = entryGuide.slice(entryGuide.indexOf("\n## Exports of each entry"));
     const rowOf = (entry: string) => table.split("\n").find((line) => line.startsWith(`| \`${entry}\``)) ?? "";
-    for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/load`, load], [`${pkg.name}/manifest`, manifest], [`${pkg.name}/names`, names], [`${pkg.name}/organisations`, organisations], [`${pkg.name}/signals`, signals], [`${pkg.name}/samurai`, samurai], [`${pkg.name}/military`, military], [`${pkg.name}/medieval`, medieval], [`${pkg.name}/search`, search], [`${pkg.name}/custom`, custom], [`${pkg.name}/element`, element]]) {
+    for (const [entry, module] of [[pkg.name, main], [`${pkg.name}/load`, load], [`${pkg.name}/manifest`, manifest], [`${pkg.name}/facts`, facts], [`${pkg.name}/names`, names], [`${pkg.name}/organisations`, organisations], [`${pkg.name}/signals`, signals], [`${pkg.name}/samurai`, samurai], [`${pkg.name}/military`, military], [`${pkg.name}/medieval`, medieval], [`${pkg.name}/search`, search], [`${pkg.name}/custom`, custom], [`${pkg.name}/element`, element]]) {
       const row = rowOf(entry);
       for (const name of Object.keys(module)) expect(row, `${name} is not in the API table's row for ${entry}`).toContain(`\`${name}\``);
     }
@@ -64,8 +65,29 @@ describe("the README", () => {
   });
 
   it("lists the flag changes since 2020 that the data holds, with their dates", () => {
-    const changes = readFileSync("docs/changes.md", "utf8");
-    for (const [date, code] of [["2024-12-08", "SY"], ["2023-12-26", "KG"], ["2021-08-15", "AF"], ["2023-02-02", "MQ"]]) expect(changes).toMatch(new RegExp(`\\| ${date} \\| `+"`"+`${code}`+"`"+` \\|`));
+    const [changes, snapshot] = readFileSync("docs/changes.md", "utf8").split("\n## Dates in the snapshots and variants\n");
+    const en = readFileSync("docs/guides/recent-flag-changes.md", "utf8");
+    const ja = readFileSync("docs/guides/ja/recent-flag-changes.md", "utf8");
+    const keys = [
+      "NR 2026-08", "KG 2026-03", "HN 2026-01-25", "MF 2026", "SY 2024-12-08", "US-UT 2024-03-09",
+      "KG 2023-12-26", "MQ 2023-02-02", "HN 2022-01-27", "MF 2022", "MQ 2021-11", "AF 2021-08-15",
+      "US-MS 2021-01-11", "FR 2020-07-13",
+    ];
+    for (const key of keys) {
+      const [code, date] = key.split(" ");
+      expect(manifest.manifest(code)?.facts.changes.map((event) => event.date), code).toContain(date);
+    }
+    for (const record of manifest.MANIFEST) {
+      for (const event of record.facts.changes) {
+        const prefix = `| ${event.date} | \`${SAME_PLACE[record.code] ?? record.code}\` |`;
+        for (const [page, description] of [[changes, event.description.en], [en, event.description.en], [ja, event.description.ja]]) {
+          const row = page.split("\n").find((line) => line.startsWith(prefix));
+          expect(row, prefix).toContain(description);
+          expect(row, prefix).toContain(event.source);
+        }
+      }
+    }
+    for (const [date, code] of [["2024-12-08", "SY"], ["2023-12-26", "KG"], ["2021-08-15", "AF"], ["2023-02-02", "MQ"]]) expect(snapshot).toContain(`| ${date} | \`${code}\` |`);
   });
 
   it("pins a CDN address to this package's major version", () => {

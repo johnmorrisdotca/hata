@@ -2,7 +2,7 @@
 // repository as data-sources/flag-tags-<day>.json, so that scripts/build-data.ts never touches the network:
 //
 //   - Wikidata: for the item of every place with a flag here, its flag's own item (P163) and what that item depicts
-//     (P180), with each thing's English label; and, for every thing depicted, which of the items WIKIDATA_TAGS names
+//     (P180), its inception (P571) and designers (P287) with English labels; and, for every thing depicted, which of the items WIKIDATA_TAGS names
 //     (scripts/tag-config.ts) it is, is an instance of, is a subclass of or is a taxon under (P31, P279, P171);
 //   - Wikidata: the English label of each item WIKIDATA_TAGS names, so a test can hold the table to it;
 //   - Commons: the categories (not the hidden ones) of every file a shipped flag or variant is drawn from.
@@ -21,6 +21,7 @@ import { join } from "node:path";
 import process from "node:process";
 
 import { RECORDS } from "../src/data/manifest.data.ts";
+import { flagItems, flagQuery } from "./flag-claims.ts";
 import { readManifest, recordFile, ROOT, sha256, SOURCES_DIR, USER_AGENT, writeManifest } from "./sources.ts";
 import { WIKIDATA_TAGS } from "./tag-config.ts";
 
@@ -67,24 +68,8 @@ const sparql = async (query: string): Promise<Bindings["results"]["bindings"]> =
 
 // 1. What each flag's item depicts.
 const places = [...new Set(RECORDS.flatMap((record) => (record.wikidata === "" ? [] : [record.wikidata])))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
-const depictsQuery = `SELECT ?place ?flag ?thing ?thingLabel WHERE {
-  VALUES ?place { ${places.map((place) => `wd:${place}`).join(" ")} }
-  ?place wdt:P163 ?flag .
-  OPTIONAL { ?flag wdt:P180 ?thing . OPTIONAL { ?thing rdfs:label ?thingLabel . FILTER(LANG(?thingLabel) = "en") } }
-}`;
-const flags: Record<string, { flag: string; depicts: [id: string, label: string][] }[]> = {};
-for (const row of await sparql(depictsQuery)) {
-  const place = id(row.place!.value);
-  const flag = id(row.flag!.value);
-  flags[place] ??= [];
-  const list = flags[place];
-  const found = list.find((one) => one.flag === flag) ?? list[list.push({ flag, depicts: [] }) - 1]!;
-  if (row.thing !== undefined && !found.depicts.some(([thing]) => thing === id(row.thing!.value))) found.depicts.push([id(row.thing.value), row.thingLabel?.value ?? ""]);
-}
-for (const list of Object.values(flags)) {
-  list.sort((a, b) => Number(a.flag.slice(1)) - Number(b.flag.slice(1)));
-  for (const one of list) one.depicts.sort(([a], [b]) => Number(a.slice(1)) - Number(b.slice(1)));
-}
+const depictsQuery = flagQuery(places, true);
+const flags = flagItems(await sparql(depictsQuery));
 console.log(`Wikidata: ${Object.keys(flags).length} of ${places.length} places have a flag item, ${Object.values(flags).filter((list) => list.some((one) => one.depicts.length > 0)).length} with something depicted`);
 
 // 2. Which of the named items each depicted thing is, or is a kind of.
@@ -139,7 +124,7 @@ console.log(`Commons: the categories of ${files.length} files`);
 const read = new Date().toISOString().slice(0, 10);
 const snapshot = {
   read,
-  wikidata: { endpoint: SPARQL, depictsQuery, kindsQuery, flags: Object.fromEntries(places.filter((place) => flags[place] !== undefined).map((place) => [place, flags[place]])), kinds: Object.fromEntries(things.filter((thing) => kinds[thing] !== undefined).map((thing) => [thing, kinds[thing]])), labels: Object.fromEntries(named.map((item) => [item, labels[item] ?? ""])) },
+  wikidata: { endpoint: SPARQL, places, depictsQuery, kindsQuery, flags: Object.fromEntries(places.filter((place) => flags[place] !== undefined).map((place) => [place, flags[place]])), kinds: Object.fromEntries(things.filter((thing) => kinds[thing] !== undefined).map((thing) => [thing, kinds[thing]])), labels: Object.fromEntries(named.map((item) => [item, labels[item] ?? ""])) },
   commons: { endpoint: COMMONS_API, categories: Object.fromEntries(files.map((file) => [file, categories[file]])) },
 };
 const text = `${JSON.stringify(snapshot, null, 1)}\n`;
@@ -147,5 +132,5 @@ const name = `flag-tags-${read}.json`;
 writeFileSync(join(SOURCES_DIR, name), text);
 for (const old of readdirSync(SOURCES_DIR).filter((file) => /^flag-tags-\d{4}-\d{2}-\d{2}\.json$/.test(file) && file !== name)) rmSync(join(SOURCES_DIR, old));
 const manifest = readManifest();
-writeManifest(recordFile({ files: manifest.files.filter((file) => !/^flag-tags-\d{4}-\d{2}-\d{2}\.json$/.test(file.path)) }, { path: name, url: `${SPARQL} and ${COMMONS_API}`, read, sha256: sha256(text), note: "Wikidata (CC0), what each flag's item depicts (P180) and of which named kinds those things are; Wikimedia Commons, the categories of each flag's file (facts about the files)" }));
+writeManifest(recordFile({ files: manifest.files.filter((file) => !/^flag-tags-\d{4}-\d{2}-\d{2}\.json$/.test(file.path)) }, { path: name, url: `${SPARQL} and ${COMMONS_API}`, read, sha256: sha256(text), note: "Wikidata (CC0), what each flag's item depicts (P180), its inception (P571), designers (P287) and the kinds of things depicted; Wikimedia Commons, the categories of each flag's file (facts about the files)" }));
 console.log(`wrote data-sources/${name}`);

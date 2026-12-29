@@ -29,7 +29,7 @@ await flag("GB-NIR", { variant: "ulster-banner" });   // Northern Ireland has no
 <hata-flag code="AF" variant="de-facto" size="48"></hata-flag>
 ```
 
-- **`variantsOf(code)`**（`/manifest` から）は、その地域の旗を既定を先頭に並べます。`id`、英語と日本語の `name`、`status`
+- **`variantsOf(code)`**（`/manifest` から）は、その地域の旗を記録された順に並べます。`id`、英語と日本語の `name`、`status`
   （`official`、`de-facto`、`historical`、`local`、`proposed`）、`from` と `until`、`why`、`source`、SVGを持つ `module`、元になった `drawing` があります。
   `manifest(code)` は同じ一覧に、`disputed` と `defaultVariant` を加えて持ちます。
 - **`flag(code, { variant })`**、`flagDataUri`、`<hata-flag variant>` は、ほかの旗と同じ枠でそれを描きます。存在しないidを指定すると `null` になります。

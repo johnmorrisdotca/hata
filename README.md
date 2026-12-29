@@ -12,7 +12,7 @@ At their true proportions, with the source, author and licence of every flag. On
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hata"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/hata?color=2f5d4a"></a>
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
-  <a href="https://johnmorrisdotca.github.io/hata/docs/api/main/index.html"><img alt="4.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-4.3%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/hata/docs/api/main/index.html"><img alt="4.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-4.4%20kB-2f5d4a"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hata#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
@@ -164,8 +164,8 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
   17 of France's 26 regions and overseas collectivities, 26 of Switzerland's 26 cantons, 9 of Austria's 9 states,
   27 of Brazil's 27 states and Federal District, 12 of Spain's 19 autonomous communities and cities, 15 of Italy's 20 regions, 16 of the Netherlands' 18 provinces and Caribbean territories, 1 of Portugal's 20 districts and autonomous regions, 3 of Pakistan's 7 provinces and territories, 11 of Ethiopia's 13 regions and chartered cities and 52 former countries that a medal table or a record book
   still names (the Soviet Union, East and West Germany, Czechoslovakia, Yugoslavia, Austria-Hungary, the Ottoman Empire, Prussia, the Kingdom of Hawaii
-  and 44 more, every ISO 3166-3 code that has a flag among them: [former countries](./docs/guides/former-countries.md)). The 71 codes with no flag are listed with their reasons.
-  <br>**582の旗**：Kuni にある250か国のうち247か国、ISO 3166-1 がコードを確保している2つの地域（カナリア諸島とクリッパートン島）、日本の都道府県47/47、カナダの州と準州13/13、アメリカの州・地区・海外領域57/57、オーストラリアの州と準州8/8、イギリスの構成国3/4、ドイツの州16/16、フランスの地域と海外自治体17/26、スイスのカントン26/26、オーストリアの州9/9、ブラジルの州と連邦直轄区27/27、スペインの自治州と自治都市12/19、イタリアの州15/20、オランダの州とカリブ海の領域16/18、ポルトガルの県と自治地域1/20、パキスタンの州と地域3/7、エチオピアの州と特別市11/13、そしてメダル表や記録集に今も名前がある、かつての国52です（ソ連、東西ドイツ、チェコスロバキア、ユーゴスラビア、オーストリア＝ハンガリー、オスマン帝国、プロイセン、ハワイ王国ほか44。ISO 3166-3 のコードのうち旗があるものすべてです：[かつての国](./docs/guides/former-countries.md)）。旗のない71のコードは理由とともに一覧にしています。
+  and 44 more, every ISO 3166-3 code that has a flag among them: [former countries](./docs/guides/former-countries.md)). The 197 codes with no flag are listed with their reasons. These include India's 36 states and union territories, Indonesia's seven island groups and Russia's 83 federal subjects. The Russian flags and licences still need checking.
+  <br>**582の旗**：Kuni にある250か国のうち247か国、ISO 3166-1 がコードを確保している2つの地域（カナリア諸島とクリッパートン島）、日本の都道府県47/47、カナダの州と準州13/13、アメリカの州・地区・海外領域57/57、オーストラリアの州と準州8/8、イギリスの構成国3/4、ドイツの州16/16、フランスの地域と海外自治体17/26、スイスのカントン26/26、オーストリアの州9/9、ブラジルの州と連邦直轄区27/27、スペインの自治州と自治都市12/19、イタリアの州15/20、オランダの州とカリブ海の領域16/18、ポルトガルの県と自治地域1/20、パキスタンの州と地域3/7、エチオピアの州と特別市11/13、そしてメダル表や記録集に今も名前がある、かつての国52です（ソ連、東西ドイツ、チェコスロバキア、ユーゴスラビア、オーストリア＝ハンガリー、オスマン帝国、プロイセン、ハワイ王国ほか44。ISO 3166-3 のコードのうち旗があるものすべてです：[かつての国](./docs/guides/former-countries.md)）。旗のない197のコードは理由とともに一覧にしています。インドの36の州・連邦直轄領、インドネシアの7つの島のグループ、ロシアの83の連邦構成主体も含みます。ロシアの旗とライセンスの確認はこれからです。
 - **Disputed and alternative flags**, side by side, each with a status, dates and a source; Hata takes no side ([disputed, former and historic flags](./docs/guides/places-with-more-than-one-flag.md)).
   <br>**争いのある旗や別の旗**を並べて収録し、それぞれに状態、日付、出典があります。Hata はどの立場も取りません（[争いのある旗、かつての旗、歴史上の旗](./docs/guides/places-with-more-than-one-flag.md)）。
 - **True proportions, and frames that keep the flag**: 4:3, square and round, whole or cropped where a crop keeps every colour ([frames](./docs/guides/frames-whole-and-cropped.md)).
@@ -174,8 +174,8 @@ Install the scoped name: an unscoped `hata` on npm is somebody else's package.
   <br>**どこにでも埋め込めます**：`<hata-flag>`、iframe 用のページ、コードを書き出すビルダーがあります（[要素、iframe、ビルダー](./docs/guides/embed-element-and-builder.md)）。
 - **Provenance for every flag**, small where it matters, safe to inline, typed, with no dependencies, no network and no DOM.
   <br>**すべての旗に出所の記録**。容量が気になる所では小さく、そのままページに入れても安全で、型が付き、依存パッケージもネットワークも DOM も要りません。
-- **Find flags by kind**: `findFlags` searches by name, motif, colour and kind, with tags in eleven languages ([example](./docs/guides/common-tasks.md)). It comes from `@johnmorrisdotca/hata/search`, which is 315 KB minified, 81.4 KB gzipped.
-  <br>**種類から旗を探せます**：`findFlags` は名前、図柄、色、種類で検索し、タグは11言語にあります（[使用例](./docs/guides/common-tasks.md)）。`@johnmorrisdotca/hata/search` から読み込みます。大きさはミニファイ後で315 KB、gzip で81.4 KB です。
+- **Find flags by kind**: `findFlags` searches by name, motif, colour and kind, with tags in eleven languages ([example](./docs/guides/common-tasks.md)). It comes from `@johnmorrisdotca/hata/search`, with [minified](https://github.com/johnmorrisdotca/hata/blob/main/docs/bundle-size.json) and [gzipped](https://johnmorrisdotca.github.io/hata/docs/api/search/index.html) sizes available online.
+  <br>**種類から旗を探せます**：`findFlags` は名前、図柄、色、種類で検索し、タグは11言語にあります（[使用例](./docs/guides/common-tasks.md)）。`@johnmorrisdotca/hata/search` から読み込みます。大きさは[ミニファイ後](https://github.com/johnmorrisdotca/hata/blob/main/docs/bundle-size.json)と[gzip 後](https://johnmorrisdotca.github.io/hata/docs/ja/api/search/index.html)の両方を確認できます。
 
 Every point in full: [what is in Hata](./docs/guides/what-is-in-hata.md); how a drawing is chosen and what each set weighs: [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md).
 
@@ -331,11 +331,26 @@ shape (`flag(code, { shape })`, `frame()` or CSS `object-fit`), a border or a sh
 
 旗の色はそれぞれの政府が定めたものなので、旗そのものの見た目は設定できません。ページで選ぶのは枠です。形（`flag(code, { shape })`、`frame()`、CSS の `object-fit`）、白いページ上の白い旗のための縁や影（`<hata-flag border shadow theme="dark">` と3つの CSS カスタムプロパティ）、大きさを選びます。実例はデモの [`demo/demo.js`](./demo/demo.js) と [`demo/hata.css`](./demo/hata.css) です。
 
+## Flag kinds / 旗の種類
+
+Choose **Flag kind** in the gallery or check the `kind` and `usage` of a variant. A missing usage is `null`. Open a place to see its other flags and the sources for their use. The flag of a day still follows the national flag timeline.
+
+ギャラリーで「旗の種類」を選ぶか、バリアントの `kind` と `usage` を確認します。誰が掲げるか分からない場合は `null` です。地域を開くと、ほかの旗とその使用についての出典が見られます。日付で探す場合は、その日の国旗を表示します。
+
+```ts
+import { flag } from "@johnmorrisdotca/hata/load";
+import { variantsOf } from "@johnmorrisdotca/hata/manifest";
+
+const ensigns = variantsOf("JP").filter((one) => one.kind === "war-ensign");
+const whiteEnsign = await flag("GB", { variant: "white-ensign" });
+const civil = await flag("ES", { variant: "civil" });
+```
+
 ## Limits / 制限
 
-247 of the 250 countries Kuni knows; the first level of sixteen countries' subdivisions; 52 former countries; 71 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
+247 of the 250 countries Kuni knows; first-level flags for sixteen countries; 52 former countries; 197 codes with a reason and no flag (`LEFT_OUT`); public domain, CC0, CC BY and MIT drawings, plus two licensed exceptions; and the largest flag is 372 KB (Virginia), with 59 over the 40 KB budget. Not here: other countries' regions, the United Kingdom's counties, cities, a complete collection of ensigns and standards, or packaged raster flag files. The demo saves PNGs on request. A flag's licence covers the drawing; using a country's flag or seal may still be limited by its law, which [NOTICE.md](./NOTICE.md) explains. The table is in [sources, sizes and limits](./docs/guides/sources-sizes-and-limits.md#limits).
 
-Kuni にある250か国のうち247か国、16か国の第1階層の地域、かつての国52、旗がなく、その理由を記録した71のコード（`LEFT_OUT`）。図はパブリックドメイン、CC0、CC BY、MIT と、ライセンス上の例外2つです。最大の旗は372 KB（バージニア州）で、40 KB の目安を超える旗は59あります。ほかの国の地域、イギリスのカウンティ、都市、軍艦旗や軍旗の完全な収集、ラスター画像の旗ファイルは含みません。デモでは PNG を保存できます。旗のライセンスは図に対するものです。国の旗や紋章の使用は、法律で制限される場合があります。詳しくは [NOTICE.md](./NOTICE.md) をご覧ください。表は[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md#limits)にあります。
+Kuni にある250か国のうち247か国、16か国の第1階層の地域の旗、かつての国52、旗がなく、その理由を記録した197のコード（`LEFT_OUT`）。図はパブリックドメイン、CC0、CC BY、MIT と、ライセンス上の例外2つです。最大の旗は372 KB（バージニア州）で、40 KB の目安を超える旗は59あります。ほかの国の地域、イギリスのカウンティ、都市、軍艦旗や軍旗の完全な収集、ラスター画像の旗ファイルは含みません。デモでは PNG を保存できます。旗のライセンスは図に対するものです。国の旗や紋章の使用は、法律で制限される場合があります。詳しくは [NOTICE.md](./NOTICE.md) をご覧ください。表は[出典、大きさ、制限](./docs/guides/sources-sizes-and-limits.md#limits)にあります。
 
 ## Accessibility / アクセシビリティ
 
@@ -371,8 +386,8 @@ Not here yet; each is welcome as an [issue](https://github.com/johnmorrisdotca/h
 
 次の内容はまだありません。どれも [issue](https://github.com/johnmorrisdotca/hata/issues) で歓迎します。
 
-- More countries' regions, a whole country at a time: Spain and Italy once their drawings are free, Mexico and India for states with an official flag.
-  <br>ほかの国の地域を、国ごとにまとめて追加します。スペインとイタリアは自由に使える図ができ次第、メキシコとインドは公式の旗がある州です。
+- Check the official flags and licences for Russia's federal subjects. Review Mexico's states for official flags.
+  <br>ロシアの連邦構成主体の公式旗とライセンスを確認します。メキシコの各州に公式旗があるか調べます。
 - A simplified drawing of the heaviest seals, beside the full one.
   <br>特に重い紋章の簡略版を、完全版と並べて用意します。
 - Dated earlier flags for the countries not yet researched ([docs/decisions.md](./docs/decisions.md#historic-flags-of-present-day-countries)).

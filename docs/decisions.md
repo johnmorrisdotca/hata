@@ -38,7 +38,7 @@ is the reference, so `pnpm data:choose YE` chooses it. It is drawn at the same 3
 
 1.1.0 added the first level of Australia, the United Kingdom, Germany and France, and then of Switzerland, Austria
 and Brazil, to Japan's, Canada's and the United States'. A country comes in whole or not at all: every first-level
-code Kuni (1.1.0) gives it has a flag here or a reason in `docs/left-out.md`, and the coverage test holds the
+code Kuni gives it has a flag here or a reason in `docs/left-out.md`, and the coverage test holds the
 list. The codes and names are Kuni's; Wikidata names each one's flag, as for a country, so the same rules, the same
 licence check, the same comparison with the flag sets and the same pixel proof apply. `SUBDIVISION_COUNTRIES` in
 `scripts/data-config.ts` is the list.
@@ -108,17 +108,19 @@ licence check, the same comparison with the flag sets and the same pixel proof a
 - **Ethiopia** (MODULES-1415): 11 of 13. Dire Dawa's Commons file declares more XML entities than the optimiser reads, so it is held back
   rather than redrawn; the Southern Nations region ended in 2023 and has no current Wikidata item.
 
-**Waiting, and why.** Each could come in with a decision; none could be made complete and clean today:
+- **India** (MODULES-1415): all 36 states and union territories have a reason in `docs/left-out.md`. The former state
+  of Jammu and Kashmir stopped using its flag in 2019. Karnataka's flag is a proposal and Delhi has yet to adopt
+  the flag listed for it. The review found no official flag for the other regions.
+- **Indonesia** (MODULES-1415): Kuni lists seven island groups at the first level. West Java (`ID-JB`) and Central
+  Java (`ID-JT`) are provinces at the second level. Their flags cannot stand for Java (`ID-JW`).
+- **Russia** (MODULES-1415): Kuni lists 83 federal subjects. The saved query covered none of these codes.
+  Each entry in `docs/left-out.md` records the pending review. The official flag and the licence of its drawing
+  on Commons need checking for each subject before it can ship.
+
+**Waiting, and why.**
 
 - **Mexico**: most states have no official flag; Wikidata names one for 14 of the 32, several of them unofficial
   white banners with the state's arms.
-- **India**: no state has an official flag (Jammu and Kashmir's ended in 2019); Wikidata names two, Karnataka's
-  proposed one and Delhi's, and neither is adopted. Adding the country would list all 36 codes as left out, so it stays out
-  (MODULES-1415).
-- **Indonesia**: Kuni's first level is the seven island groups; the provinces with flags (`ID-JB`, `ID-JT`) are its second level, which Hata
-  does not carry (MODULES-1415).
-- **Russia**: its 83 subjects include places whose status is contested (Crimea, Sevastopol, Donetsk, Luhansk and others); the rule for them is
-  set (Disputed and alternative flags), and the subjects come in with MODULES-1415.
 
 ## Authors Commons does not name
 
@@ -311,16 +313,25 @@ has one, never a flag chosen for being the one most flown.
   government its ISO 3166-2 code belongs to, with `disputed` set on the place. The package takes no side on the claim and says plainly which
   government's flag it is. It does not ship the flag of an entity that only one claimant declared (for the Russian-declared entities in Ukraine, that
   means none of their flags): the code's own government's flag is the one drawn. First place: `PK-JK` (Azad Kashmir), Pakistan's administered
-  region, drawn with its own government's flag. The Ukrainian places this rule covers (Crimea `UA-43`, Sevastopol `UA-40`, and the Donetsk, Luhansk,
-  Zaporizhzhia and Kherson oblasts, which draw the Ukrainian oblast flags) come in with MODULES-1415.
+  region, drawn with its own government's flag. The records for Jammu and Kashmir (`IN-JK`), Ladakh (`IN-LA`) and Gilgit-Baltistan (`PK-GB`)
+  also carry `disputed`. These three have no default flag. The flag of `PK-JK` belongs to that code alone.
+
+  Kuni lists Crimea (`UA-43`), Sevastopol (`UA-40`), Donetsk (`UA-14`) and Luhansk (`UA-09`) under Ukraine. The same applies to
+  Zaporizhzhia and Kherson. If Ukraine is added, the rule calls for the flags of the Ukrainian regions. If China is added, the
+  same rule applies to Xinjiang (`CN-XJ`) and Tibet (`CN-XZ`). Each would need a verified official regional flag and a drawing
+  with a licence the package can ship. The two countries are outside the current list of subdivisions.
 
 **Considered and not offered**, each because no old flag is in common use today or the flag is not a place's flag:
 **Libya's** 1977 to 2011 green flag (no flag used by more than a few); **Myanmar's** 1974 to 2010 flag, which came in with 1.7.0 as Burma's (`BUMM`, below); **Mississippi's, Utah's
 and Minnesota's** flags before their recent changes (the old ones are replaced everywhere they are official); **civil and state
-flags** that differ only by the arms on them (Belgium's civil flag, Bolivia's, Costa Rica's and Peru's state or war flags,
-Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); military ensigns
-and standards, which are out of scope (README); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
+flags** that differ only by the arms on them (Belgium's civil flag and the state flags of Bolivia, Costa Rica and Peru,
+Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
 `VARIANTS` in `scripts/data-config.ts`.
+
+**Flag kinds** (MODULES-1413). Spain’s civil variant keeps the bands of the public-domain flag and removes the arms.
+The 1981 decree is the source for both versions. Selected ensigns and Peru’s war flag use the drawings and dates in the
+military set. Their use is documented separately from the legal and in-use national flags, so they have no turn in
+`variantOn`. The source must support any claim about who may fly a flag.
 
 How a variant is built: `VARIANTS` in `scripts/data-config.ts` names, for each place, the default and each variant's id, names,
 status, dates, reason, source and Commons file; `pnpm data:commons` fetches the files, `pnpm data` checks each licence like any

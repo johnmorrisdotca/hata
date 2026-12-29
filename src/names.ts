@@ -1,13 +1,27 @@
 // The entry @johnmorrisdotca/hata/names: each flag's place by name, in English or Japanese, as Kuni names it, and
 // the flag's aspect ratio. Data only, kept out of the main entry: <hata-flag> loads it for the name it reads aloud.
 
-import { FLAG_ALIASES } from "./data/aliases.data";
+import { FLAG_ALIASES as FORMER_ALIASES } from "./data/aliases.data";
 import { CODE_LOOKUP, FLAG_EMOJI, NAME_LOOKUP } from "./data/lookups.data";
 import { NAMES } from "./data/names.data";
 import { foldKey } from "./nameFold";
 import { mustBeString } from "./svg";
 
 const EMOJI_OF: ReadonlyMap<string, string> = new Map(Object.entries(FLAG_EMOJI).map(([code, emoji]) => [emoji, code]));
+
+/**
+ * Unambiguous alpha-3, numeric, IOC and FIFA codes for current countries with flags.
+ * The main entry's `FLAG_ALIASES` gives former countries instead.
+ *
+ * @example
+ * ```ts
+ * import { FLAG_ALIASES } from "@johnmorrisdotca/hata/names";
+ * console.log(FLAG_ALIASES.JPN, FLAG_ALIASES["392"], FLAG_ALIASES.GER); // "JP", "JP", "DE"
+ * ```
+ */
+const FLAG_ALIASES: Readonly<Partial<Record<string, string>>> = Object.freeze(Object.fromEntries(
+  Object.entries(CODE_LOOKUP).filter((entry): entry is [string, string] => entry[1]?.length === 2),
+));
 
 /**
  * The languages a flag's place is named in.
@@ -25,7 +39,7 @@ type NameLanguage = "en" | "ja";
 const codeOf = (code: string): string => {
   const written = mustBeString(code, "code").trim().toUpperCase().replace(/_/g, "-");
 
-  return FLAG_ALIASES[written] ?? written;
+  return FORMER_ALIASES[written] ?? written;
 };
 
 /**
@@ -104,7 +118,7 @@ const flagCode = (input: string): string | null => {
   const written = raw.toUpperCase().replace(/_/g, "-");
   const coded = CODE_LOOKUP[written];
   if (coded !== undefined) return coded;
-  const aliased = FLAG_ALIASES[written] ?? written;
+  const aliased = FORMER_ALIASES[written] ?? written;
   if (NAMES[aliased] !== undefined) return aliased;
 
   const name = foldKey(raw);
@@ -134,5 +148,5 @@ const flagEmoji = (code: string): string | null => {
   return known === null ? null : (FLAG_EMOJI[known] ?? null);
 };
 
-export { flagAspect, flagCode, flagEmoji, flagName };
+export { FLAG_ALIASES, flagAspect, flagCode, flagEmoji, flagName };
 export type { NameLanguage };

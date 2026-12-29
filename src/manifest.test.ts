@@ -7,9 +7,11 @@ import { subdivisions } from "@johnmorrisdotca/kuni/subdivisions";
 import { describe, expect, it } from "vitest";
 
 import { HISTORICAL, RESERVED, SUBDIVISION_COUNTRIES, VARIANT_ALIASES } from "../scripts/data-config";
+import type { WikidataSnapshot } from "../scripts/select";
+import { readManifest, readSource } from "../scripts/sources";
 import { FLAG_CODES } from "./index";
 import { flag } from "./load";
-import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED } from "./manifest";
+import { LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, variantsOf } from "./manifest";
 import { flagAspect, flagName } from "./names";
 
 // Every code the package answers for: each country, and the first level of each country whose subdivisions it has.
@@ -30,10 +32,50 @@ describe("coverage against Kuni", () => {
   });
 
   it("has every country's whole first level accounted for, and names no code Kuni does not know", () => {
-    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20, NL: 18, PT: 20, PK: 7, ET: 13 };
+    const expected = { JP: 47, CA: 13, US: 57, AU: 8, GB: 4, DE: 16, FR: 26, CH: 26, AT: 9, BR: 27, ES: 19, IT: 20, NL: 18, PT: 20, PK: 7, ET: 13, ID: 7, IN: 36, RU: 83 };
     expect(Object.keys(expected)).toEqual([...SUBDIVISION_COUNTRIES]);
     for (const [country, count] of Object.entries(expected)) expect(subdivisionsOf(country), country).toHaveLength(count);
     for (const code of [...FLAG_CODES, ...LEFT_OUT.map((one) => one.code)]) expect([...kuniCodes, ...historicalCodes], code).toContain(code);
+  });
+
+  it("accounts for Indonesia's island groups without using a province's flag for its group", async () => {
+    expect(leftOut("id-jw")?.reason).toContain("island group");
+    for (const code of ["ID-JB", "ID-JT"]) {
+      expect(leftOut(code)).toBeNull();
+      expect(await flag(code)).toBeNull();
+    }
+  });
+
+  it("distinguishes a proposed flag, an unadopted flag and a former flag in India", async () => {
+    expect(leftOut("IN-KA")?.reason).toContain("proposed");
+    expect(leftOut("IN-DL")?.reason).toContain("not adopted");
+    expect(leftOut("IN-JK")?.reason).toContain("2019");
+    expect(variantsOf("IN-JK")).toEqual([]);
+    for (const code of ["IN-JK", "IN-LA", "PK-GB"]) {
+      expect(leftOut(code)).toMatchObject({ disputed: true, defaultVariant: null, variants: [] });
+      expect(await flag(code)).toBeNull();
+    }
+    expect(manifest("PK-JK")).toMatchObject({ disputed: true, defaultVariant: "azad-kashmir" });
+  });
+
+  it("keeps the pending review reason for Russian regions outside the saved query", () => {
+    const sources = readManifest();
+    const entry = sources.files.find((file) => /^wikidata-\d{4}-\d{2}-\d{2}\.json$/.test(file.path))!;
+    const snapshot = JSON.parse(readSource(sources, entry.path).text) as WikidataSnapshot;
+    const query = snapshot.queries!.subdivisions;
+    expect(query).not.toContain('"RU-BA"');
+    for (const code of subdivisionsOf("RU")) {
+      if (query.includes(`"${code}"`)) continue;
+      expect(leftOut(code)?.reason, code).toContain("still need checking");
+    }
+  });
+
+  it("keeps the Ukrainian codes for contested regions out of Russia's list", () => {
+    expect(subdivisionsOf("RU")).toContain("RU-BA");
+    for (const code of ["UA-43", "UA-40", "UA-14", "UA-09"]) {
+      expect(manifest(code)).toBeNull();
+      expect(leftOut(code)).toBeNull();
+    }
   });
 
   it("ships all 47 Japanese prefecture flags", () => {

@@ -10,6 +10,33 @@ All notable changes to this project are written here. The format follows
 
 - Show flags with CSS classes or an SVG sprite. Choose a group or build a file with just the codes you use (MODULES-1426).
 - CSSのクラスやSVGスプライトで旗を表示できます。国や地域のグループを選んだり、使う旗のコードだけでファイルを作ったりできます（MODULES-1426）。
+## [1.39.0] - 2026-12-29
+
+### Added
+
+- Look up the design, adoption date, designer, official meanings and use of a flag with `flagFacts` in `/facts` or through the manifest.
+- `/facts` の `flagFacts` やマニフェストで、旗の図柄、採用日、デザイナー、公的な意味、使い方を調べられます。
+- Filter the gallery by flag kind: see Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. National shows country flags, Regional shows flags such as those of Japan’s prefectures, and downloads name the flag you chose.
+- ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を、出典や使用期間とともに見られます。「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示し、ダウンロードした一覧には選んだ旗の名前が入ります。
+- Find flags by features and colours with `flagsWith` and `flagCounts`. The gallery shows a count on each choice, and the details show where each feature comes from.
+- `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します。
+- The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶.
+- `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます。
+- `leftOut(code)` now explains why there is no flag for each of India’s 36 states and union territories and Indonesia’s seven island groups. It also lists Russia’s 83 federal subjects, whose flags and licences are still to be checked.
+- `leftOut(code)` で、インドの36の州・連邦直轄領とインドネシアの7つの島のグループに旗がない理由を確認できます。ロシアの83の連邦構成主体も一覧に加えました。旗とライセンスの確認はこれからです。
+- The guides list recent flag changes and proposals. Dated lookups now cover the current flags of Honduras, Kyrgyzstan, Mississippi and Utah.
+- ガイドで最近の旗の変更や提案を読めます。日付を指定して、ホンジュラス、キルギス、ミシシッピ州、ユタ州の現在の旗を調べられます。
+- On a phone, the gallery’s flag kind, features and colours filters open from a “More filters” button, so the flags stay on the first screen.
+- スマートフォンのギャラリーでは、旗の種類、模様、色の絞り込みは「ほかの絞り込み」ボタンから開きます。そのため、最初の画面に旗が表示されます。
+
+### Fixed
+
+- The "Flags by date" quiz no longer offers two flags that differ only in their number of stars, such as two of Brazil’s.
+- 「日付で選ぶ旗」のクイズでは、星の数だけが違う旗（ブラジルの旗など）を、同じ問題の選択肢に並べなくなりました。
+- `<hata-flag>` now leaves room around the whole flag for `rounded` and `gloss`, so the corners stay visible and the highlight sits on the frame. False values for `gloss` and `wave` turn those effects off.
+- `<hata-flag>` の `rounded` と `gloss` は旗の周りに余白をとるようになり、旗の角まで見えて、光は枠に当たります。`gloss` と `wave` に偽の値を指定すると効果がオフになります。
+- When a place has no dated flags and no default flag, `flagOn(code, date)` now gives the reason from `leftOut(code)`.
+- 日付のある旗も既定の旗もない地域では、`flagOn(code, date)` が `leftOut(code)` と同じ理由を返すようになりました。
 
 ## [1.38.0] - 2026-12-28
 

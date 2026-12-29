@@ -19,6 +19,10 @@
       "en": "On-demand flag loading",
       "ja": "必要なときの旗の読み込み"
     },
+    "./facts": {
+      "en": "Flag facts and changes",
+      "ja": "旗の情報と変更履歴"
+    },
     "./manifest": {
       "en": "Flag source and framing metadata",
       "ja": "旗の資料と表示の情報"

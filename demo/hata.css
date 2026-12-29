@@ -198,15 +198,23 @@ select.fam-field { appearance: none; -webkit-appearance: none; padding-right: 32
 .variant-why { margin: 8px 0 0; font-size: .85rem; }
 .variant-why b[data-status="de-facto"], .variant-why b[data-status="historical"], .variant-why b[data-status="local"], .variant-why b[data-status="proposed"] { font-weight: 600; font-style: italic; }
 
-/* The gallery opens on the frames: the shape bar and its Play button stay in view while the grid scrolls past, the three filters share a row, and a phone gets a shorter header. */
+/* The gallery opens on the frames: the shape bar and its Play button stay in view while the grid scrolls past, the filters share a row, and a phone gets a shorter header. */
 #gallery-panel { overflow: clip; }
 .framebar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 0; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .framebar .fam-button { min-width: 6.5rem; }
-.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
 .filters .fam-row { display: grid; gap: 4px; align-content: end; }
 .filters .fam-label { min-width: 0; }
 .filters .fam-field { width: 100%; min-width: 0; flex: none; }
 .filters #region-row[hidden] { display: none; }
+.gallery-chips { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gallery-chips .fam-label { min-width: 0; flex: none; }
+.chip-row { display: flex; gap: 6px; overflow-x: auto; min-width: 0; flex: 1; padding: 4px; }
+.gallery-chips .fam-button { flex: none; min-height: var(--control-height); border-radius: 999px; white-space: nowrap; }
+.gallery-chips [aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+/* A phone keeps the flags in the first screen: the flag kind, features and colours wait behind one button. */
+.framebar .filters-toggle { display: none; }
+@media (max-width: 640px) { .framebar .filters-toggle { display: inline-flex; } #gallery-panel:not([data-filters]) [data-extra] { display: none; } }
 .pic img { transition: width .45s ease, height .45s ease, border-radius .45s ease; }
 @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }
 @media (max-width: 700px) {

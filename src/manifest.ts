@@ -2,8 +2,10 @@
 // was chosen, and the codes with no flag and why. Data only, kept out of the main entry and the flags, for a credits
 // page, a licence check in a build, or the demo's detail panel. The same data is in manifest.json.
 
+import { FACTS } from "./data/facts.data";
+import type { FlagFacts } from "./facts";
 import { LEFT_OUT as LEFT_OUT_ROWS, RECORDS, RESTRICTED_ROWS } from "./data/manifest.data";
-import type { ColourName, FlagColour, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
+import type { ColourName, FlagColour, FlagKind, FlagRecord as FlagRecordData, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord as LeftOutRecordData, LicenceKind, Restricted, RestrictedVariant as RestrictedVariantData, RoleNote, TagName, TagSource, Variant as VariantData } from "./manifest.types";
 import { TAGS } from "./data/catalogue-tags.data";
 import type { FlagTagDefinition, FlagTagId, FlagTagLanguage } from "./data/catalogue-tags.data";
 import { geographicTagIds } from "./flag-tag-ids";
@@ -39,7 +41,7 @@ type Variant = VariantData & { readonly tagIds: readonly FlagTagId[] };
  * console.log(manifest("DK")?.tagIds);
  * ```
  */
-type FlagRecord = Omit<FlagRecordData, "variants"> & { readonly tagIds: readonly FlagTagId[]; variants: Variant[] };
+type FlagRecord = Omit<FlagRecordData, "variants"> & { readonly facts: FlagFacts; readonly tagIds: readonly FlagTagId[]; variants: Variant[] };
 /**
  * Why a code has no default flag, and any named variants it has.
  *
@@ -77,12 +79,12 @@ const taggedVariant = (code: string, variant: VariantData): Variant => ({
  * ```
  */
 const MANIFEST: readonly FlagRecord[] = deepFreeze(RECORDS.map((one) => ({
-  ...one, tagIds: geographicTagIds(one.code), variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
+  ...one, facts: FACTS[one.code], tagIds: geographicTagIds(one.code), variants: one.variants.map((variant) => taggedVariant(one.code, variant)),
 })));
 
 /**
- * Every code Kuni knows that has no flag in this version, with the reason: no source names one, or the only
- * drawing's licence is not one this package can ship. Frozen.
+ * Every covered code with no flag in this version, with the reason. The record says whether a flag or its
+ * licence still needs checking. Frozen.
  *
  * @example
  * ```ts
@@ -123,10 +125,10 @@ const normal = (code: string): string => {
 const manifest = (code: string): FlagRecord | null => BY_CODE.get(normal(code)) ?? null;
 
 /**
- * Why a code Kuni knows has no flag in this version.
+ * Why a covered code has no flag in this version.
  *
  * @param code - A code in any case.
- * @returns The record with its reason, or `null` when the code has a flag, or is not one Kuni knows here.
+ * @returns The record with its reason, or `null` when the code has a flag or falls outside the package's coverage.
  * @throws TypeError when `code` is not a string.
  *
  * @example
@@ -179,7 +181,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
 };
 
 /**
- * Every flag of a place that has more than one in real use, with its status, roles, dates, reason and drawing: Afghanistan's
+ * The recorded variants of a place, with their status, roles, dates, reason and drawing. Examples include Afghanistan's
  * Republic tricolour (the default) and the Taliban's flag, Bavaria's lozenges and stripes, Northern Ireland's Union Flag
  * and former Ulster Banner (it has no flag of its own by default), the French tricolour and the local flag of each French
  * territory, and the earlier flags of countries that still exist, Canada's Union Flag and Red Ensigns among them. The package takes no side between them: each has a status, and the default's reason is in its `why`.
@@ -189,7 +191,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * @param code - A code in any case: "AF", "de-by", "GB_NIR". A code that is the same place as another (Guadeloupe's "FR-971" and "GP") gives the same list.
  * @param options - `allowRestricted`, to include the restricted flags of the place.
- * @returns The place's variants, the default's first where there is one; an empty list where the place has one flag, or the code is not one Kuni knows here.
+ * @returns The place's variants in the order recorded. Historic timelines run from earlier to later flags, and a single dated flag can have one entry. The `default` field marks the default where there is one. The list is empty for a lone undated flag, a place with no flags (such as "IN-JK"), or a code outside the package's coverage.
  * @throws TypeError when `code` is not a string, or `options` is not as above.
  *
  * @example
@@ -198,7 +200,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * console.log(variantsOf("AF").map((one) => `${one.id}: ${one.status}`)); // ["republic: official", "de-facto: de-facto"]
  * console.log(variantsOf("GB-NIR").map((one) => one.id));                  // ["union-flag", "ulster-banner"]
- * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru"]
+ * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru", "jmsdf-ensign", "ijn-ensign"]
  * console.log(variantsOf("DE").some((one) => one.restricted !== null));    // false: left out of every list
  * console.log(variantsOf("DE", { allowRestricted: true }).some((one) => one.restricted !== null)); // true
  * ```
@@ -353,7 +355,8 @@ const variantOn = (code: string, date: string | Date, options?: VariantOptions):
  * Why a day has no drawing to give, or none at all: the `kind` and a sentence. `restricted`: the law restricts the flag of that day and it is
  * withheld (the reason is the flag's own, in `variant.restricted`); `not-yet`: before the first flag the package dates for the place;
  * `ended`: after a former country's last year; `gap`: between two dated flags, a flag the package does not ship; `other-role`: the day has a flag
- * in the other role only; `undated`: the place has no dated flags (ask without a date); `unknown`: not a code with a flag here.
+ * in the other role only; `undated`: the place has no dated flags. The reason comes from `leftOut` for an omitted flag
+ * and advises asking without a date for a shipped flag. `unknown`: the code is outside the package's coverage.
  *
  * @example
  * ```ts
@@ -425,7 +428,10 @@ const flagOn = (code: string, date: string | Date, options?: VariantOptions): Fl
   if (era !== undefined && day >= `${Number(era.until) + 1}-01-01`) return { date: day, role, variant: null, none: { kind: "ended", reason: `It had ended by ${day} (its years are ${era.from} to ${era.until}).` } };
   if (era !== undefined && day < `${era.from}-01-01`) return { date: day, role, variant: null, none: { kind: "not-yet", reason: `It did not exist yet on ${day} (its years are ${era.from} to ${era.until}).` } };
   const list = variantsOf(code, { allowRestricted: true }).filter((one) => (one.status === "official" || one.status === "historical") && one.roles.length > 0);
-  if (list.length === 0) return { date: day, role, variant: null, none: { kind: "undated", reason: "This place has no dated flags here: ask for its flag without a date." } };
+  if (list.length === 0) {
+    const reason = "reason" in record ? record.reason : "This place has no dated flags here: ask for its flag without a date.";
+    return { date: day, role, variant: null, none: { kind: "undated", reason } };
+  }
   const otherRole: FlagRole = role === "legal" ? "in-use" : "legal";
   const second = turnOf(list, day, otherRole);
   if (second !== null) return { date: day, role, variant: null, none: { kind: "other-role", reason: `No flag is recorded as ${role === "legal" ? "the legal flag" : "the flag in use"} on ${day}; the ${otherRole === "legal" ? "legal flag" : "flag in use"} was ${second.name}.` } };
@@ -436,4 +442,4 @@ const flagOn = (code: string, date: string | Date, options?: VariantOptions): Fl
 };
 
 export { flagOn, LEFT_OUT, leftOut, manifest, MANIFEST, RESTRICTED, TAGS, variantOn, variantsOf };
-export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };
+export type { FlagTagDefinition, FlagTagId, FlagTagLanguage, ColourName, DatedVariant, FlagColour, FlagKind, FlagOnDay, FlagRecord, FlagRole, FlagSource, FlagTag, FlagTagRecord, Framing, FramingCrop, HistoricalEra, LeftOutRecord, LicenceKind, NoFlag, OtherFlag, Restricted, RestrictedVariant, RoleNote, TagName, TagSource, Variant, VariantOptions };

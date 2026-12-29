@@ -8,7 +8,9 @@ Flags change: a country adopts a new flag, a territory gets one, Commons replace
 
 ## Where to look
 
-Start with `pnpm data:currency`. It asks Commons and Wikidata today what the snapshots in `data-sources/` were made from and lists the drawings replaced or missing and the places whose Wikidata flag image differs. File a ticket for each finding it lists. `docs/changes.md` is the dated list of changes the data already holds.
+Start with `pnpm data:currency`. It checks Commons uploads since each saved revision, including a return to the same bytes. It follows redirects and lists missing files separately. It compares open Wikidata flag images (P41) and their start dates, then checks inception (P571) on each flag item (P163).
+
+The first check lists flags without a saved inception baseline separately. To record it, refresh `pnpm data:tags:fetch` and review the snapshot before rebuilding. A missing date differs from a missing baseline. Check a change against the law before updating [recent changes](docs/changes.md) in `scripts/recent-changes.ts`.
 
 | What | Where | What to look for |
 |---|---|---|

@@ -41,8 +41,8 @@ const pictureMotifs = (key: string): readonly string[] => {
 };
 
 const variantIds = (code: string, kind: FlagTagId, variant: Variant): FlagTagId[] => ids([
-  kind,
-  ...(variant.status === "historical" ? ["historical"] : []),
+  variant.kind === "war-ensign" || variant.kind === "war-flag" ? "military" : kind,
+  ...(variant.status === "historical" || (variant.status === "documented" && variant.until !== null) ? ["historical"] : []),
   ...pictureMotifs(`${code}--${variant.id}`),
 ]);
 

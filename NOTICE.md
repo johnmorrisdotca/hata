@@ -406,8 +406,8 @@ Commons files left out of the medieval banners for their size or because they ar
 The military flags are a separate entry point (`@johnmorrisdotca/hata/military`, ids `mil:<slug>`). Five are drawn for this package, under the MIT licence, as
 geometry written out in `scripts/draw-military.ts`, from the sources named, and nothing is copied from a picture. The others are Wikimedia Commons files, taken as
 the country flags are: each file's licence is read from Commons and only public domain and CC0 are shipped, the file is optimised (`scripts/optimise.ts`) and its
-page, licence and author are kept (`data-sources/military-commons-2026-11-24.json`, made by `pnpm data:military`). The Rising Sun Flag of Japan is in this set only,
-as the ensign of the Japan Maritime Self-Defense Force and as the war ensign of the Imperial Japanese Navy, and is in no country's record. The two Confederate battle
+page, licence and author are kept (`data-sources/military-commons-2026-11-24.json`, made by `pnpm data:military`). The two Japanese ensigns
+are also variants of JP, and the White Ensign is a variant of GB. The two Confederate battle
 flags are shipped for history and education only and never given by default (docs/decisions.md, "Restricted flags"). Read on 2026-11-24.
 
 The five drawn here:

@@ -30,7 +30,7 @@ await flag("GB-NIR", { variant: "ulster-banner" });   // Northern Ireland has no
 <hata-flag code="AF" variant="de-facto" size="48"></hata-flag>
 ```
 
-- **`variantsOf(code)`** (from `/manifest`) lists a place's flags, the default first: an `id`, an English and a Japanese `name`, a `status`
+- **`variantsOf(code)`** (from `/manifest`) lists a place's flags in recorded order. Each has an `id`, an English and a Japanese `name`, a `status`
   (`official`, `de-facto`, `historical`, `local` or `proposed`), `from` and `until`, a `why`, a `source`, the `module` that has its SVG and the `drawing` it comes
   from. `manifest(code)` carries the same list with `disputed` and `defaultVariant`.
 - **`flag(code, { variant })`**, `flagDataUri` and `<hata-flag variant>` draw one, framed like any flag; an unknown id gives `null`.

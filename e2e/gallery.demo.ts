@@ -10,8 +10,15 @@ import { at, open, tap, type } from "./demo.ts";
 
 const { FLAG_CODES } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
 const { LEFT_OUT, manifest: recordOf } = await import(new URL("../dist/manifest.js", import.meta.url).href) as typeof import("../src/manifest.ts");
+const { COLOUR_NAMES, FLAG_TAGS, flagsWith, TAGS } = await import(new URL("../dist/search.js", import.meta.url).href) as typeof import("../src/search.ts");
 
 const shown = (page: Page) => page.locator(`${at("grid")} li:not([hidden])`);
+
+// On a phone the extra filters wait behind one button.
+const openFilters = async (page: Page) => {
+  const more = page.locator(at("more-filters"));
+  if (await more.isVisible()) await more.click();
+};
 
 test("shows every flag, each with its name and code, and says how many", async ({ page }) => {
   const errors = await open(page, "?lang=en");
@@ -21,6 +28,43 @@ test("shows every flag, each with its name and code, and says how many", async (
   await expect(page.locator(at("tile-JP"))).toContainText("JP");
   await expect(page.locator(`${at("tile-JP")} img`)).toHaveAttribute("src", "dist/svg/jp.svg");
   expect(errors).toEqual([]);
+});
+
+test("filters the gallery by kind and opens the displayed flag in both languages", async ({ page }) => {
+  const errors = await open(page, "?lang=en&flagKind=war-ensign");
+  const kinds = page.locator(at("flag-kind"));
+  await expect(kinds).toHaveValue("war-ensign");
+  await expect(page.locator(at("tile-JP"))).toBeVisible();
+  await expect(page.locator(at("tile-PE"))).toBeHidden();
+  await expect(page.locator(`${at("tile-JP")} img`)).toHaveAttribute("src", "dist/svg/jp--jmsdf-ensign.svg");
+  await page.locator(at("tile-JP")).click();
+  await expect(page.locator(at("variant-jmsdf-ensign"))).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("variant-why"))).toContainText("Warships");
+  await page.goto("/?lang=ja&flagKind=civil");
+  await expect(page.locator(at("flag-kind"))).toHaveValue("civil");
+  await expect(page.locator(at("tile-ES"))).toContainText("紋章のない赤と黄の民間旗");
+  await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es--civil.svg");
+  await page.locator(at("flag-kind")).selectOption("all");
+  await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es.svg");
+  await expect(page).not.toHaveURL(/flagKind=/);
+  expect(errors).toEqual([]);
+});
+
+test("National shows country defaults even when they also have a civil use", async ({ page }) => {
+  await open(page, "?lang=en&set=jp&flagKind=national");
+  await expect(shown(page)).toHaveCount(0);
+  await page.locator(at("flag-kind")).selectOption("regional");
+  await expect(shown(page)).toHaveCount(47);
+  await page.locator(at("set")).selectOption("country");
+  await page.locator(at("flag-kind")).selectOption("national");
+  await type(page, "search", "Poland");
+  await expect(page.locator(at("tile-PL"))).toBeVisible();
+});
+
+test("searches all ensign names before choosing a flag for the place", async ({ page }) => {
+  await open(page, "?lang=en&flagKind=war-ensign&q=Imperial%20Japanese%20Navy");
+  await expect(page.locator(at("tile-JP"))).toBeVisible();
+  await expect(page.locator(`${at("tile-JP")} img`)).toHaveAttribute("src", "dist/svg/jp--ijn-ensign.svg");
 });
 
 test("finds a flag by its English name, its Japanese name in kanji or kana, or its code", async ({ page }) => {
@@ -43,6 +87,85 @@ test("finds designs by their multilingual motif tags", async ({ page }) => {
     await expect(page.locator(at(`tile-${code}`))).toBeVisible();
     await expect(page.locator(at("tile-JP"))).toBeHidden();
   }
+});
+
+test("each chip shows the number of flags it would find and selects those flags", async ({ page }, testInfo) => {
+  const errors = await open(page, "?lang=en&set=jp");
+  await openFilters(page);
+  for (const name of [...FLAG_TAGS, ...COLOUR_NAMES]) {
+    const feature = FLAG_TAGS.find((tag) => tag === name);
+    const colour = COLOUR_NAMES.find((one) => one === name);
+    const codes = flagsWith({ within: "JP", features: feature ? [feature] : [], colours: colour ? [colour] : [] });
+    const chip = page.locator(at(`${feature ? "features" : "colours"}-${name}`));
+    await expect(chip).toContainText(`(${codes.length})`);
+    await tap(page, chip, testInfo);
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(at("count"))).toHaveText(`${codes.length} of ${FLAG_CODES.length} flags`);
+    await expect(shown(page)).toHaveCount(codes.length);
+    const visible = await shown(page).locator("button").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-code")));
+    expect(visible, name).toEqual(codes);
+    await tap(page, chip, testInfo);
+    await expect(shown(page)).toHaveCount(47);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("combines stars and horizontal stripes and keeps both in the address", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&set=country");
+  await openFilters(page);
+  await tap(page, at("features-stars"), testInfo);
+  const stripes = page.locator(at("features-stripes-horizontal"));
+  const expected = flagsWith({ within: "countries", features: ["stars", "stripes-horizontal"] });
+  await expect(stripes).toHaveText(`Horizontal stripes (${expected.length})`);
+  await tap(page, stripes, testInfo);
+  await expect(shown(page)).toHaveCount(expected.length);
+  await expect(page.locator(at("tile-US"))).toBeVisible();
+  await expect(page.locator(at("tile-DE"))).toBeHidden();
+  await expect(page.locator(at("tile-BR"))).toBeHidden();
+  expect(new URL(page.url()).searchParams.get("features")).toBe("stars,stripes-horizontal");
+  await page.reload();
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(stripes).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("features-stars"))).toHaveAttribute("aria-pressed", "true");
+  await expect(shown(page)).toHaveCount(expected.length);
+});
+
+test("only red and white keeps Japan and Poland and leaves out the United States", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&set=country");
+  await openFilters(page);
+  await tap(page, at("colours-red"), testInfo);
+  await tap(page, at("colours-white"), testInfo);
+  await expect(page.locator(at("tile-US"))).toBeVisible();
+  await tap(page, at("only"), testInfo);
+  await expect(page.locator(at("tile-US"))).toBeHidden();
+  for (const code of ["JP", "PL", "CA", "CH"]) await expect(page.locator(at(`tile-${code}`))).toBeVisible();
+  const expected = flagsWith({ within: "countries", colours: ["red", "white"], only: true });
+  await expect(shown(page)).toHaveCount(expected.length);
+  const params = new URL(page.url()).searchParams;
+  expect(params.get("colours")).toBe("red,white");
+  expect(params.get("only")).toBe("1");
+  await page.reload();
+  await page.waitForSelector('main[data-ready="true"]');
+  await expect(shown(page)).toHaveCount(expected.length);
+  await type(page, "search", "Japan");
+  await expect(shown(page)).toHaveCount(1);
+  await expect(page.locator(at("colours-white"))).toHaveText("White (1)");
+});
+
+test("text finds Brazil and Saudi Arabia, and the continent narrows the count", async ({ page }, testInfo) => {
+  await open(page, "?lang=ja&set=country");
+  for (const tag of TAGS.filter((one) => FLAG_TAGS.some((name) => name === one.id))) {
+    await expect(page.locator(at(`features-${tag.id}`))).toContainText(tag.ja);
+  }
+  await expect(page.locator(at("colours-light-blue"))).toContainText("水色");
+  await openFilters(page);
+  await tap(page, at("features-text"), testInfo);
+  await expect(page.locator(at("tile-BR"))).toBeVisible();
+  await expect(page.locator(at("tile-SA"))).toBeVisible();
+  await page.locator(at("region")).selectOption("SA");
+  await expect(page.locator(at("tile-SA"))).toBeHidden();
+  await expect(page.locator(at("tile-BR"))).toBeVisible();
+  await expect(page.locator(at("features-text"))).toHaveText(`文字 (${await shown(page).count()})`);
 });
 
 test("narrows to a country's regions, or the countries of one continent", async ({ page }) => {
@@ -122,6 +245,15 @@ test("offers the whole flag and a crop of it for every frame, with the crop kept
   await expect(alaska).toHaveAttribute("data-fit", "contain");
   await expect(texas).toHaveAttribute("data-fit", "crop");
   await expect(page).not.toHaveURL(/fit=/);
+});
+
+test("saves the selected variant's code and names, keeping the place code for its default", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&flagKind=civil&q=Spain");
+  const [civil] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list"), testInfo)]);
+  expect(readFileSync(await civil.path(), "utf8")).toContain("ES--civil\tPlain red and yellow civil flag\t紋章のない赤と黄の民間旗\tcommons\tPublic domain\tFlag of Spain.svg");
+  await page.locator(at("flag-kind")).selectOption("state");
+  const [state] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list"), testInfo)]);
+  expect(readFileSync(await state.path(), "utf8")).toContain("ES\tSpain\tスペイン\t");
 });
 
 test("saves the list of the flags shown, and the whole manifest", async ({ page }, testInfo) => {
