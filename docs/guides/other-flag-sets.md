@@ -77,7 +77,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | Civil, state and war ensigns as kinds of one flag | | not built yet | MODULES-1413 |
 | Facts about a flag: adoption date, designer, what the colours mean | | needs sources that can be carried under MIT | MODULES-1420 |
 | A dated log of flag changes | | not built yet | MODULES-1410 |
-| More kinds of quiz question, and a matching game | | not built yet | MODULES-1424, MODULES-1419 |
+| More kinds of quiz question, and a matching game | | in the demo’s Quiz tab | MODULES-1424, MODULES-1419 |
 | A map to choose a flag from | | the demo's Map tab, and a [recipe with Chizu](flag-map-with-chizu.md) | MODULES-1430 |
 
 Not planned: share-alike or GPL drawings, or Angular or Solid components. Angular and Solid apps can use the custom element.

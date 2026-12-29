@@ -1,8 +1,11 @@
 // The quiz: ten flags from a seed, the same in every browser; scores and streaks; a link that gives the same game.
+import { country } from "@johnmorrisdotca/kuni";
 import { expect, test, type Page } from "@playwright/test";
 
 import { flagName } from "../src/names.ts";
 import { at, open, tap } from "./demo.ts";
+
+const { manifest, variantOn } = await import(new URL("../dist/manifest.js", import.meta.url).href) as typeof import("../src/manifest.ts");
 
 const questionCode = (page: Page) => page.locator(at("question")).getAttribute("data-code");
 const rightChoice = async (page: Page) => {
@@ -103,7 +106,7 @@ test("names the choices in Japanese, and the progress too", async ({ page }) => 
 test("asks the name and offers four flags, the same ten places as the flag-to-name game, and shares the kind in its link", async ({ page }, testInfo) => {
   await open(page, "?lang=en&tab=quiz&mode=jp&seed=abc123");
   const first = await questionCode(page);
-  await tap(page, `${at("kind")} button[data-value="name"]`, testInfo);
+  await page.locator(at("kind")).selectOption("name");
   await expect(page).toHaveURL(/kind=name/);
   await expect(page.locator(at("prompt"))).toBeVisible();
   await expect(page.locator(at("prompt"))).toHaveAttribute("data-code", first!);
@@ -176,5 +179,143 @@ test("plays with the number keys, and names the kinds in Japanese", async ({ pag
   const index = (await page.locator(`${at("choices")} button`).evaluateAll((buttons, wanted) => buttons.findIndex((button) => button.dataset.code === wanted), code));
   await page.keyboard.press(String(index + 1));
   await expect(page.locator(at("verdict"))).toContainText("正解");
-  await expect(page.locator(`${at("kind")} button`)).toHaveText(["旗から名前", "名前から旗", "名前を入力", "60秒"]);
+  await expect(page.locator(`${at("kind")} option`)).toHaveText([
+    "旗から名前", "名前から旗", "名前を入力", "60秒", "似た旗", "旗の色", "旗の一部",
+    "仲間はずれ", "全部の名前を当てよう", "旗から首都", "旗から大陸", "日付で選ぶ旗", "ペア探し",
+  ]);
+});
+
+test("accepts names in any order once, folds kana and keeps skipped places in play", async ({ page }) => {
+  await open(page, "?lang=ja&tab=quiz&kind=all&mode=jp&seed=all");
+  const input = page.locator(at("typed-input"));
+  const first = await questionCode(page);
+  await page.locator(at("next")).click();
+  expect(await questionCode(page)).not.toBe(first);
+  for (const name of ["ﾄｳｷｮｳﾄ", "とうきょうと", "JP-13"]) {
+    await input.fill(name);
+    await input.press("Enter");
+    await expect(page.locator(at("score"))).toHaveText("1");
+  }
+  await expect(page.locator(at("progress"))).toContainText("47");
+  await page.locator(at("mode")).selectOption("country");
+  await expect(page.locator(at("progress"))).toContainText("247");
+  await input.fill("Ivory Coast");
+  await input.press("Enter");
+  await expect(page.locator(at("score"))).toHaveText("1");
+  await expect(page.locator(at("verdict"))).toContainText("コートジボワール");
+  await input.fill("Norway");
+  await input.press("Enter");
+  await input.fill("Bouvet Island");
+  await input.press("Enter");
+  await expect(page.locator(at("score"))).toHaveText("3");
+  await expect(page.locator("#map-quiz")).toHaveAttribute("href", /chizu\/\?map=world&mode=quiz&lang=ja/);
+});
+
+test("finishes only after every place has been named and replays the same set", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=all&mode=jp&seed=every");
+  const first = await questionCode(page);
+  const input = page.locator(at("typed-input"));
+  for (let i = 1; i <= 47; i += 1) {
+    const code = `JP-${String(i).padStart(2, "0")}`;
+    await input.fill(flagName(code, "ja")!);
+    await input.press("Enter");
+  }
+  await expect(page.locator(at("score"))).toHaveText("47");
+  await expect(page.locator(at("best"))).toHaveText("47");
+  await expect(input).toBeHidden();
+  await expect(page.locator(at("next"))).toHaveText("Play again");
+  await page.locator(at("next")).click();
+  expect(await questionCode(page)).toBe(first);
+  await expect(page.locator(at("score"))).toHaveText("0");
+});
+
+test("keeps the same questions across languages and shows the whole fragment after a guess", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=fragment&seed=pieces");
+  const image = page.locator(at("question"));
+  const choices = page.locator("#choices button");
+  const first = await questionCode(page);
+  const order = await choices.evaluateAll((buttons) => buttons.map((one) => one.dataset.code));
+  await expect(image).toHaveCSS("clip-path", /inset/);
+  await page.keyboard.press("1");
+  await expect(image).toHaveCSS("clip-path", "none");
+  await expect(page.locator('#choices [data-state="right"]')).toHaveAttribute("data-code", first!);
+  await page.goto("/?lang=ja&tab=quiz&kind=fragment&seed=pieces");
+  await page.waitForSelector('main[data-ready="true"]');
+  expect(await questionCode(page)).toBe(first);
+  expect(await choices.evaluateAll((buttons) => buttons.map((one) => one.dataset.code))).toEqual(order);
+});
+
+test("uses the measured colours, the continent and the capital for one right answer", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&seed=places");
+  const options = page.locator("#choices button");
+  for (const kind of ["colours", "odd", "continent", "capital"]) {
+    await page.locator(at("kind")).selectOption(kind);
+    await expect(options).toHaveCount(4);
+    const codes = await options.evaluateAll((buttons) => buttons.map((one) => one.dataset.code!));
+    const answer = (await page.locator("#prompt").getAttribute("data-code"))!;
+    expect(new Set(codes).size).toBe(4);
+    expect(codes).toContain(answer);
+    if (kind === "colours") {
+      const shown = await page.locator("#swatches span").evaluateAll((spans) => spans.map((one) => one.dataset.colour));
+      const palettes = codes.map((code) => {
+        const shares = new Map<string, number>();
+        for (const { name, share } of manifest(code)!.colours) shares.set(name, (shares.get(name) ?? 0) + share);
+        return [...shares].filter(([, share]) => share >= 0.01).map(([name]) => name).sort();
+      });
+      expect(shown).toEqual(palettes[codes.indexOf(answer)]);
+      expect(palettes.filter((one) => one.join() === shown.join())).toHaveLength(1);
+    } else if (kind === "odd") {
+      const others = codes.filter((code) => code !== answer).map((code) => country(code)!.continent);
+      expect(new Set(others).size).toBe(1);
+      expect(others).not.toContain(country(answer)!.continent);
+    } else {
+      const place = country((await questionCode(page))!)!;
+      expect(answer).toBe(kind === "capital" ? place.alpha2 : place.continent);
+      expect(new Set(await options.allTextContents()).size).toBe(4);
+      if (kind === "capital") await expect(options.nth(codes.indexOf(answer))).toHaveText(place.capital!.en);
+    }
+    await options.nth(codes.indexOf(answer)).click();
+    await expect(page.locator(at("score"))).toHaveText("1");
+  }
+});
+
+test("lists why the look-alike flags were picked, including the three groups of tricolours", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=similar&seed=twins");
+  const reasons = await page.locator("#choices [data-reason]").evaluateAll((buttons) => buttons.map((one) => JSON.parse(one.dataset.reason!)));
+  expect(reasons).toHaveLength(3);
+  for (const reason of reasons) expect(reason.colours.length + reason.tags.length).toBeGreaterThan(0);
+  const codes = ["RO", "TD", "AD", "ID", "MC", "PL", "IE", "CI", "IT"];
+  const groups = await page.evaluate(async (codes) => {
+    const path = "/quiz.js";
+    const { lookAlikes } = await import(path);
+    const source = "/dist/manifest.js";
+    const { MANIFEST } = await import(source);
+    const records = new Map(MANIFEST.map((one: { code: string }) => [one.code, one]));
+    const picks = lookAlikes(codes, records);
+    return codes.map((code) => picks.get(code).filter((one: { inFamily: boolean }) => one.inFamily).map((one: { code: string }) => one.code));
+  }, codes);
+  for (const [index, group] of groups.entries()) {
+    const start = index - index % 3;
+    const expected = codes.slice(start, start + 3).filter((code) => code !== codes[index]);
+    expect(group.sort()).toEqual(expected.sort());
+  }
+});
+
+test("asks for the flag in use on a recorded date and omits restricted flags", async ({ page }) => {
+  await open(page, "?lang=en&tab=quiz&kind=date&seed=history");
+  const prompt = page.locator(at("prompt"));
+  for (let q = 0; q < 10; q += 1) {
+    const place = (await prompt.getAttribute("data-place"))!;
+    const date = (await prompt.getAttribute("data-date"))!;
+    const right = variantOn(place, date, { role: "in-use" })!;
+    expect(right.withheld).toBe(false);
+    await expect(prompt).toContainText(date);
+    const codes = await page.locator("#choices button").evaluateAll((buttons) => buttons.map((one) => one.dataset.code));
+    expect(codes).toContain(right.module);
+    expect(codes).not.toContain("de--swastika-1935");
+    expect(new Set(codes).size).toBe(codes.length);
+    await page.locator(`#choices button[data-code="${right.module}"]`).click();
+    await expect(page.locator(at("score"))).toHaveText(String(q + 1));
+    await page.locator(at("next")).click();
+  }
 });
