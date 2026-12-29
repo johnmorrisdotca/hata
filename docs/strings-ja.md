@@ -16,10 +16,12 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `foot` | Every flag is drawn from the package's own files in your browser. Nothing leaves this page. | 旗はすべて、パッケージ自身のファイルを使って、お使いのブラウザ上で表示しています。このページの外にデータが送られることはありません。 |
 | `moreTitle` | Using it | 使い方 |
 | `moreText` | Each flag is a module of its own, so a page carries only the flags it imports; the lookup loads one by its code when it is wanted. Each line below is all it takes. | 旗は一つずつ別のモジュールなので、ページには読み込んだ旗だけが含まれます。ISOコードで旗を引く関数は、必要になったときにその旗だけを読み込みます。下の各行がそのまま使えるコードです。 |
-| `map_blurb` | The world coloured by continent, with the number of flags on each. Point at a country, or move to it with the keyboard, to see its flag; press it to open the flag. Pick a country below to see its regions. | 世界地図を大陸ごとに色分けし、旗の数を示します。国にカーソルを合わせるか、キーボードで移動すると旗が表示され、クリック（タップ）すると旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
+| `map_blurb` | Choose a continent or UN subregion to highlight its countries. Point at a place or move to it with the keyboard to see its flag. Press it for details. Choose a country below to see its regions. | 大陸や国連の地域区分を選ぶと、そこにある国が色でわかります。場所にカーソルを合わせるか、キーボードで移動すると旗が表示されます。押すと旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
 | `map_all` | All ({n}) | すべて（{n}） |
 | `map_chip` | {name} ({n}) | {name}（{n}） |
 | `map_continents` | Colour one continent | 色をつける大陸 |
+| `map_subregion` | UN subregion | 国連の地域区分 |
+| `map_subregion_all` | All subregions | すべての地域 |
 | `map_regions` | Show the map of | 表示する地図 |
 | `map_world` | World | 世界 |
 | `map_regions_of` | Regions of {name} | {name}の地域 |
