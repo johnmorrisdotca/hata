@@ -41,5 +41,5 @@ if (link) {
       show(code);
     },
   });
-  map.querySelector(".czm-stage").style.minHeight = "260px";
+  Object.assign(map.querySelector(".czm-stage").style, { width: "100%", minHeight: "260px" });
 }
