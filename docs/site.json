@@ -1,5 +1,6 @@
 {
   "job": "Country and region flags as SVG",
+  "script": "guide-map.js",
   "pitch": {
     "en": "Load a native country or region flag, choose supported framing and keep each drawing’s source, author and licence.",
     "ja": "国や地域の旗を読み込み、対応する表示の形を選び、絵ごとの資料・作者・ライセンスを保てます。"

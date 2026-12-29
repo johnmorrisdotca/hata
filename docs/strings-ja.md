@@ -16,10 +16,12 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `foot` | Every flag is drawn from the package's own files in your browser. Nothing leaves this page. | 旗はすべて、パッケージ自身のファイルを使って、お使いのブラウザ上で表示しています。このページの外にデータが送られることはありません。 |
 | `moreTitle` | Using it | 使い方 |
 | `moreText` | Each flag is a module of its own, so a page carries only the flags it imports; the lookup loads one by its code when it is wanted. Each line below is all it takes. | 旗は一つずつ別のモジュールなので、ページには読み込んだ旗だけが含まれます。ISOコードで旗を引く関数は、必要になったときにその旗だけを読み込みます。下の各行がそのまま使えるコードです。 |
-| `map_blurb` | The world coloured by continent, with the number of flags on each. Point at a country, or move to it with the keyboard, to see its flag; press it to open the flag. Pick a country below to see its regions. | 世界地図を大陸ごとに色分けし、旗の数を示します。国にカーソルを合わせるか、キーボードで移動すると旗が表示され、クリック（タップ）すると旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
+| `map_blurb` | Choose a continent or UN subregion to highlight its countries. Point at a place or move to it with the keyboard to see its flag. Press it for details. Choose a country below to see its regions. | 大陸や国連の地域区分を選ぶと、そこにある国に色がつきます。地図上の国や地域にカーソルを合わせるか、キーボードで移動すると、旗が表示されます。押すと旗の詳細が開きます。下のボタンで国を選ぶと、その国の地域が見られます。 |
 | `map_all` | All ({n}) | すべて（{n}） |
 | `map_chip` | {name} ({n}) | {name}（{n}） |
 | `map_continents` | Colour one continent | 色をつける大陸 |
+| `map_subregion` | UN subregion | 国連の地域区分 |
+| `map_subregion_all` | All subregions | すべての地域 |
 | `map_regions` | Show the map of | 表示する地図 |
 | `map_world` | World | 世界 |
 | `map_regions_of` | Regions of {name} | {name}の地域 |
@@ -149,14 +151,98 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `png_size` | PNG width | PNGの幅 |
 | `download_png` | PNG | PNG |
 | `download_json` | Record (JSON) | レコード（JSON） |
-| `quiz_blurb` | Ten flags a game, or as many as you can name in sixty seconds. The same seed always asks the same flags in the same order, so a link to your game gives a friend the very same ones. | 1ゲーム10問、または60秒でどれだけ答えられるかに挑戦するクイズです。同じシードからは、いつも同じ旗が同じ順で出題されます。ゲームのリンクを送れば、友だちもまったく同じ問題に挑戦できます。 |
 | `kind` | How to play | 遊び方 |
 | `kind_flag` | Flag to name | 旗から名前 |
 | `kind_name` | Name to flag | 名前から旗 |
 | `kind_typed` | Type the name | 名前を入力 |
 | `kind_timed` | 60 seconds | 60秒 |
+| `kind_similar` | Look-alike flags | 似た旗 |
+| `kind_colours` | Flag colours | 旗の色 |
+| `kind_fragment` | Part of a flag | 旗の一部 |
+| `kind_odd` | Odd one out | 仲間はずれ |
+| `kind_all` | Name them all | 全部の名前を当てよう |
+| `kind_capital` | Flag to capital | 旗から首都 |
+| `kind_continent` | Flag to continent | 旗から大陸 |
+| `kind_date` | Flags by date | 日付で選ぶ旗 |
+| `kind_match` | Find the pairs | ペア探し |
+| `map_quiz` | Map quiz in Chizu | Chizuの地図クイズ |
+| `any_name` | Name any place in this set | 出題範囲の地名をどれか1つ入力 |
+| `all_progress` | Named {score} of {total} · Any order | {total}問中{score}問正解・順番は自由 |
+| `skip` | Skip | スキップ |
+| `all_done` | You named all {total}! | 全{total}問正解！ |
+| `already` | You already named that place. | その場所はもう答えました。 |
+| `try_name` | Try another name. | 別の名前を試してみてください。 |
+| `prompt_odd` | Which flag is from a different continent? | 大陸が違う旗はどれ？ |
+| `prompt_date` | Which flag did {name} fly on {date}? | {date}に{name}で使われた旗はどれ？ |
+| `prompt_colours` | Which flag has these colours (1% or more each)? | この色の組み合わせの旗はどれ？（各色1%以上） |
+| `prompt_capital` | What is the capital? | 首都はどこ？ |
+| `prompt_continent` | Which continent is it in? | どの大陸にある？ |
+| `odd_result` | {name} is in {continent}. | {name}は{continent}にあります。 |
+| `place_wrong` | Not quite. The answer is {name}. | 残念！正解は{name}です。 |
+| `date_right` | Right! | 正解！ |
+| `date_wrong` | The right flag is marked. | 正解の旗に印を付けました。 |
+| `colour_red` | Red | 赤 |
+| `colour_orange` | Orange | オレンジ |
+| `colour_yellow` | Yellow | 黄 |
+| `colour_green` | Green | 緑 |
+| `colour_light-blue` | Light blue | 水色 |
+| `colour_blue` | Blue | 青 |
+| `colour_purple` | Purple | 紫 |
+| `colour_brown` | Brown | 茶 |
+| `colour_black` | Black | 黒 |
+| `colour_grey` | Grey | 灰 |
+| `colour_white` | White | 白 |
+| `options` | Options | 設定 |
+| `fullscreen` | Full screen | 全画面 |
+| `full_error` | Full screen is unavailable. | 全画面表示は使えません。 |
+| `sound` | Sound | 音 |
+| `players` | Players | モード |
+| `pair` | Pairs | 組み合わせ |
+| `board` | Set | 出題範囲 |
+| `level` | Difficulty | 難しさ |
+| `cards` | Cards | 枚数 |
+| `speed` | Speed | 速さ |
+| `theme` | Theme | テーマ |
+| `clock` | Time | 時間 |
+| `moves` | Moves | 手数 |
+| `mistakes` | Mistakes | ミス |
+| `record` | Best time | 最短記録 |
+| `match_players_solo` | Solo | ひとり |
+| `match_players_timed` | Timed | タイムアタック |
+| `match_players_two` | Two players | ふたり |
+| `match_players_computer` | Computer | コンピューター |
+| `match_pair_flag` | Two flags | 同じ旗 |
+| `match_pair_name` | Flag and name | 旗と名前 |
+| `match_pair_capital` | Flag and capital | 旗と首都 |
+| `match_pair_outline` | Flag and outline | 旗と国の形 |
+| `match_pair_older` | Flag and earlier flag | 今と昔の旗 |
+| `match_board_all` | All countries | すべての国 |
+| `match_board_blue-white-red` | Blue, white and red | 青・白・赤 |
+| `match_board_red-yellow-green` | Red, yellow and green | 赤・黄・緑 |
+| `match_level_easy` | Easy | やさしい |
+| `match_level_normal` | Normal | ふつう |
+| `match_level_hard` | Hard | むずかしい |
+| `match_speed_fast` | Fast | 速い |
+| `match_speed_medium` | Medium | ふつう |
+| `match_speed_slow` | Slow | ゆっくり |
+| `match_theme_green` | Green | 緑 |
+| `match_theme_blue` | Blue | 青 |
+| `match_theme_red` | Red | 赤 |
+| `match_theme_black` | Black | 黒 |
+| `loading_map` | Loading outlines… | 国の形を読み込んでいます… |
+| `map_error` | Could not load outlines. Try another pair type. | 国の形を読み込めませんでした。別の組み合わせを選んでください。 |
+| `few_pairs` | Too few pairs. Try a different set. | ペアが足りません。別の出題範囲を選んでください。 |
+| `player_one` | Player 1 | プレイヤー1 |
+| `player_two` | Player 2 | プレイヤー2 |
+| `draw` | Draw | 引き分け |
+| `winner` | {name} wins! | {name}の勝ち！ |
+| `matched` | All {total} pairs found! | 全{total}ペアを見つけました！ |
+| `pairs` | Pairs {n} of {total} | {total}ペア中{n}ペア |
+| `turn` | {name}’s turn | {name}の番 |
+| `card` | Card {n} | カード{n} |
+| `play` | Play | 遊ぶ |
 | `prompt_name` | Which flag is {name}? | {name}の旗はどれ？ |
-| `flag_number` | Flag {n} | {n} 問目 |
+| `flag_number` | Flag {n} | 旗 {n} |
 | `typed_label` | Name this place | この旗はどこ？ |
 | `typed_placeholder` | Type a name | 名前を入力 |
 | `check` | Check | 答える |

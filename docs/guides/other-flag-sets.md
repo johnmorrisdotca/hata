@@ -75,7 +75,7 @@ Each row is a gap against one of the sets above or a thing people ask a flag set
 | Antarctica, Western Sahara and the Caribbean Netherlands' islands | country-flag-icons and flagpack-core carry the three `BQ-` islands; circle-flags' README names `aq-true_south` | Antarctica and Western Sahara have no default flag, with the proposed flags and the two claimants' flags as variants; the Caribbean Netherlands draw the Netherlands' flag, with Bonaire's as a variant (Saba's and Sint Eustatius's drawings are CC BY-SA) | MODULES-1414 |
 | Ascension, Tristan da Cunha, Abkhazia, South Ossetia, Northern Cyprus | country-flag-icons | not ISO 3166-1 countries | MODULES-1416 |
 | Civil, state and war ensigns as kinds of one flag | | not built yet | MODULES-1413 |
-| More kinds of quiz question, and a matching game | | not built yet | MODULES-1424, MODULES-1419 |
+| More kinds of quiz question, and a matching game | | in the demo’s Quiz tab | MODULES-1424, MODULES-1419 |
 | A map to choose a flag from | | the demo's Map tab, and a [recipe with Chizu](flag-map-with-chizu.md) | MODULES-1430 |
 
 Not planned: share-alike or GPL drawings, or Angular or Solid components. Angular and Solid apps can use the custom element.
