@@ -859,7 +859,7 @@ function hataCodeOf(country, region) {
   if (country === "fr") return DEPARTMENTS[region.iso];
   return region.iso;
 }
-const mapState = { chizu: null, mount: null, drawing: 0 };
+const mapState = { chizu: null, mount: null, resize: null, drawing: 0 };
 const countryCodes = FLAG_CODES.filter((code) => groupOf(code) === "country");
 
 function mapChips() {
@@ -949,15 +949,29 @@ function mapMarkers(regions, codes, colors, { zoom }) {
     const key = group.dataset.code;
     const code = codes.get(key);
     if (colors[key] === FADED || placed.some((one) => one.code === code)) continue;
-    const { centroid, bbox } = regions.get(key);
+    const { centroid, bbox, anchor } = regions.get(key);
     const matrix = group.getScreenCTM();
-    if (!matrix || (bbox[2] - bbox[0]) * matrix.a < 64 || (bbox[3] - bbox[1]) * matrix.d < 44) continue;
-    const centre = new DOMPoint(...centroid);
+    if (!matrix) continue;
+    const paths = [...group.querySelectorAll("path.cz-land")];
+    const inset = paths.some((path) => path.hasAttribute("transform"));
+    const bounds = inset ? group.getBBox() : { width: bbox[2] - bbox[0], height: bbox[3] - bbox[1] };
+    if (bounds.width * matrix.a < 64 || bounds.height * matrix.d < 44) continue;
+    let centre = new DOMPoint(...centroid);
+    if (inset || !paths.some((path) => path.isPointInFill?.(centre))) {
+      if (!anchor) continue;
+      centre = new DOMPoint(...anchor);
+      const onLand = paths.some((path) => {
+        const screen = path.getScreenCTM();
+        if (!screen) return false;
+        const local = centre.matrixTransform(screen.inverse().multiply(matrix));
+        return path.isPointInFill?.(local);
+      });
+      if (!onLand) continue;
+    }
     const { x, y } = centre.matrixTransform(matrix);
     if (x < stage.left + 24 || x > stage.right - 24 || y < stage.top + 18 || y > stage.bottom - 18) continue;
     if (x > controls.left - 24 && y > controls.top - 18) continue;
     if (placed.some((one) => Math.abs(x - one.x) < 48 && Math.abs(y - one.y) < 34)) continue;
-    if (![...group.querySelectorAll("path")].some((path) => !path.hasAttribute("transform") && path.isPointInFill?.(centre))) continue;
     const marker = document.createElementNS("http://www.w3.org/2000/svg", "image");
     marker.classList.add("map-marker");
     marker.setAttribute("href", fileOf(code));
@@ -976,7 +990,7 @@ async function drawMap() {
   const drawing = mapState.drawing;
   mapState.chizu ??= await import("./chizu/map.js");
   if (drawing !== mapState.drawing || state.tab !== "map") return;
-  const { COUNTRY_MAPS, loadCountry, mountChizu, WORLD } = mapState.chizu;
+  const { COUNTRY_MAPS, loadCountry, mapOutlines, mountChizu, WORLD } = mapState.chizu;
   const country = Object.hasOwn(COUNTRY_MAPS, state.map) ? state.map : "world";
   state.map = country;
   if (state.subregion !== "all") state.continent = "all";
@@ -984,7 +998,9 @@ async function drawMap() {
   mapRegions();
   const map = country === "world" ? WORLD : await loadCountry(country);
   if (drawing !== mapState.drawing || state.tab !== "map") return;
-  const regions = new Map(map.regions.map((region) => [region.code, region]));
+  // The map already caches its land anchors in the coordinates of the drawn insets.
+  const outlines = mapOutlines(map);
+  const regions = new Map(map.regions.map((region, index) => [region.code, { ...region, anchor: outlines[index].anchor }]));
   const codes = new Map();
   const colors = {};
   for (const region of map.regions) {
@@ -998,6 +1014,7 @@ async function drawMap() {
     colors[region.code] = FLAG_SET.has(code) && highlighted ? CONTINENT_COLOURS[place?.continent] ?? FADED : FADED;
   }
   const preview = (key) => showMapName(key === null ? null : codes.get(key) ?? "");
+  mapState.resize?.disconnect();
   mapState.mount?.destroy();
   mapState.mount = mountChizu($("map-view"), {
     map,
@@ -1013,6 +1030,9 @@ async function drawMap() {
       if (FLAG_SET.has(code)) showDetail(code);
     },
   });
+  const mount = mapState.mount;
+  mapState.resize = new ResizeObserver(() => mapMarkers(regions, codes, colors, mount.view()));
+  mapState.resize.observe($("map-view").querySelector(".czm-stage"));
   showMapName(null);
   remember();
 }

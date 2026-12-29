@@ -39,6 +39,8 @@ test("names the flag of the place the keyboard has reached, and opens the flag's
   await expect(page.locator(at("detail"))).toBeVisible();
   await expect(page.locator(at("detail-title"))).toHaveText("Japan");
   await page.keyboard.press("Escape");
+  await expect(page.locator(".czm-stage")).toHaveAttribute("data-zoom", "8");
+  await expect(page.locator(`${region("JP")} .map-marker`)).toHaveAttribute("href", "dist/svg/jp.svg");
   await page.locator(region("JP")).focus();
   await page.keyboard.press("Enter");
   await page.locator(at("detail-regions")).click();
@@ -96,19 +98,67 @@ test("keeps the country's flag on the zoomed world after closing its details", a
   await expect(page.locator(`${region("IN")} .map-marker`)).toHaveAttribute("href", "dist/svg/in.svg");
 });
 
+test("puts Hawaii's flag on land inside the inset", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&tab=map&map=us");
+  const island = page.locator(region("HI"));
+  await island.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(at("detail-title"))).toHaveText("Hawaii");
+  await page.keyboard.press("Escape");
+  await tap(page, page.locator(`${at("map-view")} [data-action="zoom-in"]`), testInfo);
+  const marker = island.locator(".map-marker");
+  await expect(marker).toHaveAttribute("href", "dist/svg/us-hi.svg");
+  expect(await marker.evaluate((image) => {
+    const path = image.parentElement!.querySelector("path")!;
+    const box = image.getBoundingClientRect();
+    const centre = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return path.isPointInFill(centre.matrixTransform(path.getScreenCTM()!.inverse()));
+  })).toBe(true);
+});
+
 test("shows a readable flag at high zoom and lets a press reach the state underneath", async ({ page }, testInfo) => {
   await open(page, "?lang=en&tab=map&map=us");
   const view = page.locator(at("map-view"));
   const marker = page.locator(`${region("KS")} .map-marker`);
   await expect(page.locator(region("KS"))).toBeVisible();
   await expect(marker).toHaveCount(0);
-  for (let step = 0; step < 3; step++) await tap(page, view.locator('[data-action="zoom-in"]'), testInfo);
+  const zoomIn = view.locator('[data-action="zoom-in"]');
+  await tap(page, zoomIn, testInfo);
+  await tap(page, zoomIn, testInfo);
+  const loaded = page.waitForResponse((response) => response.url().endsWith("/dist/svg/us-ks.svg"));
+  await tap(page, zoomIn, testInfo);
+  const response = await loaded;
+  expect(response.ok()).toBe(true);
+  expect(await response.finished()).toBeNull();
   await expect(marker).toHaveAttribute("href", "dist/svg/us-ks.svg");
   const bounds = await marker.boundingBox();
   expect(bounds?.width).toBeGreaterThanOrEqual(40);
   expect(bounds?.height).toBeGreaterThanOrEqual(26);
   await expect(marker).toHaveCSS("pointer-events", "none");
+  const crop = await marker.screenshot({ scale: "css" });
+  const difference = await page.evaluate(async (png) => {
+    const pixels = async (src: string) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = 42;
+      canvas.height = 28;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0, 42, 28);
+      // The 5:3 flag leaves a narrow margin above and below the drawing.
+      return context.getImageData(2, 3, 38, 22).data;
+    };
+    const actual = await pixels(`data:image/png;base64,${png}`);
+    const reference = await pixels("/dist/svg/us-ks.svg");
+    return actual.reduce((sum, value, index) => sum + Math.abs(value - reference[index]), 0) / actual.length;
+  }, crop.toString("base64"));
+  expect(difference).toBeLessThan(20);
   await testInfo.attach("kansas", { body: await view.screenshot(), contentType: "image/png" });
+  await view.evaluate((element) => { element.style.width = "240px"; });
+  await expect.poll(async () => (await marker.boundingBox())?.width).toBeGreaterThanOrEqual(40);
+  await expect.poll(async () => (await marker.boundingBox())?.height).toBeGreaterThanOrEqual(26);
+  await expect(view.locator(".czm-stage")).toHaveAttribute("data-zoom", "4");
   await tap(page, region("KS"), testInfo);
   await expect(page.locator(at("detail-title"))).toHaveText("Kansas");
   await page.keyboard.press("Escape");
@@ -158,7 +208,7 @@ for (const [folder, name] of [["", "Japan"], ["ja/", "日本"]]) {
     await expect(caption).toHaveText(name);
     await expect(caption.locator("img")).toHaveAttribute("src", /\/dist\/svg\/jp\.svg$/);
     await page.keyboard.press("Enter");
-    await expect(map.locator(".czm-stage")).not.toHaveAttribute("data-zoom", "1");
+    await expect(map.locator(".czm-stage")).toHaveAttribute("data-zoom", "8");
     await expect(caption).toHaveText(name);
     await noSidewaysScroll(page);
   });

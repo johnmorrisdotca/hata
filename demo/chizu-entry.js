@@ -1,6 +1,7 @@
 // The map tab's one bundle: the world, the mounted map, and the divisions maps of the countries whose first level is the one Hata has flags for, each a chunk of its own.
 import WORLD from "@johnmorrisdotca/chizu/world";
 import { mountChizu } from "@johnmorrisdotca/chizu/mount";
+import { mapOutlines } from "@johnmorrisdotca/chizu";
 
 const COUNTRY_MAPS = {
   jp: () => import("@johnmorrisdotca/chizu/divisions/jp"),
@@ -22,4 +23,4 @@ const loadCountry = async (code) => {
   return load === undefined ? null : (await load()).default;
 };
 
-export { COUNTRY_MAPS, loadCountry, mountChizu, WORLD };
+export { COUNTRY_MAPS, loadCountry, mapOutlines, mountChizu, WORLD };
