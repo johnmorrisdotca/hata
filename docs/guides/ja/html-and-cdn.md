@@ -47,7 +47,7 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
 
 ## CSSのクラス
 
-スタイルシートを1つ読み込み、小文字のコードを使います。高さは1emで、幅は旗の縦横比に合わせます。文字の大きさを変えると旗も大きくなります。枠を付けるには `hata-4x3`、`hata-1x1`、`hata-round` のどれかを加えます。隣に地名がないときは旗に名前を付けます。
+スタイルシートを1つ読み込み、小文字のコードを使います。高さは1emで、幅は旗の縦横比で決まります。文字の大きさを変えると、旗の大きさも変わります。4:3、正方形、円形の枠にするには、`hata-4x3`、`hata-1x1`、`hata-round` のどれかを加えます。隣に地名がないときは旗に名前を付けます。
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/hata.css">
@@ -56,11 +56,11 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
 <span class="hata-us-tx hata-round" role="img" aria-label="テキサス州"></span>
 ```
 
-ブラウザーは使うSVGだけを読み込みます。国の旗だけなら [country.css](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/css/country.css) を使います。米国の州旗には `css/us.css`、日本の都道府県旗には `css/jp.css` を加えます。バンドラーで全ての旗を使うには `@johnmorrisdotca/hata/css`、国の旗だけなら `@johnmorrisdotca/hata/css/country` を読み込みます。
+ブラウザーは使うSVGだけを読み込みます。国の旗だけなら [country.css](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/css/country.css) を使います。米国の州旗には `css/us.css`、日本の都道府県旗には `css/jp.css` を加えます。バンドラーですべての旗を使うには `@johnmorrisdotca/hata/css`、国の旗だけなら `@johnmorrisdotca/hata/css/country` を読み込みます。
 
 ## SVGスプライト
 
-[sprite.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite.svg) または [country.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite/country.svg) をダウンロードします。ページと同じオリジンに置いてください。別のオリジンへの `<use>` はブラウザーが止めることがあります。パッケージ内のパスは `@johnmorrisdotca/hata/sprite.svg` と `@johnmorrisdotca/hata/sprite/country` です。
+[sprite.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite.svg) または [country.svg](https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hata@1/dist/sprite/country.svg) をダウンロードします。ページと同じオリジンに置いてください。別のオリジンへの `<use>` はブラウザーが止めることがあります。パッケージの読み込み先は `@johnmorrisdotca/hata/sprite.svg` と `@johnmorrisdotca/hata/sprite/country` です。
 
 ```html
 <svg width="48" height="32" role="img" aria-label="日本">
@@ -72,7 +72,7 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
 
 ## 使う旗だけを選ぶ
 
-ソースのあるフォルダーで、標準の旗があるコードをカンマで区切って指定します。
+ソースを取得したフォルダーで、次のどちらかのコマンドを実行します。既定の旗があるコードをカンマで区切って指定してください。
 
 ```sh
 pnpm css --only jp,ca,us

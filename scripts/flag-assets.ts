@@ -16,7 +16,7 @@ function selectFlags(flags: readonly Flag[], args: string[]) {
   if (wanted.has("")) throw new Error("Empty code / コードが空です");
   const selected = flags.filter((flag) => wanted.has(flag.code));
   for (const flag of selected) wanted.delete(flag.code);
-  if (wanted.size) throw new Error(`No default flag / 標準の旗がありません (${[...wanted].join(", ")})`);
+  if (wanted.size) throw new Error(`No default flag / 既定の旗がありません (${[...wanted].join(", ")})`);
   return selected;
 }
 

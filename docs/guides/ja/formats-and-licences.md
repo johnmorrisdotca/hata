@@ -20,7 +20,7 @@ description: Hataの旗が提供される形式のすべてと、その大きさ
 | フレームワークのコンポーネント | React・Vue・Svelte・React Native向けの型付きの`Flag` | `@johnmorrisdotca/hata/react`、`/vue`、`/svelte`、`/react-native` | 旗自身のモジュール |
 | iframe | 1つの旗を描くページ | [埋め込みページ](embed-in-an-iframe.md) | 1ページと1つの旗 |
 | 保存したファイル | SVG、選んだ大きさのPNG、旗の情報のJSON | デモの詳細パネル。求めたときにブラウザーで作られます（[ガイド](gallery-and-downloads.md)） | 求めに応じて作ります。PNGのファイルは同梱していません |
-| CSSのクラス | 使う旗ごとにSVGを1つ | `@johnmorrisdotca/hata/css` と `class="hata-jp"` | [CSSと使うSVGの合計](../../sizes.md) |
+| CSSのクラス | 使う旗ごとにSVGを1つ | `@johnmorrisdotca/hata/css` と `class="hata-jp"` | [CSSと、使うSVGの合計](../../sizes.md) |
 | SVGスプライト | ファイル内のコードごとにシンボルを1つ | `@johnmorrisdotca/hata/sprite.svg` と `#hata-jp` | [全体またはグループごとに1ファイル](../../sizes.md) |
 | 決まった幅のPNGやWebP | | まだ作っていません（MODULES-1427） | |
 
