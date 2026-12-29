@@ -317,7 +317,7 @@ has one, never a flag chosen for being the one most flown.
 **Considered and not offered**, each because no old flag is in common use today or the flag is not a place's flag:
 **Libya's** 1977 to 2011 green flag (no flag used by more than a few); **Myanmar's** 1974 to 2010 flag, which came in with 1.7.0 as Burma's (`BUMM`, below); **Mississippi's, Utah's
 and Minnesota's** flags before their recent changes (the old ones are replaced everywhere they are official); **civil and state
-flags** that differ only by the arms on them (Belgium's civil flag, Bolivia's, Costa Rica's and Peru's state or war flags,
+flags** that differ only by the arms on them (Belgium's civil flag and the state flags of Bolivia, Costa Rica and Peru,
 Saxony's state flag, Tyrol's and Vienna's state flags, Switzerland's civil ensign, Baden-Württemberg's banner); the **Caribbean Netherlands'** Saba and Sint Eustatius (CC BY-SA drawings; Bonaire's is offered, see above). Each could be a few lines in
 `VARIANTS` in `scripts/data-config.ts`.
 

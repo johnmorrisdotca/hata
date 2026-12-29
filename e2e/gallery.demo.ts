@@ -35,11 +35,29 @@ test("filters the gallery by kind and opens the displayed flag in both languages
   await expect(page.locator(at("variant-why"))).toContainText("Warships");
   await page.goto("/?lang=ja&flagKind=civil");
   await expect(page.locator(at("flag-kind"))).toHaveValue("civil");
+  await expect(page.locator(at("tile-ES"))).toContainText("紋章のない赤と黄の民間旗");
   await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es--civil.svg");
   await page.locator(at("flag-kind")).selectOption("all");
   await expect(page.locator(`${at("tile-ES")} img`)).toHaveAttribute("src", "dist/svg/es.svg");
   await expect(page).not.toHaveURL(/flagKind=/);
   expect(errors).toEqual([]);
+});
+
+test("National shows country defaults even when they also have a civil use", async ({ page }) => {
+  await open(page, "?lang=en&set=jp&flagKind=national");
+  await expect(shown(page)).toHaveCount(0);
+  await page.locator(at("flag-kind")).selectOption("regional");
+  await expect(shown(page)).toHaveCount(47);
+  await page.locator(at("set")).selectOption("country");
+  await page.locator(at("flag-kind")).selectOption("national");
+  await type(page, "search", "Poland");
+  await expect(page.locator(at("tile-PL"))).toBeVisible();
+});
+
+test("searches all ensign names before choosing a flag for the place", async ({ page }) => {
+  await open(page, "?lang=en&flagKind=war-ensign&q=Imperial%20Japanese%20Navy");
+  await expect(page.locator(at("tile-JP"))).toBeVisible();
+  await expect(page.locator(`${at("tile-JP")} img`)).toHaveAttribute("src", "dist/svg/jp--ijn-ensign.svg");
 });
 
 test("finds a flag by its English name, its Japanese name in kanji or kana, or its code", async ({ page }) => {
@@ -141,6 +159,15 @@ test("offers the whole flag and a crop of it for every frame, with the crop kept
   await expect(alaska).toHaveAttribute("data-fit", "contain");
   await expect(texas).toHaveAttribute("data-fit", "crop");
   await expect(page).not.toHaveURL(/fit=/);
+});
+
+test("saves the selected variant's code and names, keeping the place code for its default", async ({ page }, testInfo) => {
+  await open(page, "?lang=en&flagKind=civil&q=Spain");
+  const [civil] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list"), testInfo)]);
+  expect(readFileSync(await civil.path(), "utf8")).toContain("ES--civil\tPlain red and yellow civil flag\t紋章のない赤と黄の民間旗\tcommons\tPublic domain\tFlag of Spain.svg");
+  await page.locator(at("flag-kind")).selectOption("state");
+  const [state] = await Promise.all([page.waitForEvent("download"), tap(page, at("download-list"), testInfo)]);
+  expect(readFileSync(await state.path(), "utf8")).toContain("ES\tSpain\tスペイン\t");
 });
 
 test("saves the list of the flags shown, and the whole manifest", async ({ page }, testInfo) => {

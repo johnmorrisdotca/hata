@@ -75,7 +75,7 @@ describe("a default lookup never gives the drawing", () => {
 describe("it is left out of every list, picker, quiz, pack and listing", () => {
   it("is not in variantsOf, any record's variants, a place's variants of LEFT_OUT, or the codes a picker or a quiz draws from", () => {
     expect(variantsOf("DE").map((one) => one.id)).not.toContain("swastika-1935");
-    expect(variantsOf("DE", { allowRestricted: true }).map((one) => one.id)).toEqual(["imperial-bwr", "weimar-bkrg", "bwr-1933", "swastika-1935", "federal-bkrg"]);
+    expect(variantsOf("DE", { allowRestricted: true }).map((one) => one.id)).toEqual(["imperial-bwr", "weimar-bkrg", "bwr-1933", "swastika-1935", "federal-bkrg", "naval-ensign"]);
     for (const record of [...MANIFEST, ...LEFT_OUT]) for (const variant of record.variants) expect(variant.restricted, `${record.code} ${variant.id}`).toBeNull();
     expect(FLAG_CODES.filter((code) => /swastika|--/.test(code.toLowerCase()))).toEqual([]);
     expect(MANIFEST.map((record) => record.code)).toEqual([...FLAG_CODES]);

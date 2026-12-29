@@ -342,7 +342,7 @@ interface RestrictedVariant {
  * const ensigns = variantsOf("JP").filter((one) => one.kind === kind);
  * ```
  */
-type FlagKind = "national" | "state" | "civil" | "war-ensign" | "war-flag" | "merchant" | "sovereign-standard";
+type FlagKind = "national" | "regional" | "state" | "civil" | "war-ensign" | "war-flag" | "merchant" | "sovereign-standard";
 
 /**
  * One of a place's flags in real use, for `flag(code, { variant })` and `variantsOf(code)`: Afghanistan's Republic tricolour and

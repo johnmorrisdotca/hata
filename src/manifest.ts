@@ -189,7 +189,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * @param code - A code in any case: "AF", "de-by", "GB_NIR". A code that is the same place as another (Guadeloupe's "FR-971" and "GP") gives the same list.
  * @param options - `allowRestricted`, to include the restricted flags of the place.
- * @returns The place's variants, the default's first where there is one; an empty list where the place has one flag, or the code is not one Kuni knows here.
+ * @returns The place's variants in catalogue order. The `default` field marks the default where there is one. The list is empty for a place with one flag or an unknown code.
  * @throws TypeError when `code` is not a string, or `options` is not as above.
  *
  * @example
@@ -198,7 +198,7 @@ const checkOptions = (options: VariantOptions | undefined): void => {
  *
  * console.log(variantsOf("AF").map((one) => `${one.id}: ${one.status}`)); // ["republic: official", "de-facto: de-facto"]
  * console.log(variantsOf("GB-NIR").map((one) => one.id));                  // ["union-flag", "ulster-banner"]
- * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru"]
+ * console.log(variantsOf("JP").map((one) => one.id));                      // ["hinomaru-1870", "hinomaru", "jmsdf-ensign", "ijn-ensign"]
  * console.log(variantsOf("DE").some((one) => one.restricted !== null));    // false: left out of every list
  * console.log(variantsOf("DE", { allowRestricted: true }).some((one) => one.restricted !== null)); // true
  * ```

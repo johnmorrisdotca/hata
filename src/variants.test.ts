@@ -91,6 +91,7 @@ describe("variantsOf", () => {
 
   it("offers Bavaria's two flags of equal standing and Syria's before and after 2024-12-08", () => {
     expect(variantsOf("DE-BY").map((one) => [one.id, one.status])).toEqual([["lozenges", "official"], ["stripes", "official"]]);
+    expect(variantsOf("DE-BY").map((one) => one.kind)).toEqual(["regional", "regional"]);
     expect(variantsOf("SY").map((one) => [one.id, one.status, one.until])).toEqual([["2025", "official", null], ["assad-era", "historical", "2024-12-08"]]);
   });
 
@@ -151,9 +152,14 @@ describe("flag kinds", () => {
     const plain = (await flag("ES", { variant: "civil" }))!;
     expect(plain).toContain('data-hata="es--civil"');
     expect(aspectOf(plain)).toBeCloseTo(1.5);
+    expect(plain).toContain('viewBox="0 0 750 500"');
+    expect(plain).toContain('<path fill="#ad1519" d="M0 0h750v500H0z"/>');
+    expect(plain).toContain('<path fill="#fabd00" d="M0 125h750v250H0z"/>');
     expect(plain.length).toBeLessThan(500);
     expect(variantOn("ES", "2026")).toMatchObject({ id: "current", kind: "state" });
-    expect(await flag("ES")).toBe(await flag("ES", { variant: "current" }));
+    const state = await flag("ES");
+    expect(state).toContain('fill="#b50027" d="M249.8 223');
+    expect(state).toBe(await flag("ES", { variant: "current" }));
   });
 
   it("keeps a war flag distinct from a naval ensign and leaves unknown national dates open", async () => {

@@ -490,7 +490,8 @@ for (const [code, set] of Object.entries(VARIANTS)) {
   const records: VariantRecord[] = [];
   for (const spec of set.variants) {
     if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(spec.whyJa ?? "")) throw new Error(`VARIANTS ${code} ${spec.id}: whyJa is the Japanese of why`);
-    const base = { id: spec.id, kind: spec.kind ?? "national", usage: spec.usage ?? null, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, whyJa: spec.whyJa, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
+    const kind = spec.kind ?? (code.includes("-") ? "regional" : "national");
+    const base = { id: spec.id, kind, usage: spec.usage ?? null, name: spec.name, nameJa: spec.nameJa, status: spec.status, from: spec.from, until: spec.until, ...rolesOf(code, spec), why: spec.why, whyJa: spec.whyJa, source: spec.source, sourceKind: spec.sourceKind ?? "encyclopedia", default: spec.id === set.default };
     if (spec.file === null && spec.military === undefined) {
       const one = place!;
       const measured = FRAMINGS_FILE[one.owner]!;
@@ -1217,7 +1218,7 @@ writeDocumentedFile(join(ROOT, "docs", "framing.md"), framingDoc);
 // Every place with more than one flag in real use: docs/variants.md.
 const variantsDoc = `# Disputed and alternative flags
 
-Made by \`pnpm data\`; a test fails if this list and the data differ. A place with more than one flag in real use has them
+Made by \`pnpm data\`; a test fails if this list and the data differ. A place with more than one flag in real use has
 its flags listed by kind, with their status, dates, use and sources. One is the default
 (\`flag(code)\`), except where the place has no flag of its own (Northern Ireland). Hata takes no side: the status describes the flag’s standing, and the default is the flag of the authority the world recognises, or the place's own flag where it has one.
 The decisions behind the defaults are in [decisions.md](decisions.md).

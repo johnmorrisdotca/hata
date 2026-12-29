@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- National shows country flags. Regional shows flags such as those of Japan’s prefectures. Downloads include the selected flag’s name and code. / 「国旗」では各国の旗を、「地域の旗」では日本の都道府県などの旗を表示します。ダウンロードした一覧には、選んだ旗の名前とコードが入ります。
 - Filter the gallery by flag kind. See Spain’s plain civil flag, the UK White Ensign and both Japanese naval ensigns, with their sources and dates. / ギャラリーで旗の種類を選べます。スペインの紋章のない民間旗、イギリスのホワイト・エンサイン、日本の2つの軍艦旗を出典や使用期間とともに見られます。
 
 ## [1.37.1] - 2026-12-28

@@ -225,9 +225,11 @@ let galleryQuery;
 let galleryOrder = FLAG_CODES;
 let galleryMatches = new Set(FLAG_CODES);
 // Keep one card per place. Prefer a current flag and let the detail panel show the rest.
-function variantOfKind(code) {
-  const matches = records.get(code).variants.filter((one) => one.kind === state.flagKind);
-  if (state.flagKind === "national") return matches.find((one) => one.default);
+function variantOfKind(code, wanted) {
+  const matches = records.get(code).variants.filter((one) => {
+    const sameKind = state.flagKind === "national" ? one.default : one.kind === state.flagKind;
+    return sameKind && (galleryMatches.has(code) || [one.name, one.nameJa].some((name) => fold(name).includes(wanted)));
+  });
   return matches.find((one) => one.default) ?? matches.find((one) => one.until === null) ?? matches[0];
 }
 
@@ -249,15 +251,16 @@ function drawGallery() {
   let shown = 0;
   for (const code of galleryOrder) {
     const tile = tiles.get(code);
-    tile.variant = state.flagKind === "all" ? undefined : variantOfKind(code);
+    const group = groupOf(code);
+    tile.variant = state.flagKind === "all" ? undefined : variantOfKind(code, wanted);
     const variant = tile.variant;
-    const matchesKind = state.flagKind === "all" || variant !== undefined || (state.flagKind === "national" && records.get(code).variants.length === 0);
+    const placeKind = group === "country" ? "national" : code.includes("-") ? "regional" : null;
+    const matchesPlace = galleryMatches.has(code) && (state.flagKind === "all" || (state.flagKind === placeKind && records.get(code).variants.length === 0));
+    const matchesVariant = variant !== undefined && (state.flagKind !== "national" || group === "country");
     tile.name.textContent = variant && !variant.default ? (ja() ? variant.nameJa : variant.name) : nameOf(code);
     tile.name.lang = language.lang;
     if (tile.badge !== null) tile.badge.textContent = say("disputed");
-    const group = groupOf(code);
-    const matchesName = galleryMatches.has(code) || (variant !== undefined && [variant.name, variant.nameJa].some((name) => fold(name).includes(wanted)));
-    const visible = matchesKind && matchesName && (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region));
+    const visible = (matchesPlace || matchesVariant) && (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region));
     tile.item.hidden = !visible;
     if (visible) {
       shown += 1;
@@ -370,8 +373,17 @@ $("region").addEventListener("change", () => {
 const LIST_COLUMNS = ["code", "english", "japanese", "source", "licence", "file"];
 const listRows = () =>
   FLAG_CODES.filter((code) => !tiles.get(code).item.hidden).map((code) => {
-    const record = tiles.get(code).variant?.drawing ?? records.get(code);
-    return { code, english: NAMES[code].en, japanese: NAMES[code].ja, source: record.source, licence: record.licence.name, file: record.file };
+    const variant = tiles.get(code).variant;
+    const selected = variant && !variant.default ? variant : null;
+    const record = selected?.drawing ?? records.get(code);
+    return {
+      code: selected ? `${code}--${selected.id}` : code,
+      english: selected?.name ?? NAMES[code].en,
+      japanese: selected?.nameJa ?? NAMES[code].ja,
+      source: record.source,
+      licence: record.licence.name,
+      file: record.file,
+    };
   });
 $("download-list").addEventListener("click", () => {
   const lines = [LIST_COLUMNS.join("\t"), ...listRows().map((row) => LIST_COLUMNS.map((column) => row[column]).join("\t"))];
