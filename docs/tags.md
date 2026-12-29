@@ -7,7 +7,7 @@ its own has tags from a closed list, and each tag says where it comes from:
   bands across or down, or one colour.
 - `wikidata`: the flag's Wikidata item says it depicts (P180) a thing of that kind (read 2026-11-17, CC0).
 - `unreviewed`: an automated guess that nobody has checked: a category of the drawing's file on Wikimedia Commons,
-  the same bands at both edges of the flag, or a great many colours.
+  the same bands at both edges of the flag, repeated strokes across the whole width, or a great many colours.
 - `reviewed`: a person looked at the flag and said so (`TAG_REVIEWS` in scripts/tag-config.ts).
 
 Nothing automated passes as checked: a tag is `reviewed` only when a person has put it in `TAG_REVIEWS`, which
@@ -17,11 +17,11 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 | Tag | When it applies | Flags | Reviewed | Computed | Wikidata | Unreviewed |
 | --- | --- | --- | --- | --- | --- | --- |
-| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 75 | 0 | 75 | 0 | 0 |
-| `stripes-horizontal` | Bands across the flag, one above another. | 190 | 0 | 61 | 30 | 99 |
-| `stripes-vertical` | Bands down the flag, side by side. | 68 | 0 | 14 | 7 | 47 |
+| `plain` | Flat fields of colour with straight edges and nothing drawn on them: one colour, or bands across or down the whole flag. | 76 | 0 | 76 | 0 | 0 |
+| `stripes-horizontal` | Bands across the flag, one above another. | 195 | 0 | 62 | 30 | 103 |
+| `stripes-vertical` | Bands down the flag, side by side. | 71 | 0 | 14 | 7 | 50 |
 | `stripes-diagonal` | A band or a division from corner to corner. | 16 | 0 | 0 | 10 | 6 |
-| `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 66 | 0 | 0 | 43 | 23 |
+| `cross` | A cross of any kind, upright or not; a Nordic cross and the crosses of a Union Flag count. | 67 | 0 | 0 | 43 | 24 |
 | `nordic-cross` | A cross whose upright is nearer the hoist, as on Denmark's flag. | 7 | 0 | 0 | 7 | 0 |
 | `saltire` | A diagonal cross, as on Scotland's or Jamaica's flag. | 45 | 0 | 0 | 34 | 11 |
 | `canton` | A rectangle of its own in the corner by the hoist, as on the flag of the United States. | 43 | 0 | 0 | 12 | 31 |
@@ -30,7 +30,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `sun` | A sun, as a disc or with rays. | 36 | 0 | 0 | 21 | 15 |
 | `circle` | A disc or a ring that is a shape of the flag itself. | 32 | 0 | 0 | 20 | 12 |
 | `triangle` | A triangle, most often at the hoist. | 31 | 0 | 0 | 25 | 6 |
-| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 113 | 2 | 0 | 52 | 59 |
+| `emblem` | A seal, a badge, a shield or another device placed on the flag; a coat of arms counts. | 115 | 2 | 0 | 52 | 61 |
 | `coat-of-arms` | A coat of arms. | 66 | 0 | 0 | 48 | 18 |
 | `animal` | An animal or a bird, real or of legend. | 54 | 0 | 0 | 23 | 31 |
 | `plant` | A tree, a leaf, a flower or another plant. | 49 | 0 | 0 | 23 | 26 |
@@ -42,7 +42,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 
 ## Every flag
 
-98 of the 598 pictures have no tag yet.
+106 of the 613 pictures have no tag yet.
 
 | Code | Flag | Tags, each with its source and what it rests on |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `LC` | St. Lucia | `triangle` (wikidata: Q184596 depicts triangle (Q19821)) |
 | `LI` | Liechtenstein | `stripes-horizontal` (unreviewed: the same two bands at the hoist and at the fly); `crown` (wikidata: Q103055 depicts crown (Q170984)) |
 | `LK` | Sri Lanka | `animal` (wikidata: Q154823 depicts lion (Q140), a kind of animal (Q729)); `weapon` (wikidata: Q154823 depicts sword (Q12791), a kind of weapon (Q728)) |
-| `LR` | Liberia | `canton` (wikidata: Q170795 depicts canton (Q1267314)); `stars` (wikidata: Q170795 depicts five-pointed star (Q379860)) |
+| `LR` | Liberia | `stripes-horizontal` (unreviewed: repeated full-width strokes in the drawing); `canton` (wikidata: Q170795 depicts canton (Q1267314)); `stars` (wikidata: Q170795 depicts five-pointed star (Q379860)) |
 | `LS` | Lesotho | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
 | `LT` | Lithuania | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
 | `LU` | Luxembourg | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
@@ -193,7 +193,7 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `MV` | Maldives | `crescent` (wikidata: Q169441 depicts crescent (Q5488888)) |
 | `MW` | Malawi | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `sun` (wikidata: Q103001 depicts Sun (Q525)) |
 | `MX` | Mexico | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (wikidata: Q122462 depicts Mexican coat of arms (Q170867), a kind of coat of arms (Q14659)); `coat-of-arms` (wikidata: Q122462 depicts Mexican coat of arms (Q170867), a kind of coat of arms (Q14659)); `plant` (unreviewed: Commons category "Flags with flowers") |
-| `MY` | Malaysia | `canton` (wikidata: Q168935 depicts canton (Q1267314)); `stars` (wikidata: Q168935 depicts star and crescent (Q3592503)); `crescent` (wikidata: Q168935 depicts star and crescent (Q3592503)) |
+| `MY` | Malaysia | `stripes-horizontal` (unreviewed: repeated full-width strokes in the drawing); `canton` (wikidata: Q168935 depicts canton (Q1267314)); `stars` (wikidata: Q168935 depicts star and crescent (Q3592503)); `crescent` (wikidata: Q168935 depicts star and crescent (Q3592503)) |
 | `MZ` | Mozambique | `stars` (wikidata: Q484249 depicts five-pointed star (Q379860)); `triangle` (wikidata: Q484249 depicts triangle (Q19821)); `weapon` (wikidata: Q484249 depicts Q37116, a kind of weapon (Q728)) |
 | `NA` | Namibia | `stripes-diagonal` (wikidata: Q165822 depicts bend sinister (Q725356)); `sun` (wikidata: Q165822 depicts Sun (Q525)) |
 | `NC` | New Caledonia | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `emblem` (unreviewed: Commons category "Devices on flags of France") |
@@ -264,8 +264,8 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `TZ` | Tanzania | `stripes-diagonal` (wikidata: Q170809 depicts bend sinister (Q725356)) |
 | `UA` | Ukraine | `plain` (computed: the whole flag is two bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is two bands across) |
 | `UG` | Uganda | `stripes-horizontal` (unreviewed: the same six bands at the hoist and at the fly); `circle` (wikidata: Q103037 depicts roundel (Q1265761)); `animal` (wikidata: Q103037 depicts Grey Crowned Crane (Q335992), a kind of animal (Q729)) |
-| `UM` | U.S. Outlying Islands |  |
-| `US` | United States | `stars` (wikidata: Q42537 depicts five-pointed star (Q379860)) |
+| `UM` | U.S. Outlying Islands | `stripes-horizontal` (unreviewed: repeated full-width strokes in the drawing) |
+| `US` | United States | `stripes-horizontal` (unreviewed: repeated full-width strokes in the drawing); `stars` (wikidata: Q42537 depicts five-pointed star (Q379860)) |
 | `UY` | Uruguay | `canton` (wikidata: Q171103 depicts canton (Q1267314)); `sun` (wikidata: Q171103 depicts Sun (Q525)) |
 | `UZ` | Uzbekistan | `stripes-horizontal` (unreviewed: the same five bands at the hoist and at the fly); `stars` (wikidata: Q483774 depicts five-pointed star (Q379860)); `crescent` (wikidata: Q483774 depicts crescent (Q5488888)) |
 | `VA` | Vatican City | `stripes-vertical` (unreviewed: the same two bands at the top and at the bottom); `emblem` (unreviewed: 9 colours, as a seal or a coat of arms has); `crown` (wikidata: Q79198 depicts papal tiara (Q1063103)) |
@@ -583,10 +583,15 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `CA--red-ensign-1868` | Canada: The Red Ensign (provincial-arms shield, from 1871) | `cross` (unreviewed: Commons category "Flags with the cross of Saint George"); `saltire` (unreviewed: Commons category "Union Jack cantons"); `canton` (unreviewed: Commons category "Union Jack cantons"); `emblem` (unreviewed: 10 colours, as a seal or a coat of arms has); `coat-of-arms` (unreviewed: Commons category "Flags with coats of arms from Canada"); `plant` (unreviewed: Commons category "Flags with maple branches") |
 | `CA--red-ensign-1922` | Canada: The Red Ensign (1921 arms, green leaves) | `cross` (unreviewed: Commons category "Union Jack cantons"); `saltire` (unreviewed: Commons category "Union Jack cantons"); `canton` (unreviewed: Commons category "Union Jack cantons"); `emblem` (unreviewed: 9 colours, as a seal or a coat of arms has); `coat-of-arms` (unreviewed: Commons category "Flags with coats of arms from Canada"); `plant` (unreviewed: Commons category "Flags with maple branches") |
 | `CA--red-ensign-1957` | Canada: The Red Ensign (1957 arms, red leaves) | `cross` (unreviewed: Commons category "Union Jack cantons"); `saltire` (unreviewed: Commons category "Union Jack cantons"); `canton` (unreviewed: Commons category "Union Jack cantons"); `emblem` (unreviewed: Commons category "Flags with coats of arms from Canada"); `coat-of-arms` (unreviewed: Commons category "Flags with coats of arms from Canada"); `plant` (unreviewed: Commons category "Flags with maple branches") |
+| `GB--white-ensign` | United Kingdom: United Kingdom: White Ensign |  |
 | `AU--federation-1901` | Australia: Australian flag as flown 1901 (competition winner) | `cross` (unreviewed: Commons category "Union Jack cantons"); `saltire` (unreviewed: Commons category "Union Jack cantons"); `canton` (unreviewed: Commons category "Union Jack cantons") |
 | `AU--commonwealth-1903` | Australia: Australian flag 1903 (King's approved design) | `cross` (unreviewed: Commons category "Union Jack cantons"); `saltire` (unreviewed: Commons category "Union Jack cantons"); `canton` (unreviewed: Commons category "Union Jack cantons") |
+| `AU--naval-ensign` | Australia: Australia: naval ensign |  |
+| `NZ--naval-ensign` | New Zealand: New Zealand: naval ensign |  |
 | `ZA--orange-white-blue` | South Africa: 'Orange, White and Blue' flag (Oranje-Blanje-Blou) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
 | `JP--hinomaru-1870` | Japan: Hinomaru (1870 specification, 7:10) |  |
+| `JP--jmsdf-ensign` | Japan: Japan: Maritime Self-Defense Force ensign | `stripes-vertical` (unreviewed: the same 11 bands at the top and at the bottom) |
+| `JP--ijn-ensign` | Japan: Japan: Imperial Japanese Navy ensign | `stripes-vertical` (unreviewed: the same 11 bands at the top and at the bottom) |
 | `RU--rsfsr-april-1918` | Russia: RSFSR flag, April 1918 (full name inscription) | `text` (unreviewed: Commons category "Flags with white inscriptions") |
 | `RU--rsfsr-1918` | Russia: RSFSR flag, July 1918 (gold letters РСФСР) | `canton` (unreviewed: Commons category "Yellow on flags with red fields (cantons)") |
 | `RU--rsfsr-1937` | Russia: RSFSR flag, 1937 (letters РСФСР) | `text` (computed: the drawing has a text element) |
@@ -603,7 +608,10 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `EG--green-crescent` | Egypt: Green flag with crescent and three stars (Kingdom) | `stars` (unreviewed: Commons category "Flags with three white five-pointed stars and 1 white crescent"); `crescent` (unreviewed: Commons category "Flags with three white five-pointed stars and 1 white crescent") |
 | `EG--hawk-of-quraish` | Egypt: Flag with the Hawk of Quraish (Federation of Arab Republics) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `animal` (unreviewed: Commons category "Flags with the Hawk of Quraish") |
 | `DE--weimar-bkrg` | Germany: Black-red-gold (Weimar Republic) | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
+| `DE--naval-ensign` | Germany: Germany: naval ensign |  |
 | `ES--second-republic` | Spain: Red-yellow-purple (Second Republic) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `animal` (unreviewed: Commons category "Flags with lions facing left"); `plant` (unreviewed: Commons category "Flags with flowers"); `building` (unreviewed: Commons category "Flags with castles"); `text` (unreviewed: Commons category "Flags with mottos") |
+| `ES--civil` | Spain: Plain red and yellow civil flag | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
+| `IN--naval-ensign` | India: India: naval ensign | `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |
 | `IR--lion-sun-tricolour-1907` | Iran: Tricolour with lion and sun (1907 constitutional flag) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `sun` (unreviewed: Commons category "Flags with lion and sun"); `animal` (unreviewed: Commons category "Flags with lion and sun") |
 | `IR--lion-sun-1933` | Iran: Tricolour with lion and sun (1933 redrawing) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly); `sun` (unreviewed: Commons category "Flags with lion and sun"); `animal` (unreviewed: Commons category "Flags with lion and sun") |
 | `IR--pahlavi-1964` | Iran: Pahlavi tricolour with lion and sun (1964 form) | `stripes-horizontal` (unreviewed: the same three bands at the hoist and at the fly) |
@@ -615,7 +623,10 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `MX--carranza-1916` | Mexico: Profile eagle (Carranza, 1916) | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (unreviewed: 14 colours, as a seal or a coat of arms has) |
 | `MX--enciso-1934` | Mexico: 1934 eagle | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (unreviewed: 14 colours, as a seal or a coat of arms has) |
 | `GR--land-cross` | Greece: Greek national flag (white cross on blue) | `cross` (unreviewed: a band across and a band down, each the same at both edges) |
+| `GR--naval-ensign` | Greece: Greece: naval ensign |  |
 | `MM--union-of-burma` | Myanmar (Burma): Union of Burma flag (six stars) |  |
+| `PL--naval-ensign` | Poland: Poland: naval ensign |  |
+| `PL--naval-ensign-1919` | Poland: Poland: naval ensign, 1919 to 1927 |  |
 | `XCS--stars-and-bars` | Confederate States of America: The first national flag ("Stars and Bars") |  |
 | `XCS--blood-stained-banner` | Confederate States of America: The third national flag ("Blood-Stained Banner") |  |
 | `BYAA--1937` | Byelorussian Soviet Socialist Republic: The flag of 1937 to 1951 |  |
@@ -627,6 +638,10 @@ can also take a wrong tag away. To review a flag, look at it, add a line for it 
 | `XTX--burnet` | Republic of Texas: The Burnet Flag |  |
 | `XHJ--arab-revolt` | Kingdom of Hejaz: The Arab Revolt flag |  |
 | `XRE--black-yellow-white` | Russian Empire: The black, yellow and white state flag | `plain` (computed: the whole flag is three bands across, with nothing on them); `stripes-horizontal` (computed: the whole flag is three bands across) |
+| `BE--naval-ensign` | Belgium: Belgium: naval ensign | `cross` (unreviewed: a band across and a band down, each the same at both edges) |
+| `DK--naval-ensign` | Denmark: Denmark: naval ensign |  |
+| `FI--naval-ensign` | Finland: Finland: naval ensign |  |
+| `PE--war-flag` | Peru: Peru: war flag | `stripes-vertical` (unreviewed: the same three bands at the top and at the bottom); `emblem` (unreviewed: 9 colours, as a seal or a coat of arms has) |
 | `AF--de-facto` | Afghanistan: The Taliban's flag | `text` (unreviewed: Commons category "Flags with shahada") |
 | `SH--union-flag` | St. Helena: The Union Flag | `cross` (unreviewed: Commons category "Flags with crosses and saltires"); `saltire` (unreviewed: Commons category "Flags with crosses and saltires") |
 | `GB-NIR--ulster-banner` | Northern Ireland: The Ulster Banner | `cross` (unreviewed: a band across and a band down, each the same at both edges); `emblem` (unreviewed: 8 colours, as a seal or a coat of arms has) |

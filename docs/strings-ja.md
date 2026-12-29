@@ -30,8 +30,42 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `gallery_blurb` | Every flag in the package. Search by name in English or Japanese, or by code; narrow it to a country's regions or a continent; and see the frames the package draws without stretching a flag. | パッケージに含まれるすべての旗です。英語名・日本語名・コードで検索し、国ごとの地域や大陸で絞り込めます。旗を引き伸ばさずに枠に収める表示も試せます。 |
 | `search` | Find | 検索 |
 | `search_hint` | Tokyo, 東京, Ontario, JP-13 … | 東京、Tokyo、オンタリオ、JP-13 … |
+| `features` | Features | 模様 |
+| `colours` | Colours | 色 |
+| `only_colours` | Only these | この色だけ |
+| `colour_red` | Red | 赤 |
+| `colour_orange` | Orange | オレンジ |
+| `colour_yellow` | Yellow | 黄 |
+| `colour_green` | Green | 緑 |
+| `colour_light-blue` | Light blue | 水色 |
+| `colour_blue` | Blue | 青 |
+| `colour_purple` | Purple | 紫 |
+| `colour_brown` | Brown | 茶 |
+| `colour_black` | Black | 黒 |
+| `colour_grey` | Grey | 灰 |
+| `colour_white` | White | 白 |
+| `tag_source_computed` | computed | 図から計算 |
+| `tag_source_wikidata` | Wikidata | ウィキデータ |
+| `tag_source_reviewed` | reviewed | 確認済み |
+| `tag_source_unreviewed` | unreviewed | 未確認 |
 | `set` | Which flags | 表示する旗 |
 | `set_all` | All | すべて |
+| `flag_kind` | Flag kind | 旗の種類 |
+| `flag_kind_all` | All kinds | すべての種類 |
+| `flag_kind_national` | National | 国旗 |
+| `flag_kind_regional` | Regional | 地域の旗 |
+| `flag_kind_state` | State | 政府旗 |
+| `flag_kind_civil` | Civil | 民間旗 |
+| `flag_kind_war_ensign` | Naval ensign | 軍艦旗 |
+| `flag_kind_war_flag` | War flag | 軍旗 |
+| `flag_kind_merchant` | Merchant ensign | 商船旗 |
+| `flag_kind_sovereign_standard` | Sovereign’s standard | 君主旗 |
+| `usage_public` | Public use | 一般の人 |
+| `usage_government` | Government use | 政府 |
+| `usage_warships` | Warships | 軍艦 |
+| `usage_armed_forces` | Armed forces | 軍 |
+| `usage_merchant_ships` | Merchant ships | 商船 |
+| `usage_sovereign` | Sovereign | 君主 |
 | `set_country` | Countries | 国 |
 | `set_jp` | Japan | 日本 |
 | `set_ca` | Canada | カナダ |
@@ -71,12 +105,13 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `download_manifest` | Manifest (JSON) | マニフェスト（JSON） |
 | `empty` | No flag matches. Try a code, or another spelling. | 該当する旗がありません。コードや別の表記もお試しください。 |
 | `left_out_title` | Places with no flag here ({n}) | 旗を収録していない地域（{n}） |
-| `left_out_blurb` | Every country and region Kuni knows has a flag here or is listed with the reason (in English, as the package gives it). | Kuniに含まれる国と地域は、すべて旗を収録しているか、ここに理由とともに載っています（理由は英語で、パッケージの記載のままです）。 |
+| `left_out_blurb` | For each country and region covered here, you can find a flag or read the reason in English. | 対象の国や地域ごとに、旗を確認できます。旗を収録していない場合は、理由を英語で表示します。 |
 | `close` | Close | 閉じる |
 | `disputed` | disputed | 見解が分かれる |
-| `disputed_note` | Disputed: more than one authority or community claims this place's flag. Hata takes no side; each flag below is shown with its status and the reason it is offered. | 見解が分かれています：複数の当局や集団が、それぞれ別の旗をこの地域の旗だとしています。Hataはいずれの立場にも立たず、以下の各旗を、その位置づけと掲載の理由とともに示します。 |
+| `disputed_note` | The territory or the choice of flag is disputed. Hata takes no side. Each flag below has a status and a reason for its inclusion. | 領有や旗の選択について見解が分かれています。Hataはいずれの立場にも立ちません。以下の各旗には、その位置づけと掲載の理由を示します。 |
 | `variants_title` | Flags of this place in real use | この地域で実際に使われている旗 |
 | `status_official` | official | 公式 |
+| `status_documented` | documented use | 使用記録あり |
 | `status_de_facto` | de facto | 事実上 |
 | `status_historical` | historical | かつての旗 |
 | `status_local` | local | 非公式 |
@@ -181,17 +216,6 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `place_wrong` | Not quite. The answer is {name}. | 残念！正解は{name}です。 |
 | `date_right` | Right! | 正解！ |
 | `date_wrong` | The right flag is marked. | 正解の旗に印を付けました。 |
-| `colour_red` | Red | 赤 |
-| `colour_orange` | Orange | オレンジ |
-| `colour_yellow` | Yellow | 黄 |
-| `colour_green` | Green | 緑 |
-| `colour_light-blue` | Light blue | 水色 |
-| `colour_blue` | Blue | 青 |
-| `colour_purple` | Purple | 紫 |
-| `colour_brown` | Brown | 茶 |
-| `colour_black` | Black | 黒 |
-| `colour_grey` | Grey | 灰 |
-| `colour_white` | White | 白 |
 | `options` | Options | 設定 |
 | `fullscreen` | Full screen | 全画面 |
 | `full_error` | Full screen is unavailable. | 全画面表示は使えません。 |
