@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/hata",
-  "version": "1.37.1",
+  "version": "1.38.0",
   "description": "Hata 旗 — Country and region flags as SVG: country, regional and former-country flags (the Soviet Union, Yugoslavia and more), native ratios and curated frames, source/author/licence metadata, one module per flag, lazy loading and an optional custom element. Zero dependencies.",
   "keywords": [
     "flags",
@@ -4016,5 +4016,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.34.10"
+  "packageManager": "pnpm@10.34.10",
+  "family": {
+    "ownButtons": {
+      "#match-grid button[data-state=\"open\"]": "A turned-over card of the matching game, white so that the flag stands out",
+      "#match-grid button[data-state=\"found\"]": "A matched pair in the matching game, with a green edge"
+    }
+  }
 }
