@@ -11,6 +11,36 @@ Made by `pnpm data`; a test fails if this list and the data differ. Sizes are of
 | The countries alone | 235 | 2119.6 KB | 725.0 KB |
 | Drawings made for a frame (flag-icons' 4:3 and square, `/flags/<code>.4x3`, `.1x1`) | 435 | 2923.9 KB | 970.5 KB |
 
+## Stylesheets and SVG sprites
+
+Each column gives bytes for one file. CSS refers to separate SVGs. The sprite includes the drawings.
+The full files are `dist/hata.css` and `dist/sprite.svg`. For a group, use `dist/css/<group>.css` or `dist/sprite/<group>.svg`.
+The sample takes the first 478 codes in the manifest.
+
+| Group | Codes | CSS | CSS gzipped | Sprite | Sprite gzipped |
+| --- | --- | --- | --- | --- | --- |
+| `all` | 582 | 198696 | 12226 | 10603229 | 3538944 |
+| `country` | 247 | 85255 | 5128 | 2183149 | 712418 |
+| `reserved` | 2 | 900 | 260 | 494 | 212 |
+| `at` | 9 | 3246 | 361 | 1836 | 329 |
+| `au` | 8 | 3130 | 405 | 119485 | 34141 |
+| `br` | 27 | 9492 | 829 | 523605 | 145386 |
+| `ca` | 13 | 4848 | 539 | 426441 | 145508 |
+| `ch` | 26 | 9276 | 755 | 225952 | 65640 |
+| `de` | 16 | 5677 | 540 | 233810 | 79211 |
+| `es` | 12 | 4395 | 490 | 396444 | 77319 |
+| `et` | 11 | 4101 | 488 | 67997 | 18744 |
+| `fr` | 17 | 6188 | 511 | 77117 | 17956 |
+| `gb` | 3 | 1307 | 288 | 13924 | 6064 |
+| `it` | 15 | 5394 | 545 | 272788 | 103188 |
+| `jp` | 47 | 16354 | 1087 | 26239 | 8364 |
+| `nl` | 16 | 5735 | 610 | 185520 | 68612 |
+| `pk` | 3 | 1244 | 291 | 69233 | 18102 |
+| `pt` | 1 | 557 | 235 | 23789 | 7238 |
+| `us` | 57 | 19900 | 1542 | 5177501 | 1869084 |
+| `historical` | 52 | 17769 | 1407 | 578769 | 167122 |
+| Sample | 478 | 163606 | 9938 | | |
+
 ## Over the budget
 
 The budget is 40.0 KB a flag; a flag may not be larger than 400.0 KB, or the build stops.
