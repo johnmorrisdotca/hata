@@ -15,6 +15,6 @@ description: "データの各部分の出どころとライセンスです。"
 | 枠用に描かれた図 | flag-icons 7.5.0 | MIT |
 | 比べたほかの図 | country-flag-icons 1.6.20、circle-flags 2.8.3 | MIT |
 | ドキュメント、デモ、`/names`、`<hata-flag>` の地域名 | Kuni 1.1.0（Unicode CLDR と Wikidata） | MIT, Unicode-3.0, CC0 |
-| `/names` の alpha-3、数字、IOC の検索と旗の絵文字 | Kuni 1.18.0 | MIT |
+| `/names` の alpha-3、数字、IOC の検索と旗の絵文字 | Kuni（データの作成に使った版） | MIT |
 | `/names` の FIFA 協会コード | [FIFA Member Associations](https://inside.fifa.com/associations) | コードの事実情報 |
 | 変換の仕組み、枠、検索、デモ | このパッケージ用に書きました | MIT |

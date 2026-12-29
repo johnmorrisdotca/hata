@@ -75,6 +75,15 @@ const gallery = `<div class="fam-panels" id="gallery-panel" data-testid="gallery
             ${row(["Show every flag, or only the countries, or one country's regions: Japan's prefectures, Canada's provinces, the American states, Australia's states, the United Kingdom's four countries, Germany's states, France's regions, Switzerland's cantons, Austria's states, Brazil's states, Spain's autonomous communities, Italy's regions, the Netherlands' provinces, Portugal's autonomous regions, Pakistan's provinces, Ethiopia's regions or the former countries (the Soviet Union, East and West Germany, Yugoslavia and more).", "すべての旗を表示するか、国だけ、または一つの国の地域だけに絞り込みます。日本の都道府県、カナダの州と準州、アメリカの州、オーストラリアの州と準州、イギリスの4つの構成国、ドイツの州、フランスの地域圏、スイスの州、オーストリアの州、ブラジルの州、スペインの自治州、イタリアの州、オランダの州、ポルトガルの自治州、パキスタンの州、エチオピアの州、旧国（ソビエト連邦、東西ドイツ、ユーゴスラビアなど）から選べます。"], `<label class="fam-label" for="set" data-say="set"></label><select id="set" class="fam-field" data-testid="set"></select>`)}
             ${row(["Narrow the countries to one continent.", "国を大陸で絞り込みます。"], `<label class="fam-label" for="region" data-say="region"></label><select id="region" class="fam-field" data-testid="region"></select>`, ` id="region-row"`)}
           </div>
+          <div class="gallery-chips" role="group" data-say-label="features">
+            <span class="fam-label" data-say="features"></span>
+            <div class="chip-row" id="features"></div>
+          </div>
+          <div class="gallery-chips" role="group" data-say-label="colours">
+            <span class="fam-label" data-say="colours"></span>
+            <div class="chip-row" id="colours"></div>
+            <button type="button" class="fam-button" id="only" data-testid="only" data-say="only_colours" aria-pressed="false"></button>
+          </div>
           <div class="tools">
             <p class="count" id="count" data-testid="count" aria-live="polite"></p>
             <div class="fam-actions">

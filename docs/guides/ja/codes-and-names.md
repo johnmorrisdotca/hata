@@ -21,11 +21,14 @@ console.log(flagName("JP-13","ja"),flagAspect("JP-13"));
 `@johnmorrisdotca/hata/names` の `flagCode` は、ISOの3文字コードと数字の文字列、IOC・FIFAコード、英語・日本語の名称、旗の絵文字から旗を探せます。`flagEmoji` は国旗の絵文字を返し、イングランド、スコットランド、ウェールズにはタグシーケンスを返します。`CS`、`ANT`、`BRN`、`BUR` のように複数の場所が使うコードや、`England`、`Georgia` のように意味が一つに決まらない名前には null を返します。北アイルランドの旗は異なる版としてのみ収録しているため、FIFAコードの `NIR` も null になります。[FIFA加盟協会](https://inside.fifa.com/associations)
 
 ```ts
-import { flagCode, flagEmoji } from "@johnmorrisdotca/hata/names";
+import { FLAG_ALIASES, flagCode, flagEmoji } from "@johnmorrisdotca/hata/names";
 console.log(flagCode("JPN"), flagCode("392"), flagCode("GER"), flagCode("Holland"), flagCode("日本"));
 console.log(flagCode("ENG"), flagCode("EQG")); // "GB-ENG", "GQ"
 console.log(flagEmoji("JP"), flagEmoji("GB-ENG"), flagCode("CS"));
+console.log(FLAG_ALIASES.JPN, FLAG_ALIASES["392"]); // "JP", "JP"
 ```
+
+`/names` の `FLAG_ALIASES` は、ISOの3文字コードと数字の文字列、IOC・FIFAコードから、旗のある現在の国を一つに特定できる場合に、その国のコードを返します。メインの入口には旧国のコードをまとめた別の表があります。
 
 ## ほかの言語で国の名前を読む
 

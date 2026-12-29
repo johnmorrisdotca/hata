@@ -39,14 +39,14 @@ description: "すべての読み込み先、内容、大きさ、エクスポー
 | `@johnmorrisdotca/hata` | `FLAG_CODES`、`FLAG_ALIASES`、`isFlagCode`、`flagCode`、`flagUrl`、`aspectOf`、`frame`、`toDataUri`、`VERSION` と、型 `FlagCode`、`FlagUrlOptions`、`FrameOptions`、`Shape`、`Fit` |
 | `@johnmorrisdotca/hata/flags/<code>` | 旗の SVG 文字列（default と `svg`） |
 | `@johnmorrisdotca/hata/load` | `flag`、`flagDataUri`、`flagOn` と、型 `FlagOptions`、`FrameOptions`、`LoadedFlagOn` |
-| `@johnmorrisdotca/hata/names` | `flagName`、`flagAspect`、`flagCode`（alpha-3、数字、IOC、FIFA、名前、絵文字も可）、`flagEmoji` と、型 `NameLanguage` |
+| `@johnmorrisdotca/hata/names` | `flagName`、`flagAspect`、`flagCode`（alpha-3、数字、IOC、FIFA、名前、絵文字も可）、`flagEmoji`、`FLAG_ALIASES` と、型 `NameLanguage` |
 | `@johnmorrisdotca/hata/names/fr` | `flagName`。`es`、`de`、`zh-Hans`、`zh-Hant`、`ko`、`pt`、`ar`、`ru` の `/names/` エントリーも同じです |
 | `@johnmorrisdotca/hata/signals` | `SIGNAL_IDS`、`isSignalId`、`signalId`、`signalFlag`、`signalName`、`signalMeaning`、`signalAspect`、`signalInfo`、`signalsFor`、型 `SignalId`、`SignalInfo` |
 | `@johnmorrisdotca/hata/samurai` | `SAMURAI_IDS`、`isSamuraiId`、`samuraiId`、`samuraiFlag`、`samuraiName`、`samuraiAbout`、`samuraiAspect`、`samuraiInfo`、`samuraiIn`、型 `SamuraiId`、`SamuraiInfo` |
 | `@johnmorrisdotca/hata/medieval` | `MEDIEVAL_IDS`、`isMedievalId`、`medievalId`、`medievalFlag`、`medievalName`、`medievalAbout`、`medievalAspect`、`medievalInfo`、`medievalIn`、型 `MedievalId`、`MedievalInfo` |
 | `@johnmorrisdotca/hata/military` | `MILITARY_IDS`、`MILITARY_RESTRICTED_IDS`、`isMilitaryId`、`militaryId`、`militaryFlag`、`militaryName`、`militaryAbout`、`militaryAspect`、`militaryInfo`、`militaryIn`、型 `MilitaryId`、`MilitaryInfo`、`MilitaryRestriction` |
 | `@johnmorrisdotca/hata/organisations` | `ORGANISATION_IDS`, `isOrganisationId`, `organisationId`, `organisationFlag`, `organisationName`, `organisationAspect`, `loadOrganisationFlag`, `organisationSource`, `organisationTagIds`, `organisationTerms`, type `OrganisationId` |
-| `@johnmorrisdotca/hata/search` | `COLOUR_NAMES`、`coloursOf`、`FLAG_TAGS`、`TAG_SOURCES`、`tagsOf`、`flagsWith`、`TAGS`、`findFlags`、`facets` とそれぞれの型 |
+| `@johnmorrisdotca/hata/search` | `COLOUR_NAMES`、`coloursOf`、`FLAG_TAGS`、`TAG_SOURCES`、`tagsOf`、`flagsWith`、`flagCounts`、`TAGS`、`findFlags`、`facets` とそれぞれの型 |
 | `@johnmorrisdotca/hata/custom` | `registerFlags`, `removeFlags`, `enableFlags`, `customFlag`, `customName`, `customAspect`, `customId`, `isCustomId`, `listCustomFlags`, `customGroups`, `searchCustomFlags`, `customCreditLine`, `CUSTOM_GROUP`, `MAX_CUSTOM_FLAGS` |
 | `@johnmorrisdotca/hata/element` | `defineFlag`、`FLAG_ELEMENT_NAME`、`FLAG_ELEMENT_ATTRIBUTES` と、型 `HataFlagElement`、`FlagElementEventDetail` |
 | `@johnmorrisdotca/hata/element/define` | `<hata-flag>` を登録したうえで `defineFlag` |

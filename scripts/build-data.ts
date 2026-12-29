@@ -832,14 +832,14 @@ writeDocumentedFile(join(DATA_DIR, "colours.data.ts"), coloursDataFile(HEADER, p
 // What is on every picture, as tags with the source of each (scripts/tag-data.ts): for the manifest's `tags`, for
 // /search's table (src/data/tags.data.ts) and for docs/tags.md. Wikidata's word is taken only for the drawing
 // Wikidata itself names; a drawing named by hand here (NAMED, CHOSEN) may be another flag than its item describes.
-const pictureAbout = new Map<string, { item: string | null; file: string; name: string }>([
-  ...owners.map((one) => [one.place.code, { item: one.drawing.source !== "commons" || one.drawing.file === one.reference?.file.file ? one.item : null, file: one.reference?.file.file ?? "", name: one.place.en }] as const),
-  ...variantModules.filter((one) => one.optimised !== null).map((one) => [one.spec.replace(" ", "--"), { item: null, file: one.drawing.file, name: `${places.find((place) => place.code === one.spec.split(" ")[0])?.en ?? one.spec.split(" ")[0]}: ${one.name}` }] as const),
+const pictureAbout = new Map<string, { item: string | null; file: string; name: string; svg: string }>([
+  ...owners.map((one) => [one.place.code, { item: one.drawing.source !== "commons" || one.drawing.file === one.reference?.file.file ? one.item : null, file: one.reference?.file.file ?? "", name: one.place.en, svg: one.optimised.svg }] as const),
+  ...variantModules.filter((one) => one.optimised !== null).map((one) => [one.spec.replace(" ", "--"), { item: null, file: one.drawing.file, name: `${places.find((place) => place.code === one.spec.split(" ")[0])?.en ?? one.spec.split(" ")[0]}: ${one.name}`, svg: one.optimised!.svg }] as const),
 ]);
 const pictureTags = new Map<string, TagRecord[]>();
 const untagged: string[] = [];
 for (const [key, about] of pictureAbout) {
-  const tags = tagsOfPicture(key, { item: about.item, file: about.file, colours: coloursOfPicture(key)?.length ?? 0 });
+  const tags = tagsOfPicture(key, { item: about.item, file: about.file, colours: coloursOfPicture(key)?.length ?? 0, svg: about.svg });
   if (tags === undefined) untagged.push(key);
   pictureTags.set(key, tags ?? []);
 }
@@ -1446,5 +1446,7 @@ if (toMeasure.length === 0 && uncoloured.length > 0) throw new Error(`${uncolour
 if (toMeasure.length === 0 && untagged.length > 0) throw new Error(`${untagged.join(", ")} have no line in scripts/tags.data.json, so they are written with no tags: run pnpm data:tags ${untagged.join(" ")}, then pnpm data again`);
 if (toMeasure.length > 0) throw new Error(`${toMeasure.join(", ")} have no line in scripts/framings.data.json, so everything is written as cropped from the centre: run pnpm data:framing ${toMeasure.join(" ")}, then pnpm data again`);
 
+// The lookups need the current flags, names and former aliases.
+await import("./build-lookups.ts");
 // Build browsing tags after the provenance and motif tables are current.
 await import("./build-catalogue-tags.ts");

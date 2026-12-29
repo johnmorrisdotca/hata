@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Use `flagsWith` and `flagCounts` to find flags by features and colours. The gallery shows counts on each choice and the source of each feature in the details (MODULES-1423).
+- `flagsWith` と `flagCounts` で旗の模様と色から探せます。ギャラリーでは各項目に件数を、旗の詳細に模様の出どころを表示します（MODULES-1423）。
+- The `/names` entry now exports `FLAG_ALIASES` for current countries. Look up the Caribbean Netherlands by `BES`, `535` or 🇧🇶 (MODULES-1425).
+- `/names` に現在の国のコードをまとめた `FLAG_ALIASES` を追加しました。オランダ領カリブは `BES`、`535`、🇧🇶 で探せます（MODULES-1425）。
+
 ## [1.37.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

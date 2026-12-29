@@ -15,6 +15,6 @@ description: "Where each part of the data comes from, and its licence. / デー�
 | The drawings made for a frame<br>枠用に描かれた図 | flag-icons 7.5.0 | MIT |
 | The other drawings compared<br>比べたほかの図 | country-flag-icons 1.6.20 and circle-flags 2.8.3 | MIT |
 | The places' names, in the docs, the demo, `/names` and `<hata-flag>`<br>ドキュメント、デモ、`/names`、`<hata-flag>` の地域名 | Kuni 1.1.0 (Unicode CLDR and Wikidata)<br>Kuni 1.1.0（Unicode CLDR と Wikidata） | MIT, Unicode-3.0, CC0 |
-| The alpha-3, numeric and IOC lookup, and the flag emoji, in `/names`<br>`/names` の alpha-3、数字、IOC の検索と旗の絵文字 | Kuni 1.18.0 | MIT |
+| The alpha-3, numeric and IOC lookup, and the flag emoji, in `/names`<br>`/names` の alpha-3、数字、IOC の検索と旗の絵文字 | Kuni (the version used to build the data) | MIT |
 | The FIFA association codes in `/names`<br>`/names` の FIFA 協会コード | [FIFA Member Associations](https://inside.fifa.com/associations) | Code facts<br>コードの事実情報 |
 | The pipeline, the frames, the lookups and the demo<br>変換の仕組み、枠、検索、デモ | written for this package<br>このパッケージ用に書きました | MIT |

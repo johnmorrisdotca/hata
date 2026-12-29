@@ -92,15 +92,30 @@ const fromMeasure = (measured: Measured, colours: number): TagRecord[] => {
   return found;
 };
 
+// A canton can hide the bands at the hoist. Look for a stroked path that runs across the
+// full width, steps down, returns and steps down again at the same interval.
+const hasRepeatedBands = (svg: string): boolean => {
+  const width = /viewBox="0 0 (\d+) /.exec(svg)?.[1];
+  if (width === undefined) return false;
+  for (const [, path] of svg.matchAll(/<path [^>]*stroke="[^"]+"[^>]* d="([^"]+)"/g)) {
+    const runs = /^M0 \d+h(\d+)m0 ([1-9]\d*)H0m0 \2h\1/.exec(path!);
+    if (runs?.[1] === width) return true;
+  }
+  return false;
+};
+
 /**
  * The tags of a picture ("CA", "AF--de-facto"), in the order of FLAG_TAGS, each once with the most trusted source
  * that gives it; undefined where the picture is not measured yet. `item` is the place's Wikidata item (null for a
  * variant, whose flag item is not known), `file` the Commons file it is drawn from, `colours` how many it has.
  */
-const tagsOfPicture = (key: string, about: { item: string | null; file: string; colours: number }): TagRecord[] | undefined => {
+const tagsOfPicture = (key: string, about: { item: string | null; file: string; colours: number; svg?: string }): TagRecord[] | undefined => {
   const measured = MEASURED[key];
   if (measured === undefined) return undefined;
   const all = [...fromMeasure(measured, about.colours), ...fromWikidata(about.item), ...fromCommons(about.file)];
+  if (about.svg && hasRepeatedBands(about.svg)) {
+    all.push({ tag: "stripes-horizontal", source: "unreviewed", from: "repeated full-width strokes in the drawing" });
+  }
   const reviews = TAG_REVIEWS[key] ?? {};
   for (const tag of Object.keys(reviews) as FlagTag[]) if (!TAG_IDS.includes(tag)) throw new Error(`TAG_REVIEWS ${key}: ${tag} is not a tag of FLAG_TAGS`);
   const found: TagRecord[] = [];
@@ -154,7 +169,7 @@ its own has tags from a closed list, and each tag says where it comes from:
   bands across or down, or one colour.
 - \`wikidata\`: the flag's Wikidata item says it depicts (P180) a thing of that kind (read ${SNAPSHOT.read}, CC0).
 - \`unreviewed\`: an automated guess that nobody has checked: a category of the drawing's file on Wikimedia Commons,
-  the same bands at both edges of the flag, or a great many colours.
+  the same bands at both edges of the flag, repeated strokes across the whole width, or a great many colours.
 - \`reviewed\`: a person looked at the flag and said so (\`TAG_REVIEWS\` in scripts/tag-config.ts).
 
 Nothing automated passes as checked: a tag is \`reviewed\` only when a person has put it in \`TAG_REVIEWS\`, which

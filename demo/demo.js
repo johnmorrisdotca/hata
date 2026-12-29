@@ -8,7 +8,7 @@ import { aspectOf, FLAG_CODES, flagUrl, toDataUri } from "./dist/index.js";
 import { toMarkdown, toSql } from "./downloads.js";
 import { flag } from "./dist/load.js";
 import { flagCode } from "./dist/names.js";
-import { findFlags } from "./dist/search.js";
+import { COLOUR_NAMES, findFlags, flagCounts, FLAG_TAGS, TAGS, tagsOf } from "./dist/search.js";
 import { LEFT_OUT, manifest, MANIFEST, variantOn } from "./dist/manifest.js";
 import { mountEmbedBuilder } from "./embed-builder.js";
 import { FLAG_OPTIONS, HATA_PRODUCT } from "./embed-hata.js";
@@ -55,6 +55,7 @@ const fold = (text) =>
 
 // What the address says, and keeping it there: the tab, the gallery's choices and the quiz's game.
 const asked = new URLSearchParams(location.search);
+const selected = (key, names) => names.filter((name) => asked.get(key)?.split(",").includes(name));
 /** Play the frames: the gallery's flags wait still, and go from their own proportions to 4:3, square and round and round again while the mouse is over them, or after Play (or `?play=1`, for a reader who has not asked for less motion). Leaving them stops them. */
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const SHAPE_ORDER = ["flag", "4:3", "1:1", "round"];
@@ -69,6 +70,9 @@ const state = {
   map: /^[a-z]{2}$/.test(asked.get("map") ?? "") ? asked.get("map") : "world",
   continent: ["AF", "AS", "EU", "NA", "OC", "SA"].includes(asked.get("continent")) ? asked.get("continent") : "all",
   query: asked.get("q") ?? "",
+  features: selected("features", FLAG_TAGS),
+  colours: selected("colours", COLOUR_NAMES),
+  only: asked.get("only") === "1",
   set: ["all", ...GROUPS].includes(asked.get("set")) ? asked.get("set") : "all",
   region: Object.keys(CONTINENTS).includes(asked.get("region")) ? asked.get("region") : "all",
   shape: ["flag", "4:3", "1:1", "round"].includes(asked.get("shape")) ? asked.get("shape") : "flag",
@@ -84,6 +88,9 @@ const remember = () => {
   const put = (key, value, plain) => (value === plain || value === "" || value === null ? query.delete(key) : query.set(key, value));
   put("tab", state.tab, "gallery");
   put("q", state.query, "");
+  put("features", state.features.join(","), "");
+  put("colours", state.colours.join(","), "");
+  put("only", state.only ? "1" : "", "");
   put("set", state.set, "all");
   put("region", state.region, "all");
   put("shape", running() ? "" : state.shape, "flag");
@@ -207,9 +214,37 @@ function fillRegion() {
   select.value = state.region;
 }
 
+const tagWords = new Map(TAGS.map((tag) => [tag.id, tag]));
+const featureName = (tag) => tagWords.get(tag)[language.lang];
+const chips = [];
+for (const [key, names] of [["features", FLAG_TAGS], ["colours", COLOUR_NAMES]]) {
+  for (const name of names) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "fam-button";
+    button.dataset.testid = `${key}-${name}`;
+    button.addEventListener("click", () => {
+      state[key] = state[key].includes(name) ? state[key].filter((one) => one !== name) : [...state[key], name];
+      if (state.colours.length === 0) state.only = false;
+      drawGallery();
+      remember();
+    });
+    $(key).append(button);
+    chips.push({ button, key, name });
+  }
+}
+if (state.colours.length === 0) state.only = false;
+$("only").addEventListener("click", () => {
+  state.only = !state.only;
+  drawGallery();
+  remember();
+});
+
 let galleryQuery;
 let galleryOrder = FLAG_CODES;
 let galleryMatches = new Set(FLAG_CODES);
+let galleryFilters;
+let visibleCodes;
 function drawGallery() {
   const wanted = fold(state.query);
   if (galleryQuery !== state.query) {
@@ -225,22 +260,34 @@ function drawGallery() {
       if (grid.children[index] !== item) grid.insertBefore(item, grid.children[index]);
     }
   }
-  let shown = 0;
+  // Changing a frame need only redraw the pictures.
+  const filters = JSON.stringify([state.query, state.set, state.region, state.features, state.colours, state.only, language.lang]);
+  if (filters !== galleryFilters) {
+    galleryFilters = filters;
+    const within = [...galleryMatches].filter((code) => {
+      const group = groupOf(code);
+      return (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region));
+    });
+    const result = flagCounts({ within, features: state.features, colours: state.colours, only: state.only });
+    visibleCodes = new Set(result.codes);
+    for (const { button, key, name } of chips) {
+      const label = key === "features" ? featureName(name) : say(`colour_${name}`);
+      button.textContent = `${label} (${result[key][name]})`;
+      button.setAttribute("aria-pressed", String(state[key].includes(name)));
+    }
+    $("only").disabled = state.colours.length === 0;
+    $("only").setAttribute("aria-pressed", String(state.only));
+    $("count").textContent = say("count", { shown: visibleCodes.size, total: FLAG_CODES.length });
+    $("empty").hidden = visibleCodes.size > 0;
+  }
   for (const code of galleryOrder) {
     const tile = tiles.get(code);
     tile.name.textContent = nameOf(code);
     tile.name.lang = language.lang;
     if (tile.badge !== null) tile.badge.textContent = say("disputed");
-    const group = groupOf(code);
-    const visible = (state.set === "all" || state.set === group) && (state.region === "all" || (group === "country" && NAMES[code].continent === state.region)) && galleryMatches.has(code);
-    tile.item.hidden = !visible;
-    if (visible) {
-      shown += 1;
-      drawTilePicture(code);
-    }
+    tile.item.hidden = !visibleCodes.has(code);
+    if (!tile.item.hidden) drawTilePicture(code);
   }
-  $("count").textContent = say("count", { shown, total: FLAG_CODES.length });
-  $("empty").hidden = shown > 0;
   $("grid").dataset.shape = state.shape;
   $("region-row").hidden = state.set !== "all" && state.set !== "country";
   $("set").value = state.set;
@@ -419,6 +466,10 @@ async function showDetail(code, variantId, date = "") {
     for (const note of record.notes) fact(facts, say("fact_notes"), note, { lang: "en" });
     if (record.source === "drawn") fact(facts, say("fact_dates"), say("fact_dates_drawn", { fetched: record.fetched }));
     else fact(facts, say("fact_dates"), record.uploaded ? say("fact_dates_value", { uploaded: record.uploaded, fetched: record.fetched }) : say("fact_dates_set", { source: record.source, version: record.version, fetched: record.fetched }));
+  }
+  const motifs = tagsOf(code, own === null ? undefined : { variant: own.id });
+  if (motifs.length > 0) {
+    fact(facts, say("features"), motifs.map(({ tag, source }) => `${featureName(tag)} (${say(`tag_source_${source}`)})`).join(" · "));
   }
   $("copied").textContent = "";
   const dialog = $("detail");
